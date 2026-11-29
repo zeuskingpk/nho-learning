@@ -6,14 +6,14 @@ Web giữ nguyên địa chỉ GitHub Pages. Chưa điền cấu hình thì ứn
 
 1. Đăng nhập https://supabase.com/dashboard và tạo dự án trong tài khoản của chủ web. Không gửi mật khẩu cơ sở dữ liệu vào chat hoặc GitHub.
 2. Mở SQL Editor, chạy toàn bộ `supabase/setup.sql`. Script bật RLS; người dùng chỉ đọc dữ liệu của chính mình. Mọi ghi dữ liệu đi qua RPC kiểm tra `auth.uid()` và phiên bản, không cho ghi trực tiếp vào bảng.
-3. Authentication → Email Templates → Magic Link: dùng mã `{{ .Token }}` trong nội dung, ví dụ `<p>Mã đăng nhập Nhớ: <strong>{{ .Token }}</strong></p>`. App nhập mã trong cùng tab, không dùng URL callback có token.
+3. Giữ mẫu email mặc định để đăng nhập bằng liên kết. SDK xử lý phiên từ URL và xóa token khỏi URL sau khi đọc. Nếu có SMTP riêng, có thể tùy chỉnh mẫu dùng `{{ .Token }}`; app cũng hỗ trợ nhập mã. Gói miễn phí hiện yêu cầu SMTP riêng để sửa mẫu email.
 4. Giữ xác minh email bật. Đặt Site URL là `https://zeuskingpk.github.io/nho-learning/`. Với ứng dụng cá nhân, email đăng nhập cần là email thành viên tổ chức Supabase nếu dùng SMTP mặc định. Muốn gửi email cho địa chỉ khác hoặc dùng ổn định lâu dài, cấu hình SMTP riêng; không tắt xác minh để tránh lỗi gửi thư.
 5. Project Settings → API: lấy Project URL và **publishable key** (`sb_publishable_…`). Điền hai giá trị công khai này vào `dist/sync-config.js`. Không dùng `service_role`, `sb_secret_…` hay mật khẩu trong mã web.
 6. Kiểm tra truy cập bằng hai người dùng thật theo mục dưới rồi commit mã lên `main`. GitHub Pages triển khai tự động như cũ. Mã SDK đã được đóng gói trong `dist/vendor/supabase.js`, không cần người học cài Node.
 
 ## Dùng lần đầu
 
-- Mở Cài đặt & sao lưu → Tài khoản & đồng bộ, nhập email, nhận và nhập mã trong email.
+- Mở Cài đặt & sao lưu → Tài khoản & đồng bộ, nhập email, mở liên kết đăng nhập trong email bằng cùng trình duyệt. Nếu mẫu email gửi mã, có thể nhập mã ngay trong app.
 - Trên thiết bị có dữ liệu đầy đủ nhất, chọn **Dùng bản trên thiết bị này**. Kiểm tra số bộ/thẻ/lượt học trước khi xác nhận.
 - Trên các thiết bị khác, đăng nhập cùng email rồi chọn **Dùng bản trên tài khoản**. Không tải 7 thẻ mẫu lên thay cho bản đầy đủ.
 - Từ đó, thay đổi được gửi sau khi lưu; các thiết bị khác kiểm tra mỗi 30 giây, khi mở lại tab và khi có mạng trở lại. Không nhận bản mới giữa lúc làm bài, học thẻ hoặc đang nhập nội dung. Rời màn hình học để đồng bộ tiến độ.

@@ -21,7 +21,7 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
     const head='<h2>Tài khoản & đồng bộ</h2>';
     if(!configured)return head+'<p>Đồng bộ chưa được kích hoạt. Thẻ và tiến độ vẫn được lưu trên thiết bị như trước.</p><p class="sub">Sau khi kết nối dịch vụ lưu trữ, bạn có thể đăng nhập cùng một email trên điện thoại và máy tính.</p>';
     if(!client)return head+'<p>Đang mở kết nối tài khoản… Bạn vẫn có thể học ngoại tuyến.</p><p class="sub">'+esc(issue)+'</p><button type="button" data-cloud="retry-init">Thử kết nối lại</button>';
-    if(!user)return head+`<p>Đăng nhập cùng một email trên các thiết bị để dùng chung bộ thẻ, bài tập và tiến độ. Lần đầu đăng nhập, bạn chọn bản dữ liệu muốn dùng trước khi tải lên.</p><form id="cloud-login"><label>Email<input name="email" type="email" autocomplete="email" required value="${esc(pendingEmail)}"></label><button class="primary" ${running?'disabled':''}>Gửi mã đăng nhập</button></form>${pendingEmail?`<form id="cloud-code"><label>Mã trong email<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required></label><button class="primary" ${running?'disabled':''}>Xác nhận mã</button></form>`:''}<p data-cloud-status role="status">${esc(status)}</p><p class="sub cloud-error">${esc(issue)}</p>`;
+    if(!user)return head+`<p>Đăng nhập cùng một email trên các thiết bị để dùng chung bộ thẻ, bài tập và tiến độ. Lần đầu đăng nhập, bạn chọn bản dữ liệu muốn dùng trước khi tải lên.</p><form id="cloud-login"><label>Email<input name="email" type="email" autocomplete="email" required value="${esc(pendingEmail)}"></label><button class="primary" ${running?'disabled':''}>Gửi liên kết đăng nhập</button></form>${pendingEmail?`<form id="cloud-code"><label>Mã trong email<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required></label><button class="primary" ${running?'disabled':''}>Xác nhận mã</button></form>`:''}<p data-cloud-status role="status">${esc(status)}</p><p class="sub cloud-error">${esc(issue)}</p>`;
     return head+`<p>Đã đăng nhập: <b>${esc(user.email)}</b></p><p data-cloud-status role="status">${esc(status)}</p><p class="sub cloud-error">${esc(issue)}</p><div class="actions"><button data-cloud="sync" ${running?'disabled':''}>Đồng bộ ngay</button><button data-cloud="backups">Tải các bản bảo vệ</button><button data-cloud="signout" ${running?'disabled':''}>Đăng xuất</button></div>${choice?`<div class="cloud-choice"><h3>Chọn dữ liệu để tiếp tục</h3><p>Thiết bị này: ${count(getState())}</p><p>Trên tài khoản: ${count(remote?.payload)}</p><p class="sub">Hai bản không được tự ghép để tránh nhân đôi hoặc phục hồi thẻ đã xóa. Bản trước khi thay đổi được lưu trong “Tải các bản bảo vệ”.</p><div class="actions"><button data-cloud="use-local" ${running?'disabled':''}>Dùng bản trên thiết bị này</button>${remote?`<button data-cloud="use-cloud" ${running?'disabled':''}>Dùng bản trên tài khoản</button><button data-cloud="export-remote">Tải bản trên tài khoản</button>`:''}</div></div>`:''}<p class="sub">Tự kiểm tra khi mở web, khi có mạng lại và mỗi 30 giây. Thay đổi lúc ngoại tuyến sẽ chờ gửi. Khi đang làm bài hoặc soạn thẻ, dữ liệu nhận về được áp dụng sau khi bạn rời màn hình đó.</p>`;
   }
   function fail(e) {
@@ -92,10 +92,12 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
   async function init() {
     if(!configured||client)return;issue='';paint();
     try {
+      const authCallback=/^#(?:access_token=|error=|error_code=)/.test(location.hash);
       const {createClient}=await import('./vendor/supabase.js');
-      client=createClient(syncConfig.url,syncConfig.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'nho-auth-'+new URL(syncConfig.url).hostname}});
+      client=createClient(syncConfig.url,syncConfig.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'nho-auth-'+new URL(syncConfig.url).hostname}});
       const {data,error}=await client.auth.getSession();if(error)throw error;
       user=data.session?.user||null;
+      if(authCallback)location.hash='settings';
       client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;choice=false;remote=null;setTimeout(()=>{paint();schedule();},0);});
       paint();schedule();
     } catch(e){client=null;fail(e);}
@@ -107,7 +109,7 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
       if(f.id==='cloud-login') {
         const email=String(values.get('email')).trim();
         const {error}=await client.auth.signInWithOtp({email});if(error)throw error;
-        pendingEmail=email;status='Đã gửi mã. Kiểm tra email và thư rác; không chia sẻ mã với người khác.';
+        pendingEmail=email;status='Đã gửi email. Mở liên kết đăng nhập trong email trên thiết bị này. Nếu email có mã, bạn cũng có thể nhập mã bên dưới.';
       } else {
         const {error}=await client.auth.verifyOtp({email:pendingEmail,token:String(values.get('code')).trim(),type:'email'});if(error)throw error;
         pendingEmail='';status='Đăng nhập thành công';schedule();
