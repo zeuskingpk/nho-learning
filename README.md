@@ -30,7 +30,7 @@ npm start
 node build-standalone.mjs Nho.html
 ```
 
-Website tĩnh có thể triển khai từ thư mục `dist` bằng nền tảng hosting phù hợp. Kho GitHub tự nó không cập nhật website Sites hiện tại: cần cấu hình triển khai riêng sau khi chọn nơi hosting.
+Đã có workflow GitHub Pages: khi kho công khai và Pages được bật với nguồn GitHub Actions, mỗi commit vào `main` sẽ chạy kiểm tra rồi triển khai thư mục `dist`. Xem [DEPLOYMENT.md](DEPLOYMENT.md) để kích hoạt và kiểm tra lượt xuất bản đầu tiên. Cấu hình này không cập nhật địa chỉ Sites cũ.
 
 ## Dữ liệu người học
 
