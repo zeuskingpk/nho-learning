@@ -39,3 +39,8 @@ Không đưa bản sao lưu JSON cá nhân vào Git. Xuất dữ liệu tại C�
 ## Làm việc bằng nhiều tài khoản
 
 Mỗi tài khoản hoặc phiên trợ lý cần được kết nối với GitHub có quyền truy cập kho này. Luôn lấy bản mới nhất trước khi sửa, tạo nhánh riêng và hợp nhất thay đổi sau khi kiểm tra. Giữ một kho mã và một địa chỉ triển khai cố định.
+
+
+## Đồng bộ tài khoản (chờ cấu hình)
+
+Mã đồng bộ tùy chọn dùng Supabase đã có trong `dist/cloud-sync.js`. Khi `dist/sync-config.js` chưa được điền, web tiếp tục chỉ lưu cục bộ. Xem [SYNC-SETUP.md](SYNC-SETUP.md) để kích hoạt, kiểm tra phân quyền và chuyển dữ liệu lần đầu. Chưa coi đồng bộ là hoạt động cho tới khi kiểm tra trên dự án thật.
