@@ -1,0 +1,32 @@
+import {same} from './sync-core.js';
+export function readKey(db, key) {
+  return new Promise((resolve, reject) => {
+    const r = db.transaction('data').objectStore('data').get(key);
+    r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error);
+  });
+}
+// A single IndexedDB transaction checks and replaces state + baseline atomically.
+// Old tabs cannot silently overwrite data saved by another tab or a cloud pull.
+export function writeSnapshot(db, next, {expected, meta, backup, beforeUpgrade} = {}) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('data', 'readwrite'), store = tx.objectStore('data');
+    let conflict = false;
+    const r = store.get('state');
+    r.onsuccess = () => {
+      if (expected !== undefined && !same(r.result, expected)) { conflict = true; tx.abort(); return; }
+      if (backup) store.put(backup, 'sync-backup-' + Date.now() + '-' + crypto.randomUUID());
+      if (beforeUpgrade) store.put(beforeUpgrade, 'before-sm2-stage1');
+      if (meta !== undefined) store.put(meta, 'sync-meta');
+      store.put(next, 'state');
+    };
+    tx.oncomplete = () => resolve();
+    tx.onabort = tx.onerror = () => reject(new Error(conflict ? 'Dữ liệu đã đổi ở tab khác. Đã giữ bản mới nhất; vui lòng thử lại.' : 'Không thể lưu dữ liệu trên thiết bị.'));
+  });
+}
+export function listBackups(db) {
+  return new Promise((resolve,reject) => {
+    const r=db.transaction('data').objectStore('data').openCursor(), result=[];
+    r.onsuccess=()=>{const c=r.result;if(!c){resolve(result);return;}if(String(c.key).startsWith('sync-backup-'))result.push({key:c.key,...c.value});c.continue();};
+    r.onerror=()=>reject(r.error);
+  });
+}
