@@ -1,5 +1,5 @@
 import {syncConfig} from './sync-config.js';
-import {same, syncPlan, validConfig} from './sync-core.js';
+import {same, syncPlan, validConfig, authRedirectUrl} from './sync-core.js';
 import {readKey, listBackups} from './sync-store.js';
 
 export function createCloudSync({getDB,getState,apply,canApply,validate,esc,confirmAction,toast}) {
@@ -108,7 +108,7 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
     try {
       if(f.id==='cloud-login') {
         const email=String(values.get('email')).trim();
-        const {error}=await client.auth.signInWithOtp({email});if(error)throw error;
+        const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:authRedirectUrl(import.meta.url)}});if(error)throw error;
         pendingEmail=email;status='Đã gửi email. Mở liên kết đăng nhập trong email trên thiết bị này. Nếu email có mã, bạn cũng có thể nhập mã bên dưới.';
       } else {
         const {error}=await client.auth.verifyOtp({email:pendingEmail,token:String(values.get('code')).trim(),type:'email'});if(error)throw error;

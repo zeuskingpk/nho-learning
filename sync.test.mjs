@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {indexedDB} from 'fake-indexeddb';
-import {syncPlan,same,validConfig} from './dist/sync-core.js';
+import {syncPlan,same,validConfig,authRedirectUrl} from './dist/sync-core.js';
 import {readKey,writeSnapshot,listBackups} from './dist/sync-store.js';
 const a={cards:[{id:'a',due:1}],decks:[{id:'d'}],logs:[],settings:{goal:20}};
 const b={...a,logs:[{cardId:'a',time:2}]};
@@ -44,4 +44,9 @@ test('failed cloud replacement does not advance the baseline or write a false ba
   const db=await database();await writeSnapshot(db,b,{meta});
   await assert.rejects(writeSnapshot(db,a,{expected:a,meta:{...meta,revision:9},backup:{local:a}}));
   assert.deepEqual(await readKey(db,'sync-meta'),meta);assert.equal((await listBackups(db)).length,0);db.close();
+});
+
+test('email login preserves the deployed project path without route or query',()=>{
+  assert.equal(authRedirectUrl('https://zeuskingpk.github.io/nho-learning/cloud-sync.js'), 'https://zeuskingpk.github.io/nho-learning/');
+  assert.equal(authRedirectUrl('https://example.com/nested/app/cloud-sync.js?v=2#settings'), 'https://example.com/nested/app/');
 });

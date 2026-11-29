@@ -18,3 +18,6 @@ export function validConfig(c) {
   // Accept only a browser publishable key, never a service-role or secret key.
   return /^sb_publishable_[A-Za-z0-9_-]+$/.test(c.publishableKey || '');
 }
+
+// Resolve from the module so project subpaths survive the email login round trip.
+export const authRedirectUrl = moduleUrl => new URL("./", moduleUrl).href;
