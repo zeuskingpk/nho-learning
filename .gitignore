@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.openai/
+outputs/
+*.log
+*.zip
+*.tar.gz
+nho-sao-luu*.json
+nho-truoc-sm2.json
+Nho.html

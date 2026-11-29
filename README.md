@@ -1,1 +1,41 @@
-# nho-learning
+# Nhớ — Ôn tập và bài tập
+
+Ứng dụng học tập tiếng Việt, giao diện tối và responsive. Chạy trên trình duyệt; dữ liệu học lưu trong IndexedDB của từng trình duyệt, không có backend đồng bộ.
+
+## Tính năng
+
+- Bộ thẻ được nhóm theo môn học, có nhập thẻ hàng loạt.
+- Lật thẻ, lịch ôn SM-2, mức thuần thục và tiến độ học.
+- Thẻ ôn Toán không dùng trắc nghiệm ABCD tự sinh.
+- Bài tập: nhập TXT, DOCX, PDF có lớp văn bản; tách đề và lựa chọn A/B/C/D, xem và sửa trước khi lưu.
+- Thời gian làm bài tùy chỉnh 1–300 phút, lưu lựa chọn, tự nộp khi hết giờ; chỉ chấm câu có đáp án đúng đã cung cấp.
+- Sao lưu và khôi phục JSON, công thức LaTeX bằng KaTeX.
+
+PDF scan/ảnh chưa được hỗ trợ. Công thức Word/PDF, hình, bảng và đề nhiều cột cần kiểm tra lại sau khi nhập.
+
+## Cấu trúc
+
+- `dist/`: toàn bộ website tĩnh, gồm thư viện đóng gói và giấy phép đi kèm.
+- `*.test.mjs` và `test.mjs`: kiểm tra thuật toán, nhập dữ liệu, lịch ôn và bài tập.
+- `serve.mjs`: máy chủ xem thử tại máy phát triển.
+- `build-standalone.mjs`: đóng gói thành một file HTML.
+
+## Phát triển
+
+Cần Node.js để chạy các lệnh dành cho lập trình viên; người học chỉ cần mở website.
+
+```sh
+npm test
+npm start
+node build-standalone.mjs Nho.html
+```
+
+Website tĩnh có thể triển khai từ thư mục `dist` bằng nền tảng hosting phù hợp. Kho GitHub tự nó không cập nhật website Sites hiện tại: cần cấu hình triển khai riêng sau khi chọn nơi hosting.
+
+## Dữ liệu người học
+
+Không đưa bản sao lưu JSON cá nhân vào Git. Xuất dữ liệu tại Cài đặt & sao lưu trước khi đổi địa chỉ web hoặc trình duyệt. Sau khi chuyển, nhập JSON ở địa chỉ mới. Chỉ đổi tài khoản ChatGPT không đồng bộ dữ liệu học giữa các trình duyệt hay thiết bị.
+
+## Làm việc bằng nhiều tài khoản
+
+Mỗi tài khoản hoặc phiên trợ lý cần được kết nối với GitHub có quyền truy cập kho này. Luôn lấy bản mới nhất trước khi sửa, tạo nhánh riêng và hợp nhất thay đổi sau khi kiểm tra. Giữ một kho mã và một địa chỉ triển khai cố định.

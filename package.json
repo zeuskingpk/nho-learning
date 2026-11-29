@@ -1,0 +1,1 @@
+{"name":"nho-learning","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test *.test.mjs test.mjs","start":"node serve.mjs"}}
