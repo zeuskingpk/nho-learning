@@ -44,3 +44,11 @@ Mỗi tài khoản hoặc phiên trợ lý cần được kết nối với GitH
 ## Đồng bộ tài khoản (chờ cấu hình)
 
 Mã đồng bộ tùy chọn dùng Supabase đã có trong `dist/cloud-sync.js`. Khi `dist/sync-config.js` chưa được điền, web tiếp tục chỉ lưu cục bộ. Xem [SYNC-SETUP.md](SYNC-SETUP.md) để kích hoạt, kiểm tra phân quyền và chuyển dữ liệu lần đầu. Chưa coi đồng bộ là hoạt động cho tới khi kiểm tra trên dự án thật.
+
+## Bộ thẻ tích hợp sẵn
+
+`dist/public-catalog.js` chứa nội dung công khai của 60 thẻ, không chứa lịch ôn, tiến độ, tài khoản hoặc tệp bài tập riêng. Mở web lần đầu là có các bộ thẻ; không cần đăng nhập. Toán A1 được gộp thành Chương 1 (23 thẻ) và Chương 2 (30 thẻ).
+
+`dist/catalog.js` thêm nội dung còn thiếu và gộp các ID bộ theo chủ đề cũ, giữ nguyên ID thẻ, nội dung người dùng đã sửa và tiến độ. Metadata `publicCatalog` ghi nhận các thẻ đã nhận, nên thẻ bị xóa không tự xuất hiện lại sau khi tải trang. Khi khôi phục bản sao cũ chưa có metadata, nội dung có sẵn được bổ sung một lần.
+
+Để phát hành thẻ mới tới mọi thiết bị: bổ sung nội dung đã được phép công khai vào catalog, dùng ID ổn định mới và tăng version; commit lên main. Đây là cập nhật nội dung qua GitHub, không phải đồng bộ các chỉnh sửa cá nhân. Thẻ thêm trên trình duyệt chỉ chuyển thiết bị bằng đồng bộ tài khoản hoặc JSON. Đăng nhập vẫn là tùy chọn cho dữ liệu riêng.

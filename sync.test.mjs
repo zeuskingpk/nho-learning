@@ -62,3 +62,11 @@ test('idle tab is rejected before upload even when the shared baseline has advan
   assert.equal(await isCurrentSnapshot(db,b),true);
   db.close();
 });
+
+test('fresh startup cannot overwrite a state saved by another opening tab',async()=>{
+  const db=await database();
+  await writeSnapshot(db,a,{expected:undefined});
+  await assert.rejects(writeSnapshot(db,b,{expected:undefined}),/tab khác/);
+  assert.deepEqual(await readKey(db,'state'),a);
+  db.close();
+});
