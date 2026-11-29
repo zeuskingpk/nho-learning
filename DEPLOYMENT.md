@@ -1,25 +1,31 @@
-# Triển khai tự động từ GitHub
+# GitHub Pages — tự cập nhật web Nhớ
 
-## Trạng thái
+## Cấu hình đã có
 
-Đã có vercel.json. Chưa hoàn tất kết nối tài khoản Vercel, nhập dự án và xác minh lượt triển khai đầu tiên. Chỉ có file cấu hình không đồng nghĩa web đã tự cập nhật.
+Workflow `.github/workflows/pages.yml` chạy mỗi khi có commit lên `main`, hoặc chạy thủ công từ Actions. Quy trình chạy `npm test`, đóng gói duy nhất thư mục `dist`, rồi xuất bản bằng GitHub Pages. Nếu kiểm tra thất bại, không triển khai phiên bản đó. Không cần Vercel hay token riêng.
+
+Chưa xác nhận lượt xuất bản đầu tiên. Kho phải được chuyển sang Public và bật Pages theo các bước dưới đây. Khi kho còn Private, bước deploy sẽ được bỏ qua.
 
 ## Thiết lập một lần
 
-1. Kết nối Vercel với tài khoản GitHub zeuskingpk và cấp quyền kho nho-learning.
-2. Import kho này vào một dự án Vercel. Giữ Root Directory ở thư mục gốc, Production Branch là main.
-3. Cấu hình trong vercel.json chạy npm test rồi xuất bản thư mục dist. Không có thư viện cần cài thêm.
-4. Kiểm tra quyền truy cập website trước khi xuất bản. Kho mã riêng tư không tự làm website triển khai thành riêng tư.
-5. Triển khai và kiểm tra web; đẩy một thay đổi thử lên main rồi xác nhận lượt triển khai tự động thành công.
+1. Repository Settings → General → Danger Zone → Change repository visibility → Public. Việc này công khai mã nguồn và lịch sử commit.
+2. Repository Settings → Pages → Build and deployment → Source → GitHub Actions.
+3. Mở Actions → Publish Nho to GitHub Pages → Run workflow, chọn main. Hoặc tạo commit mới trên main sau khi hoàn tất hai bước trên.
+4. Chờ job build và deploy thành công, mở URL từ kết quả deployment và kiểm tra mục Bài tập.
+5. Đẩy thay đổi tiếp theo lên main và xác nhận một lượt tự triển khai thành công.
+
+Địa chỉ dự kiến sau khi bật Pages: https://zeuskingpk.github.io/nho-learning/ . Chỉ coi website đã hoạt động sau khi job deploy thành công.
 
 ## Dùng nhiều tài khoản ChatGPT
 
-Mỗi tài khoản ChatGPT cần kết nối GitHub có quyền truy cập kho này. Nếu dùng Vercel Hobby, nên dùng cùng tài khoản GitHub zeuskingpk (liên kết với chủ dự án Vercel) để tạo commit. Các tài khoản GitHub khác có thể bị Vercel chặn triển khai do yêu cầu tác giả commit; không giả danh tác giả commit để tránh giới hạn này.
+Mỗi tài khoản ChatGPT kết nối GitHub có quyền ghi vào kho này đều có thể sửa mã. Public cho phép đọc, không tự cấp quyền ghi cho mọi người. Thay đổi phải được commit hoặc hợp nhất vào main mới cập nhật web. Luôn đọc AGENTS.md và lấy mã mới nhất trước khi sửa.
 
-Sau khi kết nối Git thành công, thay đổi đưa vào main sẽ kích hoạt triển khai production. Nhánh khác có thể tạo bản preview. Nếu kiểm tra thất bại, lượt triển khai mới dừng; sửa lỗi trước khi xuất bản lại.
+## Dữ liệu học
 
-## Dữ liệu học và địa chỉ web
+Website dùng IndexedDB trong trình duyệt, không có backend đồng bộ. Địa chỉ GitHub Pages có kho dữ liệu riêng so với chatgpt.site: xuất JSON trên web cũ và nhập vào web mới một lần để chuyển thẻ và tiến độ. Các lần nâng cấp sau vẫn giữ cùng URL. Giữ web cũ đến khi kiểm tra dữ liệu đã chuyển đủ.
 
-Web hiện tại trên chatgpt.site không tự đổi sang Vercel. Địa chỉ mới có kho IndexedDB riêng: xuất JSON ở web cũ và nhập vào web mới để chuyển thẻ cùng tiến độ. Không xóa web cũ trước khi kiểm tra dữ liệu đã chuyển đủ. Không đưa bản sao lưu vào GitHub.
+Không đưa file sao lưu người học, token hoặc mật khẩu vào Git. Kho mã và artifact triển khai chỉ chứa chương trình, thư viện và tài liệu dự án.
 
-Tài liệu: https://vercel.com/docs/git và https://vercel.com/docs/project-configuration/vercel-json
+Cấu hình vercel.json cũ không được workflow GitHub Pages sử dụng.
+
+Tài liệu: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
