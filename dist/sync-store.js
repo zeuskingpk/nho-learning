@@ -30,3 +30,7 @@ export function listBackups(db) {
     r.onerror=()=>reject(r.error);
   });
 }
+
+export async function isCurrentSnapshot(db, snapshot) {
+  return same(snapshot, await readKey(db, "state"));
+}

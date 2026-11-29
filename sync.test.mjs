@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {indexedDB} from 'fake-indexeddb';
 import {syncPlan,same,validConfig,authRedirectUrl} from './dist/sync-core.js';
-import {readKey,writeSnapshot,listBackups} from './dist/sync-store.js';
+import {readKey,writeSnapshot,listBackups,isCurrentSnapshot} from './dist/sync-store.js';
 const a={cards:[{id:'a',due:1}],decks:[{id:'d'}],logs:[],settings:{goal:20}};
 const b={...a,logs:[{cardId:'a',time:2}]};
 const meta={owner:'alice',revision:1,base:a};
@@ -49,4 +49,16 @@ test('failed cloud replacement does not advance the baseline or write a false ba
 test('email login preserves the deployed project path without route or query',()=>{
   assert.equal(authRedirectUrl('https://zeuskingpk.github.io/nho-learning/cloud-sync.js'), 'https://zeuskingpk.github.io/nho-learning/');
   assert.equal(authRedirectUrl('https://example.com/nested/app/cloud-sync.js?v=2#settings'), 'https://example.com/nested/app/');
+});
+
+test('idle tab is rejected before upload even when the shared baseline has advanced',async()=>{
+  const db=await database();await writeSnapshot(db,a,{meta});
+  const idle=structuredClone(a);
+  await writeSnapshot(db,b,{expected:a,meta:{...meta,revision:2,base:b}});
+  // Without the disk-state guard this old tab wrongly plans a push against revision 2.
+  const shared=await readKey(db,'sync-meta');
+  assert.equal(syncPlan(idle,{revision:2,payload:b},shared,'alice'),'push');
+  assert.equal(await isCurrentSnapshot(db,idle),false);
+  assert.equal(await isCurrentSnapshot(db,b),true);
+  db.close();
 });

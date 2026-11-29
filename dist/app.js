@@ -71,7 +71,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 document.addEventListener('change',async e=>{if(e.target.id!=='import-file')return;const file=e.target.files[0];if(!file)return;try{if(file.size>20000000)throw Error('Tệp vượt giới hạn 20 MB.');const imported=validate(JSON.parse(await file.text()));if(await confirmAction({title:"Khôi phục bản sao lưu?",message:`Bản sao chứa ${imported.decks.length} bộ thẻ và ${imported.cards.length} thẻ.`,detail:"Dữ liệu hiện tại sẽ được thay thế. Hãy xuất bản sao hiện tại trước nếu bạn muốn giữ lại.",confirmLabel:"Khôi phục",danger:false})){if(await change(()=>state=migrateStage1(migrateLearning(imported)))){render();toast('Đã khôi phục bộ thẻ và tiến độ.')}}}catch(err){toast(err.message)}e.target.value=''});
 window.addEventListener('hashchange',render);
 const exercises=createExercises({getState:()=>state,change,render,math,top,esc,confirmAction,toast});
-cloud=createCloudSync({getDB:()=>db,getState:()=>state,apply:applyCloud,
+cloud=createCloudSync({getDB:()=>db,getState:()=>state,apply:applyCloud,refreshLocal:async expected=>{const latest=await readKey(db,'state');if(!busy&&!syncApplying&&same(state,expected)&&latest){state=latest;render();}},
 canApply:()=>!!state&&!busy&&!syncApplying&&!['review','attempt','exercise-import'].includes(location.hash.slice(1).split('/')[0])&&!$('#editor').open&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select'),
 validate,esc,confirmAction,toast});
 installUI();

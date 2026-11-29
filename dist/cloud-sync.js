@@ -1,8 +1,8 @@
 import {syncConfig} from './sync-config.js';
 import {same, syncPlan, validConfig, authRedirectUrl} from './sync-core.js';
-import {readKey, listBackups} from './sync-store.js';
+import {readKey, listBackups, isCurrentSnapshot} from './sync-store.js';
 
-export function createCloudSync({getDB,getState,apply,canApply,validate,esc,confirmAction,toast}) {
+export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,validate,esc,confirmAction,toast}) {
   let client, user, running=false, timer, issue='', status='Chưa đăng nhập', remote=null, pendingEmail='', choice=false;
   const configured=validConfig(syncConfig);
   const owner=()=>syncConfig.url+'|'+user.id;
@@ -49,6 +49,8 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
     remote=await fetchRemote(id);
     if(user?.id!==id)return;
     const meta=await readKey(getDB(),'sync-meta');
+    // Another tab may have saved a newer state and baseline while this tab was idle.
+    if(!await isCurrentSnapshot(getDB(),local)){if(canApply()&&same(local,getState()))await refreshLocal(local);schedule();return;}
     const plan=syncPlan(local,remote,meta,scope);
     if(!resolution&&(plan==='choose'||plan==='conflict')) {
       choice=true;status=plan==='choose'?'Chọn bản dữ liệu cho lần kết nối đầu tiên':'Có thay đổi trên cả hai thiết bị · cần chọn bản';paint();return;
@@ -67,6 +69,7 @@ export function createCloudSync({getDB,getState,apply,canApply,validate,esc,conf
       const payload=structuredClone(remote.payload);
       await apply(payload,{expected:local,meta:{owner:scope,revision:remote.revision,base:payload},backup:{local,remote:payload,time:Date.now(),email:user.email}});
     } else if(resolution==='local'||plan==='push') {
+      if(!await isCurrentSnapshot(getDB(),local)){await refreshLocal(local);schedule();return;}
       const revision=await push(local,remote?.revision||0);
       if(user?.id!==id)return;
       // A local edit during the request stays dirty against this acknowledged snapshot.
