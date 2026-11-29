@@ -16,7 +16,9 @@ export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,vali
     if(target.contains(document.activeElement)&&document.activeElement.matches('input')) {
       const s=target.querySelector('[data-cloud-status]');if(s)s.textContent=status;return;
     }
+    const openDetails=[...target.querySelectorAll('details')].map(d=>d.open);
     target.innerHTML=panel();
+    target.querySelectorAll('details').forEach((d,i)=>{d.open=openDetails[i]||false;});
   }
   function panel() {
     const head='<h2>Tài khoản & đồng bộ</h2>';
