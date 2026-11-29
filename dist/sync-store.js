@@ -35,3 +35,10 @@ export function listBackups(db) {
 export async function isCurrentSnapshot(db, snapshot) {
   return same(snapshot, await readKey(db, "state"));
 }
+
+// Acknowledge the exact uploaded snapshot without replacing concurrent local edits.
+export function acknowledgeSnapshot(db,meta,expectedOwner=meta.owner){return new Promise((resolve,reject)=>{
+  const tx=db.transaction('data','readwrite'),store=tx.objectStore('data'),r=store.get('sync-meta');
+  r.onsuccess=()=>{const current=r.result;if(current&&current.owner!==expectedOwner){tx.abort();return;}if(!current||current.owner!==meta.owner||current.revision<=meta.revision)store.put(meta,'sync-meta');};
+  tx.oncomplete=()=>resolve();tx.onabort=tx.onerror=()=>reject(Error('Phiên đồng bộ đã thay đổi. Hãy thử lại.'));
+});}

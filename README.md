@@ -52,3 +52,9 @@ Mã đồng bộ tùy chọn dùng Supabase đã có trong `dist/cloud-sync.js`.
 `dist/catalog.js` thêm nội dung còn thiếu và gộp các ID bộ theo chủ đề cũ, giữ nguyên ID thẻ, nội dung người dùng đã sửa và tiến độ. Metadata `publicCatalog` ghi nhận các thẻ đã nhận, nên thẻ bị xóa không tự xuất hiện lại sau khi tải trang. Khi khôi phục bản sao cũ chưa có metadata, nội dung có sẵn được bổ sung một lần.
 
 Để phát hành thẻ mới tới mọi thiết bị: bổ sung nội dung đã được phép công khai vào catalog, dùng ID ổn định mới và tăng version; commit lên main. Đây là cập nhật nội dung qua GitHub, không phải đồng bộ các chỉnh sửa cá nhân. Thẻ thêm trên trình duyệt chỉ chuyển thiết bị bằng đồng bộ tài khoản hoặc JSON. Đăng nhập vẫn là tùy chọn cho dữ liệu riêng.
+
+## Tự đồng bộ giữa thiết bị
+
+Đăng nhập được ghi nhớ; có thể đặt mật khẩu từ tài khoản đã đăng nhập rồi dùng email/mật khẩu trên thiết bị khác. Người dùng tự đặt mật khẩu trong web, không lưu mật khẩu trong mã. Dùng cố định Chrome/Safari thay vì trình duyệt trong Messenger.
+
+Gửi sau khi lưu (debounce 1,2 giây), kể cả đang học; kiểm tra dữ liệu mới mỗi 10 giây khi tab đang hiện. Thiết bị chỉ có bộ thẻ mặc định tự tải bản tài khoản. Hai phía sửa các bản ghi độc lập được ghép theo ID và giữ lịch sử; cùng sửa một bản ghi khác nhau hoặc xóa bộ đang được thêm thẻ vẫn cần chọn để tránh mất dữ liệu. Nhận thay đổi hoãn đến khi rời màn hình học/soạn; gửi tiến độ không bị chặn. Cần mạng để trao đổi, dữ liệu ngoại tuyến vẫn lưu cục bộ.
