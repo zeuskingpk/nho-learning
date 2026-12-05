@@ -8,7 +8,8 @@ export function readKey(db, key) {
 // A single IndexedDB transaction checks and replaces state + baseline atomically.
 // Old tabs cannot silently overwrite data saved by another tab or a cloud pull.
 export function writeSnapshot(db, next, options = {}) {
-  const {expected, meta, backup, beforeUpgrade} = options;
+  const {expected, meta, backup, beforeUpgrade, metaKey='sync-meta'} = options;
+  if(!['sync-meta','github-sync-meta'].includes(metaKey))return Promise.reject(Error('Mốc đồng bộ không hợp lệ.'));
   return new Promise((resolve, reject) => {
     const tx = db.transaction('data', 'readwrite'), store = tx.objectStore('data');
     let conflict = false;
@@ -17,7 +18,7 @@ export function writeSnapshot(db, next, options = {}) {
       if (Object.hasOwn(options, "expected") && !same(r.result, expected)) { conflict = true; tx.abort(); return; }
       if (backup) store.put(backup, 'sync-backup-' + Date.now() + '-' + crypto.randomUUID());
       if (beforeUpgrade) store.put(beforeUpgrade, 'before-sm2-stage1');
-      if (meta !== undefined) store.put(meta, 'sync-meta');
+      if (meta !== undefined) store.put(meta, metaKey);
       store.put(next, 'state');
     };
     tx.oncomplete = () => resolve();

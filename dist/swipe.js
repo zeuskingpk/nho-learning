@@ -8,7 +8,7 @@ export function createCardSwipe({canAdvance,onAdvance,onBlocked,isBusy=()=>false
   document.addEventListener('pointerdown',e=>{
     if(transitioning||isBusy()||!e.isPrimary||e.button!==0)return;
     const surface=e.target.closest('.swipe-surface');
-    if(!surface||surface.classList.contains('has-wide-content')||e.target.closest('button,input,textarea,select,a')||getSelection()?.toString())return;
+    if(!surface||e.target.closest('button,input,textarea,select,a')||getSelection()?.toString())return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,el:surface.closest('.review'),surface,active:false};
   });
   document.addEventListener('pointermove',e=>{
@@ -30,12 +30,14 @@ export function createCardSwipe({canAdvance,onAdvance,onBlocked,isBusy=()=>false
     if(Math.abs(d.dx)>=threshold&&!canAdvance())onBlocked();
   });
   document.addEventListener('pointercancel',cancel);
-  document.addEventListener('lostpointercapture',()=>{if(drag)cancel();});
+  // Touch devices first capture the touched child; moving capture to the surface
+  // emits lostpointercapture on that child. Only loss from our surface cancels.
+  document.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id&&e.target===drag.surface)cancel();});
   window.addEventListener('hashchange',cancel);
   document.addEventListener('click',e=>{if(e.target.closest('.review')&&(transitioning||Date.now()<suppressUntil)){e.preventDefault();e.stopImmediatePropagation();}},true);
   return {
     reset(){cancel();reset(document.querySelector('.review'));},
-    prepare(){document.querySelectorAll('.review .flip-scene,.review .quiz-panel,.review .writing-card,.review .recall-gesture').forEach(el=>{el.classList.add('swipe-surface');el.classList.toggle('has-wide-content',[...el.querySelectorAll('.question')].some(q=>q.scrollWidth>q.clientWidth+2));});},
+    prepare(){document.querySelectorAll('.review .flip-scene,.review .quiz-panel,.review .writing-card,.review .recall-gesture').forEach(el=>{el.classList.add('swipe-surface');});},
     async next(direction,advance){
       if(transitioning||!canAdvance())return;
       transitioning=true;cancel();const el=document.querySelector('.review');

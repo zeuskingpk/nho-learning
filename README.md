@@ -64,3 +64,15 @@ Gửi sau khi lưu (debounce 1,2 giây), kể cả đang học; kiểm tra dữ 
 Thẻ lật: vuốt phải là đã nhớ, vuốt trái là chưa nhớ (hoặc phím mũi tên khi đang học). Lưu thành công mới chuyển câu; lưu thất bại giữ kết quả để thử lại. Có vùng vuốt riêng bên dưới cho thẻ chứa công thức cần cuộn ngang. Không còn bốn mức Lại/Khó/Được/Dễ trong giao diện.
 
 Các câu trả lời mới dùng lịch thích ứng theo mức thuần thục: đúng qua nhiều lượt giãn 1–30 ngày, sai hẹn 10 phút và giảm điểm. Kết quả vuốt có format flash và auto:false để phân biệt xác nhận của người học với kiểm tra đáp án tự động. Lịch cũ không thay đổi trước khi thẻ được trả lời lại; sao lưu/đồng bộ chấp nhận lịch sử flash mới.
+
+Học liên tục: phiên học đi qua toàn bộ bộ thẻ, sau đó ưu tiên thẻ vừa trả lời sai/chưa nhớ, xen kẽ để tránh lặp ngay một thẻ khi có lựa chọn khác. Ngày đến hạn và mục tiêu mỗi ngày không chặn phiên học. Vuốt trên công thức dài vẫn trả lời; mất pointer capture từ phần tử con trên màn hình cảm ứng không hủy cử chỉ.
+
+## Đồng bộ GitHub riêng tư
+
+- Mở Cài đặt & sao lưu → Đồng bộ qua GitHub. Dùng kho riêng tư `zeuskingpk/nho-data`, không phải kho mã nguồn công khai.
+- Mỗi thiết bị dùng một fine-grained personal access token chỉ chọn `nho-data`, quyền Contents: Read and write (Metadata read được GitHub thêm tự động). Khóa được lưu riêng trong IndexedDB, không đưa vào export JSON, bản bảo vệ hoặc commit mã nguồn. Khi hết hạn cần tạo khóa thay thế.
+- Tệp `nho-data.json` chứa toàn bộ snapshot học: bộ thẻ, thẻ tự thêm, bài tập, lịch và tiến độ. API GitHub kiểm tra SHA trước khi ghi để tránh ghi đè bản vừa được thiết bị khác cập nhật. Kho phải luôn Private.
+- Gửi sau 5 giây ngừng thao tác hoặc tối đa 30 giây khi học liên tục; kiểm tra mới mỗi 30 giây khi web ở phía trước. Ngoại tuyến giữ dữ liệu cục bộ và thử gửi khi có mạng. Đang học, làm bài hay sửa thẻ thì hoãn nhận bản mới đến khi rời màn hình đó.
+- Thiết bị mới chưa có thay đổi tự nhận dữ liệu. Lần đầu hai bên đều có dữ liệu khác nhau cần chọn bản; mọi thay thế giữ bản bảo vệ. Các thay đổi độc lập tự ghép; hai thiết bị cùng ôn một thẻ có log mới đầy đủ thì phát lại các kết quả theo thời gian. Sửa nội dung xung đột hoặc xóa trong lúc bên kia chỉnh sửa cần người dùng chọn, không tự đoán.
+- Kết nối GitHub tạm ngừng đồng bộ Supabase. Mốc đồng bộ hai dịch vụ được lưu riêng. Ghi nhận upload không thay thế các câu trả lời phát sinh trong lúc đang gửi.
+- Bộ kiểm tra dùng API GitHub giả lập và hai IndexedDB độc lập, không tải dữ liệu riêng hoặc khóa thật lên môi trường kiểm thử.

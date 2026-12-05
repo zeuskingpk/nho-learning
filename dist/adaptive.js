@@ -24,6 +24,19 @@ export function chooseCard(cards,recent=[],now=Date.now(),random=Math.random){
   for(let i=0;i<candidates.length;i++){roll-=weights[i];if(roll<0)return candidates[i]}
   return candidates.at(-1);
 }
+// Visit every card once, then revisit unresolved failures before weighted practice.
+// Due dates and daily targets guide the first pass; they never block practice.
+export function chooseContinuousCard(cards,reviewed=[],recent=[],now=Date.now(),random=Math.random){
+  if(!cards.length)return null;
+  const done=new Set(reviewed),unanswered=cards.filter(c=>!done.has(c.id));
+  if(unanswered.length){
+    const due=unanswered.filter(c=>c.seen&&c.due<=now),fresh=unanswered.filter(c=>!c.seen);
+    return chooseCard(due.length?due:fresh.length?fresh:unanswered,recent,now,random);
+  }
+  const alternatives=cards.length>1?cards.filter(c=>c.id!==recent.at(-1)):cards;
+  const forgotten=alternatives.filter(c=>proficiency(c).history.at(-1)?.correct===false||c.consecutiveLapses>0);
+  return chooseCard(forgotten.length?forgotten:alternatives,recent,now,random);
+}
 export function shuffled(values,random=Math.random){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(random()*(i+1)));[a[i],a[j]]=[a[j],a[i]]}return a;}
 const norm=s=>String(s).normalize('NFC').trim().toLocaleLowerCase().replace(/\s+/g,' ');
 export function questionFor(card,deck){return englishPrompt(card,deck)||{question:card.front,answer:card.back};}

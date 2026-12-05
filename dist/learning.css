@@ -4,7 +4,7 @@ button,.deck{transition:transform .18s ease,box-shadow .18s ease,background .18s
 .review{position:relative;overflow:visible;transform-origin:50% 65%}
 #app:has(.review){overflow-x:clip}
 .swipe-surface{touch-action:pan-y pinch-zoom;cursor:grab}
-.swipe-surface.has-wide-content{touch-action:auto}
+.flip-scene.swipe-surface .question{touch-action:pan-y pinch-zoom}
 .review.is-dragging{user-select:none;will-change:transform,opacity}
 .review.is-dragging .swipe-surface,.review.is-dragging .flip-card{cursor:grabbing}
 .swipe-hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0}

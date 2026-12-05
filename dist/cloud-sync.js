@@ -3,14 +3,14 @@ import {syncConfig} from './sync-config.js';
 import {same, validConfig, authRedirectUrl} from './sync-core.js';
 import {readKey, listBackups, isCurrentSnapshot, acknowledgeSnapshot} from './sync-store.js';
 
-export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,validate,esc,confirmAction,toast}) {
+export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,validate,esc,confirmAction,toast,enabled=()=>true,panelTarget='#cloud-panel'}) {
   let client, user, running=false, timer, issue='', status='Chưa đăng nhập', remote=null, pendingEmail='', choice=false;
   const configured=validConfig(syncConfig);
   const owner=()=>syncConfig.url+'|'+user.id;
   const count=s=>s ? `${s.decks.length} bộ · ${s.cards.length} thẻ · ${s.logs.length} lượt học` : 'Chưa có dữ liệu';
   const download=(value,name)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   function paint() {
-    const target=document.querySelector('#cloud-panel');
+    const target=document.querySelector(panelTarget);
     if(!target)return;
     // Never remove a focused input while the user is entering an email or code.
     if(target.contains(document.activeElement)&&document.activeElement.matches('input')) {
@@ -46,11 +46,11 @@ export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,vali
     return data;
   }
   async function runUnlocked(resolution) {
-    if(!user||!client)return;
+    if(!enabled()||!user||!client)return;
     const id=user.id, scope=owner();
     const local=structuredClone(getState());
     remote=await fetchRemote(id);
-    if(user?.id!==id)return;
+    if(!enabled()||user?.id!==id)return;
     const meta=await readKey(getDB(),'sync-meta');
     // Another tab may have saved a newer state and baseline while this tab was idle.
     if(!await isCurrentSnapshot(getDB(),local)){if(canApply()&&same(local,getState()))await refreshLocal(local);schedule();return;}
@@ -90,7 +90,7 @@ export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,vali
     choice=false;issue='';status='Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN');paint();
   }
   async function sync(resolution) {
-    if(running||!client||!user)return;
+    if(!enabled()||running||!client||!user)return;
 
     running=true;status='Đang đồng bộ…';issue='';paint();
     try {
@@ -155,5 +155,5 @@ export function createCloudSync({getDB,getState,apply,refreshLocal,canApply,vali
   window.addEventListener('hashchange',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});
   setInterval(()=>{if(document.visibilityState==='visible')sync();},10000);
-  return {init,schedule,paint,panel};
+  return {init,schedule,paint,panel,isRunning:()=>running};
 }
