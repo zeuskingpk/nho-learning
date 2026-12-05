@@ -9,3 +9,9 @@ button,.deck{transition:transform .18s ease,box-shadow .18s ease,background .18s
 .review.is-dragging .swipe-surface,.review.is-dragging .flip-card{cursor:grabbing}
 .swipe-hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0}
 @media(prefers-reduced-motion:reduce){.review.is-dragging{will-change:auto}}
+
+.recall-gesture{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;margin-top:14px;border:1px solid #3b4e75;border-radius:16px;touch-action:pan-y pinch-zoom;user-select:none;background:#14203d;font-weight:650;cursor:grab}
+.recall-gesture span:first-child{color:#ffb8bd}.recall-gesture span:last-child{color:#9ee8cc}
+.flip-scene{position:relative}.swipe-label{position:absolute;top:18px;z-index:2;padding:8px 14px;border:2px solid;border-radius:10px;font-weight:750;opacity:0;pointer-events:none}
+.swipe-label-left{left:18px;color:#ffb8bd;background:#402831;transform:rotate(-8deg)}.swipe-label-right{right:18px;color:#9ee8cc;background:#123a39;transform:rotate(8deg)}
+.review[data-swipe-direction="left"] .swipe-label-left,.review[data-swipe-direction="right"] .swipe-label-right{opacity:1}

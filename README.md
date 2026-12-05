@@ -58,3 +58,9 @@ Mã đồng bộ tùy chọn dùng Supabase đã có trong `dist/cloud-sync.js`.
 Đăng nhập được ghi nhớ; có thể đặt mật khẩu từ tài khoản đã đăng nhập rồi dùng email/mật khẩu trên thiết bị khác. Người dùng tự đặt mật khẩu trong web, không lưu mật khẩu trong mã. Dùng cố định Chrome/Safari thay vì trình duyệt trong Messenger.
 
 Gửi sau khi lưu (debounce 1,2 giây), kể cả đang học; kiểm tra dữ liệu mới mỗi 10 giây khi tab đang hiện. Thiết bị chỉ có bộ thẻ mặc định tự tải bản tài khoản. Hai phía sửa các bản ghi độc lập được ghép theo ID và giữ lịch sử; cùng sửa một bản ghi khác nhau hoặc xóa bộ đang được thêm thẻ vẫn cần chọn để tránh mất dữ liệu. Nhận thay đổi hoãn đến khi rời màn hình học/soạn; gửi tiến độ không bị chặn. Cần mạng để trao đổi, dữ liệu ngoại tuyến vẫn lưu cục bộ.
+
+## Trả lời bằng vuốt
+
+Thẻ lật: vuốt phải là đã nhớ, vuốt trái là chưa nhớ (hoặc phím mũi tên khi đang học). Lưu thành công mới chuyển câu; lưu thất bại giữ kết quả để thử lại. Có vùng vuốt riêng bên dưới cho thẻ chứa công thức cần cuộn ngang. Không còn bốn mức Lại/Khó/Được/Dễ trong giao diện.
+
+Các câu trả lời mới dùng lịch thích ứng theo mức thuần thục: đúng qua nhiều lượt giãn 1–30 ngày, sai hẹn 10 phút và giảm điểm. Kết quả vuốt có format flash và auto:false để phân biệt xác nhận của người học với kiểm tra đáp án tự động. Lịch cũ không thay đổi trước khi thẻ được trả lời lại; sao lưu/đồng bộ chấp nhận lịch sử flash mới.

@@ -1,12 +1,12 @@
-// Pointer gestures only navigate saved answers; grading stays explicit.
-export function createCardSwipe({canAdvance,onAdvance,onBlocked}) {
+// The caller decides whether a gesture records recall or advances an answered question.
+export function createCardSwipe({canAdvance,onAdvance,onBlocked,isBusy=()=>false}) {
   let drag=null,transitioning=false,suppressUntil=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reset=el=>{if(el){el.style.transform='';el.style.opacity='';el.classList.remove('is-dragging');}};
+  const reset=el=>{if(el){el.style.transform='';el.style.opacity='';el.classList.remove('is-dragging');delete el.dataset.swipeDirection;}};
   const animate=async(el,frames,options)=>{if(!el||reduced())return;const a=el.animate(frames,options);try{await a.finished;}catch{}finally{a.cancel();}};
   function cancel(){if(drag){reset(drag.el);drag=null;}}
   document.addEventListener('pointerdown',e=>{
-    if(transitioning||!e.isPrimary||e.button!==0)return;
+    if(transitioning||isBusy()||!e.isPrimary||e.button!==0)return;
     const surface=e.target.closest('.swipe-surface');
     if(!surface||surface.classList.contains('has-wide-content')||e.target.closest('button,input,textarea,select,a')||getSelection()?.toString())return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,el:surface.closest('.review'),surface,active:false};
@@ -16,7 +16,7 @@ export function createCardSwipe({canAdvance,onAdvance,onBlocked}) {
     if(!d.el.isConnected){cancel();return;}
     const dx=e.clientX-d.x,dy=e.clientY-d.y;
     if(!d.active){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){cancel();return;}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;d.active=true;d.el.classList.remove('enter-card');d.surface.setPointerCapture(e.pointerId);d.el.classList.add('is-dragging');}
-    d.dx=dx;e.preventDefault();
+    d.dx=dx;d.el.dataset.swipeDirection=dx>0?'right':'left';e.preventDefault();
     if(!reduced()){d.el.style.transform='translateX('+dx+'px) rotate('+(dx/35)+'deg)';d.el.style.opacity=String(Math.max(.45,1-Math.abs(dx)/900));}
   },{passive:false});
   document.addEventListener('pointerup',async e=>{
@@ -34,7 +34,8 @@ export function createCardSwipe({canAdvance,onAdvance,onBlocked}) {
   window.addEventListener('hashchange',cancel);
   document.addEventListener('click',e=>{if(e.target.closest('.review')&&(transitioning||Date.now()<suppressUntil)){e.preventDefault();e.stopImmediatePropagation();}},true);
   return {
-    prepare(){document.querySelectorAll('.review .flip-scene,.review .quiz-panel,.review .writing-card').forEach(el=>{el.classList.add('swipe-surface');el.classList.toggle('has-wide-content',[...el.querySelectorAll('.question')].some(q=>q.scrollWidth>q.clientWidth+2));});},
+    reset(){cancel();reset(document.querySelector('.review'));},
+    prepare(){document.querySelectorAll('.review .flip-scene,.review .quiz-panel,.review .writing-card,.review .recall-gesture').forEach(el=>{el.classList.add('swipe-surface');el.classList.toggle('has-wide-content',[...el.querySelectorAll('.question')].some(q=>q.scrollWidth>q.clientWidth+2));});},
     async next(direction,advance){
       if(transitioning||!canAdvance())return;
       transitioning=true;cancel();const el=document.querySelector('.review');

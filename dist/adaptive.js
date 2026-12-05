@@ -5,12 +5,12 @@ export function masteryLabel(card){const p=proficiency(card);return !p.attempts?
 export function recordAnswer(card,{correct,format,optionCount=4,now=Date.now()}){
   const p=proficiency(card);
   const assisted=(p.lastAnswerAt>0&&now-p.lastAnswerAt<60000)||(p.lastExposureAt>0&&now-p.lastExposureAt<60000);
-  const gain=format==='write'?20:optionCount>=4?14:optionCount===3?10:7;
+  const gain=format==='flash'?10:format==='write'?20:optionCount>=4?14:optionCount===3?10:7;
   // Recent exposure is practice, not independent evidence of recall.
   const score=Math.max(0,Math.min(100,p.score+(correct?(assisted?0:gain):-24)));
   const history=[...p.history,{correct,format,time:now,assisted}].slice(-20);
   const interval=!correct?0:score<35?1:score<65?3:score<85?7:score<95?14:30;
-  return {...card,seen:true,interval,due:now+(correct?interval*86400000:600000),reps:correct?(card.reps||0)+1:0,lapses:(card.lapses||0)+(correct?0:1),proficiency:{score,attempts:p.attempts+1,correct:p.correct+(correct?1:0),streak:correct?p.streak+1:0,lastAnswerAt:now,lastExposureAt:p.lastExposureAt,history}};
+  return {...card,seen:true,interval,due:now+(correct?interval*86400000:600000),reps:correct?(card.reps||0)+1:0,lapses:(card.lapses||0)+(correct?0:1),consecutiveLapses:correct?0:(card.consecutiveLapses||0)+1,schedulerVersion:1,proficiency:{score,attempts:p.attempts+1,correct:p.correct+(correct?1:0),streak:correct?p.streak+1:0,lastAnswerAt:now,lastExposureAt:p.lastExposureAt,history}};
 }
 export function recordExposure(card,now=Date.now()){return {...card,proficiency:{...proficiency(card),lastExposureAt:now}};}
 export function priorityWeight(card,recent=[],now=Date.now()){
@@ -41,8 +41,8 @@ export function pickFormat(card,cards,deck,previous='',random=Math.random){
   const choices=buildChoices(card,cards,deck,random);let modes=['flash'];
   if(choices.length>=2)modes.push('mcq');if(englishPrompt(card,deck))modes.push('write');
   if(modes.length>1)modes=modes.filter(m=>m!==previous);
-  // Objective questions are more frequent than unscored flashcard exposure.
+  // Objective questions are more frequent than self-reported flashcard recall.
   const weighted=modes.flatMap(m=>m==='flash'?[m]:[m,m,m]);
   return {format:weighted[Math.min(weighted.length-1,Math.floor(random()*weighted.length))],choices};
 }
-export function validProficiency(p){return !!p&&['score','attempts','correct','streak','lastAnswerAt','lastExposureAt'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&p.score<=100&&Number.isInteger(p.attempts)&&Number.isInteger(p.correct)&&Number.isInteger(p.streak)&&p.correct<=p.attempts&&p.streak<=p.correct&&Array.isArray(p.history)&&p.history.length<=20&&p.history.every(h=>typeof h.correct==='boolean'&&['mcq','write'].includes(h.format)&&Number.isFinite(h.time)&&h.time>=0&&typeof h.assisted==='boolean');}
+export function validProficiency(p){return !!p&&['score','attempts','correct','streak','lastAnswerAt','lastExposureAt'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&p.score<=100&&Number.isInteger(p.attempts)&&Number.isInteger(p.correct)&&Number.isInteger(p.streak)&&p.correct<=p.attempts&&p.streak<=p.correct&&Array.isArray(p.history)&&p.history.length<=20&&p.history.every(h=>typeof h.correct==='boolean'&&['mcq','write','flash'].includes(h.format)&&Number.isFinite(h.time)&&h.time>=0&&typeof h.assisted==='boolean');}
