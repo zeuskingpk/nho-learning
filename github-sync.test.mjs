@@ -16,7 +16,7 @@ test('GitHub first upload, new phone download, offline edits and lost acknowledg
  const b=fresh(),l=clone(b);answer(l,0,true,100000,'l');const scope='github:example/nho-data',meta={owner:scope,revision:'aaa',base:b};
  assert.equal(githubPlan(l,null,undefined,scope),'push');assert.equal(githubPlan(b,{revision:'bbb',payload:l},undefined,scope),'pull');
  assert.equal(githubPlan(l,{revision:'aaa',payload:b},meta,scope),'push');assert.equal(githubPlan(l,{revision:'bbb',payload:l},meta,scope),'equal');
- assert.equal(githubPlan(l,null,meta,scope),'conflict');assert.equal(githubPlan(l,{revision:'aaa',payload:b},{...meta,owner:'other'},scope),'choose');
+ assert.equal(githubPlan(l,null,meta,scope),'push');assert.equal(githubPlan(l,{revision:'aaa',payload:b},{...meta,owner:'other'},scope),'pull');
 });
 test('same-card offline reviews merge by replaying both answers, preserving logs and original data',()=>{
  const b=fresh(),l=clone(b),r=clone(b);answer(l,0,true,100000,'left');answer(r,0,false,200000,'right');

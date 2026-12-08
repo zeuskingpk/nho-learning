@@ -1,6 +1,6 @@
 # Nhớ — Ôn tập và bài tập
 
-Ứng dụng học tập tiếng Việt, giao diện tối và responsive. Chạy trên trình duyệt; dữ liệu học lưu trong IndexedDB của từng trình duyệt, không có backend đồng bộ.
+Ứng dụng học tập tiếng Việt, giao diện tối và responsive. Chạy trên trình duyệt; dữ liệu học lưu trong IndexedDB của từng trình duyệt, có đồng bộ tự động qua kho GitHub riêng tư.
 
 ## Tính năng
 
@@ -72,9 +72,9 @@ Học liên tục: phiên học đi qua toàn bộ bộ thẻ, sau đó ưu tiê
 - Mở Cài đặt & sao lưu → Đồng bộ qua GitHub. Dùng kho riêng tư `zeuskingpk/nho-data`, không phải kho mã nguồn công khai.
 - Mỗi thiết bị dùng một fine-grained personal access token chỉ chọn `nho-data`, quyền Contents: Read and write (Metadata read được GitHub thêm tự động). Khóa được lưu riêng trong IndexedDB, không đưa vào export JSON, bản bảo vệ hoặc commit mã nguồn. Khi hết hạn cần tạo khóa thay thế.
 - Tệp `nho-data.json` chứa toàn bộ snapshot học: bộ thẻ, thẻ tự thêm, bài tập, lịch và tiến độ. API GitHub kiểm tra SHA trước khi ghi để tránh ghi đè bản vừa được thiết bị khác cập nhật. Kho phải luôn Private.
-- Gửi sau 5 giây ngừng thao tác hoặc tối đa 30 giây khi học liên tục; kiểm tra mới mỗi 30 giây khi web ở phía trước. Ngoại tuyến giữ dữ liệu cục bộ và thử gửi khi có mạng. Đang học, làm bài hay sửa thẻ thì hoãn nhận bản mới đến khi rời màn hình đó.
-- Thiết bị mới chưa có thay đổi tự nhận dữ liệu. Lần đầu hai bên đều có dữ liệu khác nhau cần chọn bản; mọi thay thế giữ bản bảo vệ. Các thay đổi độc lập tự ghép; hai thiết bị cùng ôn một thẻ có log mới đầy đủ thì phát lại các kết quả theo thời gian. Sửa nội dung xung đột hoặc xóa trong lúc bên kia chỉnh sửa cần người dùng chọn, không tự đoán.
-- Kết nối GitHub tạm ngừng đồng bộ Supabase. Mốc đồng bộ hai dịch vụ được lưu riêng. Ghi nhận upload không thay thế các câu trả lời phát sinh trong lúc đang gửi.
+- Gửi sau 2 giây ngừng thao tác hoặc tối đa 10 giây khi học liên tục; kiểm tra mới mỗi 15 giây khi web ở phía trước. Ngoại tuyến giữ dữ liệu cục bộ và thử gửi khi có mạng. Dữ liệu nhận về được áp dụng ở ranh giới chuyển câu; không chờ mạng khi vuốt. Khi đang làm bài tập hay soạn thẻ, hoãn áp dụng tới khi rời màn hình đó.
+- Thiết bị mới tự nhận bản GitHub. Nếu chưa có mốc đồng bộ, tự ghép nội dung riêng có ID mới và lịch sử học, ưu tiên nội dung GitHub khi trùng ID, không khôi phục thẻ mặc định đã xóa. Có mốc chung thì tự ghép các thay đổi độc lập và phát lại lịch sử học trên cả hai thiết bị. Cùng sửa một trường khác nhau thì GitHub thắng; xóa bản ghi đã có ở mốc chung thắng việc sửa bản ghi đó. Giữ bản bảo vệ trước khi tự xử lý nội dung xung đột. Không hiện lựa chọn bản máy/bản GitHub.
+- GitHub là dịch vụ đồng bộ hoạt động duy nhất. Không khởi chạy Supabase; dữ liệu kết nối cũ vẫn giữ trên thiết bị, không xóa. Ghi nhận upload không thay thế các câu trả lời phát sinh trong lúc đang gửi.
 - Bộ kiểm tra dùng API GitHub giả lập và hai IndexedDB độc lập, không tải dữ liệu riêng hoặc khóa thật lên môi trường kiểm thử.
 
 
@@ -86,3 +86,10 @@ Học liên tục: phiên học đi qua toàn bộ bộ thẻ, sau đó ưu tiê
 - Trường `companion` trong snapshot gồm `version: 1`, `awards: [{key, word, at}]` và `days: [YYYY-MM-DD]`. Ngày học tính cố định theo giờ Việt Nam; mọi môn và bài tập đã nộp có câu trả lời đều giữ lửa. Ghép hai thiết bị bằng hợp của khóa từ/ngày học, không cộng trùng EXP, không mất chuỗi khi học ngoại tuyến trên hai máy.
 - EXP, từ đã thuần thục, ngày học và lựa chọn trải nghiệm nằm trong cùng dữ liệu đồng bộ GitHub riêng tư; không đưa lịch sử cá nhân vào kho mã nguồn công khai. Chỉ báo trên linh vật phân biệt đang chờ gửi, đã lưu GitHub và lỗi kết nối. Điện thoại cần kết nối cùng kho và mở web có mạng để nhận bản mới.
 - `companion.test.mjs` kiểm tra cấp EXP, chuyển đổi dữ liệu cũ, mốc ngày Việt Nam, trùng từ, ghép lượt học/EXP giữa hai thiết bị, khôi phục IndexedDB và nội dung gửi GitHub. Kiểm tra giao diện trên máy tính và viewport điện thoại 390 px: giận/chào/vui, vuốt chuyển câu, trả lời đúng, giữ lửa và lưu lựa chọn âm thanh.
+
+
+## Kiểm tra chế độ một bản GitHub
+
+`github-authority.test.mjs` kiểm tra việc tự xử lý nội dung cạnh tranh theo từng trường, giữ sửa đổi độc lập, gộp lượt học/EXP/ngày học, tôn trọng xóa, ghép bài tập, phục hồi ngoại tuyến, HTTP 409, câu trả lời phát sinh trong lúc upload và chuyển câu không gọi mạng. Không có thao tác chọn nguồn dữ liệu. Kiểm tra thực tế giao diện bằng Chrome xác nhận chỉ còn “Một bản chung trên GitHub” và tự đồng bộ thành công.
+
+Lưu ý: trình duyệt vẫn cần bộ nhớ tạm để không mất thao tác khi mất mạng. “Một bản” là một nguồn dùng chung trên GitHub, không phải bỏ IndexedDB. Không thể gửi khi thiết bị tắt/không có mạng. Cần mở web ở mỗi thiết bị đã kết nối cùng kho; khóa hết hạn vẫn phải kết nối lại. Mọi upload dùng SHA để tránh ghi đè cập nhật vừa tới từ máy khác.

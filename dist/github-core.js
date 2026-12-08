@@ -6,9 +6,9 @@ export function validGitHubConfig(c){return !!c&&/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,
 export const githubScope=c=>'github:'+c.owner.toLowerCase()+'/'+c.repo.toLowerCase();
 export function githubPlan(local,remote,meta,scope){
  if(remote&&same(local,remote.payload))return 'equal';
- if(!meta){if(!remote)return 'push';return untouchedCatalog(local)?'pull':'choose';}
- if(meta.owner!==scope)return 'choose';
- if(!remote)return 'conflict';
+ if(!meta){if(!remote)return 'push';return untouchedCatalog(local)?'pull':'merge';}
+ if(meta.owner!==scope)return remote?'pull':'push';
+ if(!remote)return 'push';
  const dirty=!same(local,meta.base);
  return remote.revision===meta.revision?(dirty?'push':'equal'):(dirty?'merge':'pull');
 }
