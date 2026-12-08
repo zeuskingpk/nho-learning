@@ -15,8 +15,8 @@ const progress = {seen:true,due:1900000000000,ease:1.7,reps:8,interval:41,lapses
 
 test('fresh installation has the full public catalog with independent untouched progress',()=>{
   const first=newCatalogState(),second=newCatalogState();
-  assert.equal(first.decks.length,6);assert.equal(first.cards.length,60);assert.deepEqual(first.logs,[]);
-  assert.deepEqual(mathChapters.map(d=>first.cards.filter(c=>c.deckId===d.id).length),[23,30]);
+  assert.equal(first.decks.length,publicCatalog.decks.length);assert.equal(first.cards.length,publicCatalog.cards.length);assert.deepEqual(first.logs,[]);
+  assert.deepEqual(mathChapters.map(d=>first.cards.filter(c=>c.deckId===d.id).length),[23,30,99]);
   for(const c of first.cards){assert.equal(c.seen,false);assert.equal(c.reps,0);assert.equal(c.due,0);assert.equal(c.proficiency,undefined);}
   validate(first);
   first.cards[0].back='local edit';assert.notEqual(second.cards[0].back,first.cards[0].back);
@@ -47,7 +47,7 @@ test('legacy topic decks merge into chapters while preserving IDs, content, prog
   original.settings.goal=27;original.exerciseAttempts=[];
   const before=clone(original),result=applyCatalog(original);
   assert.deepEqual(original,before,'input is not mutated');
-  assert.equal(result.decks.length,6);assert.equal(result.cards.length,60);
+  assert.equal(result.decks.length,publicCatalog.decks.length);assert.equal(result.cards.length,publicCatalog.cards.length);
   assert.deepEqual(result.logs,before.logs);assert.deepEqual(result.settings,before.settings);
   assert.deepEqual(result.exerciseAttempts,before.exerciseAttempts);
   for(const old of before.cards){
@@ -72,7 +72,7 @@ function randomSeed(){
 
 test('random-ID seed installations do not duplicate existing sample cards or reset progress',()=>{
   const input=randomSeed(),result=applyCatalog(input);
-  assert.equal(input.cards.length,7);assert.equal(result.cards.length,60);assert.equal(result.decks.length,6);
+  assert.equal(input.cards.length,7);assert.equal(result.cards.length,publicCatalog.cards.length);assert.equal(result.decks.length,publicCatalog.decks.length);
   for(const old of input.cards)assert.deepEqual(result.cards.find(c=>c.id===old.id),old);
   assert.deepEqual(applyCatalog(result),result);
 });
@@ -85,7 +85,7 @@ test('subsequent versions keep local edits and deleted cards/decks but add genui
   s.decks.find(d=>d.id===english.id).name='My renamed deck';
   s.decks=s.decks.filter(d=>d.id!==removedDeck.id);
   s.cards=s.cards.filter(c=>c.id!==removed.id&&c.deckId!==removedDeck.id);
-  const updated={...clone(publicCatalog),version:2};
+  const updated={...clone(publicCatalog),version:publicCatalog.version+1};
   updated.cards.find(c=>c.id===kept.id).front='Publisher changed question';
   updated.cards.push({...clone(updated.cards[0]),id:'brand-new-card',front:'A new question'});
   const result=applyCatalog(s,updated);
@@ -102,7 +102,7 @@ test('subsequent versions keep local edits and deleted cards/decks but add genui
 test('later catalog additions target the retained random-ID deck even after its local rename',()=>{
   const s=applyCatalog(randomSeed()),localEnglish=s.decks.find(d=>d.subject==='Từ vựng');
   localEnglish.name='English renamed by me';
-  const updated={...clone(publicCatalog),version:2};
+  const updated={...clone(publicCatalog),version:publicCatalog.version+1};
   updated.cards.push({...clone(updated.cards.find(c=>c.deckId===english.id)),id:'new-seed-deck-card',front:'New content for old seed deck'});
   const result=applyCatalog(s,updated),added=result.cards.find(c=>c.id==='new-seed-deck-card');
   assert.ok(added,'new content should not be silently skipped');
@@ -116,7 +116,7 @@ test('an older cloud snapshot gains public cards without acknowledging unsent ca
   const result=applyCatalog(raw),remote={revision:3,payload:raw};
   assert.deepEqual(result.logs,raw.logs);
   for(const card of raw.cards)assert.deepEqual(result.cards.find(c=>c.id===card.id),card);
-  assert.equal(result.cards.length,60);
+  assert.equal(result.cards.length,publicCatalog.cards.length);
   assert.equal(syncPlan(result,remote,{owner:'owner',revision:3,base:raw},'owner'),'push');
   assert.deepEqual(raw.cards.length,7,'the acknowledged raw payload remains unchanged');
 });
