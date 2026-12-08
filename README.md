@@ -76,3 +76,13 @@ Học liên tục: phiên học đi qua toàn bộ bộ thẻ, sau đó ưu tiê
 - Thiết bị mới chưa có thay đổi tự nhận dữ liệu. Lần đầu hai bên đều có dữ liệu khác nhau cần chọn bản; mọi thay thế giữ bản bảo vệ. Các thay đổi độc lập tự ghép; hai thiết bị cùng ôn một thẻ có log mới đầy đủ thì phát lại các kết quả theo thời gian. Sửa nội dung xung đột hoặc xóa trong lúc bên kia chỉnh sửa cần người dùng chọn, không tự đoán.
 - Kết nối GitHub tạm ngừng đồng bộ Supabase. Mốc đồng bộ hai dịch vụ được lưu riêng. Ghi nhận upload không thay thế các câu trả lời phát sinh trong lúc đang gửi.
 - Bộ kiểm tra dùng API GitHub giả lập và hai IndexedDB độc lập, không tải dữ liệu riêng hoặc khóa thật lên môi trường kiểm thử.
+
+
+## Linh vật, EXP tiếng Anh và chuỗi lửa
+
+- Dùng sprite sheet do chủ ứng dụng cung cấp, ô 192 × 208 px; CSS chọn khung hình cho giận nhẹ, vui, học và chào. Chưa trả lời câu nào trong ngày thì linh vật giận nhẹ. Có lựa chọn tắt âm thanh hoặc chuyển động; tôn trọng reduced motion của thiết bị. Âm thanh Web Audio chỉ bắt đầu sau thao tác của người dùng.
+- Mỗi từ/cụm từ tiếng Anh đạt mức thuần thục 85% lần đầu nhận 1 EXP, mỗi 20 EXP lên một cấp. Chuẩn hóa chữ hoa/thường, khoảng trắng, dấu câu cuối để tránh cộng lại cùng từ ở nhiều bộ. Tiếng Anh nằm ở mặt đã cấu hình của bộ thẻ; Toán và môn khác không nhận EXP. Điểm thuần thục vẫn dùng thuật toán hiện có, chặn tăng điểm do lặp nhanh trong một phút.
+- EXP tích lũy không bị trừ khi quên/xóa thẻ. Tab Tiến độ phân biệt tổng từ từng đạt mốc với từ đang nhớ vững và có tìm kiếm. Nâng cấp tự ghi nhận các thẻ tiếng Anh hiện đã đạt mốc, giữ nguyên ID, lịch ôn và lịch sử.
+- Trường `companion` trong snapshot gồm `version: 1`, `awards: [{key, word, at}]` và `days: [YYYY-MM-DD]`. Ngày học tính cố định theo giờ Việt Nam; mọi môn và bài tập đã nộp có câu trả lời đều giữ lửa. Ghép hai thiết bị bằng hợp của khóa từ/ngày học, không cộng trùng EXP, không mất chuỗi khi học ngoại tuyến trên hai máy.
+- EXP, từ đã thuần thục, ngày học và lựa chọn trải nghiệm nằm trong cùng dữ liệu đồng bộ GitHub riêng tư; không đưa lịch sử cá nhân vào kho mã nguồn công khai. Chỉ báo trên linh vật phân biệt đang chờ gửi, đã lưu GitHub và lỗi kết nối. Điện thoại cần kết nối cùng kho và mở web có mạng để nhận bản mới.
+- `companion.test.mjs` kiểm tra cấp EXP, chuyển đổi dữ liệu cũ, mốc ngày Việt Nam, trùng từ, ghép lượt học/EXP giữa hai thiết bị, khôi phục IndexedDB và nội dung gửi GitHub. Kiểm tra giao diện trên máy tính và viewport điện thoại 390 px: giận/chào/vui, vuốt chuyển câu, trả lời đúng, giữ lửa và lưu lựa chọn âm thanh.

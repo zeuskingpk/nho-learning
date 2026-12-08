@@ -66,7 +66,7 @@ import {createGitHubSync} from './dist/github-sync.js';
 test('two devices upload, download, merge same-card offline work and retry after a network failure',async()=>{
  const keys=['document','window','fetch','setInterval','setTimeout','clearTimeout'],original=new Map(keys.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
  let remote=null,revision=0,offline=false;
- Object.assign(globalThis,{document:{querySelector:()=>null,addEventListener(){},visibilityState:'visible'},window:{addEventListener(){}},setInterval:()=>0,setTimeout:()=>0,clearTimeout(){},fetch:async(url,opt)=>{
+ Object.assign(globalThis,{document:{querySelector:()=>null,addEventListener(){},visibilityState:'visible'},window:{addEventListener(){},dispatchEvent(){}},setInterval:()=>0,setTimeout:()=>0,clearTimeout(){},fetch:async(url,opt)=>{
   if(offline)throw Error('offline');if(!url.includes('/contents/'))return response({private:true,default_branch:'main'});
   if(opt.method==='PUT'){const req=JSON.parse(opt.body);if(remote&&req.sha!=='sha'+revision)return response({},409);remote=JSON.parse(Buffer.from(req.content,'base64').toString()).payload;revision++;return response({content:{sha:'sha'+revision}});}
   return remote?response({type:'file',sha:'sha'+revision,size:100,encoding:'base64',content:Buffer.from(JSON.stringify({schema:1,payload:remote})).toString('base64')}):response({},404);

@@ -1,7 +1,7 @@
 // The caller decides whether a gesture records recall or advances an answered question.
 export function createCardSwipe({canAdvance,onAdvance,onBlocked,isBusy=()=>false}) {
   let drag=null,transitioning=false,suppressUntil=0;
-  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=()=>document.body?.classList.contains('pet-reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reset=el=>{if(el){el.style.transform='';el.style.opacity='';el.classList.remove('is-dragging');delete el.dataset.swipeDirection;}};
   const animate=async(el,frames,options)=>{if(!el||reduced())return;const a=el.animate(frames,options);try{await a.finished;}catch{}finally{a.cancel();}};
   function cancel(){if(drag){reset(drag.el);drag=null;}}

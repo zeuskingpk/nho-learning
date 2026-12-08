@@ -1,10 +1,11 @@
+import {mergeCompanions,reconcileCompanion} from './companion-core.js';
 import {same,syncPlan} from './sync-core.js';
 import {newCatalogState} from './catalog.js';
 import {migrateLearning} from './learning.js';
 import {migrateStage1} from './scheduler.js';
 export function untouchedCatalog(state){
   const fresh=migrateStage1(migrateLearning(newCatalogState()),0);
-  const clean=s=>{const c=structuredClone(s);delete c.migrations;delete c.settingsBeforeSm2;return c;};
+  const clean=s=>{const c=reconcileCompanion(structuredClone(s));delete c.migrations;delete c.settingsBeforeSm2;return c;};
   return same(clean(state),clean(fresh));
 }
 export function automaticPlan(local,remote,meta,owner){
@@ -17,6 +18,8 @@ export function mergeIndependent(base,local,remote){
   const out={};
   for(const key of new Set([...Object.keys(base),...Object.keys(local),...Object.keys(remote)])){
     const b=base[key],l=local[key],r=remote[key];
+    if(key==='companion'){out[key]=mergeCompanions(b,l,r);continue;}
+    if(key==='settings'&&b&&l&&r){const result={};for(const field of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){let value;if(same(l[field],r[field])||same(b[field],r[field]))value=l[field];else if(same(b[field],l[field]))value=r[field];else return null;if(value!==undefined)result[field]=structuredClone(value);}out[key]=result;continue;}
     if(same(l,r)||same(b,r)){if(l!==undefined)out[key]=structuredClone(l);continue;}
     if(same(b,l)){if(r!==undefined)out[key]=structuredClone(r);continue;}
     if(key==='logs'&&[b,l,r].every(Array.isArray)){
