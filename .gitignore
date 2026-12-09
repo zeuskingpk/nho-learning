@@ -10,3 +10,13 @@ outputs/
 nho-sao-luu*.json
 nho-truoc-sm2.json
 Nho.html
+
+# Android local tools and private signing material
+android-widget/.gradle/
+android-widget/**/build/
+android-widget/local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
+!dist/downloads/NhoWidget.apk

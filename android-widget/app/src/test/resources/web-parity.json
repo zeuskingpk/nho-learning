@@ -1,0 +1,777 @@
+[
+  {
+    "name": "duplicates, configured English side, due today, math complete",
+    "now": 1796921999000,
+    "payload": {
+      "version": 1,
+      "decks": [
+        {
+          "id": "en",
+          "name": "English",
+          "subject": "Tiếng Anh",
+          "englishSide": "front",
+          "deadline": {
+            "date": "2026-12-10",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "back",
+          "name": "English backwards",
+          "subject": "Tiếng Anh",
+          "englishSide": "back"
+        },
+        {
+          "id": "math",
+          "name": "Toán A1",
+          "subject": "Toán",
+          "deadline": {
+            "date": "2026-12-09",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "empty",
+          "name": "Lập trình",
+          "subject": "Lập trình",
+          "deadline": {
+            "date": "2026-12-30",
+            "warningDays": 2
+          }
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "deckId": "en",
+          "front": "Apple!",
+          "back": "Táo",
+          "proficiency": {
+            "score": 85,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "b",
+          "deckId": "en",
+          "front": "apple",
+          "back": "Táo",
+          "proficiency": {
+            "score": 90,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "c",
+          "deckId": "en",
+          "front": "banana",
+          "back": "Chuối",
+          "proficiency": {
+            "score": 84,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "d",
+          "deckId": "back",
+          "front": "Chuối",
+          "back": "banana",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "e",
+          "deckId": "math",
+          "front": "x^2",
+          "back": "2x",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "f",
+          "deckId": "en",
+          "front": "new",
+          "back": "Mới",
+          "proficiency": {
+            "score": 100,
+            "attempts": 0,
+            "lastAnswerAt": 1796921999000
+          }
+        }
+      ],
+      "logs": [
+        {
+          "time": 1796921999000
+        },
+        {
+          "time": 1796835599000
+        },
+        {
+          "time": 1796749199000
+        }
+      ],
+      "settings": {},
+      "companion": {
+        "version": 1,
+        "awards": [
+          {
+            "key": "apple",
+            "word": "Apple!",
+            "at": 1796921999000
+          },
+          {
+            "key": "banana",
+            "word": "banana",
+            "at": 1796921999000
+          }
+        ],
+        "days": [
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10"
+        ]
+      }
+    },
+    "expected": {
+      "total": 6,
+      "mastered": 4,
+      "english": 2,
+      "xp": 2,
+      "streak": 3,
+      "studiedToday": true,
+      "todayCount": 1,
+      "deadlines": [
+        {
+          "date": "2026-12-10",
+          "due": 1796922000000,
+          "total": 4,
+          "mastered": 2,
+          "remaining": 2,
+          "complete": false,
+          "daysLeft": 1,
+          "status": "urgent",
+          "percent": 50,
+          "perDay": 2
+        },
+        {
+          "date": "2026-12-30",
+          "due": 1798650000000,
+          "total": 0,
+          "mastered": 0,
+          "remaining": 0,
+          "complete": false,
+          "daysLeft": 21,
+          "status": "active",
+          "percent": 0,
+          "perDay": 0
+        },
+        {
+          "date": "2026-12-09",
+          "due": 1796835600000,
+          "total": 1,
+          "mastered": 1,
+          "remaining": 0,
+          "complete": true,
+          "daysLeft": 0,
+          "status": "complete",
+          "percent": 100,
+          "perDay": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "next day offline recomputes mood and warning",
+    "now": 1796921999002,
+    "payload": {
+      "version": 1,
+      "decks": [
+        {
+          "id": "en",
+          "name": "English",
+          "subject": "Tiếng Anh",
+          "englishSide": "front",
+          "deadline": {
+            "date": "2026-12-10",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "back",
+          "name": "English backwards",
+          "subject": "Tiếng Anh",
+          "englishSide": "back"
+        },
+        {
+          "id": "math",
+          "name": "Toán A1",
+          "subject": "Toán",
+          "deadline": {
+            "date": "2026-12-09",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "empty",
+          "name": "Lập trình",
+          "subject": "Lập trình",
+          "deadline": {
+            "date": "2026-12-30",
+            "warningDays": 2
+          }
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "deckId": "en",
+          "front": "Apple!",
+          "back": "Táo",
+          "proficiency": {
+            "score": 85,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "b",
+          "deckId": "en",
+          "front": "apple",
+          "back": "Táo",
+          "proficiency": {
+            "score": 90,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "c",
+          "deckId": "en",
+          "front": "banana",
+          "back": "Chuối",
+          "proficiency": {
+            "score": 84,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "d",
+          "deckId": "back",
+          "front": "Chuối",
+          "back": "banana",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "e",
+          "deckId": "math",
+          "front": "x^2",
+          "back": "2x",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "f",
+          "deckId": "en",
+          "front": "new",
+          "back": "Mới",
+          "proficiency": {
+            "score": 100,
+            "attempts": 0,
+            "lastAnswerAt": 1796921999000
+          }
+        }
+      ],
+      "logs": [
+        {
+          "time": 1796921999000
+        },
+        {
+          "time": 1796835599000
+        },
+        {
+          "time": 1796749199000
+        }
+      ],
+      "settings": {},
+      "companion": {
+        "version": 1,
+        "awards": [
+          {
+            "key": "apple",
+            "word": "Apple!",
+            "at": 1796921999000
+          },
+          {
+            "key": "banana",
+            "word": "banana",
+            "at": 1796921999000
+          }
+        ],
+        "days": [
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10"
+        ]
+      }
+    },
+    "expected": {
+      "total": 6,
+      "mastered": 4,
+      "english": 2,
+      "xp": 2,
+      "streak": 3,
+      "studiedToday": true,
+      "todayCount": 1,
+      "deadlines": [
+        {
+          "date": "2026-12-10",
+          "due": 1796922000000,
+          "total": 4,
+          "mastered": 2,
+          "remaining": 2,
+          "complete": false,
+          "daysLeft": 1,
+          "status": "urgent",
+          "percent": 50,
+          "perDay": 2
+        },
+        {
+          "date": "2026-12-30",
+          "due": 1798650000000,
+          "total": 0,
+          "mastered": 0,
+          "remaining": 0,
+          "complete": false,
+          "daysLeft": 21,
+          "status": "active",
+          "percent": 0,
+          "perDay": 0
+        },
+        {
+          "date": "2026-12-09",
+          "due": 1796835600000,
+          "total": 1,
+          "mastered": 1,
+          "remaining": 0,
+          "complete": true,
+          "daysLeft": 0,
+          "status": "complete",
+          "percent": 100,
+          "perDay": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "broken streak and retained lifetime EXP",
+    "now": 1796921999000,
+    "payload": {
+      "version": 1,
+      "decks": [
+        {
+          "id": "en",
+          "name": "English",
+          "subject": "Tiếng Anh",
+          "englishSide": "front",
+          "deadline": {
+            "date": "2026-12-10",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "back",
+          "name": "English backwards",
+          "subject": "Tiếng Anh",
+          "englishSide": "back"
+        },
+        {
+          "id": "math",
+          "name": "Toán A1",
+          "subject": "Toán",
+          "deadline": {
+            "date": "2026-12-09",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "empty",
+          "name": "Lập trình",
+          "subject": "Lập trình",
+          "deadline": {
+            "date": "2026-12-30",
+            "warningDays": 2
+          }
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "deckId": "en",
+          "front": "Apple!",
+          "back": "Táo",
+          "proficiency": {
+            "score": 60,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "b",
+          "deckId": "en",
+          "front": "apple",
+          "back": "Táo",
+          "proficiency": {
+            "score": 90,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "c",
+          "deckId": "en",
+          "front": "banana",
+          "back": "Chuối",
+          "proficiency": {
+            "score": 84,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "d",
+          "deckId": "back",
+          "front": "Chuối",
+          "back": "banana",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "e",
+          "deckId": "math",
+          "front": "x^2",
+          "back": "2x",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "f",
+          "deckId": "en",
+          "front": "new",
+          "back": "Mới",
+          "proficiency": {
+            "score": 100,
+            "attempts": 0,
+            "lastAnswerAt": 1796921999000
+          }
+        }
+      ],
+      "logs": [
+        {
+          "time": 1796749199000
+        }
+      ],
+      "settings": {},
+      "companion": {
+        "version": 1,
+        "awards": [
+          {
+            "key": "apple",
+            "word": "Apple",
+            "at": 1796662799000
+          },
+          {
+            "key": "banana",
+            "word": "banana",
+            "at": 1796921999000
+          }
+        ],
+        "days": [
+          "2026-12-08"
+        ]
+      }
+    },
+    "expected": {
+      "total": 6,
+      "mastered": 3,
+      "english": 2,
+      "xp": 2,
+      "streak": 0,
+      "studiedToday": false,
+      "todayCount": 0,
+      "deadlines": [
+        {
+          "date": "2026-12-10",
+          "due": 1796922000000,
+          "total": 4,
+          "mastered": 1,
+          "remaining": 3,
+          "complete": false,
+          "daysLeft": 1,
+          "status": "urgent",
+          "percent": 25,
+          "perDay": 3
+        },
+        {
+          "date": "2026-12-30",
+          "due": 1798650000000,
+          "total": 0,
+          "mastered": 0,
+          "remaining": 0,
+          "complete": false,
+          "daysLeft": 21,
+          "status": "active",
+          "percent": 0,
+          "perDay": 0
+        },
+        {
+          "date": "2026-12-09",
+          "due": 1796835600000,
+          "total": 1,
+          "mastered": 1,
+          "remaining": 0,
+          "complete": true,
+          "daysLeft": 0,
+          "status": "complete",
+          "percent": 100,
+          "perDay": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty legacy snapshot",
+    "now": 1796921999000,
+    "payload": {
+      "version": 1,
+      "decks": [],
+      "cards": [],
+      "logs": [],
+      "settings": {},
+      "companion": {
+        "version": 1,
+        "awards": [],
+        "days": []
+      }
+    },
+    "expected": {
+      "total": 0,
+      "mastered": 0,
+      "english": 0,
+      "xp": 0,
+      "streak": 0,
+      "studiedToday": false,
+      "todayCount": 0,
+      "deadlines": []
+    }
+  },
+  {
+    "name": "exercise holds flame but no review count",
+    "now": 1796921999000,
+    "payload": {
+      "version": 1,
+      "decks": [
+        {
+          "id": "en",
+          "name": "English",
+          "subject": "Tiếng Anh",
+          "englishSide": "front",
+          "deadline": {
+            "date": "2026-12-10",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "back",
+          "name": "English backwards",
+          "subject": "Tiếng Anh",
+          "englishSide": "back"
+        },
+        {
+          "id": "math",
+          "name": "Toán A1",
+          "subject": "Toán",
+          "deadline": {
+            "date": "2026-12-09",
+            "warningDays": 3
+          }
+        },
+        {
+          "id": "empty",
+          "name": "Lập trình",
+          "subject": "Lập trình",
+          "deadline": {
+            "date": "2026-12-30",
+            "warningDays": 2
+          }
+        }
+      ],
+      "cards": [
+        {
+          "id": "a",
+          "deckId": "en",
+          "front": "Apple!",
+          "back": "Táo",
+          "proficiency": {
+            "score": 85,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "b",
+          "deckId": "en",
+          "front": "apple",
+          "back": "Táo",
+          "proficiency": {
+            "score": 90,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "c",
+          "deckId": "en",
+          "front": "banana",
+          "back": "Chuối",
+          "proficiency": {
+            "score": 84,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "d",
+          "deckId": "back",
+          "front": "Chuối",
+          "back": "banana",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "e",
+          "deckId": "math",
+          "front": "x^2",
+          "back": "2x",
+          "proficiency": {
+            "score": 100,
+            "attempts": 5,
+            "lastAnswerAt": 1796921999000
+          }
+        },
+        {
+          "id": "f",
+          "deckId": "en",
+          "front": "new",
+          "back": "Mới",
+          "proficiency": {
+            "score": 100,
+            "attempts": 0,
+            "lastAnswerAt": 1796921999000
+          }
+        }
+      ],
+      "logs": [],
+      "settings": {},
+      "exerciseAttempts": [
+        {
+          "status": "submitted",
+          "finishedAt": 1796921999000,
+          "answers": {
+            "q": "A"
+          }
+        }
+      ],
+      "companion": {
+        "version": 1,
+        "awards": [
+          {
+            "key": "apple",
+            "word": "Apple!",
+            "at": 1796921999000
+          },
+          {
+            "key": "banana",
+            "word": "banana",
+            "at": 1796921999000
+          }
+        ],
+        "days": [
+          "2026-12-10"
+        ]
+      }
+    },
+    "expected": {
+      "total": 6,
+      "mastered": 4,
+      "english": 2,
+      "xp": 2,
+      "streak": 1,
+      "studiedToday": true,
+      "todayCount": 0,
+      "deadlines": [
+        {
+          "date": "2026-12-10",
+          "due": 1796922000000,
+          "total": 4,
+          "mastered": 2,
+          "remaining": 2,
+          "complete": false,
+          "daysLeft": 1,
+          "status": "urgent",
+          "percent": 50,
+          "perDay": 2
+        },
+        {
+          "date": "2026-12-30",
+          "due": 1798650000000,
+          "total": 0,
+          "mastered": 0,
+          "remaining": 0,
+          "complete": false,
+          "daysLeft": 21,
+          "status": "active",
+          "percent": 0,
+          "perDay": 0
+        },
+        {
+          "date": "2026-12-09",
+          "due": 1796835600000,
+          "total": 1,
+          "mastered": 1,
+          "remaining": 0,
+          "complete": true,
+          "daysLeft": 0,
+          "status": "complete",
+          "percent": 100,
+          "perDay": 0
+        }
+      ]
+    }
+  }
+]

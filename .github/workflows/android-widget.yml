@@ -1,0 +1,45 @@
+name: Build Android widget
+on:
+  push:
+    branches: [main]
+    paths: ['android-widget/**', '.github/workflows/android-widget.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Ensure Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Test and build unsigned release
+        run: gradle -p android-widget --no-daemon testReleaseUnitTest lintRelease assembleRelease
+      - name: Collect unsigned APK and signer
+        run: |
+          mkdir -p widget-build
+          cp android-widget/app/build/outputs/apk/release/app-release-unsigned.apk widget-build/
+          cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" widget-build/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nho-widget-unsigned
+          path: widget-build/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test-reports
+          path: |
+            android-widget/app/build/reports/tests/
+            android-widget/app/build/reports/lint-results-release.*
+          retention-days: 14
