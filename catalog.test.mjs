@@ -16,7 +16,7 @@ const progress = {seen:true,due:1900000000000,ease:1.7,reps:8,interval:41,lapses
 test('fresh installation has the full public catalog with independent untouched progress',()=>{
   const first=newCatalogState(),second=newCatalogState();
   assert.equal(first.decks.length,publicCatalog.decks.length);assert.equal(first.cards.length,publicCatalog.cards.length);assert.deepEqual(first.logs,[]);
-  assert.deepEqual(mathChapters.map(d=>first.cards.filter(c=>c.deckId===d.id).length),[23,30,99]);
+  assert.deepEqual(mathChapters.map(d=>first.cards.filter(c=>c.deckId===d.id).length),[23,57,99]);
   for(const c of first.cards){assert.equal(c.seen,false);assert.equal(c.reps,0);assert.equal(c.due,0);assert.equal(c.proficiency,undefined);}
   validate(first);
   first.cards[0].back='local edit';assert.notEqual(second.cards[0].back,first.cards[0].back);

@@ -1,6 +1,6 @@
 // Public study content only. Never put personal backups or progress here.
 export const publicCatalog = {
-  "version": 2,
+  "version": 3,
   "decks": [
     {
       "id": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
@@ -6448,6 +6448,222 @@ export const publicCatalog = {
       "back": "$S=2\\pi\\int_a^b|f(x)|\\sqrt{1+[f'(x)]^2}\\,dx$, điều kiện đủ: $f\\in C^1[a,b]$.",
       "note": "Nguồn: Cong_thuc_tich_phan_Chuong_3_KMA.pdf · trang 6. C là hằng số tùy ý trong công thức nguyên hàm.",
       "tags": "KMA, A1, Chương 3, Bổ sung – Độ dài cung và diện tích mặt"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-01",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Công thức Taylor bậc $n$ tại $x_0$, đặt $h=x-x_0$, là gì?",
+      "back": "$f(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(x_0)}{k!}h^k+R_n(x)$. Hàm $f$ đủ khả vi trong lân cận $x_0$; $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Công thức tổng quát · trang 1",
+      "tags": "Taylor–Maclaurin, Công thức tổng quát"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-02",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Phần dư Peano trong Taylor bậc $n$ được viết thế nào?",
+      "back": "$R_n(x)=o(h^n)$ khi $h=x-x_0\\to0$, tức $\\frac{R_n(x)}{h^n}\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Công thức tổng quát · trang 1",
+      "tags": "Taylor–Maclaurin, Công thức tổng quát"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-03",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Phần dư Lagrange của Taylor bậc $n$ là gì?",
+      "back": "$R_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}$, với $\\xi$ nằm giữa $x_0$ và $x$; $f$ đủ trơn đến cấp $n+1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Công thức tổng quát · trang 1",
+      "tags": "Taylor–Maclaurin, Công thức tổng quát"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-04",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Nếu $|f^{(n+1)}(t)|\\le M$ trên đoạn nối $x_0$ và $x$, sai số Taylor được chặn thế nào?",
+      "back": "$|R_n(x)|\\le\\frac{M|x-x_0|^{n+1}}{(n+1)!}$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Công thức tổng quát · trang 1",
+      "tags": "Taylor–Maclaurin, Công thức tổng quát"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-05",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Công thức Maclaurin với phần dư Peano là gì?",
+      "back": "$f(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(0)}{k!}x^k+o(x^n)$ khi $x\\to0$. Đây là Taylor tại $x_0=0$, với $f$ đủ khả vi.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Công thức tổng quát · trang 1",
+      "tags": "Taylor–Maclaurin, Công thức tổng quát"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-06",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $\\frac1{1-x}$?",
+      "back": "$\\frac1{1-x}=1+x+x^2+\\cdots+x^n+o(x^n)$ khi $x\\to0$, $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-07",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $e^x$?",
+      "back": "$e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots+\\frac{x^n}{n!}+o(x^n)$ khi $x\\to0$, $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-08",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $\\ln(1+x)$?",
+      "back": "$\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\cdots+(-1)^{n-1}\\frac{x^n}{n}+o(x^n)$ khi $x\\to0$, $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-09",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $\\cos x$?",
+      "back": "$\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots+(-1)^n\\frac{x^{2n}}{(2n)!}+o(x^{2n})$ khi $x\\to0$, $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-10",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $\\sin x$?",
+      "back": "$\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots+(-1)^{n-1}\\frac{x^{2n-1}}{(2n-1)!}+o(x^{2n-1})$ khi $x\\to0$, $n\\ge1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-11",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Maclaurin tổng quát của $(1+x)^m$?",
+      "back": "$(1+x)^m=1+mx+\\frac{m(m-1)}{2!}x^2+\\cdots+\\frac{m(m-1)\\cdots(m-n+1)}{n!}x^n+o(x^n)$ khi $x\\to0$, $n\\ge1$. $m\\in\\mathbb R$ cố định, $1+x>0$ gần $0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Sáu khai triển cơ bản · trang 1",
+      "tags": "Taylor–Maclaurin, Sáu khai triển cơ bản"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-12",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\frac1{1+x}$ đến bậc $4$ tại $0$?",
+      "back": "$\\frac1{1+x}=1-x+x^2-x^3+x^4+o(x^4)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-13",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\ln(1-x)$ đến bậc $4$ tại $0$?",
+      "back": "$\\ln(1-x)=-x-\\frac{x^2}{2}-\\frac{x^3}{3}-\\frac{x^4}{4}+o(x^4)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-14",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\sqrt{1+x}$ đến bậc $4$ tại $0$?",
+      "back": "$\\sqrt{1+x}=1+\\frac{x}{2}-\\frac{x^2}{8}+\\frac{x^3}{16}-\\frac{5x^4}{128}+o(x^4)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-15",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\frac1{\\sqrt{1+x}}$ đến bậc $3$ tại $0$?",
+      "back": "$\\frac1{\\sqrt{1+x}}=1-\\frac{x}{2}+\\frac{3x^2}{8}-\\frac{5x^3}{16}+o(x^3)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-16",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\tan x$ đến bậc $5$ tại $0$?",
+      "back": "$\\tan x=x+\\frac{x^3}{3}+\\frac{2x^5}{15}+o(x^5)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-17",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\arctan x$ đến bậc $5$ tại $0$?",
+      "back": "$\\arctan x=x-\\frac{x^3}{3}+\\frac{x^5}{5}+o(x^5)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-18",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\arcsin x$ đến bậc $5$ tại $0$?",
+      "back": "$\\arcsin x=x+\\frac{x^3}{6}+\\frac{3x^5}{40}+o(x^5)$ khi $x\\to0$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Khai triển bổ sung · trang 2",
+      "tags": "Taylor–Maclaurin, Khai triển bổ sung"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-19",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển hàm hợp khi $u(x)\\to0$ bằng Maclaurin thế nào?",
+      "back": "Thay $x$ bằng $u(x)$ trong khai triển thích hợp rồi giữ đến bậc cần tìm. Khi thay bằng $ax$, hệ số $a$ cũng phải nâng lên lũy thừa tương ứng.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-20",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $e^{2x}$ đến bậc $3$ khi $x\\to0$?",
+      "back": "$e^{2x}=1+2x+2x^2+\\frac43x^3+o(x^3)$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-21",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\ln(1+x^2)$ đến bậc $4$ khi $x\\to0$?",
+      "back": "$\\ln(1+x^2)=x^2-\\frac{x^4}{2}+o(x^4)$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-22",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển $\\sqrt{1-2x}$ đến bậc $3$ khi $x\\to0$?",
+      "back": "$\\sqrt{1-2x}=1-x-\\frac{x^2}{2}-\\frac{x^3}{2}+o(x^3)$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-23",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khai triển Taylor của $\\ln(x+2)$ đến bậc $3$ tại $x_0=1$?",
+      "back": "$\\ln(x+2)=\\ln3+\\frac{x-1}{3}-\\frac{(x-1)^2}{18}+\\frac{(x-1)^3}{81}+o((x-1)^3)$ khi $x\\to1$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-24",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Nếu $f(x)=a_0+a_1x+\\cdots+a_nx^n+o(x^n)$, tìm $f^{(n)}(0)$ thế nào?",
+      "back": "$f^{(n)}(0)=n!a_n$, với $f$ đủ khả vi. Không quên hệ số $n!$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Hàm hợp và Taylor khác 0 · trang 2",
+      "tags": "Taylor–Maclaurin, Hàm hợp và Taylor khác 0"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-25",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Khi tính giới hạn bằng khai triển, cần giữ đến bậc nào?",
+      "back": "Giữ đến số hạng khác $0$ đầu tiên sau khi rút gọn. Nếu các hạng triệt tiêu, phải khai triển sâu hơn.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Ứng dụng giới hạn · trang 2",
+      "tags": "Taylor–Maclaurin, Ứng dụng giới hạn"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-26",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Tính $\\displaystyle\\lim_{x\\to0}\\frac{e^x-e^{-x}-2x}{x-\\sin x}$.",
+      "back": "$\\displaystyle\\lim_{x\\to0}\\frac{x^3/3+o(x^3)}{x^3/6+o(x^3)}=2$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Ứng dụng giới hạn · trang 2",
+      "tags": "Taylor–Maclaurin, Ứng dụng giới hạn"
+    },
+    {
+      "id": "kma-a1-ch2-taylor-27",
+      "deckId": "9c71398e-d6f0-4dee-aba6-07e1a806b239",
+      "front": "Tính $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x^2)-\\sin^2x}{x^4}$.",
+      "back": "$\\displaystyle\\lim_{x\\to0}\\frac{(x^2-x^4/2)-(x^2-x^4/3)+o(x^4)}{x^4}=-\\frac16$.",
+      "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Ứng dụng giới hạn · trang 2",
+      "tags": "Taylor–Maclaurin, Ứng dụng giới hạn"
     }
   ],
   "legacyDecks": [

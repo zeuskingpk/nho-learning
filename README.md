@@ -107,3 +107,8 @@ Kiểm tra bằng `pronunciation.test.mjs`: đúng mặt tiếng Anh, chọn gi�
 ## Học bằng bàn phím
 
 Ở câu viết, Enter lần đầu kiểm tra đáp án; sau khi lưu kết quả, Enter lần nữa chuyển câu. Nút Câu tiếp theo nằm đầu phần kết quả và được đưa vào tầm nhìn, kể cả trên điện thoại. Câu trắc nghiệm trong buổi ôn nhận A/B/C/D (cả chữ thường) hoặc 1/2/3/4, tương ứng các lựa chọn đang hiện. Chọn bằng phím dùng cùng quy trình lưu/chấm như bấm đáp án. Không nhận phím tắt khi đang gõ, mở hộp thoại, giữ phím, dùng tổ hợp Ctrl/Alt/Meta hoặc đã trả lời; phím Enter trên nút loa vẫn điều khiển phát âm.
+
+
+## Taylor–Maclaurin (catalog v3)
+
+Thêm 27 thẻ từ hai trang Tong_hop_Taylor_Maclaurin_KMA.pdf vào Chương 2 hiện có (57 thẻ), không tạo bộ lẻ. Bao gồm công thức tổng quát/phần dư, sáu khai triển cơ bản, bảy khai triển bổ sung, hàm hợp, Taylor tại 1, lấy đạo hàm từ hệ số và hai giới hạn. Các kiến thức cảnh báo đã có không tạo thẻ trùng. Mỗi thẻ có LaTeX, nhãn chủ đề và trang nguồn. Catalog chỉ thêm ID mới, giữ nguyên thẻ đã sửa/xóa và tiến độ; nội dung mới đi cùng snapshot GitHub riêng tư qua cơ chế đồng bộ hiện có.
