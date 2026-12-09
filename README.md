@@ -102,3 +102,8 @@ Sau khi lưu câu trả lời tiếng Anh (đúng hoặc sai), phần kết qu�
 Dùng Speech Synthesis của thiết bị, ưu tiên giọng en-US và tốc độ 0.9. Bấm khi đang đọc để dừng; có thể nghe lại sau khi kết thúc. Dừng khi chuyển câu, rời màn hình hoặc ẩn tab. Không cần khóa API hay tài khoản dịch vụ âm thanh; khả năng phát và dùng ngoại tuyến phụ thuộc giọng tiếng Anh của thiết bị. Báo lỗi rõ nếu không có giọng hoặc trình duyệt không hỗ trợ. Âm thanh đọc do bấm loa độc lập với tùy chọn âm thanh hiệu ứng linh vật.
 
 Kiểm tra bằng `pronunciation.test.mjs`: đúng mặt tiếng Anh, chọn giọng Anh thay vì giọng Việt mặc định, không phát tự động, hủy lời đọc cũ, nghe lại và xử lý giọng chưa sẵn sàng. Kiểm tra Chrome: trả lời gõ, vuốt tự chuyển, nghe lại từ vừa học và giao diện 390 px.
+
+
+## Học bằng bàn phím
+
+Ở câu viết, Enter lần đầu kiểm tra đáp án; sau khi lưu kết quả, Enter lần nữa chuyển câu. Nút Câu tiếp theo nằm đầu phần kết quả và được đưa vào tầm nhìn, kể cả trên điện thoại. Câu trắc nghiệm trong buổi ôn nhận A/B/C/D (cả chữ thường) hoặc 1/2/3/4, tương ứng các lựa chọn đang hiện. Chọn bằng phím dùng cùng quy trình lưu/chấm như bấm đáp án. Không nhận phím tắt khi đang gõ, mở hộp thoại, giữ phím, dùng tổ hợp Ctrl/Alt/Meta hoặc đã trả lời; phím Enter trên nút loa vẫn điều khiển phát âm.
