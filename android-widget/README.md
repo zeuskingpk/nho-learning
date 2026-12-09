@@ -33,3 +33,5 @@ Install instructions live at `dist/widget.html`. This first version is compiled,
 - `MainActivity`: Vietnamese setup, explicit refresh, widget pin request, link to web and disconnect.
 
 Android references: [widgets](https://developer.android.com/develop/ui/views/appwidgets/overview), [update limits](https://developer.android.com/develop/ui/views/appwidgets/advanced), [Keystore](https://developer.android.com/privacy-and-security/keystore).
+
+Regenerate synthetic parity fixtures from repository root with `node android-widget/tools/generate-web-fixtures.mjs`. CI regenerates them on relevant web calculation changes before running Java tests. The distributed v1.0 APK is built from f139a13e6847189fa2773873fb4bca3b6688899a and locally signed; subsequent documentation/test-tool changes do not change that APK.

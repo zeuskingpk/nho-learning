@@ -121,3 +121,9 @@ Thêm 27 thẻ từ hai trang Tong_hop_Taylor_Maclaurin_KMA.pdf vào Chương 2 
 - Hoàn thành khi bộ có ít nhất một thẻ và mọi thẻ hiện có đã được đánh giá, thuần thục từ 85%. Đây là tiến độ hiện tại, không tuyên bố đã hoàn thành đúng hạn trong quá khứ. Thêm thẻ hoặc quên có thể làm giảm tiến độ. Mục tiêu thẻ/ngày là gợi ý; không khóa phiên học.
 - Deadline đi cùng decks trong JSON, IndexedDB và snapshot GitHub riêng tư. Ghép thay đổi độc lập với tiến độ; cùng sửa deadline khác nhau dùng giá trị GitHub như quy tắc đồng bộ hiện có. Không thêm deadline cá nhân vào public catalog.
 - `deadlines.test.mjs`: ngày không hợp lệ/năm nhuận, ranh giới UTC+7, cảnh báo trước hạn/quá hạn, bộ rỗng, mốc 85%, thêm/quên thẻ, ghép hai thiết bị, xóa hạn, sao lưu JSON và payload GitHub. Chrome trên dữ liệu localhost riêng: tạo/sửa/bỏ, chọn bộ Toán, tải lại, cảnh báo đỏ và trạng thái bình thường, bố cục 390 px, không lỗi console. Không gửi email hoặc thông báo nền khi đóng web.
+
+## Android widget 1.0.0
+
+Bản cài đã ký ở `dist/downloads/NhoWidget.apk`, hướng dẫn ở `dist/widget.html`, có liên kết từ Cài đặt. Mã Java/Gradle trong `android-widget`, pipeline build APK riêng và kiểm tra đối chiếu với hàm tính của web. Widget chỉ đọc GitHub; không chứa token/dữ liệu người dùng, không thay đổi snapshot. Thông tin nền tảng, giới hạn cập nhật, lưu khóa và hướng dẫn phát hành ở `android-widget/README.md`.
+
+Bản 1.0.0 được build từ commit f139a13e6847189fa2773873fb4bca3b6688899a, đã qua Android unit tests/Lint, ký release và xác minh v2/v3. Trang tải kiểm tra ở 390 px. Chưa có kiểm tra cài/chạy trên Android thật. Khóa ký bản này được lưu riêng trên máy của chủ dự án trong `C:/Users/Admin/Documents/Codex/private/nho-widget-signing`; giữ khóa đó cho các bản nâng cấp, không đưa thư mục này hoặc password lên GitHub.

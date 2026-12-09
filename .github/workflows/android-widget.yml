@@ -2,7 +2,7 @@ name: Build Android widget
 on:
   push:
     branches: [main]
-    paths: ['android-widget/**', '.github/workflows/android-widget.yml']
+    paths: ['android-widget/**', '.github/workflows/android-widget.yml', 'dist/companion-core.js', 'dist/deadline-core.js', 'dist/adaptive.js', 'dist/folders.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
           gradle-version: '8.9'
       - name: Ensure Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Generate reference results from web calculations
+        run: node android-widget/tools/generate-web-fixtures.mjs
       - name: Test and build unsigned release
         run: gradle -p android-widget --no-daemon testReleaseUnitTest lintRelease assembleRelease
       - name: Collect unsigned APK and signer

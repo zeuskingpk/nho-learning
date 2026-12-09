@@ -20,3 +20,5 @@ android-widget/local.properties
 *.apk
 *.aab
 !dist/downloads/NhoWidget.apk
+
+*.idsig

@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Nho Widget, OU=Personal Learning
+Signer #1 certificate SHA-256 digest: 19418f53cfcb953d37a0fe4feb4671912d9affbbdf03d7511137a74f1dea0962
+Signer #1 certificate SHA-1 digest: da77d04790e1002d650f125da3e31b56eb2d7eb6
+Signer #1 certificate MD5 digest: 87be68daf868e55505a3c1a60981520c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 77c0144b731868f469dd6a78d7bb731e6be5719c0cf53e8ac249b8118cf98a99
+Signer #1 public key SHA-1 digest: fa13dafc91f21040eab41d34a7556fcb2eb8422f
+Signer #1 public key MD5 digest: 2d6a9049861d80e713d8234f39928efd
