@@ -1,20 +1,24 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_bg">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-        <ImageView android:id="@+id/pet" android:layout_width="58dp" android:layout_height="66dp" android:scaleType="fitCenter" android:contentDescription="Linh vật Nhớ" />
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nhớ · Bạn học mỗi ngày" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
-            <TextView android:id="@+id/streak" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🔥 Chuỗi học · EXP" android:textColor="#FFD174" android:textSize="14sp" />
-            <TextView android:id="@+id/mood" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chạm ⚙ để kết nối GitHub" android:textColor="#BCC9EA" android:textSize="12sp" />
-        </LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/streak" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:includeFontPadding="false" android:text="🔥 0" android:textColor="#FFCE73" android:textStyle="bold" android:textSize="30sp" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="18sp" android:autoSizeMaxTextSize="30sp" android:autoSizeStepGranularity="1sp" />
+        <TextView android:id="@+id/settings" android:layout_width="32dp" android:layout_height="match_parent" android:gravity="center" android:text="⋯" android:contentDescription="Cài đặt và trạng thái đồng bộ" android:textColor="#DCD4FF" android:textSize="24sp" />
     </LinearLayout>
-    <TextView android:id="@+id/progress_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tiến độ sẽ hiện sau khi kết nối" android:textColor="#E4EBFF" android:textSize="13sp" android:layout_marginTop="4dp" />
-    <ProgressBar android:id="@+id/progress_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:progressTint="#8894FF" android:progressBackgroundTint="#354266" />
-    <TextView android:id="@+id/english" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tiếng Anh · Hôm nay" android:textColor="#BBCBF2" android:textSize="12sp" />
-    <TextView android:id="@+id/deadline" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="◷ Deadline học tập" android:textColor="#DDE6FF" android:textSize="12sp" android:maxLines="6" android:ellipsize="end" android:layout_marginTop="5dp" />
-    <TextView android:id="@+id/sync_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chưa kết nối" android:textColor="#A9B7DA" android:textSize="10sp" android:maxLines="2" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="38dp" android:orientation="horizontal" android:gravity="center_vertical">
-        <TextView android:id="@+id/open_web" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:text="▶ Học ngay" android:textColor="#AAB4FF" android:textStyle="bold" android:textSize="13sp" />
-        <TextView android:id="@+id/refresh" android:layout_width="80dp" android:layout_height="match_parent" android:gravity="center" android:text="↻ Làm mới" android:textColor="#DDE6FF" android:textSize="12sp" />
-        <TextView android:id="@+id/settings" android:layout_width="42dp" android:layout_height="match_parent" android:gravity="center" android:text="⚙" android:contentDescription="Cài đặt widget" android:textColor="#DDE6FF" android:textSize="22sp" />
+    <TextView android:id="@+id/mood" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:includeFontPadding="false" android:text="Cùng giữ lửa nhé!" android:textColor="#F4EDFF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="✦       ✧" android:textSize="36sp" android:textColor="#55E4C5FF" android:importantForAccessibility="no" />
+        <ViewFlipper android:id="@+id/pet_flipper" android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="true" android:flipInterval="700">
+            <ImageView android:id="@+id/pet_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="Linh vật Nhớ" />
+            <ImageView android:id="@+id/pet_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="Linh vật Nhớ" />
+            <ImageView android:id="@+id/pet_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="Linh vật Nhớ" />
+            <ImageView android:id="@+id/pet_3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="Linh vật Nhớ" />
+        </ViewFlipper>
+    </FrameLayout>
+    <TextView android:id="@+id/progress_text" android:layout_width="match_parent" android:layout_height="15dp" android:gravity="center" android:includeFontPadding="false" android:text="Chạm ⋯ để kết nối" android:textSize="10sp" android:textColor="#F4EDFF" android:maxLines="1" android:ellipsize="end" />
+    <ProgressBar android:id="@+id/progress_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressTint="#FFD583" android:progressBackgroundTint="#44FFFFFF" />
+    <TextView android:id="@+id/english" android:layout_width="match_parent" android:layout_height="20dp" android:gravity="center" android:textSize="11sp" android:textColor="#E2D8F6" android:visibility="gone" android:maxLines="1" android:ellipsize="end" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/deadline" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:text="Học một chút nhé" android:textColor="#E6DEFF" android:textSize="10sp" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/refresh" android:layout_width="30dp" android:layout_height="match_parent" android:gravity="center" android:text="↻" android:contentDescription="Làm mới từ GitHub" android:textColor="#E6DEFF" android:textSize="21sp" />
     </LinearLayout>
+    <TextView android:id="@+id/sync_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#D2C8E7" android:textSize="9sp" android:maxLines="2" android:ellipsize="end" android:visibility="gone" />
 </LinearLayout>
