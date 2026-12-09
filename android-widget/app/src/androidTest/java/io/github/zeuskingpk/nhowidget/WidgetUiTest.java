@@ -39,9 +39,11 @@ public class WidgetUiTest extends InstrumentationTestCase {
         runTestOnUiThread(()->{bitmap[0]=Bitmap.createBitmap(rendered.getWidth(),rendered.getHeight(),Bitmap.Config.ARGB_8888);rendered.draw(new Canvas(bitmap[0]));});
         try(FileOutputStream out=new FileOutputStream(new File(folder,name+".png"))){bitmap[0].compress(Bitmap.CompressFormat.PNG,100,out);}bitmap[0].recycle();
         // AGP uninstalls the test app after running. Preserve synthetic previews outside app storage.
-        try(ParcelFileDescriptor fd=getInstrumentation().getUiAutomation().executeShellCommand("mkdir -p /sdcard/Download/nho-widget-previews && cp /sdcard/Android/data/io.github.zeuskingpk.nhowidget/files/widget-previews/*.png /sdcard/Download/nho-widget-previews/")){
-            try(FileInputStream stream=new FileInputStream(fd.getFileDescriptor())){while(stream.read()!=-1){}}
-        }
+        shell("mkdir -p /sdcard/Download/nho-widget-previews");
+        shell("cp "+new File(folder,name+".png").getAbsolutePath()+" /sdcard/Download/nho-widget-previews/"+name+".png");
+    }
+    void shell(String command)throws Exception{
+        try(ParcelFileDescriptor.AutoCloseInputStream stream=new ParcelFileDescriptor.AutoCloseInputStream(getInstrumentation().getUiAutomation().executeShellCommand(command))){while(stream.read()!=-1){}}
     }
     public void testRemoteViewsSizesMoodsAndAnimation()throws Throwable {
         Context c=getInstrumentation().getTargetContext();

@@ -2,8 +2,8 @@ plugins { id 'com.android.application' }
 android {
     namespace 'io.github.zeuskingpk.nhowidget'
     compileSdk 35
-    useLibrary 'android.test.runner'
-    useLibrary 'android.test.base'
+    useLibrary 'android.test.runner', false
+    useLibrary 'android.test.base', false
     defaultConfig {
         applicationId 'io.github.zeuskingpk.nhowidget'
         minSdk 26

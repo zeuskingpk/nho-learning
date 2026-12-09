@@ -42,6 +42,7 @@ jobs:
           script: |
             gradle -p android-widget --no-daemon connectedDebugAndroidTest
             adb pull /sdcard/Download/nho-widget-previews widget-previews
+            test "$(find widget-previews -name '*.png' | wc -l)" -ge 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
