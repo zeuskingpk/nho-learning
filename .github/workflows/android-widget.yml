@@ -33,7 +33,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Verify RemoteViews and capture Android previews
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
           arch: x86_64
@@ -41,7 +41,7 @@ jobs:
           disable-animations: false
           script: |
             gradle -p android-widget --no-daemon connectedDebugAndroidTest
-            adb pull /sdcard/Android/data/io.github.zeuskingpk.nhowidget/files/widget-previews widget-previews
+            adb pull /sdcard/Download/nho-widget-previews widget-previews
       - uses: actions/upload-artifact@v4
         if: always()
         with:

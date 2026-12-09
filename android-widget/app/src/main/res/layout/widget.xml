@@ -1,9 +1,9 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="10dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:gravity="center_vertical">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical">
         <TextView android:id="@+id/streak" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:includeFontPadding="false" android:text="🔥 0" android:textColor="#FFCE73" android:textStyle="bold" android:textSize="30sp" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="18sp" android:autoSizeMaxTextSize="30sp" android:autoSizeStepGranularity="1sp" />
         <TextView android:id="@+id/settings" android:layout_width="32dp" android:layout_height="match_parent" android:gravity="center" android:text="⋯" android:contentDescription="Cài đặt và trạng thái đồng bộ" android:textColor="#DCD4FF" android:textSize="24sp" />
     </LinearLayout>
-    <TextView android:id="@+id/mood" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:includeFontPadding="false" android:text="Cùng giữ lửa nhé!" android:textColor="#F4EDFF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/mood" android:layout_width="match_parent" android:layout_height="14dp" android:gravity="center" android:includeFontPadding="false" android:text="Cùng giữ lửa nhé!" android:textColor="#F4EDFF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="✦       ✧" android:textSize="36sp" android:textColor="#55E4C5FF" android:importantForAccessibility="no" />
         <ViewFlipper android:id="@+id/pet_flipper" android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="true" android:flipInterval="700">
@@ -16,7 +16,7 @@
     <TextView android:id="@+id/progress_text" android:layout_width="match_parent" android:layout_height="15dp" android:gravity="center" android:includeFontPadding="false" android:text="Chạm ⋯ để kết nối" android:textSize="10sp" android:textColor="#F4EDFF" android:maxLines="1" android:ellipsize="end" />
     <ProgressBar android:id="@+id/progress_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressTint="#FFD583" android:progressBackgroundTint="#44FFFFFF" />
     <TextView android:id="@+id/english" android:layout_width="match_parent" android:layout_height="20dp" android:gravity="center" android:textSize="11sp" android:textColor="#E2D8F6" android:visibility="gone" android:maxLines="1" android:ellipsize="end" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="24dp" android:gravity="center_vertical">
         <TextView android:id="@+id/deadline" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:text="Học một chút nhé" android:textColor="#E6DEFF" android:textSize="10sp" android:maxLines="1" android:ellipsize="end" />
         <TextView android:id="@+id/refresh" android:layout_width="30dp" android:layout_height="match_parent" android:gravity="center" android:text="↻" android:contentDescription="Làm mới từ GitHub" android:textColor="#E6DEFF" android:textSize="21sp" />
     </LinearLayout>

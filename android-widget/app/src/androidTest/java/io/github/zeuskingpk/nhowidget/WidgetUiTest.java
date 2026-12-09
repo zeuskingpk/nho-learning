@@ -3,6 +3,8 @@ package io.github.zeuskingpk.nhowidget;
 import android.app.Activity;
 import android.content.*;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.os.ParcelFileDescriptor;
 import android.test.InstrumentationTestCase;
 import android.view.*;
 import android.widget.*;
@@ -31,10 +33,15 @@ public class WidgetUiTest extends InstrumentationTestCase {
             host.addView(rendered,box);activity.setContentView(host);
         });getInstrumentation().waitForIdleSync();Thread.sleep(300);
     }
-    void screenshot(String name)throws Exception{
-        Bitmap bitmap=getInstrumentation().getUiAutomation().takeScreenshot();assertNotNull(bitmap);
+    void screenshot(String name)throws Throwable{
         File folder=new File(activity.getExternalFilesDir(null),"widget-previews");folder.mkdirs();
-        try(FileOutputStream out=new FileOutputStream(new File(folder,name+".png"))){bitmap.compress(Bitmap.CompressFormat.PNG,100,out);}bitmap.recycle();
+        final Bitmap[] bitmap={null};
+        runTestOnUiThread(()->{bitmap[0]=Bitmap.createBitmap(rendered.getWidth(),rendered.getHeight(),Bitmap.Config.ARGB_8888);rendered.draw(new Canvas(bitmap[0]));});
+        try(FileOutputStream out=new FileOutputStream(new File(folder,name+".png"))){bitmap[0].compress(Bitmap.CompressFormat.PNG,100,out);}bitmap[0].recycle();
+        // AGP uninstalls the test app after running. Preserve synthetic previews outside app storage.
+        try(ParcelFileDescriptor fd=getInstrumentation().getUiAutomation().executeShellCommand("mkdir -p /sdcard/Download/nho-widget-previews && cp /sdcard/Android/data/io.github.zeuskingpk.nhowidget/files/widget-previews/*.png /sdcard/Download/nho-widget-previews/")){
+            try(FileInputStream stream=new FileInputStream(fd.getFileDescriptor())){while(stream.read()!=-1){}}
+        }
     }
     public void testRemoteViewsSizesMoodsAndAnimation()throws Throwable {
         Context c=getInstrumentation().getTargetContext();
