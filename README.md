@@ -112,3 +112,12 @@ Kiểm tra bằng `pronunciation.test.mjs`: đúng mặt tiếng Anh, chọn gi�
 ## Taylor–Maclaurin (catalog v3)
 
 Thêm 27 thẻ từ hai trang Tong_hop_Taylor_Maclaurin_KMA.pdf vào Chương 2 hiện có (57 thẻ), không tạo bộ lẻ. Bao gồm công thức tổng quát/phần dư, sáu khai triển cơ bản, bảy khai triển bổ sung, hàm hợp, Taylor tại 1, lấy đạo hàm từ hệ số và hai giới hạn. Các kiến thức cảnh báo đã có không tạo thẻ trùng. Mỗi thẻ có LaTeX, nhãn chủ đề và trang nguồn. Catalog chỉ thêm ID mới, giữ nguyên thẻ đã sửa/xóa và tiến độ; nội dung mới đi cùng snapshot GitHub riêng tư qua cơ chế đồng bộ hiện có.
+
+## Deadline theo bộ thẻ
+
+- Hôm nay / Tiến độ học → Đặt deadline, hoặc mở bộ thẻ → Deadline của bộ. Mỗi bộ có một hạn riêng, được sửa hoặc bỏ mà không xóa thẻ/lịch sử.
+- `deck.deadline` tùy chọn: `{date: "YYYY-MM-DD", warningDays: 3}`; `null` nghĩa là bỏ hạn. Dữ liệu cũ không có trường này vẫn hợp lệ, không cần viết lại hay tạo deadline tự động.
+- Hạn kết thúc ở nửa đêm sang ngày kế tiếp theo UTC+7. Cảnh báo đỏ từ trước hạn `warningDays` ngày (1–30), tiếp tục đỏ khi quá hạn và chưa hoàn thành. Có chữ/trạng thái ngoài màu. Kiểm tra lại mỗi phút khi web mở và khi quay lại tab.
+- Hoàn thành khi bộ có ít nhất một thẻ và mọi thẻ hiện có đã được đánh giá, thuần thục từ 85%. Đây là tiến độ hiện tại, không tuyên bố đã hoàn thành đúng hạn trong quá khứ. Thêm thẻ hoặc quên có thể làm giảm tiến độ. Mục tiêu thẻ/ngày là gợi ý; không khóa phiên học.
+- Deadline đi cùng decks trong JSON, IndexedDB và snapshot GitHub riêng tư. Ghép thay đổi độc lập với tiến độ; cùng sửa deadline khác nhau dùng giá trị GitHub như quy tắc đồng bộ hiện có. Không thêm deadline cá nhân vào public catalog.
+- `deadlines.test.mjs`: ngày không hợp lệ/năm nhuận, ranh giới UTC+7, cảnh báo trước hạn/quá hạn, bộ rỗng, mốc 85%, thêm/quên thẻ, ghép hai thiết bị, xóa hạn, sao lưu JSON và payload GitHub. Chrome trên dữ liệu localhost riêng: tạo/sửa/bỏ, chọn bộ Toán, tải lại, cảnh báo đỏ và trạng thái bình thường, bố cục 390 px, không lỗi console. Không gửi email hoặc thông báo nền khi đóng web.
