@@ -22,7 +22,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Ensure Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - name: Test and build unsigned release
         run: gradle -p android-widget --no-daemon testReleaseUnitTest lintRelease assembleRelease
       - name: Collect unsigned APK and signer
