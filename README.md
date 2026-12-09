@@ -93,3 +93,12 @@ Học liên tục: phiên học đi qua toàn bộ bộ thẻ, sau đó ưu tiê
 `github-authority.test.mjs` kiểm tra việc tự xử lý nội dung cạnh tranh theo từng trường, giữ sửa đổi độc lập, gộp lượt học/EXP/ngày học, tôn trọng xóa, ghép bài tập, phục hồi ngoại tuyến, HTTP 409, câu trả lời phát sinh trong lúc upload và chuyển câu không gọi mạng. Không có thao tác chọn nguồn dữ liệu. Kiểm tra thực tế giao diện bằng Chrome xác nhận chỉ còn “Một bản chung trên GitHub” và tự đồng bộ thành công.
 
 Lưu ý: trình duyệt vẫn cần bộ nhớ tạm để không mất thao tác khi mất mạng. “Một bản” là một nguồn dùng chung trên GitHub, không phải bỏ IndexedDB. Không thể gửi khi thiết bị tắt/không có mạng. Cần mở web ở mỗi thiết bị đã kết nối cùng kho; khóa hết hạn vẫn phải kết nối lại. Mọi upload dùng SHA để tránh ghi đè cập nhật vừa tới từ máy khác.
+
+
+## Nghe phát âm tiếng Anh
+
+Sau khi lưu câu trả lời tiếng Anh (đúng hoặc sai), phần kết quả có nút loa để nghe từ/cụm từ. Thẻ vuốt vẫn chuyển câu tự động, nhưng giữ nút “Nghe lại từ vừa học” phía trên câu tiếp theo. Không phát trước khi trả lời, không tự đọc, không cộng điểm hoặc thêm lượt học khi nghe. Đọc mặt tiếng Anh đã cấu hình của bộ thẻ; các môn khác không có nút loa.
+
+Dùng Speech Synthesis của thiết bị, ưu tiên giọng en-US và tốc độ 0.9. Bấm khi đang đọc để dừng; có thể nghe lại sau khi kết thúc. Dừng khi chuyển câu, rời màn hình hoặc ẩn tab. Không cần khóa API hay tài khoản dịch vụ âm thanh; khả năng phát và dùng ngoại tuyến phụ thuộc giọng tiếng Anh của thiết bị. Báo lỗi rõ nếu không có giọng hoặc trình duyệt không hỗ trợ. Âm thanh đọc do bấm loa độc lập với tùy chọn âm thanh hiệu ứng linh vật.
+
+Kiểm tra bằng `pronunciation.test.mjs`: đúng mặt tiếng Anh, chọn giọng Anh thay vì giọng Việt mặc định, không phát tự động, hủy lời đọc cũ, nghe lại và xử lý giọng chưa sẵn sàng. Kiểm tra Chrome: trả lời gõ, vuốt tự chuyển, nghe lại từ vừa học và giao diện 390 px.
