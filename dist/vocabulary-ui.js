@@ -1,3 +1,4 @@
+import {assessmentFeedback} from './grading-feedback.js';
 import {isVocabularyDeck,vocabularyWord} from './vocabulary-model.js';
 import {learningSessionSummary,nextLearningQuestion} from './learning-queue.js';
 import {cardSignature,openLearningRecord,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
@@ -37,7 +38,8 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     const progress=`<ol class="vocab-steps" aria-label="Các bước học">${['L0','L1','L2','L3'].map((k,i)=>`<li class="${i===stageIndex?'current':i<stageIndex?'done':''}" ${i===stageIndex?'aria-current="step"':''}><b>${k}</b><span>${stages[k]}</span></li>`).join('')}</ol>`;
     let body='',action='';
     if(s.result){
-      body=`<section class="vocab-feedback ${s.result.correct?'correct':'incorrect'}" role="status"><h2>${s.result.correct?'✓ Chính xác!':'Cùng ghi nhớ lại nhé'}</h2>${s.result.input?`<p>Bạn trả lời: <b>${esc(s.result.input)}</b></p>`:''}${details(v)}${audioButtons(s)}${s.result.deferred?'<p>Đã gặp khó 3 lần. Từ này được giữ lại để học tiếp vào ngày mai.</p>':s.result.graduated?'<p>✓ Đã hoàn thành lượt nhớ cuối cho từ này.</p>':!s.result.correct?'<p>Bạn sẽ gặp lại từ này sau các từ khác.</p>':''}</section>`;
+      const assessment=s.result.assessment,feedback=assessment?assessmentFeedback(assessment,esc):null;
+      body=`<section class="vocab-feedback ${feedback?.className||(s.result.correct?'correct':'incorrect')}" role="status">${feedback?feedback.body:`<h2>${s.result.correct?'✓ Chính xác!':'Cùng ghi nhớ lại nhé'}</h2>${s.result.input?`<p>Bạn trả lời: <b>${esc(s.result.input)}</b></p>`:''}`}${details(v)}${audioButtons(s)}${s.result.deferred?'<p>Đã gặp khó 3 lần. Từ này được giữ lại để học tiếp vào ngày mai.</p>':s.result.graduated?'<p>✓ Đã hoàn thành lượt nhớ cuối cho từ này.</p>':!s.result.correct?'<p>Bạn sẽ gặp lại từ này sau các từ khác.</p>':''}</section>`;
       action='<button class="primary next-answer" data-vocab="next">Câu tiếp theo → <kbd>Enter ↵</kbd></button>';
     }else if(q.kind==='L0'){
       body=details(v)+audioButtons(s);
@@ -72,7 +74,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     const q=row.screen.question,input=document.querySelector('#vocab-answer')?.value||'';
     const updated=answerLearningRecord(getState(),row,{token:q.token,answer:input,choice,now:Date.now()});
     audio.stop();const ok=await change(()=>persistLearningAnswer(getState(),updated));
-    if(ok){drafts.delete(q.token);sound(updated.screen.result.correct?'correct':'incorrect');document.activeElement?.blur();}
+    if(ok){drafts.delete(q.token);sound((updated.screen.result.assessment?updated.screen.result.assessment.rating!=='again':updated.screen.result.correct)?'correct':'incorrect');document.activeElement?.blur();}
     if(ok&&q.kind==='L0'){
       const advanced=advanceLearningRecord(getState(),updated,Date.now());
       await change(()=>{const rows=getState().vocabularySessions;rows[rows.findIndex(r=>r.id===updated.id)]=advanced;});
@@ -88,7 +90,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     try{
       const ok=await audio.play(v,slow);
       if(ok&&limited&&current()?.screen?.question.token===s.question.token&&!current()?.screen?.result){
-        await run(()=>change(()=>{const live=current();if(live?.screen?.question.token!==s.question.token||live.screen.result)return;live.screen.listens=Math.min(4,live.screen.listens+1);live.updatedAt=Date.now();}));
+        await run(()=>change(()=>{const live=current();if(live?.screen?.question.token!==s.question.token||live.screen.result)return;live.screen.listens=Math.min(4,live.screen.listens+1);if(slow)live.screen.slowUsed=true;live.updatedAt=Date.now();}));
       }
     }finally{audioPending=false;document.querySelectorAll('[data-vocab="audio"]').forEach(b=>{b.disabled=!!(current()?.screen?.question.kind==='L2'&&!current()?.screen?.result&&current().screen.listens>=4);b.classList.toggle('speaking',playing);});}
   }

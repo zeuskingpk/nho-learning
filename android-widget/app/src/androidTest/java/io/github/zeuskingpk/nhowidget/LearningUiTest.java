@@ -102,4 +102,36 @@ public class LearningUiTest extends InstrumentationTestCase {
             runTestOnUiThread(()->activity.finish());
         }
     }
+
+    void seedGradingLesson(String word,String step,String id)throws Throwable{
+        js("window.gradingSeeded=false;Promise.all([import('https://appassets.androidplatform.net/assets/www/vocabulary-model.js'),import('https://appassets.androidplatform.net/assets/www/learning-session-store.js')]).then(([v,m])=>{const st=v.migrateVocabulary({version:1,settings:{goal:20,newLimit:10},decks:[{id:'grade-en',name:'Kiểm tra cách viết',subject:'Tiếng Anh',englishSide:'front',description:''}],cards:['"+word+"','factory','garden'].map((front,i)=>({id:'gc'+i,deckId:'grade-en',front,back:i===0?'từ đang luyện':'nghĩa '+i,note:'',tags:'',seen:i>0,due:123456789,ease:2.5,reps:i>0?1:0,interval:7,lapses:0})),logs:[]});st.cards[0].learning={...st.cards[0].learning,state:'learning',step:'"+step+"'};const row=m.openLearningRecord(st,{id:'"+id+"',deckId:'grade-en',now:Date.now()});row.screen.listens='"+step+"'==='L2'?1:0;st.vocabularySessions=[row];const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data');store.put(st,'state');tx.oncomplete=()=>{r.result.close();window.gradingSeeded=true}}})");until("window.gradingSeeded===true");
+        js("location.hash='#learn/"+id+"'");runTestOnUiThread(()->activity.web.reload());until("typeof window.gradingSeeded==='undefined' && !!document.querySelector('.vocab-study[data-kind="+step+"]')");
+    }
+    public void testGradingTyposHomophonesAndReload()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            until("!!document.querySelector('#app h1')");
+            js("window.gradingBackup=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('state');q.onsuccess=()=>store.put(q.result,'grading-original');tx.oncomplete=()=>{r.result.close();window.gradingBackup=true}}");until("window.gradingBackup===true");
+            seedGradingLesson("apple","L3","grade-typo");
+            js("document.querySelector('#vocab-answer').value='aple';document.querySelector('#vocab-answer-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.partial .grade-comparison ins')");
+            assertEquals("true",js("document.querySelector('.vocab-feedback h2').innerText.includes('Gần đúng') && document.querySelector('#review-next-dock [data-vocab=next]')!==null"));
+            js("document.querySelector('.vocab-feedback').scrollIntoView({block:'start'})");Thread.sleep(200);screenshot("app-grading-typo");
+            js("window.gradeReload=1");runTestOnUiThread(()->activity.web.reload());until("typeof window.gradeReload==='undefined' && !!document.querySelector('.vocab-feedback.partial .grade-comparison ins')");
+            js("window.gradeSaved=null;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data'),q=tx.objectStore('data').get('state');q.onsuccess=()=>{const st=q.result,c=st.cards.find(c=>c.id==='gc0'),log=st.logs.at(-1);window.gradeSaved=log.grade===1&&!log.correct&&log.vocabularyGrade.outcome==='typo'&&c.due===123456789&&c.learning.skillErrors.spelling===1};tx.oncomplete=()=>r.result.close()}");until("window.gradeSaved===true");
+            seedGradingLesson("stationary","L2","grade-homophone");
+            js("document.querySelector('#vocab-answer').value='stationery';document.querySelector('#vocab-answer-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.partial')");
+            assertEquals("true",js("document.querySelector('.vocab-feedback h2').innerText.includes('Đúng âm')"));
+            js("document.querySelector('.vocab-feedback').scrollIntoView({block:'start'})");Thread.sleep(200);screenshot("app-grading-homophone");
+            assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
+            seedGradingLesson("stationary","L3","grade-meaning");
+            js("document.querySelector('#vocab-answer').value='stationery';document.querySelector('#vocab-answer-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.incorrect')");
+            assertEquals("true",js("document.querySelector('.vocab-feedback h2').innerText.includes('khác nghĩa')"));
+            seedGradingLesson("color","L3","grade-variant");
+            js("document.querySelector('#vocab-answer').value='colour';document.querySelector('#vocab-answer-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.correct')");
+            assertEquals("true",js("document.querySelector('.vocab-feedback').innerText.includes('được chấp nhận')"));
+        }finally{
+            js("window.gradeRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('grading-original');q.onsuccess=()=>{if(q.result)store.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.gradeRestored=true}}");until("window.gradeRestored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
 }

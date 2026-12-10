@@ -131,6 +131,8 @@ export function answerLearningQuestion(input, {token, rating, now, skill = null}
   session.events.push(event);
   const feedback = {reveal: rating === 'again', deferred: false, graduated: false};
   if (!['review', 'practice'].includes(question.kind)) {
+    // Partial spelling/word-choice mistakes are tracked without treating them as a complete failure.
+    if(rating==='hard'&&skill)row.skillErrors[skill]++;
     if (rating === 'again') {
       row.sessionErrors++;
       const area = skill ?? (question.kind === 'L1' ? 'meaning' : question.kind === 'L2' ? 'listening' : 'spelling');
@@ -142,7 +144,7 @@ export function answerLearningQuestion(input, {token, rating, now, skill = null}
         row.notBefore = session.turn + LEARNING_GAPS[row.step];
       }
     } else if (question.kind === 'final') {
-      row.status = 'graduated'; row.graduationRating = row.sessionErrors >= 2 ? 'hard' : 'good'; feedback.graduated = true;
+      row.status = 'graduated'; row.graduationRating = rating==='hard'||row.sessionErrors >= 2 ? 'hard' : 'good'; feedback.graduated = true;
     } else if (question.kind === 'L3') {
       row.status = 'ready'; row.notBefore = session.turn + LEARNING_GAPS.final;
     } else {

@@ -185,3 +185,27 @@ Trong **Bắt đầu học → Tiếng Anh**, chọn **Học từ mới** ở b�
 Kiểm tra tay: mở bộ Tiếng Anh → Học từ mới; đi qua L0/L1 bằng nút hoặc Enter/A–D; đến L2 bấm loa/gõ từ; kiểm tra sai hiện lại từ và ví dụ; tải lại trang khi đang xem đáp án để kiểm tra lưu tiếp; trên điện thoại kiểm tra nút ở sát thanh điều hướng hoặc bàn phím. Với GitHub đã kết nối, chờ báo đồng bộ xong rồi mở thiết bị thứ hai và tiếp tục nhóm.
 
 `npm test` kiểm tra chu trình đủ các bước, lịch cũ không đổi, chặn gửi trùng, đọc lại JSON, hợp nhất buổi học giữa thiết bị, không lộ đáp án trong L2/L3 và các nhánh audio. Android instrumentation kiểm tra màn hình thực trong WebView, dock di động, phím chọn, gõ đáp án và tải lại giữ phản hồi bằng dữ liệu giả.
+
+
+## Bước 5 — Chấm chính tả và từ đồng âm
+
+Áp dụng cho bài gõ trong **Học từ mới L0–L3**, gồm lượt ôn xen kẽ và lượt chốt của nhóm. `vocabulary-grading.js` là hàm thuần, không gọi mạng và không sửa thẻ. `grading-feedback.js` dựng phản hồi bằng văn bản đã escape và dữ liệu so sánh ký tự. Màn hình ôn cũ vẫn chấm như trước; kết nối lịch ôn mới thuộc bước 6.
+
+| Câu trả lời | Đánh giá tự động | Phản hồi |
+| --- | --- | --- |
+| Đúng sau chuẩn hóa hoa/thường, khoảng trắng, dấu nháy | Good; Hard nếu có gợi ý/nghe lại/nghe chậm | Đúng, giải thích khi có hỗ trợ |
+| Biến thể Anh–Anh/Anh–Mỹ trong danh sách hoặc đáp án tương đương người dùng đã nhập | Good hoặc Hard theo hỗ trợ | Chấp nhận cách viết |
+| Một ký tự thêm/bớt/thay ở một từ tiếng Anh dài ít nhất 5 chữ | Hard | Gần đúng; ghi lỗi chính tả, không tính là đúng hoàn toàn |
+| Từ đồng âm trong bài nghe | Hard | Đúng âm nhưng cần phân biệt từ; ghi lỗi chính tả, không ghi lỗi nghe |
+| Từ đồng âm khi đề cho nghĩa | Again | Khác nghĩa; quay lại bước học theo hàng đợi |
+| Các lỗi khác | Again | Tô chỗ cần sửa, học lại |
+
+Khoảng cách chính tả dùng Levenshtein: đổi chỗ hai chữ tính 2 lần sửa. Không bỏ qua dấu, không tự đoán từ viết tắt hay đổi nghĩa. Dung sai chỉ áp dụng cho từ đơn viết bằng a–z, không chấm thiếu cả từ trong cụm là lỗi nhỏ. L2 đã hiện gợi ý chữ nên trả lời đúng ở L2 vẫn ghi Hard; lượt gọi nhớ tự do không có hỗ trợ có thể đạt Good. Phần hoàn thành nhóm lưu Hard nếu lượt chốt còn lỗi nhẹ; chưa sửa `due` hay thuật toán ôn.
+
+Các cặp chính tả và đồng âm là danh sách hữu hạn trong mã, chạy được offline. Không suy đoán bằng Soundex/IPA nhập tay, không coi mọi từ gần âm là đồng âm; khác biệt phụ thuộc giọng như `our/are`, `cot/caught` và từ nhiều cách đọc như `read` không tự ghép. Đối chiếu: [cách viết Anh–Mỹ — University of Hull](https://libguides.hull.ac.uk/grammar/englishnotamerican), [đồng âm — University of Hull](https://libguides.hull.ac.uk/grammar/homophones), [đồng âm — Open University](https://www.open.edu/openlearn/mod/oucontent/view.php?id=80927&section=3.4). Đây là danh sách hỗ trợ chấm, không thêm bộ thẻ hay kiến thức vào tài khoản.
+
+Kết quả mới thêm `assessment` phiên bản 1 vào phản hồi/sự kiện và `vocabularyGrade` vào log mới; dữ liệu này đi cùng JSON và đồng bộ GitHub hiện có. Kết quả cũ thiếu các trường này vẫn đọc nguyên vẹn, không chấm lại quá khứ, không reset lịch ôn hay thuần thục. Nếu nhập phiên bản chấm không hợp lệ thì từ chối thay vì xóa dữ liệu. Chống gửi trùng và bản sao lưu bảo vệ vẫn được giữ.
+
+Kiểm tra tay: trong Học từ mới, gõ `aple` cho `apple` → gần đúng và đánh dấu chữ thiếu; bài nghe `stationary`, gõ `stationery` → đúng âm/cần phân biệt; nếu đề cho nghĩa của `stationary` thì `stationery` phải là khác nghĩa. `colour` cho `color` được chấp nhận. Tải lại khi đang xem kết quả để thấy nguyên phản hồi, sau đó Enter chuyển câu. Không cần tự tạo lại các thẻ đang có để dùng bản cập nhật. App 2.1/2.2 nhận qua gói web tự cập nhật, bước này không cần APK mới.
+
+Kiểm tra tự động: `node --test vocabulary-grading.test.mjs`, `npm test`, Android instrumentation (gõ thực qua form, màu phản hồi/chữ thiếu, câu đồng âm ở hai dạng đề, biến thể chính tả, nút dưới màn hình và lưu lại sau reload). Dữ liệu kiểm thử đều là dữ liệu giả, không đọc kho học riêng.
