@@ -67,6 +67,7 @@ public class LearningUiTest extends InstrumentationTestCase {
             assertEquals("\""+LearningActivity.ORIGIN+"\"",js("location.origin"));
             for(int i=0;i<30&&!updates.prefs.getString("trial","").isEmpty();i++)Thread.sleep(100);
             assertEquals("",updates.prefs.getString("trial",""));assertEquals(good,updates.prefs.getString("active",""));
+            js("window.pdfUpdate=null;import('./vendor/pdf.min.mjs').then(m=>window.pdfUpdate=typeof m.getDocument==='function').catch(e=>window.pdfUpdate=String(e))");until("window.pdfUpdate!==null");assertEquals("PDF module after update: "+js("window.pdfUpdate"),"true",js("window.pdfUpdate===true"));
             js("window.otaKept=false;let q=indexedDB.open('nho-learning');q.onsuccess=()=>{let tx=q.result.transaction('data');let r=tx.objectStore('data').get('ota-test');r.onsuccess=()=>window.otaKept=r.result.cards[0]==='personal-card'&&r.result.logs[0].correct&&r.result.streak===7;tx.oncomplete=()=>q.result.close()}");until("window.otaKept===true");
             String bad=stageUpdate(c,updates,true);stopStudy();launchStudy(c);until("document.body.innerText==='broken-test'");
             stopStudy();launchStudy(c);until("!!document.querySelector('meta[name=nho-ota-test]') && !!document.querySelector('#app h1')");

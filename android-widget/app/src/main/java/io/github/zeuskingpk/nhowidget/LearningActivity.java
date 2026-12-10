@@ -39,6 +39,7 @@ public class LearningActivity extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
                 Uri u=request.getUrl();if(trusted(u)){WebResourceResponse r=assets.shouldInterceptRequest(u);if(r==null)return blocked();
+                    if(u.getPath()!=null&&u.getPath().endsWith(".mjs"))r.setMimeType("text/javascript");
                     if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
                 if("https".equals(u.getScheme())&&"api.github.com".equals(u.getHost())&&u.getPort()==-1)return null;
                 return blocked();
