@@ -153,3 +153,20 @@ Chuyển đổi tại mở app, lưu thẻ/nhập JSON và trước khi gửi sn
 Kiểm tra: `node --test vocabulary-model.test.mjs`, sau đó `npm test`. Bộ kiểm tra bao gồm toàn bộ catalog, nội dung tùy chỉnh, lịch ôn cũ, migration lặp, JSON cũ/mới, ghi kèm bản bảo vệ, tab cũ ghi chồng, ghép hai thiết bị và chống vòng lặp upload do migration.
 
 Kiểm tra bằng tay: ghi lại số bộ/thẻ và tiến độ của một thẻ đã học; mở lại bản mới và đối chiếu. Xuất JSON để thấy `vocabularyVersion`, `vocabulary`, `learning` mới; không cần nhập lại file này. Việc khôi phục JSON để thử chỉ làm trên hồ sơ thử riêng vì nút khôi phục vốn thay toàn bộ dữ liệu sau xác nhận. Màn hình học chưa thay đổi ở bước 2.
+
+
+## Pha học từ mới — bước 3: hàng đợi trong buổi (chưa nối giao diện)
+
+`dist/learning-queue.js` là engine thuần, không gọi mạng, không ghi IndexedDB và không sửa `due`, lịch sử ôn, EXP hoặc thẻ đầu vào. Các hàm nhận/trả dữ liệu JSON để giao diện bước 4 lưu qua lớp lưu trữ hiện có. Engine chưa tự lưu phiên học lên GitHub; tích hợp lưu và ghép phiên sẽ làm cùng giao diện, không ghi vào kho dữ liệu cá nhân ở bước 3.
+
+- `createLearningSession(state, {id, now, batchSize: 5, deckId})`: chọn tối đa 5 từ Tiếng Anh, ưu tiên bước đang học, loại từ còn bị tạm nghỉ, bỏ thẻ trùng cùng từ chuẩn hóa. ID buổi và thời điểm do bên gọi cung cấp, không có ngẫu nhiên hoặc đồng hồ ngầm trong logic. Từ ôn cũ làm thẻ xen, ưu tiên hạn sớm.
+- `nextLearningQuestion(session)`: câu hiện tại có token ổn định; gọi lại không tăng lượt. L0 → L1 sau ít nhất 3 lượt thẻ khác; L1 đúng → L2 sau 5; L2 đúng → L3 sau 8. Khoảng cách là lượt thẻ đã hoàn thành xen giữa, không bắt buộc là 8 từ khác nhau. Không dùng hai thẻ trùng cùng từ để lách khoảng cách.
+- Nếu chưa đủ khoảng cách, chèn thẻ ôn cũ. Nếu không có thẻ xen khác, giảm khoảng cách và trả về `shortened` cùng thông báo rõ. Không bao giờ lặp ngay một từ. Chỉ còn một từ có thể hỏi thì trả `needs-other-words` cùng phiên học còn nguyên để UI chuyển nhóm/bổ sung thẻ ôn.
+- `answerLearningQuestion(session, {token, rating, now, skill})`: L0 nhận `continue`; bước kiểm tra nhận `good`, `hard` hoặc `again` từ hàm chấm ở bước sau. Sai L1 → L1, sai L2 → L1, sai L3/kiểm tra cuối → L2. `feedback.reveal` yêu cầu giao diện hiện lại đáp án trong cùng lượt, không biến phần giải thích thành lần hỏi trùng tiếp theo. Cộng đúng một lỗi mỗi câu sai; lần thứ 3 tạm nghỉ đến 00:00 ngày kế tiếp, UTC+7.
+- Khi tất cả từ đang học đã qua L3 (hoặc tạm nghỉ), chạy lượt gõ tự do `final`. Chỉ trả kết quả tốt nghiệp sau lượt này. Một từ sai cuối buổi quay lại học; từ đã tốt nghiệp có thể làm thẻ luyện xen ở đuôi buổi, không tốt nghiệp/cộng EXP lần nữa. 0–1 lỗi: kết quả `good`; 2 lỗi: `hard`. Chưa thay lịch ôn; việc nối lịch ôn thuộc bước 6.
+- `learningSessionSummary` trả các từ đã tốt nghiệp, từ khó/tạm nghỉ và từ chưa xong. Không thêm lượt học hoặc ngày lửa chỉ vì xem kết quả.
+- `validateLearningSession` kiểm tra snapshot phiên; giữ nguyên token, vị trí hàng đợi, lỗi và khoảng cách qua JSON round-trip. Gửi lại token đã lưu là thao tác không đổi dữ liệu, tránh đếm đôi khi bấm nhanh hoặc thử lại.
+
+Kiểm tra tự động: `node --test learning-queue.test.mjs`. Bao gồm khoảng cách chính xác, lùi bước, lượt cuối, ranh giới ngày UTC+7, 1/2/5 từ, thẻ trùng, tiếp tục từ JSON, gửi trùng, 80 chuỗi trả lời tái lập và không làm thay đổi dữ liệu gốc. Chấm chính tả/đồng âm vẫn để bước 5; giới hạn từ mới và thứ tự ôn toàn ngày để bước 7.
+
+Kiểm tra bằng tay khi chưa có giao diện: chạy `node scripts/demo-learning-queue.mjs`. Bảng minh họa 5 từ mới và 2 từ ôn, cột bước và số thẻ xen giữa; kết quả cuối phải có 5 từ tốt nghiệp, không có từ liền nhau trùng và không bỏ qua lượt `final`. Chỉ dùng dữ liệu mẫu trong script, không đọc thẻ hay tiến độ thật. Giao diện web/app hiện tại chưa gọi engine này nên chưa có nút học mới ở bước 3.
