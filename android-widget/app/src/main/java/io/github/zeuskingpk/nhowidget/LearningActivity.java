@@ -17,11 +17,11 @@ import org.json.*;
 import java.io.*;
 import java.util.*;
 
-/** The complete study app is packaged in the APK. Only the GitHub API needs a network. */
+/** Packaged fallback plus immutable, verified web updates at the same storage origin. */
 public class LearningActivity extends Activity {
     static final String ORIGIN="https://appassets.androidplatform.net";
     static final String HOME=ORIGIN+"/assets/www/index.html";
-    WebView web; private ValueCallback<Uri[]> picker;private byte[] exportBytes;
+    WebView web; private boolean appReady; private AppUpdates updates; private File selectedUpdate; private ValueCallback<Uri[]> picker;private byte[] exportBytes;
     private TextToSpeech speech;private boolean speechReady;
     static boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
     @Override public void onCreate(Bundle saved){super.onCreate(saved);
@@ -29,11 +29,17 @@ public class LearningActivity extends Activity {
         web=new WebView(this);web.setBackgroundColor(Color.rgb(16,30,42));setContentView(web);
         if(Build.VERSION.SDK_INT>=35)web.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets b=insets.getInsets(WindowInsets.Type.systemBars());v.setPadding(b.left,b.top,b.right,b.bottom);return insets;});
         WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);settings.setMediaPlaybackRequiresUserGesture(true);
-        WebViewAssetLoader assets=new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        updates=new AppUpdates(this);selectedUpdate=updates.select();
+        WebViewAssetLoader.Builder loader=new WebViewAssetLoader.Builder();
+        if(selectedUpdate==null)loader.addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this));
+        else loader.addPathHandler("/assets/www/",new WebViewAssetLoader.InternalStoragePathHandler(this,selectedUpdate));
+        WebViewAssetLoader assets=loader.build();
+        // Every activity sees one coherent revision, including its CSS and lazy-loaded modules.
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
                 Uri u=request.getUrl();if(trusted(u)){WebResourceResponse r=assets.shouldInterceptRequest(u);if(r==null)return blocked();
-                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
+                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
                 if("https".equals(u.getScheme())&&"api.github.com".equals(u.getHost())&&u.getPort()==-1)return null;
                 return blocked();
             }
@@ -58,6 +64,7 @@ public class LearningActivity extends Activity {
     private void reply(JavaScriptReplyProxy proxy,String id,Object data,String error){runOnUiThread(()->{if(isDestroyed())return;try{JSONObject result=new JSONObject().put("id",id);if(error!=null)result.put("error",error);else result.put("data",data==null?JSONObject.NULL:data);proxy.postMessage(result.toString());}catch(Exception ignored){}});}
     private void handle(String id,String action,JSONObject data,JavaScriptReplyProxy proxy)throws Exception{
         switch(action){
+            case "appReady":appReady=true;updates.ready(selectedUpdate);reply(proxy,id,true,null);break;
             case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)),null);break;
             case "config":GitHubSync.EXEC.execute(()->{try{
                 JSONObject c=data.optJSONObject("config");if(c==null){SyncJob.cancel(this);Vault.clear(this);}else{
@@ -91,6 +98,10 @@ public class LearningActivity extends Activity {
         if(request==72){byte[] bytes=exportBytes;exportBytes=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&bytes!=null){Uri uri=data.getData();GitHubSync.EXEC.execute(()->{try(OutputStream out=getContentResolver().openOutputStream(uri)){if(out==null)throw new IOException();out.write(bytes);notice("Đã lưu bản sao.");}catch(Exception e){notice("Chưa lưu được tệp. Dữ liệu học vẫn còn trong app.");}});}}
     }
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if("#study".equals(intent.getStringExtra("route")))web.evaluateJavascript("location.hash='#study'",null);}
+    @Override protected void onResume(){super.onResume();if(updates!=null){
+        if(appReady&&updates.hasPending())web.evaluateJavascript("typeof window.nhoUpdateSafe==='function' && window.nhoUpdateSafe()",safe->{if("true".equals(safe)&&!isFinishing()&&!isDestroyed())recreate();});
+        updates.check();
+    }}
     @Override protected void onPause(){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new Event('nho-native-background'))",null);if(speech!=null)speech.stop();super.onPause();}
     @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",value->{if("true".equals(value))return;if(web.canGoBack())web.goBack();else finish();});}
     @Override protected void onDestroy(){if(picker!=null)picker.onReceiveValue(null);if(speech!=null){speech.stop();speech.shutdown();}if(web!=null)web.destroy();super.onDestroy();}

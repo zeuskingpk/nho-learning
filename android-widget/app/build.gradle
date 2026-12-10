@@ -8,8 +8,8 @@ android {
         applicationId 'io.github.zeuskingpk.nhowidget'
         minSdk 26
         targetSdk 35
-        versionCode 5
-        versionName '2.0.1'
+        versionCode 6
+        versionName '2.1.0'
         testInstrumentationRunner 'android.test.InstrumentationTestRunner'
     }
     buildTypes { release { minifyEnabled false } }
@@ -20,7 +20,7 @@ dependencies { implementation 'androidx.webkit:webkit:1.12.1'; testImplementatio
 
 // Package the entire offline study app; never recursively bundle downloadable APKs.
 def studyAssets = tasks.register('bundleStudyApp', Sync) {
-    from('../../dist') { exclude 'downloads/**', 'widget.html', 'assets/widget/**' }
+    from('../../dist') { exclude 'downloads/**', 'widget.html', 'assets/widget/**', 'app-updates/**', 'app-update.json' }
     into(layout.buildDirectory.dir('generated/studyAssets/www'))
 }
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/studyAssets'))

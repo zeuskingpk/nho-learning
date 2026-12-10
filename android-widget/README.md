@@ -31,3 +31,14 @@ gradle -p android-widget --no-daemon connectedDebugAndroidTest
 CI builds an unsigned APK, tests on Android 15, captures synthetic screenshots and retains reports. Tests cover study calculations against web fixtures, widget size/animation, scheduler migration, trusted-origin policy, bundled study routes, native message replies and IndexedDB persistence across reload. No private repository or credentials are used in CI.
 
 Sign locally using the existing private keystore outside the repository, verify signer against the previously published certificate, then publish `dist/downloads/NhoWidget.apk`, its SHA-256 and certificate. Never commit keystores/passwords. Physical-device and manufacturer-specific launcher behavior remains unverified. Installation guide: `dist/widget.html`.
+
+
+## Automatic web updates (Android 2.1.0, versionCode 6)
+
+Pages builds `app-update.json` and an immutable SHA-256-named ZIP with `scripts/build_app_update.py` on every main deployment. No credentials or personal snapshots belong in dist. The package excludes APK downloads, widget previews and generated updates. `nativeApi: 1` and `minVersionCode: 6` gate compatibility; bump these when a web change requires a new native bridge.
+
+The app checks the fixed HTTPS Pages endpoint when foregrounded (at most once per minute), verifies size/hash, rejects unsafe ZIP paths and activates only complete directories. A running WebView pins its entire revision. Updates activate on a fresh Activity, or on return to an idle home/study chooser/stats screen. An ongoing question, exercise or editor is never reloaded for an update. A downloaded version must acknowledge successful IndexedDB open and render; if startup does not acknowledge, the next launch rolls back to the previous revision. A new APK resets only updater preferences and starts its bundled code.
+
+The original `https://appassets.androidplatform.net/assets/www/index.html` origin/path, IndexedDB, localStorage, GitHub credentials and native vault are unchanged. Downloaded public assets live in a dedicated no-backup directory, separately from study data. Offline and HTTP errors retain the current revision. This updates HTML/CSS/JS/assets, not Android permissions, native widget code or Java; those still require an APK update. No silent APK installation is attempted.
+
+Tests: archive integrity/traversal/unsupported content; reproducible package/exclusions; Android emulator stages real app assets, verifies same-origin IndexedDB survives activation, then proves a broken boot rolls back without clearing data.

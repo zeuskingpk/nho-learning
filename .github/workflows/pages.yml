@@ -29,6 +29,10 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Test application
         run: npm test
+      - name: Build automatic Android web update
+        run: |
+          python3 -m unittest discover -s scripts -p "test_*.py"
+          python3 scripts/build_app_update.py dist
       - name: Package website
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

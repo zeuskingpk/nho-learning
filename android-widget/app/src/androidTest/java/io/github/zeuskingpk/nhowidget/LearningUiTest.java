@@ -11,6 +11,8 @@ import java.util.concurrent.*;
 /** Runs against the APK's own assets, without a web server or GitHub credentials. */
 public class LearningUiTest extends InstrumentationTestCase {
     LearningActivity activity;
+    @Override protected void setUp()throws Exception{super.setUp();AppUpdates.networkEnabled=false;}
+    @Override protected void tearDown()throws Exception{AppUpdates.networkEnabled=true;super.tearDown();}
     String js(String code)throws Throwable{CountDownLatch latch=new CountDownLatch(1);String[] result={null};runTestOnUiThread(()->activity.web.evaluateJavascript(code,value->{result[0]=value;latch.countDown();}));assertTrue("JavaScript completed",latch.await(10,TimeUnit.SECONDS));return result[0];}
     void until(String expression)throws Throwable{for(int i=0;i<180;i++){if("true".equals(js(expression)))return;Thread.sleep(200);}fail("Timed out: "+expression+"\n"+js("document.body.innerText.slice(0,1500)"));}
     void screenshot(String name)throws Throwable{
@@ -38,7 +40,38 @@ public class LearningUiTest extends InstrumentationTestCase {
             screenshot("app-study");
         }finally{runTestOnUiThread(()->activity.finish());}
     }
+    void collectAssets(android.content.res.AssetManager assets,String path,java.util.zip.ZipOutputStream zip,boolean broken)throws Exception{
+        for(String name:assets.list(path)){
+            String full=path+"/"+name;
+            if(assets.list(full).length>0){collectAssets(assets,full,zip,broken);continue;}
+            byte[] data;try(InputStream in=assets.open(full);ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[16384];int n;while((n=in.read(b))!=-1)out.write(b,0,n);data=out.toByteArray();}
+            if(full.equals("www/index.html"))data=(broken?"<html><body>broken-test</body></html>":new String(data,java.nio.charset.StandardCharsets.UTF_8).replace("</head>","<meta name='nho-ota-test' content='yes'></head>")).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            zip.putNextEntry(new java.util.zip.ZipEntry(full.substring(4)));zip.write(data);zip.closeEntry();
+        }
+    }
+    String stageUpdate(Context c,AppUpdates updater,boolean broken)throws Exception{
+        ByteArrayOutputStream out=new ByteArrayOutputStream();try(java.util.zip.ZipOutputStream zip=new java.util.zip.ZipOutputStream(out)){collectAssets(c.getAssets(),"www",zip,broken);}
+        byte[] data=out.toByteArray();String id=UpdateArchive.hash(data);updater.stage(data,id);updater.prefs.edit().putString("pending",id).commit();return id;
+    }
+    void launchStudy(Context c){activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}
+    void stopStudy()throws Throwable{runTestOnUiThread(()->activity.finish());getInstrumentation().waitForIdleSync();Thread.sleep(300);}
+    public void testAutomaticUpdatePreservesStudyDataAndRollsBackBadBoot()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();AppUpdates updates=new AppUpdates(c);updates.prefs.edit().clear().commit();
+        try{
+            launchStudy(c);until("!!document.querySelector('#app h1')");
+            js("window.otaSaved=false;let q=indexedDB.open('nho-learning');q.onsuccess=()=>{const tx=q.result.transaction('data','readwrite');tx.objectStore('data').put({cards:['personal-card'],logs:[{correct:true}],streak:7},'ota-test');tx.oncomplete=()=>{q.result.close();window.otaSaved=true}}");until("window.otaSaved===true");
+            String good=stageUpdate(c,updates,false);
+            // Staging a new version cannot change code underneath the ongoing session.
+            assertEquals("null",js("document.querySelector('meta[name=nho-ota-test]')"));
+            stopStudy();launchStudy(c);until("!!document.querySelector('meta[name=nho-ota-test]') && !!document.querySelector('#app h1')");
+            assertEquals("\""+LearningActivity.ORIGIN+"\"",js("location.origin"));
+            for(int i=0;i<30&&!updates.prefs.getString("trial","").isEmpty();i++)Thread.sleep(100);
+            assertEquals("",updates.prefs.getString("trial",""));assertEquals(good,updates.prefs.getString("active",""));
+            js("window.otaKept=false;let q=indexedDB.open('nho-learning');q.onsuccess=()=>{let tx=q.result.transaction('data');let r=tx.objectStore('data').get('ota-test');r.onsuccess=()=>window.otaKept=r.result.cards[0]==='personal-card'&&r.result.logs[0].correct&&r.result.streak===7;tx.oncomplete=()=>q.result.close()}");until("window.otaKept===true");
+            String bad=stageUpdate(c,updates,true);stopStudy();launchStudy(c);until("document.body.innerText==='broken-test'");
+            stopStudy();launchStudy(c);until("!!document.querySelector('meta[name=nho-ota-test]') && !!document.querySelector('#app h1')");
+            assertEquals(good,updates.prefs.getString("active",""));assertEquals(bad,updates.prefs.getString("bad",""));
+            js("window.otaKept=false;let q=indexedDB.open('nho-learning');q.onsuccess=()=>{let tx=q.result.transaction('data');let r=tx.objectStore('data').get('ota-test');r.onsuccess=()=>window.otaKept=r.result.streak===7;tx.oncomplete=()=>q.result.close()}");until("window.otaKept===true");
+        }finally{if(activity!=null)stopStudy();updates.prefs.edit().clear().commit();}
+    }
 }
-
-
-
