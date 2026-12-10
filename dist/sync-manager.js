@@ -5,5 +5,5 @@ export function createSync(options){
  const github=createGitHubSync({...options,otherBusy:()=>false,onConnectionChange:paint});
  function panel(){return `<section id="github-panel">${github.panel()}</section>`;}
  function paint(){const target=document.querySelector('#cloud-panel');if(target)target.innerHTML=panel();github.paint();}
- return {panel,paint,async init(){await github.init();paint();},flush:()=>github.flush(),schedule:()=>github.schedule()};
+ return {panel,paint,sync:()=>github.sync(),async init(){await github.init();paint();},flush:()=>github.flush(),schedule:()=>github.schedule()};
 }

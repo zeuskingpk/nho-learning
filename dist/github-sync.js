@@ -1,3 +1,4 @@
+import {nativeInitialConfig,nativeConfig,nativePublished} from './native-host.js';
 import {mergeGitHubAuthority} from './github-authority.js';
 import {writeSnapshot} from './sync-store.js';
 import {companionStats} from './companion-core.js';
@@ -35,6 +36,7 @@ export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,val
    const revision=await api.push(target,remote?.revision);remote={revision,payload:target};
   }
   if(!same(config,c)||!await configMatches(c))return;
+  try{await nativePublished(remote.payload);}catch{}
   const baseline={owner:scope,revision:remote.revision,base:remote.payload};
   if(!same(getState(),local)||!await isCurrentSnapshot(getDB(),local)){schedule();return;}
   if(!same(local,remote.payload)){
@@ -60,19 +62,19 @@ export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,val
   try{if(navigator.locks)await navigator.locks.request('nho-cloud-sync',()=>perform());else await perform();}catch(e){fail(e);if([409,422].includes(e.status))schedule();}finally{running=false;paint();}
  }
  function schedule(){if(!config||stopped)return;if(!firstQueued)firstQueued=Date.now();clearTimeout(timer);timer=setTimeout(()=>sync(),Math.max(0,Math.min(2000,10000-(Date.now()-firstQueued))));paint();}
- async function init(){config=await readKey(getDB(),githubConfigKey);if(!validGitHubConfig(config))config=null;if(config){transport=createGitHubTransport(config);status='Đã kết nối · đang kiểm tra dữ liệu';schedule();}paint();}
+ async function init(){config=await readKey(getDB(),githubConfigKey);if(!validGitHubConfig(config))config=null;try{const native=await nativeInitialConfig();if(!config&&validGitHubConfig(native?.config)){config=native.config;await putGitHubConfig(getDB(),config);}if(config)await nativeConfig(config);}catch{}if(config){transport=createGitHubTransport(config);status='Đã kết nối · đang kiểm tra dữ liệu';schedule();}paint();}
  document.addEventListener('submit',async e=>{
   if(e.target.id!=='github-connect')return;e.preventDefault();if(running)return;
   if(otherBusy()){toast('Đồng bộ email đang chạy. Chờ vài giây rồi kết nối lại.');return;}
   const form=e.target,values=new FormData(form),candidate={owner:String(values.get('owner')).trim(),repo:String(values.get('repo')).trim(),token:String(values.get('token')).trim()};
-  running=true;try{const api=createGitHubTransport(candidate);await api.repository();await putGitHubConfig(getDB(),candidate);config=candidate;transport=api;stopped=false;remote=null;form.reset();onConnectionChange();schedule();status='Đã kết nối kho riêng tư · đang chờ đồng bộ';issue='';}catch(error){fail(error);}finally{running=false;paint();}
+  running=true;try{const api=createGitHubTransport(candidate);await api.repository();await putGitHubConfig(getDB(),candidate);try{await nativeConfig(candidate);}catch(e){toast(e.message);}config=candidate;transport=api;stopped=false;remote=null;form.reset();onConnectionChange();schedule();status='Đã kết nối kho riêng tư · đang chờ đồng bộ';issue='';}catch(error){fail(error);}finally{running=false;paint();}
  });
  document.addEventListener('click',async e=>{
   const button=e.target.closest('[data-github]');if(!button)return;
   const action=button.dataset.github;
   if(action==='sync')await sync();
   if(action==='backups'){const copies=await listBackups(getDB()),url=URL.createObjectURL(new Blob([JSON.stringify(copies,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='nho-ban-bao-ve.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  if(action==='disconnect'&&!running){await putGitHubConfig(getDB(),null);config=null;transport=null;pendingRemote=null;stopped=true;clearTimeout(timer);status='Đã ngắt kết nối. Dữ liệu học vẫn còn trên thiết bị.';issue='';onConnectionChange();paint();}
+  if(action==='disconnect'&&!running){await putGitHubConfig(getDB(),null);try{await nativeConfig(null);}catch(e){toast(e.message);}config=null;transport=null;pendingRemote=null;stopped=true;clearTimeout(timer);status='Đã ngắt kết nối. Dữ liệu học vẫn còn trên thiết bị.';issue='';onConnectionChange();paint();}
  });
  async function refreshConfig(){const stored=await readKey(getDB(),githubConfigKey);if(!same(stored,config)&&!(stored===undefined&&config===null)){config=validGitHubConfig(stored)?stored:null;transport=config?createGitHubTransport(config):null;stopped=false;onConnectionChange();paint();}schedule();}
  window.addEventListener('online',refreshConfig);window.addEventListener('focus',refreshConfig);window.addEventListener('hashchange',schedule);

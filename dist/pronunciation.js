@@ -1,3 +1,4 @@
+import {hasNative,nativeCall} from './native-host.js';
 import {subjectFolder} from './folders.js';
 import {englishSide} from './learning.js';
 
@@ -12,6 +13,11 @@ export function englishVoice(voices){
 // Called only by a deliberate speaker click, never by card rendering or grading.
 export function createPronunciation({synth=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,notify=()=>{},changed=()=>{},setTimer=setTimeout,clearTimer=clearTimeout}={}){
  let current=null,timer=null,generation=0;
+ if(hasNative()){
+  const stop=()=>{current=null;changed(false);nativeCall('stopSpeech').catch(()=>{});};
+  window.addEventListener('nho-speech-ended',()=>{current=null;changed(false);});
+  return {stop,async play(text){text=String(text||'').trim();if(!text)return;if(current===text){stop();return;}current=text;changed(true);try{await nativeCall('speak',{text});}catch(e){current=null;changed(false);notify(e.message);}}};
+ }
  function stop(){generation++;clearTimer(timer);timer=null;if(current){current=null;try{synth.cancel();}catch{}}changed(false);}
  function play(text){
   text=String(text||'').trim();if(!text)return;

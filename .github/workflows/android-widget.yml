@@ -2,7 +2,7 @@ name: Build Android widget
 on:
   push:
     branches: [main]
-    paths: ['android-widget/**', '.github/workflows/android-widget.yml', 'dist/companion-core.js', 'dist/deadline-core.js', 'dist/adaptive.js', 'dist/folders.js']
+    paths: ['android-widget/**', '.github/workflows/android-widget.yml', 'dist/**', '!dist/downloads/**', '!dist/assets/widget/**', '!dist/widget.html']
   workflow_dispatch:
 permissions:
   contents: read
