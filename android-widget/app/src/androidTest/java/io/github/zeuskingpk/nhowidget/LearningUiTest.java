@@ -32,9 +32,9 @@ public class LearningUiTest extends InstrumentationTestCase {
             }
             // Real IndexedDB survives a WebView reload. No personal account is used by this test.
             js("window.persisted=false;let q=indexedDB.open('nho-native-ui-test',1);q.onupgradeneeded=()=>q.result.createObjectStore('checks');q.onsuccess=()=>{let tx=q.result.transaction('checks','readwrite');tx.objectStore('checks').put('kept','sentinel');tx.oncomplete=()=>{q.result.close();window.persisted=true}};");until("window.persisted===true");
-            runTestOnUiThread(()->activity.web.reload());until("!!document.querySelector('#app h1')");
-            js("window.persisted=null;let q=indexedDB.open('nho-native-ui-test');q.onsuccess=()=>{let tx=q.result.transaction('checks');let v=tx.objectStore('checks').get('sentinel');v.onsuccess=()=>window.persisted=v.result==='kept';tx.oncomplete=()=>q.result.close()}");until("window.persisted===true");
-            js("location.hash='#study'");until("!!document.querySelector('.study-choice')");js("document.querySelector('[data-act=start-session]').click()");Thread.sleep(400);
+            runTestOnUiThread(()->activity.web.reload());until("typeof window.persisted==='undefined' && !!document.querySelector('#app h1')");
+            js("window.persisted=null;let readCheck=indexedDB.open('nho-native-ui-test');readCheck.onsuccess=()=>{let tx=readCheck.result.transaction('checks');let v=tx.objectStore('checks').get('sentinel');v.onsuccess=()=>window.persisted=v.result==='kept';tx.oncomplete=()=>readCheck.result.close()}");until("window.persisted===true");
+            js("location.hash='#study'");until("!!document.querySelector('.study-choice')");js("document.querySelector('[data-act=start-session]').click()");until("!!document.querySelector('.review') && getComputedStyle(document.querySelector('.review')).opacity==='1'");
             screenshot("app-study");
         }finally{runTestOnUiThread(()->activity.finish());}
     }
