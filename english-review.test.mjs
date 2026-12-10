@@ -73,7 +73,7 @@ test('listening screen opens from the hub and reveals only the input once audio 
     install('document',{addEventListener:(name,callback)=>{handlers[name]=callback;},querySelector:()=>null,querySelectorAll:()=>[]});
     install('window',{addEventListener(){},scrollTo(){}});install('location',{hash:'#english/listen/en'});
     install('Audio',class {constructor(url){drillCalls.push(url);}play(){queueMicrotask(()=>this.onplaying());return Promise.resolve();}pause(){}removeAttribute(){}load(){}});
-    s.cards[0].vocabulary.audioUrl='https://example.com/apple.mp3';
+    s.cards[0].vocabulary.audioUrl='https://example.com/apple.mp3';s.cards[0].learning={...s.cards[0].learning,state:'review',step:null};
     let html='';const ui=createEnglishReview({getState:()=>s,esc:String,top:x=>x,toast:()=>{},isBusy:()=>false,render:()=>{html=ui.view('listen','en');}});
     assert.match(ui.links(),/#english\/listen/);
     html=ui.view('listen','en');assert.match(html,/Phát file nghe/);assert.doesNotMatch(html,/apple|nghĩa a|vocab-review-form/);assert.deepEqual(drillCalls,[]);

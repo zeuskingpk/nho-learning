@@ -82,7 +82,7 @@ public class LearningUiTest extends InstrumentationTestCase {
         Context c=getInstrumentation().getTargetContext();activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         try{
             until("!!document.querySelector('#app h1')");
-            js("window.seeded=false;Promise.all([import('https://appassets.androidplatform.net/assets/www/vocabulary-model.js'),import('https://appassets.androidplatform.net/assets/www/learning-session-store.js')]).then(([v,m])=>{const state=v.migrateVocabulary({version:1,settings:{goal:20,newLimit:10},decks:[{id:'test-en',name:'Luyện từ thử nghiệm',subject:'Tiếng Anh',englishSide:'front',description:''}],cards:['apple','bread','chair','dance','eagle','factory','garden'].map((front,i)=>({id:'tc'+i,deckId:'test-en',front,back:'nghĩa '+i,note:'IPA: /test/\\nVí dụ: An example.',tags:'',seen:i>4,due:0,ease:2.5,reps:i>4?1:0,interval:0,lapses:0})),logs:[]});const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),old=s.get('state');old.onsuccess=()=>{s.put(old.result,'ui-original');s.put(state,'state')};tx.oncomplete=()=>{r.result.close();window.seeded=true}}})");until("window.seeded===true");
+            js("window.seeded=false;Promise.all([import('https://appassets.androidplatform.net/assets/www/vocabulary-model.js'),import('https://appassets.androidplatform.net/assets/www/learning-session-store.js')]).then(([v,m])=>{const state=v.migrateVocabulary({version:1,settings:{goal:20,newLimit:10},decks:[{id:'test-en',name:'Luyện từ thử nghiệm',subject:'Tiếng Anh',englishSide:'front',description:''}],cards:['apple','bread','chair','dance','eagle','factory','garden'].map((front,i)=>({id:'tc'+i,deckId:'test-en',front,back:'nghĩa '+i,note:'IPA: /test/\\nVí dụ: An example.',tags:'',seen:i>4,due:i>4?Date.now()+86400000:0,ease:2.5,reps:i>4?1:0,interval:0,lapses:0})),logs:[]});const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),old=s.get('state');old.onsuccess=()=>{s.put(old.result,'ui-original');s.put(state,'state')};tx.oncomplete=()=>{r.result.close();window.seeded=true}}})");until("window.seeded===true");
             runTestOnUiThread(()->activity.web.reload());until("typeof window.seeded==='undefined' && !!document.querySelector('#app h1')");
             js("location.hash='#study/test-en'");until("!!document.querySelector('[data-vocab=start]')");js("document.querySelector('[data-vocab=start]').click()");until("!!document.querySelector('.vocab-study[data-kind=L0]')");
             assertEquals("true",js("document.querySelector('#review-next-dock [data-vocab=continue]')!==null"));
@@ -153,6 +153,26 @@ public class LearningUiTest extends InstrumentationTestCase {
             assertEquals("true",js("!document.querySelector('#english-practice-answer') && !document.querySelector('.english-practice').innerText.includes('pineapple')"));
         } finally {
             js("window.reviewRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('english-review-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.reviewRestored=true}}");until("window.reviewRestored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
+
+    public void testDailyVocabularySettingsAndDueFirst()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            until("!!document.querySelector('.english-hub')");
+            js("window.dailySeed=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('state');q.onsuccess=()=>{s.put(q.result,'daily-original');const st=q.result;st.decks.push({id:'daily-ui',name:'Tiếng Anh thử hạn mức',subject:'Tiếng Anh',description:'',englishSide:'front'});st.cards.push(...['papaya','peach','plum'].map((front,i)=>({id:'daily-test-'+i,deckId:'daily-ui',front,back:'nghĩa thử '+i,note:'',tags:'',seen:i===0,due:i===0?1:0,reps:i===0?3:0,interval:1,lapses:0,ease:2.5})));s.put(st,'state')};tx.oncomplete=()=>{r.result.close();window.dailySeed=true}}");until("window.dailySeed===true");
+            js("location.hash='#settings'");runTestOnUiThread(()->activity.web.reload());until("typeof window.dailySeed==='undefined' && !!document.querySelector('[name=englishNewLimit]')");
+            js("let form=document.querySelector('#settings-form');form.elements.englishNewLimit.value='1';form.requestSubmit()");until("document.querySelector('#toast').textContent.includes('Đã lưu')");
+            js("location.hash='#study/daily-ui'");until("!!document.querySelector('[data-vocab=start][data-deck=daily-ui]')");js("document.querySelector('[data-vocab=start][data-deck=daily-ui]').click()");
+            until("location.hash==='#english/due/daily-ui' && !!document.querySelector('#english-practice-answer')");
+            js("document.querySelector('#english-practice-answer').value='papaya';document.querySelector('#vocab-review-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.correct')");
+            js("document.querySelector('[data-eng=next]').click()");until("!!document.querySelector('[data-after-due=yes]')");
+            js("document.querySelector('[data-after-due=yes]').click()");until("location.hash.startsWith('#learn/') && !!document.querySelector('.vocab-study[data-kind=L0]')");
+            assertEquals("true",js("document.querySelector('.vocab-header').innerText.includes('1/1') && document.querySelector('.vocab-card').innerText.includes('peach')"));
+            js("window.savedQuota=null;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data'),q=tx.objectStore('data').get('state');q.onsuccess=()=>{const st=q.result;window.savedQuota=st.settings.englishNewLimit===1&&st.logs.filter(l=>l.vocabularyIntro==='peach').length===1&&st.cards.find(c=>c.id==='daily-test-0').due===1};tx.oncomplete=()=>r.result.close()}");until("window.savedQuota===true");
+        } finally {
+            js("window.dailyRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('daily-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.dailyRestored=true}}");until("window.dailyRestored===true");
             runTestOnUiThread(()->activity.finish());
         }
     }

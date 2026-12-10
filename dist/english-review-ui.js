@@ -1,10 +1,11 @@
+import {dailyVocabulary,dueVocabulary,isFreshVocabulary,recordIntroduction} from './vocabulary-daily.js';
 import {assessmentFeedback} from './grading-feedback.js';
 import {createLearningAudio} from './learning-audio.js';
 import {englishReviewRows, practiceFormat, practiceLog, reviewCandidates, vnStudyDay} from './english-review-model.js';
 import {gradeVocabulary, normalizeAnswer} from './vocabulary-grading.js';
 import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
-const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai'};
+const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn'};
 
 export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound}) {
   let session = null, playing = false, opening = false;
@@ -23,10 +24,11 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     return cachedRows;
   }
   function links() {
-    const eligible=reviewCandidates(rows(),'mixed'), due=eligible.filter(row=>row.due<=Date.now()).length;
-    return `<section class="panel english-hub"><h2>Luyện tiếng Anh</h2><div class="english-links">
+    const eligible=reviewCandidates(rows(),'mixed'), quota=dailyVocabulary(getState(),Date.now(),rows());
+    return `<section class="panel english-hub"><h2>Luyện tiếng Anh</h2><p class="sub">Từ mới hôm nay: <b>${quota.used}/${quota.limit}</b> · <a href="#settings">Chỉnh giới hạn</a></p><div class="english-links">
+      ${quota.due?`<a class="vocab-entry" href="#english/due">✓ Ôn từ đến hạn <span>${quota.due} từ →</span></a>`:''}
       <a class="vocab-entry" href="#english/listen">♫ Nghe rồi điền từ <span>→</span></a>
-      <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${due} đến hạn · ${eligible.length} từ</span></a>
+      <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${quota.due} đến hạn · ${eligible.length} từ</span></a>
       <a class="vocab-entry" href="#english/mistakes">✎ Từ sai cuối ngày <span>${reviewCandidates(rows(),'mistakes').length} từ còn sai</span></a>
     </div></section>`;
   }
@@ -52,9 +54,12 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     return `<div class="mastery-block"><div class="mastery-caption"><span>Mức nhớ Tiếng Anh</span><b>${row.mastery}%</b></div><div class="mastery-track" role="meter" aria-label="Mức nhớ Tiếng Anh" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${row.mastery}"><i style="width:${row.mastery}%"></i></div>${nextDate?`<small>Ôn định kỳ: ${nextDate}</small>`:''}</div>${row.word.reviewNote?`<p class="english-word-note">Ghi chú ôn lại: ${esc(row.word.reviewNote)}</p>`:''}`;
   }
   function select(s) {
+    const quota=s.mode==='listen'?dailyVocabulary(getState(),Date.now(),rows()):null;
     while (s.queue.length) {
       const row = liveRow(s.queue[0]);
-      if (row && (s.mode !== 'retry' || row.pending)) {
+      const limited=row&&quota&&isFreshVocabulary(row,quota)&&(quota.remaining===0||quota.backlog);
+      if (limited)s.limited=true;
+      if (row && !limited && (s.mode !== 'retry' || row.pending)) {
         s.question = {row, signature:cardSignature(row.card,row.deck), format:practiceFormat(s.mode,row,s.turn), id:crypto.randomUUID(), listens:0, slow:false, input:'', result:null};
         return;
       }
@@ -63,7 +68,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     s.question = null;
   }
   function start(mode,deckId) {
-    const set = reviewCandidates(rows(), mode === 'retry' ? 'mistakes' : mode, deckId);
+    const set = mode==='due'?dueVocabulary(rows(),Date.now()):reviewCandidates(rows(), mode === 'retry' ? 'mistakes' : mode, deckId);
     session = {route:location.hash, mode, queue:set.map(row=>row.card.id), turn:0, correct:0};
     select(session);
   }
@@ -73,7 +78,15 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     if (session?.route !== location.hash) start(mode,deckId);
     const {question:q,turn,correct,queue} = session;
     const back = mode==='retry'?'#english/mistakes':'#english';
-    const header = top(titles[mode], mode==='mixed'?'Từ đã đạt 30% được giữ để ôn. Từ lâu chưa ôn và đã đến hạn lên trước.':mode==='retry'?'Luyện lại đến khi gõ đúng từng từ.':'Bấm phát âm thanh rồi gõ chính xác từ tiếng Anh bạn nghe được.',`<a href="${back}">← Quay lại</a>`);
+    const header = top(titles[mode], mode==='due'?'Các từ đã đến hạn được xếp từ lâu chưa ôn nhất.':mode==='mixed'?'Từ đã đạt 30% được giữ để ôn. Từ lâu chưa ôn và đã đến hạn lên trước.':mode==='retry'?'Luyện lại đến khi gõ đúng từng từ.':'Bấm phát âm thanh rồi gõ chính xác từ tiếng Anh bạn nghe được.',`<a href="${back}">← Quay lại</a>`);
+    if (!q && mode==='due') {
+      const quota=dailyVocabulary(getState(),Date.now(),rows());
+      const target=deckId&&getState().decks.some(deck=>deck.id===deckId);
+      return header+`<section class="panel empty"><h2>${quota.due?'Đã hết lượt ôn này':'Đã ôn hết từ đến hạn'}</h2><p>${turn?`${correct}/${turn} câu đúng. `:''}${quota.backlog?`Còn ${quota.due} từ đến hạn. Ôn bớt để mở từ mới.`:`Hôm nay còn ${quota.remaining} từ mới.`}</p>
+        ${target&&!quota.backlog?`<button class="primary" data-vocab="start" data-deck="${esc(deckId)}" data-after-due="yes">Quay lại bộ để học từ mới →</button>`:''}
+        ${quota.due?'<button data-eng="due-again">Ôn tiếp từ đến hạn</button>':''}<a class="vocab-entry" href="#study">Chọn bộ thẻ →</a></section>`;
+    }
+    if (!q && session.limited)return header+`<section class="panel empty"><h2>Tạm dừng mở từ mới</h2><p>Hạn mức đã hết hoặc còn nhiều từ đến hạn. Bạn vẫn có thể ôn từ đã học.</p><a class="vocab-entry" href="#english">Xem lượt ôn và hạn mức →</a></section>`;
     if (!q) return header+`<section class="panel empty"><h2>${turn?'Đã hết lượt này':mode==='mixed'?'Chưa có từ đạt 30%':'Chưa có từ cần luyện'}</h2><p>${turn?`${correct}/${turn} câu đúng. Xem các từ còn sai trong mục Từ sai cuối ngày.`:'Bạn có thể học thêm từ trong các bộ Tiếng Anh.'}</p><div class="english-links"><a class="vocab-entry" href="#english/mistakes">Từ sai cuối ngày →</a><a class="vocab-entry" href="#study">Chọn bộ thẻ →</a></div></section>`;
     const live = liveRow(q.row.card.id);
     if (!live || !sameCardSignature(q.signature,live.card,live.deck)) return header+'<section class="panel"><p>Thẻ đã thay đổi. Chuyển sang từ khác để tiếp tục.</p><button data-eng="skip">Chuyển câu →</button></section>';
@@ -99,10 +112,24 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   async function play(slow) {
     const s = session, q = s?.question;
     if (!q || q.result || q.format !== 'listen' || opening || isBusy() || q.listens >= 4) return;
+    const now=Date.now(),quota=dailyVocabulary(getState(),now,rows());
+    const row=liveRow(q.row.card.id);
+    if(!row||!sameCardSignature(q.signature,row.card,row.deck))return;
+    const fresh=isFreshVocabulary(row,quota);
+    if(fresh&&(quota.remaining===0||quota.backlog)){
+      s.limited=true; toast('Hạn mức đang tạm khóa từ mới. Hãy ôn từ đã học.'); next(true); return;
+    }
     opening = true;
     document.querySelectorAll('[data-eng="play"]').forEach(button => {button.disabled = true;});
     try {
       if (await audio.play(q.row.word,slow) && session===s && location.hash===s.route && s.question===q) {
+        if(fresh && !q.listens){
+          setBusy(true);
+          try{
+            const ok=await change(()=>recordIntroduction(getState(),{kind:'L0',token:q.id,cardId:row.card.id,wordKey:normalizeAnswer(row.word.word)},Date.now()));
+            if(!ok){audio.stop();return;}
+          }finally{setBusy(false);}
+        }
         q.listens++; q.slow ||= slow;
       }
     } finally {
@@ -126,6 +153,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   document.addEventListener('click', event => {
     const action = event.target.closest?.('[data-eng]')?.dataset;
     if (!action || session?.route !== location.hash) return;
+    if (action.eng === 'due-again') {start('due');render();}
     if (action.eng === 'next') next();
     if (action.eng === 'skip') next(true);
     if (action.eng === 'play') play(action.slow === '1');

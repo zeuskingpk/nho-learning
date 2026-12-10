@@ -218,3 +218,10 @@ Mở **Hôm nay → Luyện tiếng Anh** hoặc vào thư mục **Tiếng Anh**
 Ôn tổng hợp lấy từ mọi bộ Tiếng Anh có mức nhớ từ 30% hoặc đã qua L1. Từ đã đủ điều kiện vẫn nằm trong lượt ôn khi mức nhớ giảm. Từ đến hạn được đưa lên trước, rồi sắp theo lần ôn xa nhất. Bài nghe và bài gõ theo nghĩa xen kẽ. Điểm hiển thị giảm theo thời gian từ khi quá hạn, với chu kỳ ôn 1/3/7/14/30 ngày tùy mức nhớ. Lượt luyện mới và lịch ôn tổng hợp được tính từ nhật ký; dữ liệu lịch ôn cũ vẫn được bảo toàn.
 
 **Từ sai cuối ngày** đếm theo giờ Việt Nam, giữ cả từ sai chưa sửa của những ngày trước. Sai và gần đúng vẫn còn trong danh sách. Từ làm sai bài nghe cần gõ đúng trong một lượt nghe khác để xóa khỏi danh sách. Khi làm lại, từ chưa đúng quay về cuối lượt. Ghi chú cá nhân lưu ngay trên thẻ, vẫn xem được sau khi sửa đúng. Lượt học và ghi chú dùng chung cơ chế đồng bộ GitHub đang có.
+
+
+## Bước 7 — Hạn mức từ mới Tiếng Anh
+
+Trong **Cài đặt & sao lưu**, đặt **Giới hạn từ mới Tiếng Anh / ngày**. Mặc định 10, đặt 0 nếu chỉ muốn ôn. Bộ đếm ở **Luyện tiếng Anh** cập nhật theo ngày Việt Nam. Mở từ lần đầu ở L0 hoặc phát bài nghe của một từ chưa học dùng một suất. Cùng một từ trong nhiều bộ và việc tiếp tục từ đã mở không dùng thêm suất. Từ đến hạn được đưa lên trước khi mở nhóm mới, với ngưỡng tạm khóa từ mới khi số từ đến hạn vượt 3 lần hạn mức. Vẫn có thể ôn hoặc học tiếp nhóm đang dở.
+
+Hạn mức và các lượt mở từ lưu cùng tiến độ trong bản sao và đồng bộ GitHub. Thiết bị ngoại tuyến tính theo dữ liệu gần nhất đã nhận. Khi hai thiết bị học ngoại tuyến đồng thời, tổng có thể vượt hạn mức sau khi đồng bộ; các lượt đã học vẫn được giữ. Trường cài đặt mới có thể vắng mặt trong bản sao cũ. Các thẻ, lịch ôn và điểm cũ không cần chuyển đổi.

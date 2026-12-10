@@ -1,4 +1,5 @@
 import {createLearningSession, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
+import {limitPendingWords} from './vocabulary-daily.js';
 import {canonical} from './sync-core.js';
 import {vocabularyWord} from './vocabulary-model.js';
 import {gradeVocabulary,validAssessment} from './vocabulary-grading.js';
@@ -7,6 +8,7 @@ const clone = structuredClone;
 const fail = () => { throw Error('Buổi học đã thay đổi trên thiết bị khác. Mở lại buổi học để tiếp tục từ bản đã lưu.'); };
 export function validateLearningRecords(state) {
   for(const log of state.logs||[]) {
+    if(log.vocabularyIntro!==undefined&&(typeof log.vocabularyIntro!=='string'||!log.vocabularyIntro||log.vocabularyIntro.length>20000||log.exposure!==true))fail();
     if(log.vocabularyGrade!==undefined&&!validAssessment(log.vocabularyGrade))fail();
     if(log.englishPractice!==undefined&&(!log.englishPractice||!['listen','write'].includes(log.englishPractice.format)||
         typeof log.englishPractice.eligible!=='boolean'||typeof log.englishPractice.qualified!=='boolean'||
@@ -58,12 +60,14 @@ export function meaningChoices(state, card, deck, random = Math.random) {
   const shuffle = list => { for (let i=list.length-1;i>0;i--) { const j=Math.floor(random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; } return list; };
   return shuffle([answer, ...shuffle(others).slice(0,3)]);
 }
-export function openLearningRecord(state, {id, deckId, now, random = Math.random}) {
-  const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId,now}), screen:null};
-  return advanceLearningRecord(state, record, now, random);
+export function openLearningRecord(state, {id, deckId, now, random = Math.random, daily = null}) {
+  const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId,now,daily}), screen:null};
+  return advanceLearningRecord(state, record, now, random, daily);
 }
-export function advanceLearningRecord(state, input, now, random = Math.random) {
-  const row = clone(input), result = nextLearningQuestion(row.queue);
+export function advanceLearningRecord(state, input, now, random = Math.random, daily = null) {
+  const row = clone(input);
+  if(daily)row.queue=limitPendingWords(row.queue,daily);
+  const result = nextLearningQuestion(row.queue);
   row.queue = result.session; row.updatedAt = now;
   if (!result.question) { row.screen=null; return row; }
   const q=result.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);

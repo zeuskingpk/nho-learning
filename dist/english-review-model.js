@@ -82,6 +82,7 @@ export function practiceLog({id,row,assessment,format,now}) {
 
 export function practiceFormat(mode, row, turn) {
   if (mode === 'listen') return 'listen';
+  if (mode === 'due') return turn % 2 === 0 ? 'write' : 'listen';
   if (mode === 'mixed') return turn % 2 === 0 ? 'listen' : 'write';
   return isListening(row.pending) ? 'listen' : 'write';
 }

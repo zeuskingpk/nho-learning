@@ -16,7 +16,7 @@ export const nextLearningDay = now => {
   return (Math.floor((now + VN) / DAY) + 1) * DAY - VN;
 };
 
-export function createLearningSession(input, {id, now, batchSize = 5, deckId = null} = {}) {
+export function createLearningSession(input, {id, now, batchSize = 5, deckId = null, daily = null} = {}) {
   if (!idOk(id) || !timeOk(now) || !Number.isInteger(batchSize) || batchSize < 1 || batchSize > 5 || (deckId !== null && !idOk(deckId))) fail();
   const state = migrateVocabulary(input), decks = new Map(state.decks.map(d => [d.id, d]));
   const seen = new Set(), candidates = [], review = [];
@@ -35,8 +35,26 @@ export function createLearningSession(input, {id, now, batchSize = 5, deckId = n
   }
   // Resume unfinished words before introducing fresh ones; original order breaks ties.
   candidates.sort((a, b) => Number(a.step === 'L0') - Number(b.step === 'L0'));
-  review.sort((a, b) => a.due - b.due);
-  const words = candidates.slice(0, batchSize);
+  let newSlots = daily ? daily.backlog ? 0 : daily.remaining : Infinity;
+  const words = candidates.filter(word => {
+    if (word.step !== 'L0' || daily?.introduced.has(word.wordKey)) return true;
+    if (newSlots === 0) return false;
+    newSlots--; return true;
+  }).slice(0, batchSize);
+  // A one-word group can use already-reviewed words from other English decks.
+  // Those practice turns do not use the new-word budget.
+  if (daily && deckId && words.length === 1 && !review.length) {
+    const keys=new Set(words.map(word=>word.wordKey));
+    for (const card of state.cards) {
+      if (card.deckId===deckId || card.learning?.state!=='review'||card.learning.deferredUntil>now)continue;
+      const vocabulary=vocabularyWord(card,decks.get(card.deckId));
+      const wordKey=vocabulary&&keyOf(vocabulary.word);
+      if(!wordKey||keys.has(wordKey))continue;
+      keys.add(wordKey);
+      review.push({cardId:card.id,wordKey,lastTurn:null,due:card.due});
+    }
+  }
+  review.sort((a,b)=>a.due-b.due);
   const session = {version: LEARNING_QUEUE_VERSION, id, createdAt: now, turn: 0,
     phase: words.length ? 'learning' : 'complete', words, review, lastWordKey: null, current: null, events: []};
   return validateLearningSession(session);
