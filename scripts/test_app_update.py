@@ -12,6 +12,8 @@ class PackagingTest(unittest.TestCase):
             root=Path(temp)
             (root/'app.js').write_bytes(b'console.log(1);\r\n')
             (root/'index.html').write_text('<html></html>')
+            (root/'pdf.mjs').write_text('export const pdf=1;')
+            (root/'pdf-LICENSE').write_text('License')
             for name in ['downloads/private.json','app-updates/old.zip','assets/widget/preview.png','.env','widget.html']:
                 path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('excluded')
             first=build(root)
@@ -19,7 +21,7 @@ class PackagingTest(unittest.TestCase):
             self.assertEqual(first,build(root))
             data=(root/'app-updates'/f'{first["revision"]}.zip').read_bytes()
             with zipfile.ZipFile(io.BytesIO(data)) as z:
-                self.assertEqual(set(z.namelist()),{'app.js','index.html'})
+                self.assertEqual(set(z.namelist()),{'app.js','index.html','pdf.mjs','pdf-LICENSE'})
             self.assertEqual(first['bytes'],len(data))
             (root/'app.js').write_text('console.log(2);')
             self.assertNotEqual(first['revision'],build(root)['revision'])

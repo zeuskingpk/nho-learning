@@ -6,8 +6,8 @@ import pathlib
 import sys
 import zipfile
 
-ALLOWED = {'.html', '.js', '.css', '.json', '.png', '.webp', '.jpg', '.jpeg', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.mp3', '.wav', '.ogg', '.webmanifest', '.txt'}
-TEXT = {'.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.txt'}
+ALLOWED = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.webp', '.jpg', '.jpeg', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.mp3', '.wav', '.ogg', '.webmanifest', '.txt'}
+TEXT = {'.html', '.js', '.mjs', '.css', '.json', '.svg', '.webmanifest', '.txt'}
 
 def build(root):
     root = pathlib.Path(root)
@@ -20,12 +20,12 @@ def build(root):
             name = path.relative_to(root).as_posix()
             if name.startswith(('downloads/', 'app-updates/', 'assets/widget/')) or name in {'widget.html', 'app-update.json'}:
                 continue
-            if path.suffix not in ALLOWED or any(part.startswith('.') for part in path.relative_to(root).parts):
+            if (path.suffix not in ALLOWED and not path.name.endswith('LICENSE')) or any(part.startswith('.') for part in path.relative_to(root).parts):
                 continue
             if path.is_symlink():
                 raise ValueError('Symlinks are not permitted')
             data = path.read_bytes()
-            if path.suffix in TEXT:
+            if path.suffix in TEXT or path.name.endswith('LICENSE'):
                 data = data.replace(b'\r\n', b'\n')
             info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED

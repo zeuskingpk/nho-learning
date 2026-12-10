@@ -12,8 +12,8 @@ public class UpdateArchiveTest {
         }return out.toByteArray();
     }
     @Test public void completeBundleExtractsAndIsMarked()throws Exception{
-        byte[] bytes=archive("assets/pet.png");File parent=Files.createTempDirectory("nho-update-test").toFile(),target=new File(parent,"revision");
-        try{UpdateArchive.extract(bytes,UpdateArchive.hash(bytes),target);assertTrue(new File(target,"assets/pet.png").isFile());assertTrue(new File(target,".complete").isFile());}finally{UpdateArchive.remove(parent);}
+        byte[] bytes=archive("vendor/pdf.min.mjs");File parent=Files.createTempDirectory("nho-update-test").toFile(),target=new File(parent,"revision");
+        try{UpdateArchive.extract(bytes,UpdateArchive.hash(bytes),target);assertTrue(new File(target,"vendor/pdf.min.mjs").isFile());assertTrue(new File(target,".complete").isFile());}finally{UpdateArchive.remove(parent);}
     }
     @Test public void refusesTraversalAbsoluteAndExecutableFiles()throws Exception{
         for(String path:new String[]{"../outside.js","/outside.js","assets/../../outside.js","assets//bad.js","assets/./bad.js","code.dex","app.apk","C:/bad.js","assets\\bad.js"}){

@@ -22,7 +22,7 @@ final class UpdateArchive {
             while((e=zip.getNextEntry())!=null){
                 String name=e.getName();
                 if(e.isDirectory()||name.length()>240||!name.matches("[A-Za-z0-9_./-]+")||Arrays.stream(name.split("/",-1)).anyMatch(p->p.isEmpty()||p.equals(".")||p.equals(".."))||!names.add(name)||++count>MAX_FILES)throw new IOException("Unsafe archive path");
-                if(!name.matches(".*\\.(html|js|css|json|png|webp|jpg|jpeg|svg|ico|woff|woff2|ttf|mp3|wav|ogg|webmanifest|txt)"))throw new IOException("Unsupported asset");
+                if(!name.matches(".*\\.(html|js|mjs|css|json|png|webp|jpg|jpeg|svg|ico|woff|woff2|ttf|mp3|wav|ogg|webmanifest|txt)")&&!name.endsWith("LICENSE"))throw new IOException("Unsupported asset");
                 File file=new File(target,name);
                 if(!file.getCanonicalPath().startsWith(target.getCanonicalPath()+File.separator))throw new IOException("Path outside update");
                 File parent=file.getParentFile();if(!parent.isDirectory()&&!parent.mkdirs())throw new IOException("No storage");
