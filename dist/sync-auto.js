@@ -1,3 +1,4 @@
+import {migrateVocabulary} from './vocabulary-model.js';
 import {mergeCompanions,reconcileCompanion} from './companion-core.js';
 import {same,syncPlan} from './sync-core.js';
 import {newCatalogState} from './catalog.js';
@@ -5,7 +6,7 @@ import {migrateLearning} from './learning.js';
 import {migrateStage1} from './scheduler.js';
 export function untouchedCatalog(state){
   const fresh=migrateStage1(migrateLearning(newCatalogState()),0);
-  const clean=s=>{const c=reconcileCompanion(structuredClone(s));delete c.migrations;delete c.settingsBeforeSm2;return c;};
+  const clean=s=>{const c=reconcileCompanion(migrateVocabulary(s));delete c.migrations;delete c.settingsBeforeSm2;return c;};
   return same(clean(state),clean(fresh));
 }
 export function automaticPlan(local,remote,meta,owner){

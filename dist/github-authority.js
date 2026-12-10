@@ -45,6 +45,7 @@ export function mergeGitHubAuthority(base,local,remote){
   out.decks=rows(base?.decks,local.decks,remote.decks,fields);
   out.cards=rows(base?.cards,local.cards,remote.cards,(b,l,r)=>{
     const result=fields(b,l,r);
+    if(l.vocabulary&&r.vocabulary)result.vocabulary=fields(b?.vocabulary,l.vocabulary,r.vocabulary);
     const delta=out.logs.filter(e=>e.cardId===r.id&&!baseLogs.has(key(e)));
     const branch=logs=>logs.filter(e=>e.cardId===r.id&&!baseLogs.has(key(e))).sort(order);
     let combined;

@@ -1,3 +1,4 @@
+import {migrateVocabulary} from './vocabulary-model.js';
 import {inAndroid,installNativeUI,nativeCall} from './native-host.js';
 import {createDeadlines} from './deadlines.js';
 import {createPronunciation,pronunciationText} from './pronunciation.js';
@@ -23,14 +24,14 @@ async function openDB(){
   db=await new Promise((resolve,reject)=>{const r=indexedDB.open('nho-learning',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
   for(let attempt=0;attempt<4;attempt++){
     const prior=await readKey(db,'state');
-    state=reconcileCompanion(applyCatalog(migrateStage1(migrateLearning(prior?structuredClone(prior):newCatalogState()))));
-    try{await writeSnapshot(db,state,{expected:prior,...(prior&&!same(prior,state)?{backup:{local:prior,time:Date.now(),reason:'public-catalog'},beforeUpgrade:!prior.migrations?.sm2Stage1?prior:undefined}:{})});return;}
+    state=reconcileCompanion(migrateVocabulary(applyCatalog(migrateStage1(migrateLearning(prior?structuredClone(prior):newCatalogState())))));
+    try{await writeSnapshot(db,state,{expected:prior,...(prior&&!same(prior,state)?{backup:{local:prior,time:Date.now(),reason:prior.vocabularyVersion===1?'public-catalog':'vocabulary-v1'},beforeUpgrade:!prior.migrations?.sm2Stage1?prior:undefined}:{})});return;}
     catch(error){if(attempt===3)throw error;}
   }
 }
 function save(beforeUpgrade,expected){return writeSnapshot(db,state,{beforeUpgrade,expected})}
-async function change(fn){if(syncApplying){toast('Đang nhận dữ liệu mới. Vui lòng thử lại sau giây lát.');return false}const before=structuredClone(state);try{fn();reconcileCompanion(state);await save(undefined,before);try{cloud?.schedule();pet?.paint()}catch(uiError){console.warn('Dữ liệu đã lưu; chưa cập nhật được hiệu ứng.',uiError)}return true}catch(e){state=await readKey(db,'state')||before;toast(e.message||'Không thể lưu dữ liệu.');return false}}
-async function applyCloud(next,options){if(syncApplying||!same(state,options.expected))throw Error('Dữ liệu đang thay đổi. Hãy đồng bộ lại.');syncApplying=true;try{next=reconcileCompanion(applyCatalog(next));await writeSnapshot(db,next,options);const changed=!same(state,next);state=next;if(changed&&!syncAtBoundary)render();}finally{syncApplying=false}}
+async function change(fn){if(syncApplying){toast('Đang nhận dữ liệu mới. Vui lòng thử lại sau giây lát.');return false}const before=structuredClone(state);try{fn();state=migrateVocabulary(state);reconcileCompanion(state);await save(undefined,before);try{cloud?.schedule();pet?.paint()}catch(uiError){console.warn('Dữ liệu đã lưu; chưa cập nhật được hiệu ứng.',uiError)}return true}catch(e){state=await readKey(db,'state')||before;toast(e.message||'Không thể lưu dữ liệu.');return false}}
+async function applyCloud(next,options){if(syncApplying||!same(state,options.expected))throw Error('Dữ liệu đang thay đổi. Hãy đồng bộ lại.');syncApplying=true;try{next=reconcileCompanion(migrateVocabulary(applyCatalog(next)));await writeSnapshot(db,next,options);const changed=!same(state,next);state=next;if(changed&&!syncAtBoundary)render();}finally{syncApplying=false}}
 function toast(t){$('#toast').textContent=t;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',4500)}
 function math(root=$('#app')){if(window.renderMathInElement)window.renderMathInElement(root,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,trust:false});}
 const todayLogs=()=>state.logs.filter(l=>dayKey(l.time)===dayKey());
@@ -116,7 +117,7 @@ window.addEventListener('hashchange',render);
 const exercises=createExercises({getState:()=>state,change,render,math,top,esc,confirmAction,toast});
 cloud=createSync({getDB:()=>db,getState:()=>state,apply:applyCloud,refreshLocal:async expected=>{const latest=await readKey(db,'state');if(!busy&&!syncApplying&&same(state,expected)&&latest){state=reconcileCompanion(latest);render();}},
 canApply:()=>!!state&&!busy&&!syncApplying&&(!['review','attempt','exercise-import'].includes(location.hash.slice(1).split('/')[0])||syncAtBoundary)&&!$('#editor').open&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select'),
-validate,esc,confirmAction,toast});
+validate,normalize:migrateVocabulary,esc,confirmAction,toast});
 pet=createCompanion({getState:()=>state,change,render,toast});
 installUI();
 installNativeUI({toast});

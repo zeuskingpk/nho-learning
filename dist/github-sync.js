@@ -6,7 +6,7 @@ import {readKey,isCurrentSnapshot,listBackups} from './sync-store.js';
 import {same} from './sync-core.js';
 import {githubConfigKey,githubMetaKey,putGitHubConfig,acknowledgeGitHub} from './github-store.js';
 import {validGitHubConfig,githubScope,githubPlan,mergeGitHubSnapshots,createGitHubTransport} from './github-core.js';
-export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,validate,esc,confirmAction,toast,onConnectionChange,otherBusy}){
+export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,validate,normalize=s=>s,esc,confirmAction,toast,onConnectionChange,otherBusy}){
  let config=null,transport=null,running=false,timer=null,firstQueued=0,status='Chưa kết nối GitHub',issue='',remote=null,stopped=false,pendingRemote=null;
  const connected=()=>!!config;
  const count=s=>s?`${s.decks.length} bộ · ${s.cards.length} thẻ · ${s.logs.length} lượt học · ${companionStats(s).xp} EXP · ${companionStats(s).streak} ngày lửa`:'Chưa có dữ liệu';
@@ -28,7 +28,7 @@ export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,val
   const meta=await readKey(getDB(),githubMetaKey),plan=githubPlan(local,remote,meta,scope);
   let fallback=false;let target=plan==='push'?local:remote.payload;
   if(plan==='merge'){const merged=mergeGitHubSnapshots(meta?.base,local,remote.payload);fallback=!merged;target=merged||mergeGitHubAuthority(meta?.base,local,remote.payload);}
-  validate(target);
+  target=normalize(target);validate(target);
   // Protect both inputs before automatically resolving conflicts or replacing the cache.
   if(!same(target,local)&&(fallback||!meta||meta.owner!==scope)&&!(pendingRemote&&same(pendingRemote.local,local)&&same(pendingRemote.remote.payload,target)))await writeSnapshot(getDB(),local,{expected:local,backup:{local,remote:remote?.payload||null,time:Date.now(),reason:'github-automatic'}});
   if(!await isCurrentSnapshot(getDB(),local)||!await configMatches(c)||!same(getState(),local)){schedule();return;}
@@ -53,7 +53,7 @@ export function createGitHubSync({getDB,getState,apply,refreshLocal,canApply,val
    const pending=pendingRemote;if(!same(config,pending.config)||!await configMatches(config)){pendingRemote=null;return;}
    const local=structuredClone(getState());if(!await isCurrentSnapshot(getDB(),local))return;
    const merged=mergeGitHubSnapshots(pending.local,local,pending.remote.payload);
-   const target=merged||mergeGitHubAuthority(pending.local,local,pending.remote.payload);validate(target);
+   const target=normalize(merged||mergeGitHubAuthority(pending.local,local,pending.remote.payload));validate(target);
    await apply(target,{expected:local,metaKey:githubMetaKey,meta:{owner:githubScope(config),revision:pending.remote.revision,base:pending.remote.payload},...(!merged?{backup:{local,remote:pending.remote.payload,time:Date.now(),reason:'github-boundary'}}:{})});pendingRemote=null;
   }catch(e){fail(e);}finally{running=false;schedule();paint();}
  }

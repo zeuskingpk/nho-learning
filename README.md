@@ -127,3 +127,29 @@ Thêm 27 thẻ từ hai trang Tong_hop_Taylor_Maclaurin_KMA.pdf vào Chương 2 
 Bản cài đã ký ở `dist/downloads/NhoWidget.apk`, hướng dẫn ở `dist/widget.html`, có liên kết từ Cài đặt. Mã Java/Gradle trong `android-widget`, pipeline build APK riêng và kiểm tra đối chiếu với hàm tính của web. Widget chỉ đọc GitHub; không chứa token/dữ liệu người dùng, không thay đổi snapshot. Thông tin nền tảng, giới hạn cập nhật, lưu khóa và hướng dẫn phát hành ở `android-widget/README.md`.
 
 Bản 1.0.0 được build từ commit f139a13e6847189fa2773873fb4bca3b6688899a, đã qua Android unit tests/Lint, ký release và xác minh v2/v3. Trang tải kiểm tra ở 390 px. Chưa có kiểm tra cài/chạy trên Android thật. Khóa ký bản này được lưu riêng trên máy của chủ dự án trong `C:/Users/Admin/Documents/Codex/private/nho-widget-signing`; giữ khóa đó cho các bản nâng cấp, không đưa thư mục này hoặc password lên GitHub.
+
+
+## Pha học từ mới — bước 2: dữ liệu (chưa bật L0–L3)
+
+`dist/vocabulary-model.js` bổ sung `vocabularyVersion: 1` vào snapshot. `version: 1` ngoài cùng, IndexedDB `nho-learning` / store `data`, ID thẻ và bộ thẻ giữ nguyên để app/widget hiện có đọc được. `word` và `meaning_vi` là góc nhìn qua `vocabularyWord(card, deck)` từ `front` / `back` theo `englishSide`, không lưu một bản nội dung trùng dễ bị lệch khi sửa thẻ. `due` và `logs` tiếp tục dùng trường hiện tại.
+
+Các trường mới trên thẻ Tiếng Anh (không tạo cho Toán/môn khác hoặc bộ có `englishSide: off`):
+
+| Nhóm | Trường | Giá trị |
+| --- | --- | --- |
+| `vocabulary` | `ipa`, `pos`, `mnemonic`, `audioUrl` | Chuỗi; mặc định rỗng. Audio HTTPS hoặc đường dẫn assets; chưa tải/phát ở bước 2. |
+| `vocabulary` | `examples` | Mảng 0–2 câu ví dụ đã có; không bịa câu còn thiếu. |
+| `vocabulary` | `collocations` | Mảng chuỗi; mặc định rỗng. |
+| `learning` | `state` | `new`, `learning`, `review`, `relearning`. |
+| `learning` | `step` | `L0`–`L3`; `null` khi ôn. Từ mới khởi tạo `L0`. |
+| `learning` | `sessionId` | Chuỗi ID hoặc `null`; chưa tạo buổi học ở bước này. |
+| `learning` | `sessionErrors`, `skillErrors` | Số lỗi trong buổi; `{meaning: 0, listening: 0, spelling: 0}`. Không suy đoán kỹ năng sai từ lịch sử cũ. |
+| `learning` | `deferredUntil` | Mốc mili giây để tạm nghỉ; mặc định `0`. |
+
+Migration thuần, không sửa đầu vào và chạy lại cho cùng kết quả. Chỉ sao chép các dòng ghi chú có nhãn chính xác `IPA:`, `Từ loại / cấu trúc:`, `Ví dụ:`; ghi chú gốc được giữ nguyên. Thẻ có bằng chứng từng ôn (`seen`, repetitions, proficiency hoặc nhật ký trả lời) vào `review`; không đổi hạn ôn, hệ số dễ, điểm, nhật ký, deadline, EXP hay chuỗi ngày. Dùng tiếp màn hình ôn cũ cũng cập nhật nhãn mới → ôn khi đã trả lời, không thay thuật toán chấm/lập lịch.
+
+Chuyển đổi tại mở app, lưu thẻ/nhập JSON và trước khi gửi snapshot GitHub. Bản trước migration được ghi nguyên vẹn cùng giao dịch IndexedDB (`sync-backup-*`, lý do `vocabulary-v1`), có thể tải qua Cài đặt → Đồng bộ → Tải bản bảo vệ. Không đặt dữ liệu cá nhân vào mã công khai. Các định dạng mới không hợp lệ hoặc phiên bản chưa hỗ trợ bị từ chối trước khi ghi. Sao lưu JSON cũ và mới đều đọc được. Thông tin từ vựng được ghép theo từng trường, tiến trình buổi học là một khối nhất quán; xử lý sự kiện học L0–L3 đồng thời sẽ được bổ sung cùng engine ở bước sau.
+
+Kiểm tra: `node --test vocabulary-model.test.mjs`, sau đó `npm test`. Bộ kiểm tra bao gồm toàn bộ catalog, nội dung tùy chỉnh, lịch ôn cũ, migration lặp, JSON cũ/mới, ghi kèm bản bảo vệ, tab cũ ghi chồng, ghép hai thiết bị và chống vòng lặp upload do migration.
+
+Kiểm tra bằng tay: ghi lại số bộ/thẻ và tiến độ của một thẻ đã học; mở lại bản mới và đối chiếu. Xuất JSON để thấy `vocabularyVersion`, `vocabulary`, `learning` mới; không cần nhập lại file này. Việc khôi phục JSON để thử chỉ làm trên hồ sơ thử riêng vì nút khôi phục vốn thay toàn bộ dữ liệu sau xác nhận. Màn hình học chưa thay đổi ở bước 2.

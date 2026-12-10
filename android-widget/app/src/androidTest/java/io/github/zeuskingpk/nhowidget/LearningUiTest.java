@@ -32,6 +32,8 @@ public class LearningUiTest extends InstrumentationTestCase {
                 assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
                 if(route.equals("home")||route.equals("settings"))screenshot("app-"+route);
             }
+            // The data extension loads through the same app origin and existing IndexedDB.
+            js("window.vocabularyCheck=null;let vc=indexedDB.open('nho-learning');vc.onsuccess=()=>{const tx=vc.result.transaction('data');const r=tx.objectStore('data').get('state');r.onsuccess=()=>window.vocabularyCheck=r.result.version===1&&r.result.vocabularyVersion===1&&r.result.cards.some(c=>c.vocabulary&&c.learning);tx.oncomplete=()=>vc.result.close()}");until("window.vocabularyCheck===true");
             // Real IndexedDB survives a WebView reload. No personal account is used by this test.
             js("window.persisted=false;let q=indexedDB.open('nho-native-ui-test',1);q.onupgradeneeded=()=>q.result.createObjectStore('checks');q.onsuccess=()=>{let tx=q.result.transaction('checks','readwrite');tx.objectStore('checks').put('kept','sentinel');tx.oncomplete=()=>{q.result.close();window.persisted=true}};");until("window.persisted===true");
             runTestOnUiThread(()->activity.web.reload());until("typeof window.persisted==='undefined' && !!document.querySelector('#app h1')");
