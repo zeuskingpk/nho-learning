@@ -105,3 +105,11 @@ test('grading survives independent device merges, real IndexedDB round trips and
  const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('grading-'+crypto.randomUUID(),1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
  try{await writeSnapshot(db,base);await writeSnapshot(db,merged,{expected:base,backup:{local:base,remote,reason:'test'}});assert.deepEqual(await readKey(db,'state'),merged);assert.deepEqual((await listBackups(db))[0].local,base);await assert.rejects(writeSnapshot(db,local,{expected:base}));assert.deepEqual(await readKey(db,'state'),merged);}finally{db.close();}
 });
+
+
+test('normalizing a missing legacy accepted-answer field does not invalidate an unchanged current question',()=>{
+ const s=state('apple','L3');delete s.cards[0].acceptedEnglish;
+ const row=lesson(s);s.cards[0].acceptedEnglish='';
+ const updated=respond(s,row,'aple');assert.equal(updated.screen.result.assessment.outcome,'typo');
+ persistLearningAnswer(s,updated);validate(s);
+});

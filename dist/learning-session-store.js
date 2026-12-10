@@ -27,7 +27,7 @@ export function validateLearningRecords(state) {
     }
   }
 }
-export const cardSignature = (card, deck) => JSON.stringify([card.front, card.back, card.acceptedEnglish, deck.englishSide, card.vocabulary]);
+export const cardSignature = (card, deck) => JSON.stringify([card.front, card.back, card.acceptedEnglish||'', deck.englishSide, card.vocabulary]);
 export function meaningChoices(state, card, deck, random = Math.random) {
   const answer = vocabularyWord(card, deck).meaning_vi.trim();
   const key = s => s.normalize('NFKC').trim().toLocaleLowerCase('vi');
