@@ -23,7 +23,7 @@ public class LearningUiTest extends InstrumentationTestCase {
         try{
             until("!!document.querySelector('.study-choice')");assertEquals("\""+LearningActivity.ORIGIN+"\"",js("location.origin"));assertEquals("\"#study\"",js("location.hash"));
             assertEquals("true",js("document.documentElement.classList.contains('native-app')"));
-            js("window.nativeCheck=null;import('./native-host.js').then(m=>m.nativeInitialConfig()).then(v=>window.nativeCheck=v!==null).catch(e=>window.nativeCheck=String(e))");until("window.nativeCheck!==null");assertEquals("Bridge: "+js("JSON.stringify({value:window.nativeCheck,channel:typeof NhoNative,method:typeof window.NhoNative?.postMessage})"),"true",js("window.nativeCheck===true"));
+            js("window.nativeCheck=null;import('https://appassets.androidplatform.net/assets/www/native-host.js').then(m=>m.nativeInitialConfig()).then(v=>window.nativeCheck=v!==null).catch(e=>window.nativeCheck=String(e))");until("window.nativeCheck!==null");assertEquals("Bridge: "+js("JSON.stringify({value:window.nativeCheck,channel:typeof NhoNative,method:typeof window.NhoNative?.postMessage})"),"true",js("window.nativeCheck===true"));
             for(String route:new String[]{"home","decks","exercises","stats","settings"}){
                 js("location.hash='#"+route+"'");Thread.sleep(400);until("document.querySelector('#app').innerText.length>100");
                 assertEquals("false",js("document.body.innerText.includes('Chưa thể mở nơi lưu dữ liệu')"));
@@ -39,5 +39,6 @@ public class LearningUiTest extends InstrumentationTestCase {
         }finally{runTestOnUiThread(()->activity.finish());}
     }
 }
+
 
 
