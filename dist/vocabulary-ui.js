@@ -1,7 +1,7 @@
 import {assessmentFeedback} from './grading-feedback.js';
 import {isVocabularyDeck,vocabularyWord} from './vocabulary-model.js';
 import {learningSessionSummary,nextLearningQuestion} from './learning-queue.js';
-import {cardSignature,openLearningRecord,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
+import {sameCardSignature,openLearningRecord,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
 import {createLearningAudio} from './learning-audio.js';
 
 const stages={L0:'Làm quen',L1:'Chọn nghĩa',L2:'Nghe rồi gõ',L3:'Tự nhớ từ',final:'Chốt nhóm từ',review:'Ôn xen kẽ',practice:'Củng cố'};
@@ -33,7 +33,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     }
     const q=s.question,card=getState().cards.find(c=>c.id===q.cardId),d=getState().decks.find(d=>d.id===card?.deckId),v=card&&vocabularyWord(card,d);
     if(!v)return header+'<section class="panel"><h1>Thẻ đã thay đổi</h1><p>Thẻ này không còn trong bộ Tiếng Anh. Hãy chọn lại nhóm học.</p><a href="#study">Chọn bộ thẻ →</a></section>';
-    if(!s.result&&s.signature!==cardSignature(card,d))return header+`<section class="panel"><h1>Nội dung thẻ đã thay đổi</h1><p>Tiến trình cũ đã được giữ. Mở nhóm mới để học theo nội dung vừa sửa.</p><button class="primary" data-vocab="restart" data-deck="${esc(row.deckId)}">Mở lại nhóm học →</button></section>`;
+    if(!s.result&&!sameCardSignature(s.signature,card,d))return header+`<section class="panel"><h1>Nội dung thẻ đã thay đổi</h1><p>Tiến trình cũ đã được giữ. Mở nhóm mới để học theo nội dung vừa sửa.</p><button class="primary" data-vocab="restart" data-deck="${esc(row.deckId)}">Mở lại nhóm học →</button></section>`;
     const stageIndex=['L0','L1','L2','L3'].indexOf(q.kind);
     const progress=`<ol class="vocab-steps" aria-label="Các bước học">${['L0','L1','L2','L3'].map((k,i)=>`<li class="${i===stageIndex?'current':i<stageIndex?'done':''}" ${i===stageIndex?'aria-current="step"':''}><b>${k}</b><span>${stages[k]}</span></li>`).join('')}</ol>`;
     let body='',action='';

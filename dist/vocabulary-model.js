@@ -22,7 +22,7 @@ export function validAudioUrl(value) {
 }
 export function validVocabulary(value) {
   return object(value) && text(value.ipa, 500) && text(value.pos, 500) && strings(value.examples, 2) &&
-    strings(value.collocations, 100) && text(value.mnemonic) && validAudioUrl(value.audioUrl);
+    strings(value.collocations, 100) && text(value.mnemonic) && validAudioUrl(value.audioUrl) && (value.reviewNote===undefined||text(value.reviewNote,1000));
 }
 export function validWordLearning(value) {
   return object(value) && ['new', 'learning', 'review', 'relearning'].includes(value.state) &&

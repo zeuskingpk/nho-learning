@@ -134,4 +134,26 @@ public class LearningUiTest extends InstrumentationTestCase {
             runTestOnUiThread(()->activity.finish());
         }
     }
+
+    public void testEnglishReviewCorrectsMistakeAndKeepsNote()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            until("!!document.querySelector('.english-hub a[href=\"#english/listen\"]')");
+            js("window.reviewSeeded=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('state');q.onsuccess=()=>{s.put(q.result,'english-review-original');const st=q.result;st.decks.push({id:'english-ui-test',name:'Bộ thử Tiếng Anh',subject:'Tiếng Anh',description:'',englishSide:'front'});st.cards.push({id:'test-pineapple',deckId:'english-ui-test',front:'pineapple',back:'quả dứa',note:'',tags:'',seen:true,due:123456789,reps:3,interval:7,lapses:0,ease:2.5});st.logs.push({eventId:'english-review-fail-test',cardId:'test-pineapple',time:Date.now()-1000,isNew:false,grade:0,correct:false});s.put(st,'state')};tx.oncomplete=()=>{r.result.close();window.reviewSeeded=true}}");until("window.reviewSeeded===true");
+            js("location.hash='#english/mistakes'");runTestOnUiThread(()->activity.web.reload());until("typeof window.reviewSeeded==='undefined' && !!document.querySelector('#vocab-review-note-test-pineapple')");
+            js("const f=document.querySelector('#vocab-review-note-test-pineapple');f.elements.note.value='nhớ hai phần của từ';f.requestSubmit()");until("document.querySelector('#toast').textContent.includes('Đã lưu ghi chú')");
+            js("location.hash='#english/retry'");until("!!document.querySelector('#english-practice-answer')");
+            js("document.querySelector('#english-practice-answer').value='pineaple';document.querySelector('#vocab-review-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.partial')");
+            assertEquals("true",js("!!document.querySelector('#review-next-dock [data-eng=next]')"));
+            js("document.querySelector('[data-eng=next]').click()");until("!!document.querySelector('#english-practice-answer')");
+            js("document.querySelector('#english-practice-answer').value='pineapple';document.querySelector('#vocab-review-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.correct')");
+            js("location.hash='#english/mistakes'");until("document.querySelector('#app h1').innerText==='Từ sai cuối ngày' && !document.querySelector('#vocab-review-note-test-pineapple')");
+            js("location.hash='#deck/english-ui-test'");until("document.querySelector('#app').innerText.includes('nhớ hai phần của từ')");
+            js("location.hash='#english/listen/english-ui-test'");until("!!document.querySelector('[data-eng=play]')");
+            assertEquals("true",js("!document.querySelector('#english-practice-answer') && !document.querySelector('.english-practice').innerText.includes('pineapple')"));
+        } finally {
+            js("window.reviewRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('english-review-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.reviewRestored=true}}");until("window.reviewRestored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
 }

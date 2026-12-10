@@ -209,3 +209,12 @@ Kết quả mới thêm `assessment` phiên bản 1 vào phản hồi/sự kiệ
 Kiểm tra tay: trong Học từ mới, gõ `aple` cho `apple` → gần đúng và đánh dấu chữ thiếu; bài nghe `stationary`, gõ `stationery` → đúng âm/cần phân biệt; nếu đề cho nghĩa của `stationary` thì `stationery` phải là khác nghĩa. `colour` cho `color` được chấp nhận. Tải lại khi đang xem kết quả để thấy nguyên phản hồi, sau đó Enter chuyển câu. Không cần tự tạo lại các thẻ đang có để dùng bản cập nhật. App 2.1/2.2 nhận qua gói web tự cập nhật, bước này không cần APK mới.
 
 Kiểm tra tự động: `node --test vocabulary-grading.test.mjs`, `npm test`, Android instrumentation (gõ thực qua form, màu phản hồi/chữ thiếu, câu đồng âm ở hai dạng đề, biến thể chính tả, nút dưới màn hình và lưu lại sau reload). Dữ liệu kiểm thử đều là dữ liệu giả, không đọc kho học riêng.
+
+
+## Luyện tiếng Anh — nghe điền từ, ôn tổng hợp, từ sai cuối ngày
+
+Mở **Hôm nay → Luyện tiếng Anh** hoặc vào thư mục **Tiếng Anh**. Bài nghe có thể chọn trong từng bộ thẻ. Bấm phát trước để hiện ô gõ. Thẻ có đường dẫn HTTPS trực tiếp tới file nghe sẽ dùng file đó, thẻ chưa có dùng giọng tiếng Anh trên thiết bị. Nghe chậm và nghe lại dùng chung hạn mức nghe. Dạng nghe chỉ nhận từ đã phát và biến thể chính tả của từ, vì một từ đồng nghĩa có thể khác âm.
+
+Ôn tổng hợp lấy từ mọi bộ Tiếng Anh có mức nhớ từ 30% hoặc đã qua L1. Từ đã đủ điều kiện vẫn nằm trong lượt ôn khi mức nhớ giảm. Từ đến hạn được đưa lên trước, rồi sắp theo lần ôn xa nhất. Bài nghe và bài gõ theo nghĩa xen kẽ. Điểm hiển thị giảm theo thời gian từ khi quá hạn, với chu kỳ ôn 1/3/7/14/30 ngày tùy mức nhớ. Lượt luyện mới và lịch ôn tổng hợp được tính từ nhật ký; dữ liệu lịch ôn cũ vẫn được bảo toàn.
+
+**Từ sai cuối ngày** đếm theo giờ Việt Nam, giữ cả từ sai chưa sửa của những ngày trước. Sai và gần đúng vẫn còn trong danh sách. Từ làm sai bài nghe cần gõ đúng trong một lượt nghe khác để xóa khỏi danh sách. Khi làm lại, từ chưa đúng quay về cuối lượt. Ghi chú cá nhân lưu ngay trên thẻ, vẫn xem được sau khi sửa đúng. Lượt học và ghi chú dùng chung cơ chế đồng bộ GitHub đang có.

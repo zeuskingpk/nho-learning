@@ -1,11 +1,17 @@
 import {createLearningSession, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
+import {canonical} from './sync-core.js';
 import {vocabularyWord} from './vocabulary-model.js';
 import {gradeVocabulary,validAssessment} from './vocabulary-grading.js';
 
 const clone = structuredClone;
 const fail = () => { throw Error('Buổi học đã thay đổi trên thiết bị khác. Mở lại buổi học để tiếp tục từ bản đã lưu.'); };
 export function validateLearningRecords(state) {
-  for(const log of state.logs||[])if(log.vocabularyGrade!==undefined&&!validAssessment(log.vocabularyGrade))fail();
+  for(const log of state.logs||[]) {
+    if(log.vocabularyGrade!==undefined&&!validAssessment(log.vocabularyGrade))fail();
+    if(log.englishPractice!==undefined&&(!log.englishPractice||!['listen','write'].includes(log.englishPractice.format)||
+        typeof log.englishPractice.eligible!=='boolean'||typeof log.englishPractice.qualified!=='boolean'||
+        log.vocabularyGrade?.correct!==log.correct))fail();
+  }
   if (state.vocabularySessions === undefined) return;
   if (!Array.isArray(state.vocabularySessions)) fail();
   const ids = new Set();
@@ -27,7 +33,19 @@ export function validateLearningRecords(state) {
     }
   }
 }
-export const cardSignature = (card, deck) => JSON.stringify([card.front, card.back, card.acceptedEnglish||'', deck.englishSide, card.vocabulary]);
+export function cardSignature(card,deck) {
+  const {reviewNote, ...vocabulary} = card.vocabulary || {};
+  return JSON.stringify([card.front,card.back,card.acceptedEnglish||'',deck.englishSide, card.vocabulary ? vocabulary : null]);
+}
+// Object key order can differ after GitHub sync. A personal note is not part of a question.
+export function sameCardSignature(saved,card,deck) {
+  try {
+    const parts=JSON.parse(saved);
+    if(parts[2]===null)parts[2]='';
+    if(parts[4])delete parts[4].reviewNote;
+    return canonical(parts)===canonical(JSON.parse(cardSignature(card,deck)));
+  } catch {return false;}
+}
 export function meaningChoices(state, card, deck, random = Math.random) {
   const answer = vocabularyWord(card, deck).meaning_vi.trim();
   const key = s => s.normalize('NFKC').trim().toLocaleLowerCase('vi');
@@ -57,7 +75,7 @@ export function answerLearningRecord(state, input, {token, answer='', choice=nul
   const row=clone(input), s=row.screen;
   if (!s || s.question.token!==token || s.result) fail();
   const q=s.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);
-  if (!card || !vocabularyWord(card,deck) || s.signature!==cardSignature(card,deck)) throw Error('Nội dung thẻ đã được sửa. Mở lại nhóm học để dùng nội dung mới; lượt này chưa được chấm.');
+  if (!card || !vocabularyWord(card,deck) || !sameCardSignature(s.signature,card,deck)) throw Error('Nội dung thẻ đã được sửa. Mở lại nhóm học để dùng nội dung mới; lượt này chưa được chấm.');
   if(q.kind==='L2' && !s.listens) throw Error('Bấm loa nghe từ trước khi trả lời nhé.');
   const word=vocabularyWord(card,deck);
   if(q.kind==='L1'&&(!Number.isInteger(choice)||!s.choices[choice]||s.choices.length<2)) throw Error('Cần thêm ít nhất một nghĩa khác để luyện chọn nghĩa.');
