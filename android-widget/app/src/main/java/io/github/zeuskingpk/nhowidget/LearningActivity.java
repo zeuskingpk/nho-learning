@@ -40,8 +40,9 @@ public class LearningActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
                 Uri u=request.getUrl();if(trusted(u)){WebResourceResponse r=assets.shouldInterceptRequest(u);if(r==null)return blocked();
                     if(u.getPath()!=null&&u.getPath().endsWith(".mjs"))r.setMimeType("text/javascript");
-                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
+                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
                 if("https".equals(u.getScheme())&&"api.github.com".equals(u.getHost())&&u.getPort()==-1)return null;
+                if("GET".equals(request.getMethod())&&!request.isForMainFrame()&&audioUrls.contains(u.toString()))return null;
                 return blocked();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){if(trusted(request.getUrl()))return false;if(request.isForMainFrame()&&request.hasGesture())external(request.getUrl());return true;}
@@ -60,13 +61,14 @@ public class LearningActivity extends Activity {
         web.loadUrl(HOME+("#study".equals(getIntent().getStringExtra("route"))?"#study":"#home"));
         SyncJob.schedule(this,false);
     }
+    private final java.util.Set<String> audioUrls=java.util.concurrent.ConcurrentHashMap.newKeySet();
     private WebResourceResponse blocked(){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     private void notice(String message){runOnUiThread(()->Toast.makeText(this,message,Toast.LENGTH_LONG).show());}
     private void reply(JavaScriptReplyProxy proxy,String id,Object data,String error){runOnUiThread(()->{if(isDestroyed())return;try{JSONObject result=new JSONObject().put("id",id);if(error!=null)result.put("error",error);else result.put("data",data==null?JSONObject.NULL:data);proxy.postMessage(result.toString());}catch(Exception ignored){}});}
     private void handle(String id,String action,JSONObject data,JavaScriptReplyProxy proxy)throws Exception{
         switch(action){
             case "appReady":appReady=true;updates.ready(selectedUpdate);reply(proxy,id,true,null);break;
-            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)),null);break;
+            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)).put("capabilities",new JSONObject().put("speechRate",true).put("audioFile",true)),null);break;
             case "config":GitHubSync.EXEC.execute(()->{try{
                 JSONObject c=data.optJSONObject("config");if(c==null){SyncJob.cancel(this);Vault.clear(this);}else{
                     if(!GitHubSync.valid(c.getString("owner"),c.getString("repo"),c.getString("token")))throw new Exception();
@@ -81,8 +83,9 @@ public class LearningActivity extends Activity {
             case "settings":startActivity(new Intent(this,MainActivity.class));reply(proxy,id,true,null);break;
             case "pinWidget":AppWidgetManager m=AppWidgetManager.getInstance(this);if(m.isRequestPinAppWidgetSupported())m.requestPinAppWidget(new ComponentName(this,NhoWidget.class),null,null);else notice("Nhấn giữ màn hình chính → Widget → Nhớ.");reply(proxy,id,true,null);break;
             case "external":external(Uri.parse(data.getString("url")));reply(proxy,id,true,null);break;
+            case "allowAudio":Uri audioUri=Uri.parse(data.getString("url"));if(!"https".equals(audioUri.getScheme())||audioUri.getHost()==null||audioUri.getUserInfo()!=null||data.getString("url").length()>2048){reply(proxy,id,null,"Địa chỉ âm thanh không hợp lệ.");break;}audioUrls.clear();audioUrls.add(audioUri.toString());reply(proxy,id,true,null);break;
             case "stopSpeech":if(speech!=null)speech.stop();reply(proxy,id,true,null);break;
-            case "speak":String word=data.getString("text");if(!speechReady||speech.setLanguage(Locale.US)<0||word.length()>10000){reply(proxy,id,null,"Chưa có giọng tiếng Anh. Hãy thêm giọng trong cài đặt giọng nói Android.");break;}speech.setSpeechRate(.9f);int result=speech.speak(word,TextToSpeech.QUEUE_FLUSH,null,"nho-word");reply(proxy,id,result==TextToSpeech.SUCCESS,result==TextToSpeech.SUCCESS?null:"Chưa phát được âm thanh.");break;
+            case "speak":String word=data.getString("text");if(!speechReady||speech.setLanguage(Locale.US)<0||word.length()>10000){reply(proxy,id,null,"Chưa có giọng tiếng Anh. Hãy thêm giọng trong cài đặt giọng nói Android.");break;}speech.setSpeechRate((float)Math.max(.7,Math.min(1.0,data.optDouble("rate",.9))));int result=speech.speak(word,TextToSpeech.QUEUE_FLUSH,null,"nho-word");reply(proxy,id,result==TextToSpeech.SUCCESS,result==TextToSpeech.SUCCESS?null:"Chưa phát được âm thanh.");break;
             case "saveFile":
                 if(exportBytes!=null){reply(proxy,id,null,"Hãy hoàn tất lưu tệp đang mở trước.");break;}
                 byte[] bytes=Base64.decode(data.getString("base64"),Base64.DEFAULT);if(bytes.length>20*1024*1024)throw new Exception();

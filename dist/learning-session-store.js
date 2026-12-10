@@ -1,0 +1,89 @@
+import {createLearningSession, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
+import {vocabularyWord} from './vocabulary-model.js';
+import {checkEnglish} from './learning.js';
+
+const clone = structuredClone;
+const fail = () => { throw Error('Buổi học đã thay đổi trên thiết bị khác. Mở lại buổi học để tiếp tục từ bản đã lưu.'); };
+export function validateLearningRecords(state) {
+  if (state.vocabularySessions === undefined) return;
+  if (!Array.isArray(state.vocabularySessions)) fail();
+  const ids = new Set();
+  for (const row of state.vocabularySessions) {
+    if (!row || ids.has(row.id) || row.id !== row.queue?.id || typeof row.deckId !== 'string' ||
+        !Number.isSafeInteger(row.updatedAt) || row.updatedAt < 0) fail();
+    ids.add(row.id); validateLearningSession(row.queue);
+    if (row.screen !== null) {
+      const s = row.screen, q = s?.question;
+      const saved=row.queue.current || row.queue.events.at(-1);
+      if(!saved || !q || !['token','cardId','wordKey','kind'].every(k=>q[k]===saved[k])) fail();
+      if (!q || typeof q.token !== 'string' || !Number.isInteger(s.listens) || s.listens < 0 || s.listens > 4 ||
+          typeof s.signature !== 'string' || !Array.isArray(s.choices) || !s.choices.every(x => typeof x === 'string') ||
+          !(row.queue.current?.token === q.token || row.queue.events.at(-1)?.token === q.token) ||
+          (s.result !== null && (!s.result || typeof s.result.correct !== 'boolean' || typeof s.result.input !== 'string'))) fail();
+    }
+  }
+}
+export const cardSignature = (card, deck) => JSON.stringify([card.front, card.back, card.acceptedEnglish, deck.englishSide, card.vocabulary]);
+export function meaningChoices(state, card, deck, random = Math.random) {
+  const answer = vocabularyWord(card, deck).meaning_vi.trim();
+  const key = s => s.normalize('NFKC').trim().toLocaleLowerCase('vi');
+  const seen = new Set([key(answer)]), others = [];
+  for (const c of state.cards) {
+    const v = vocabularyWord(c, state.decks.find(d => d.id === c.deckId));
+    if (!v || key(v.word) === key(vocabularyWord(card, deck).word) || seen.has(key(v.meaning_vi))) continue;
+    seen.add(key(v.meaning_vi)); others.push(v.meaning_vi.trim());
+  }
+  const shuffle = list => { for (let i=list.length-1;i>0;i--) { const j=Math.floor(random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; } return list; };
+  return shuffle([answer, ...shuffle(others).slice(0,3)]);
+}
+export function openLearningRecord(state, {id, deckId, now, random = Math.random}) {
+  const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId,now}), screen:null};
+  return advanceLearningRecord(state, record, now, random);
+}
+export function advanceLearningRecord(state, input, now, random = Math.random) {
+  const row = clone(input), result = nextLearningQuestion(row.queue);
+  row.queue = result.session; row.updatedAt = now;
+  if (!result.question) { row.screen=null; return row; }
+  const q=result.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);
+  if (!card || !vocabularyWord(card,deck)) throw Error('Thẻ đã bị xóa hoặc chuyển môn. Hãy chọn lại bộ để học tiếp.');
+  row.screen={question:q, signature:cardSignature(card,deck), choices:q.kind==='L1'?meaningChoices(state,card,deck,random):[], listens:0, result:null};
+  return row;
+}
+export function answerLearningRecord(state, input, {token, answer='', choice=null, now}) {
+  const row=clone(input), s=row.screen;
+  if (!s || s.question.token!==token || s.result) fail();
+  const q=s.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);
+  if (!card || !vocabularyWord(card,deck) || s.signature!==cardSignature(card,deck)) throw Error('Nội dung thẻ đã được sửa. Mở lại nhóm học để dùng nội dung mới; lượt này chưa được chấm.');
+  if(q.kind==='L2' && !s.listens) throw Error('Bấm loa nghe từ trước khi trả lời nhé.');
+  const word=vocabularyWord(card,deck), correct=q.kind==='L0'||(q.kind==='L1'?s.choices[choice]===word.meaning_vi.trim():checkEnglish(answer,card,deck));
+  if(q.kind==='L1'&&(!Number.isInteger(choice)||!s.choices[choice]||s.choices.length<2)) throw Error('Cần thêm ít nhất một nghĩa khác để luyện chọn nghĩa.');
+  if(q.kind!=='L0'&&q.kind!=='L1'&&!answer.trim()) throw Error('Bạn chưa gõ câu trả lời.');
+  const result=answerLearningQuestion(row.queue,{token,rating:q.kind==='L0'?'continue':correct?'good':'again',now});
+  row.queue=result.session;row.updatedAt=now;
+  row.screen.result={correct,input:q.kind==='L1'?s.choices[choice]:answer,...result.feedback};
+  return row;
+}
+// Called inside the existing atomic state transaction. The old review schedule is untouched.
+export function persistLearningAnswer(state, row) {
+  const event=row.queue.events.at(-1), old=state.vocabularySessions?.find(r=>r.id===row.id);
+  if(!old || old.screen?.result || old.queue.current?.token!==event?.token) fail();
+  state.vocabularySessions[state.vocabularySessions.indexOf(old)]=row;
+  const word=row.queue.words.find(w=>w.cardId===event.cardId), card=state.cards.find(c=>c.id===event.cardId);
+  if(word && card) {
+    const skills={...card.learning.skillErrors};
+    if(event.rating==='again'){const area=event.skill??(event.kind==='L1'?'meaning':event.kind==='L2'?'listening':'spelling');skills[area]++;}
+    card.learning={...card.learning,state:word.status==='graduated'?'review':'learning',step:word.status==='graduated'?null:word.step,
+    sessionId:row.id,sessionErrors:word.sessionErrors,skillErrors:skills,deferredUntil:word.deferredUntil};
+  }
+  if(!state.logs.some(l=>l.eventId===`vocab:${event.token}`)) state.logs.push({eventId:`vocab:${event.token}`,cardId:event.cardId,time:event.time,
+    grade:event.rating==='again'?0:2,isNew:false,phase:'learning',exposure:event.kind==='L0',correct:event.rating!=='again',learningKind:event.kind});
+}
+// A queue is atomic: never splice fields from two different branches into an invalid session.
+export function mergeLearningRecord(base,local,remote) {
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(same(local,remote)||same(base,remote))return clone(local);
+  if(same(base,local))return clone(remote);
+  const a=local.queue.events,b=remote.queue.events;
+  if(a.length>b.length&&b.every((e,i)=>same(e,a[i])))return clone(local);
+  return clone(remote); // Divergent local data is retained by the existing sync conflict backup.
+}

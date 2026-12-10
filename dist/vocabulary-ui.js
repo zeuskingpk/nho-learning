@@ -1,0 +1,114 @@
+import {isVocabularyDeck,vocabularyWord} from './vocabulary-model.js';
+import {learningSessionSummary,nextLearningQuestion} from './learning-queue.js';
+import {cardSignature,openLearningRecord,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
+import {createLearningAudio} from './learning-audio.js';
+
+const stages={L0:'Làm quen',L1:'Chọn nghĩa',L2:'Nghe rồi gõ',L3:'Tự nhớ từ',final:'Chốt nhóm từ',review:'Ôn xen kẽ',practice:'Củng cố'};
+export function letterHint(word,esc) {
+  let first=true;
+  return [...word.normalize('NFC')].map(c=>{
+    if(/\s/.test(c))return '<span class="vocab-space"></span>';
+    if(!/\p{L}/u.test(c))return `<span class="vocab-letter">${esc(c)}</span>`;
+    const label=first?c:'·';first=false;return `<span class="vocab-letter">${esc(label)}</span>`;
+  }).join('');
+}
+export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setBusy,boundary,sound=()=>{}}) {
+  let pending=false,audioPending=false,playing=false;
+  const drafts=new Map();
+  const currentId=()=>location.hash.startsWith('#learn/')?location.hash.slice(7):null;
+  const current=()=>getState()?.vocabularySessions?.find(r=>r.id===currentId());
+  const audio=createLearningAudio({notify:toast,changed:value=>{playing=value;document.querySelectorAll('[data-vocab="audio"]').forEach(b=>b.classList.toggle('speaking',value));}});
+  const button=deck=>isVocabularyDeck(deck)?`<button class="vocab-entry" data-vocab="start" data-deck="${esc(deck.id)}">✦ Học từ mới <span>L0 → L3</span></button>`:'';
+  const audioButtons=(s,limit=false)=>`<div class="vocab-audio"><button type="button" data-vocab="audio" ${limit&&s.listens>=4?'disabled':''} aria-label="Nghe phát âm">♫ ${limit?(s.listens?'Nghe lại':'Nghe từ'):'Nghe phát âm'}</button><button type="button" data-vocab="audio" data-slow="yes" ${limit&&s.listens>=4?'disabled':''}>Nghe chậm · 0,7×</button></div>${limit?`<p class="sub" id="vocab-listens">${s.listens?`Còn ${4-s.listens} lượt nghe lại`:'1 lượt đầu + tối đa 3 lượt nghe lại'}</p>`:''}`;
+  const details=v=>`<h2 class="vocab-word" lang="en">${esc(v.word)}</h2><p class="vocab-ipa">${esc([v.ipa,v.pos].filter(Boolean).join(' · '))}</p><p class="vocab-meaning">${esc(v.meaning_vi)}</p>${v.examples.length?`<div class="vocab-examples"><h3>Đặt từ trong ngữ cảnh</h3>${v.examples.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'<p class="sub">Thẻ này chưa có câu ví dụ.</p>'}${v.collocations.length?`<p>Cụm từ: ${esc(v.collocations.join(' · '))}</p>`:''}${v.mnemonic?`<p>Mẹo nhớ: ${esc(v.mnemonic)}</p>`:''}`;
+  function view(id) {
+    const row=getState().vocabularySessions?.find(r=>r.id===id);
+    if(!row)return '<section class="panel"><h1>Học từ mới</h1><p>Chọn một bộ Tiếng Anh để bắt đầu nhóm 5 từ.</p><a href="#study">Chọn bộ thẻ →</a></section>';
+    const deck=getState().decks.find(d=>d.id===row.deckId),sum=learningSessionSummary(row.queue),s=row.screen;
+    const header=`<header class="vocab-header"><a href="#study">← Tạm dừng</a><span>${esc(deck?.name||'Bộ thẻ đã xóa')}</span><b>${sum.graduates.length}/${row.queue.words.length} từ hoàn thành</b></header>`;
+    if(!s){
+      const next=nextLearningQuestion(row.queue),empty=!row.queue.words.length;
+      return header+`<section class="panel vocab-finish"><div class="vocab-finish-icon">${empty?'✦':sum.completed?'✓':'↔'}</div><h1>${empty?'Chưa có từ mới sẵn sàng':sum.completed?'Bạn đã hoàn thành nhóm này!':'Đã lưu tiến trình nhóm'}</h1><p>${empty?'Các từ đã ôn vẫn nằm trong Học liên tục. Từ khó sẽ trở lại vào ngày mai.':sum.completed?`${sum.graduates.length} từ hoàn thành · ${sum.difficult.length} từ khó để học lại ngày mai.`:esc(next.notice)}</p><div class="actions">${deck?`<button class="primary" data-vocab="restart" data-deck="${esc(deck.id)}">Học nhóm tiếp theo →</button><a href="#study/${esc(deck.id)}">Ôn bộ này</a>`:''}<a href="#study">Chọn bộ khác</a></div></section>`;
+    }
+    const q=s.question,card=getState().cards.find(c=>c.id===q.cardId),d=getState().decks.find(d=>d.id===card?.deckId),v=card&&vocabularyWord(card,d);
+    if(!v)return header+'<section class="panel"><h1>Thẻ đã thay đổi</h1><p>Thẻ này không còn trong bộ Tiếng Anh. Hãy chọn lại nhóm học.</p><a href="#study">Chọn bộ thẻ →</a></section>';
+    if(!s.result&&s.signature!==cardSignature(card,d))return header+`<section class="panel"><h1>Nội dung thẻ đã thay đổi</h1><p>Tiến trình cũ đã được giữ. Mở nhóm mới để học theo nội dung vừa sửa.</p><button class="primary" data-vocab="restart" data-deck="${esc(row.deckId)}">Mở lại nhóm học →</button></section>`;
+    const stageIndex=['L0','L1','L2','L3'].indexOf(q.kind);
+    const progress=`<ol class="vocab-steps" aria-label="Các bước học">${['L0','L1','L2','L3'].map((k,i)=>`<li class="${i===stageIndex?'current':i<stageIndex?'done':''}" ${i===stageIndex?'aria-current="step"':''}><b>${k}</b><span>${stages[k]}</span></li>`).join('')}</ol>`;
+    let body='',action='';
+    if(s.result){
+      body=`<section class="vocab-feedback ${s.result.correct?'correct':'incorrect'}" role="status"><h2>${s.result.correct?'✓ Chính xác!':'Cùng ghi nhớ lại nhé'}</h2>${s.result.input?`<p>Bạn trả lời: <b>${esc(s.result.input)}</b></p>`:''}${details(v)}${audioButtons(s)}${s.result.deferred?'<p>Đã gặp khó 3 lần. Từ này được giữ lại để học tiếp vào ngày mai.</p>':s.result.graduated?'<p>✓ Đã hoàn thành lượt nhớ cuối cho từ này.</p>':!s.result.correct?'<p>Bạn sẽ gặp lại từ này sau các từ khác.</p>':''}</section>`;
+      action='<button class="primary next-answer" data-vocab="next">Câu tiếp theo → <kbd>Enter ↵</kbd></button>';
+    }else if(q.kind==='L0'){
+      body=details(v)+audioButtons(s);
+      action='<button class="primary next-answer" data-vocab="continue">Đã xem, học tiếp → <kbd>Enter ↵</kbd></button>';
+    }else if(q.kind==='L1'){
+      body=`<h1 class="vocab-word" lang="en">${esc(v.word)}</h1><p>Chọn nghĩa phù hợp với từ này</p><div class="vocab-choices">${s.choices.map((choice,i)=>`<button data-vocab="choice" data-index="${i}" ${s.choices.length<2?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(choice)}</span><kbd>${i+1}</kbd></button>`).join('')}</div>${s.choices.length<2?'<p>Cần thêm thẻ có nghĩa khác để tạo lựa chọn. Tiến trình của bạn đã được giữ.</p><a href="#study">Chọn bộ khác →</a>':'<p class="sub">Bấm A–D hoặc 1–4 trên bàn phím để chọn.</p>'}`;
+    }else{
+      const listening=q.kind==='L2';
+      body=listening?`<div class="vocab-ear" aria-hidden="true">♫</div><h1>Nghe rồi viết từ bạn nghe</h1><p>Gợi ý chữ đầu và số chữ cái</p><div class="vocab-letters" aria-label="Gợi ý chữ cái">${letterHint(v.word,esc)}</div>${audioButtons(s,true)}`:`<span class="kicker">${q.kind==='final'?'LƯỢT NHỚ CUỐI NHÓM':'NGHĨA TIẾNG VIỆT'}</span><h1 class="vocab-prompt">${esc(v.meaning_vi)}</h1><p>Gõ từ tiếng Anh, không dùng gợi ý.</p>`;
+      body+=`<form id="vocab-answer-form"><label for="vocab-answer">Từ tiếng Anh</label><input id="vocab-answer" name="answer" value="${esc(drafts.get(q.token)||'')}" maxlength="10000" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ câu trả lời…" aria-describedby="vocab-answer-help"><small id="vocab-answer-help">Nhấn Enter để kiểm tra câu trả lời.</small></form>`;
+      action=`<button class="primary next-answer" type="submit" form="vocab-answer-form" ${listening&&!s.listens?'disabled':''}>Kiểm tra → <kbd>Enter ↵</kbd></button>`;
+    }
+    return `<div class="vocab-study" data-kind="${esc(q.kind)}">${header}${progress}<section class="panel vocab-card"><div class="vocab-stage">${esc(stages[q.kind])} <span>· Lượt ${row.queue.turn+(s.result?0:1)}</span></div>${body}<div class="answer-heading vocab-action">${action}</div></section>${q.shortened?'<p class="sub vocab-gap">Nhóm ít thẻ xen kẽ, khoảng cách lượt này được rút ngắn.</p>':''}<p class="sub vocab-save">✓ Mỗi câu được lưu ngay · Đồng bộ qua kết nối GitHub đã thiết lập.</p></div>`;
+  }
+  async function run(task){if(pending||isBusy())return;pending=true;setBusy(true);try{await task();}catch(e){toast(e.message);}finally{pending=false;setBusy(false);render();}}
+  async function start(deckId,force=false){await run(async()=>{
+    audio.stop();document.activeElement?.blur();await boundary();
+    let row=!force&&getState().vocabularySessions?.filter(r=>r.deckId===deckId&&r.queue.phase!=='complete').sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+    if(!row){row=openLearningRecord(getState(),{id:crypto.randomUUID(),deckId,now:Date.now()});if(!await change(()=>{(getState().vocabularySessions??=[]).push(row);} ))return;}
+    location.hash=`#learn/${row.id}`;
+  });}
+  async function next(){await run(async()=>{
+    audio.stop();const id=currentId();document.activeElement?.blur();await boundary();if(currentId()!==id)return;
+    const row=current();if(!row)return;
+    // A remote device may already have advanced. Keep its current unanswered question.
+    if(row.screen&&!row.screen.result)return;
+    const updated=advanceLearningRecord(getState(),row,Date.now());
+    await change(()=>{const rows=getState().vocabularySessions,i=rows.findIndex(r=>r.id===id);if(i<0)throw Error('Buổi học không còn tồn tại.');rows[i]=updated;});sound('swipe');
+  });}
+  async function answer(choice=null){await run(async()=>{
+    const row=current();if(!row||row.screen?.result)return;
+    const q=row.screen.question,input=document.querySelector('#vocab-answer')?.value||'';
+    const updated=answerLearningRecord(getState(),row,{token:q.token,answer:input,choice,now:Date.now()});
+    audio.stop();const ok=await change(()=>persistLearningAnswer(getState(),updated));
+    if(ok){drafts.delete(q.token);sound(updated.screen.result.correct?'correct':'incorrect');document.activeElement?.blur();}
+    if(ok&&q.kind==='L0'){
+      const advanced=advanceLearningRecord(getState(),updated,Date.now());
+      await change(()=>{const rows=getState().vocabularySessions;rows[rows.findIndex(r=>r.id===updated.id)]=advanced;});
+    }
+  });}
+  async function listen(slow){
+    if(audioPending||pending||isBusy())return;
+    const row=current(),s=row?.screen;if(!s)return;
+    const limited=s.question.kind==='L2'&&!s.result;if(limited&&s.listens>=4)return;
+    const card=getState().cards.find(c=>c.id===s.question.cardId),deck=getState().decks.find(d=>d.id===card?.deckId),v=card&&vocabularyWord(card,deck);if(!v)return;
+    audioPending=true;
+    document.querySelectorAll('[data-vocab="audio"]').forEach(b=>b.disabled=true);
+    try{
+      const ok=await audio.play(v,slow);
+      if(ok&&limited&&current()?.screen?.question.token===s.question.token&&!current()?.screen?.result){
+        await run(()=>change(()=>{const live=current();if(live?.screen?.question.token!==s.question.token||live.screen.result)return;live.screen.listens=Math.min(4,live.screen.listens+1);live.updatedAt=Date.now();}));
+      }
+    }finally{audioPending=false;document.querySelectorAll('[data-vocab="audio"]').forEach(b=>{b.disabled=!!(current()?.screen?.question.kind==='L2'&&!current()?.screen?.result&&current().screen.listens>=4);b.classList.toggle('speaking',playing);});}
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-vocab]');if(!b)return;const {vocab,deck,index,slow}=b.dataset;
+    if(vocab==='start'||vocab==='restart')start(deck,vocab==='restart');
+    if(vocab==='continue')answer();if(vocab==='choice')answer(Number(index));if(vocab==='next')next();if(vocab==='audio')listen(slow==='yes');
+  });
+  document.addEventListener('submit',e=>{if(e.target.id==='vocab-answer-form'){e.preventDefault();answer();}});
+  document.addEventListener('input',e=>{if(e.target.id==='vocab-answer'&&current()?.screen)drafts.set(current().screen.question.token,e.target.value);});
+  document.addEventListener('keydown',e=>{
+    if(!currentId()||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return;
+    const s=current()?.screen;if(!s)return;
+    if(e.repeat&&e.key==='Enter'){e.preventDefault();return;}
+    if(e.key==='Enter'&&(s.result||s.question.kind==='L0')&&!e.target.closest('a,[data-vocab="audio"]')){e.preventDefault();if(!e.repeat)(s.result?next():answer());return;}
+    if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+    const key=e.key.toLowerCase(),i=/^[a-d]$/.test(key)?key.charCodeAt(0)-97:/^[1-4]$/.test(key)?Number(key)-1:-1;
+    if(!s.result&&s.question.kind==='L1'&&i>=0&&i<s.choices.length){e.preventDefault();if(!e.repeat)answer(i);}
+  });
+  window.addEventListener('hashchange',()=>audio.stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.stop();});
+  window.addEventListener('nho-native-background',()=>audio.stop());
+  return {view,button};
+}

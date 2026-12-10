@@ -77,4 +77,29 @@ public class LearningUiTest extends InstrumentationTestCase {
             js("window.otaKept=false;let q=indexedDB.open('nho-learning');q.onsuccess=()=>{let tx=q.result.transaction('data');let r=tx.objectStore('data').get('ota-test');r.onsuccess=()=>window.otaKept=r.result.streak===7;tx.oncomplete=()=>q.result.close()}");until("window.otaKept===true");
         }finally{if(activity!=null)stopStudy();updates.prefs.edit().clear().commit();}
     }
+
+    public void testVocabularyStagesResumeAndMobileDock()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            until("!!document.querySelector('#app h1')");
+            js("window.seeded=false;Promise.all([import('https://appassets.androidplatform.net/assets/www/vocabulary-model.js'),import('https://appassets.androidplatform.net/assets/www/learning-session-store.js')]).then(([v,m])=>{const state=v.migrateVocabulary({version:1,settings:{goal:20,newLimit:10},decks:[{id:'test-en',name:'Luyện từ thử nghiệm',subject:'Tiếng Anh',englishSide:'front',description:''}],cards:['apple','bread','chair','dance','eagle','factory','garden'].map((front,i)=>({id:'tc'+i,deckId:'test-en',front,back:'nghĩa '+i,note:'IPA: /test/\\nVí dụ: An example.',tags:'',seen:i>4,due:0,ease:2.5,reps:i>4?1:0,interval:0,lapses:0})),logs:[]});const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),old=s.get('state');old.onsuccess=()=>{s.put(old.result,'ui-original');s.put(state,'state')};tx.oncomplete=()=>{r.result.close();window.seeded=true}}})");until("window.seeded===true");
+            runTestOnUiThread(()->activity.web.reload());until("typeof window.seeded==='undefined' && !!document.querySelector('#app h1')");
+            js("location.hash='#study/test-en'");until("!!document.querySelector('[data-vocab=start]')");js("document.querySelector('[data-vocab=start]').click()");until("!!document.querySelector('.vocab-study[data-kind=L0]')");
+            assertEquals("true",js("document.querySelector('#review-next-dock [data-vocab=continue]')!==null"));
+            screenshot("app-vocab-L0");
+            for(int i=0;i<5;i++){js("document.querySelector('[data-vocab=continue]').click()");final int turn=i+1;until("!document.querySelector('[data-vocab=continue]') || document.querySelector('.vocab-stage').innerText.includes('Lượt "+(turn+1)+"')");}
+            until("!!document.querySelector('.vocab-study[data-kind=L1]')");
+            js("let b=[...document.querySelectorAll('[data-vocab=choice]')].find(b=>b.innerText.includes('nghĩa 0'));document.dispatchEvent(new KeyboardEvent('keydown',{key:String(Number(b.dataset.index)+1),bubbles:true}))");until("!!document.querySelector('.vocab-feedback.correct')");screenshot("app-vocab-feedback");
+            runTestOnUiThread(()->activity.web.reload());until("!!document.querySelector('.vocab-feedback.correct')");assertEquals("true",js("document.querySelector('#review-next-dock [data-vocab=next]')!==null"));
+            // Prepare a legitimate L2 queue and one already-played listen. Audio engines are covered separately.
+            js("window.l2seed=false;Promise.all([import('https://appassets.androidplatform.net/assets/www/vocabulary-model.js'),import('https://appassets.androidplatform.net/assets/www/learning-session-store.js')]).then(([v,m])=>{let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('state');q.onsuccess=()=>{let st=q.result;st.cards.find(c=>c.id==='tc0').learning={...st.cards.find(c=>c.id==='tc0').learning,state:'learning',step:'L2'};let lesson=m.openLearningRecord(st,{id:'audio-test',deckId:'test-en',now:Date.now()});lesson.screen.listens=1;st.vocabularySessions=[lesson];s.put(st,'state')};tx.oncomplete=()=>{r.result.close();window.l2seed=true}}})");until("window.l2seed===true");js("location.hash='#learn/audio-test'");runTestOnUiThread(()->activity.web.reload());until("!!document.querySelector('.vocab-study[data-kind=L2]')");
+            assertEquals("false",js("document.querySelector('.vocab-study').innerText.includes('apple') || document.querySelector('.vocab-study').innerText.includes('nghĩa 0')"));screenshot("app-vocab-L2");
+            js("document.querySelector('#vocab-answer').value='apple';document.querySelector('#vocab-answer-form').requestSubmit()");until("!!document.querySelector('.vocab-feedback.correct')");
+            assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
+            js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))");until("!document.querySelector('.vocab-feedback')");
+        }finally{
+            js("window.restored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('ui-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.restored=true}}");until("window.restored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
 }

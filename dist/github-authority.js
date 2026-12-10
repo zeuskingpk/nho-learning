@@ -1,3 +1,4 @@
+import {mergeLearningRecord} from './learning-session-store.js';
 import {same,canonical} from './sync-core.js';
 import {recordAnswer} from './adaptive.js';
 import {mergeCompanions,reconcileCompanion} from './companion-core.js';
@@ -76,6 +77,7 @@ export function mergeGitHubAuthority(base,local,remote){
     if(type==='exerciseAttempts'&&l.answers&&r.answers)result.answers=fields(b?.answers,l.answers,r.answers);
     return result;
   });
+  if(local.vocabularySessions||remote.vocabularySessions)out.vocabularySessions=rows(base?.vocabularySessions,local.vocabularySessions||[],remote.vocabularySessions||[],mergeLearningRecord);
   out.companion=mergeCompanions(base?.companion,local.companion,remote.companion);
   if(out.exerciseAttempts){
     const exams=new Map((out.exercises||[]).map(e=>[e.id,new Set(e.questions.map(q=>q.id))]));

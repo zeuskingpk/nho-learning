@@ -170,3 +170,18 @@ Kiểm tra bằng tay: ghi lại số bộ/thẻ và tiến độ của một th
 Kiểm tra tự động: `node --test learning-queue.test.mjs`. Bao gồm khoảng cách chính xác, lùi bước, lượt cuối, ranh giới ngày UTC+7, 1/2/5 từ, thẻ trùng, tiếp tục từ JSON, gửi trùng, 80 chuỗi trả lời tái lập và không làm thay đổi dữ liệu gốc. Chấm chính tả/đồng âm vẫn để bước 5; giới hạn từ mới và thứ tự ôn toàn ngày để bước 7.
 
 Kiểm tra bằng tay khi chưa có giao diện: chạy `node scripts/demo-learning-queue.mjs`. Bảng minh họa 5 từ mới và 2 từ ôn, cột bước và số thẻ xen giữa; kết quả cuối phải có 5 từ tốt nghiệp, không có từ liền nhau trùng và không bỏ qua lượt `final`. Chỉ dùng dữ liệu mẫu trong script, không đọc thẻ hay tiến độ thật. Giao diện web/app hiện tại chưa gọi engine này nên chưa có nút học mới ở bước 3.
+
+
+## Bước 4 — Học từ mới L0–L3
+
+Trong **Bắt đầu học → Tiếng Anh**, chọn **Học từ mới** ở bộ muốn học. Nhóm tối đa 5 từ đi qua làm quen, chọn nghĩa (A–D/1–4), nghe rồi gõ có gợi ý chữ đầu, gõ theo nghĩa và lượt chốt cuối nhóm. Nút kiểm tra/câu tiếp theo nằm dưới cùng trên màn hình điện thoại; Enter gửi đáp án, Enter tiếp chuyển câu. Chỉ dùng ví dụ/IPA đã có trên thẻ.
+
+- `vocabulary-ui.js` / `vocabulary.css`: màn hình, phím tắt, nút loa và điều khiển di động. Bài nghe không đưa từ/nghĩa vào HTML trước khi chấm.
+- `learning-audio.js`: file audio trước, TTS en-US dự phòng, `voiceschanged`, nghe chậm 0,7×. Không tự phát; bài L2 có 1 lần đầu + 3 lần nghe lại. Nếu không khởi động được âm thanh thì không trừ lượt nghe.
+- `learning-session-store.js`: bản buổi học trong `vocabularySessions[]` cùng snapshot hiện có. Lưu câu đang làm, lựa chọn, số lần nghe, phản hồi và hàng đợi. Dữ liệu mới tự vào JSON sao lưu và cơ chế GitHub đã kết nối; không lưu token trong snapshot. Khi hai thiết bị trả lời cùng một câu, giữ nguyên một nhánh hợp lệ theo quy tắc GitHub, bản xung đột vẫn nằm trong bản sao lưu bảo vệ hiện có. Khuyến nghị chuyển thiết bị sau khi đồng bộ xong.
+- Mỗi lượt thêm một log `phase: learning` có ID chống lặp. Giữ nguyên nội dung, ID, lịch ôn, mức thuần thục và các log cũ. Sai tích lũy theo kỹ năng; L0 không giả là một lần kiểm tra nhớ. Bước 5 mới chấm lỗi gần đúng/đồng âm; bước 6 mới nối lịch ôn khi tốt nghiệp, bước 7 mới thêm hạn mức.
+- Android 2.2.0 bổ sung tốc độ TTS và cấp quyền tải đúng URL audio của từ vừa chọn. Bản 2.1 vẫn nhận giao diện tự cập nhật và nghe thường; nghe chậm native cần cài đè bản 2.2 một lần, giữ nguyên dữ liệu.
+
+Kiểm tra tay: mở bộ Tiếng Anh → Học từ mới; đi qua L0/L1 bằng nút hoặc Enter/A–D; đến L2 bấm loa/gõ từ; kiểm tra sai hiện lại từ và ví dụ; tải lại trang khi đang xem đáp án để kiểm tra lưu tiếp; trên điện thoại kiểm tra nút ở sát thanh điều hướng hoặc bàn phím. Với GitHub đã kết nối, chờ báo đồng bộ xong rồi mở thiết bị thứ hai và tiếp tục nhóm.
+
+`npm test` kiểm tra chu trình đủ các bước, lịch cũ không đổi, chặn gửi trùng, đọc lại JSON, hợp nhất buổi học giữa thiết bị, không lộ đáp án trong L2/L3 và các nhánh audio. Android instrumentation kiểm tra màn hình thực trong WebView, dock di động, phím chọn, gõ đáp án và tải lại giữ phản hồi bằng dữ liệu giả.
