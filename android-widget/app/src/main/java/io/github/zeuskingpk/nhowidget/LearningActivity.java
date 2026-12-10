@@ -23,7 +23,7 @@ public class LearningActivity extends Activity {
     static final String HOME=ORIGIN+"/assets/www/index.html";
     WebView web; private ValueCallback<Uri[]> picker;private byte[] exportBytes;
     private TextToSpeech speech;private boolean speechReady;
-    static boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&u.getPort()==-1;}
+    static boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
     @Override public void onCreate(Bundle saved){super.onCreate(saved);
         getWindow().setStatusBarColor(Color.rgb(16,30,42));getWindow().setNavigationBarColor(Color.rgb(16,30,42));
         web=new WebView(this);web.setBackgroundColor(Color.rgb(16,30,42));setContentView(web);
@@ -95,3 +95,4 @@ public class LearningActivity extends Activity {
     @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",value->{if("true".equals(value))return;if(web.canGoBack())web.goBack();else finish();});}
     @Override protected void onDestroy(){if(picker!=null)picker.onReceiveValue(null);if(speech!=null){speech.stop();speech.shutdown();}if(web!=null)web.destroy();super.onDestroy();}
 }
+

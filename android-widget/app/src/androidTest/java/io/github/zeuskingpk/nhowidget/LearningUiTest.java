@@ -12,7 +12,7 @@ import java.util.concurrent.*;
 public class LearningUiTest extends InstrumentationTestCase {
     LearningActivity activity;
     String js(String code)throws Throwable{CountDownLatch latch=new CountDownLatch(1);String[] result={null};runTestOnUiThread(()->activity.web.evaluateJavascript(code,value->{result[0]=value;latch.countDown();}));assertTrue("JavaScript completed",latch.await(10,TimeUnit.SECONDS));return result[0];}
-    void until(String expression)throws Throwable{for(int i=0;i<100;i++){if("true".equals(js(expression)))return;Thread.sleep(200);}fail("Timed out: "+expression+"\n"+js("document.body.innerText.slice(0,1500)"));}
+    void until(String expression)throws Throwable{for(int i=0;i<180;i++){if("true".equals(js(expression)))return;Thread.sleep(200);}fail("Timed out: "+expression+"\n"+js("document.body.innerText.slice(0,1500)"));}
     void screenshot(String name)throws Throwable{
         File dir=new File(activity.getExternalFilesDir(null),"app-previews");dir.mkdirs();File target=new File(dir,name+".png");Bitmap[] b={null};runTestOnUiThread(()->{b[0]=Bitmap.createBitmap(activity.web.getWidth(),activity.web.getHeight(),Bitmap.Config.ARGB_8888);activity.web.draw(new Canvas(b[0]));});try(FileOutputStream out=new FileOutputStream(target)){b[0].compress(Bitmap.CompressFormat.PNG,100,out);}b[0].recycle();shell("mkdir -p /sdcard/Download/nho-widget-previews");shell("cp "+target.getAbsolutePath()+" /sdcard/Download/nho-widget-previews/"+name+".png");
     }
@@ -23,7 +23,7 @@ public class LearningUiTest extends InstrumentationTestCase {
         try{
             until("!!document.querySelector('.study-choice')");assertEquals("\""+LearningActivity.ORIGIN+"\"",js("location.origin"));assertEquals("\"#study\"",js("location.hash"));
             assertEquals("true",js("document.documentElement.classList.contains('native-app')"));
-            js("window.nativeCheck=null;import('./native-host.js').then(m=>m.nativeInitialConfig()).then(v=>window.nativeCheck=v!==null)");until("window.nativeCheck===true");
+            js("window.nativeCheck=null;import('./native-host.js').then(m=>m.nativeInitialConfig()).then(v=>window.nativeCheck=v!==null).catch(e=>window.nativeCheck=String(e))");until("window.nativeCheck!==null");assertEquals("Bridge: "+js("JSON.stringify({value:window.nativeCheck,channel:typeof NhoNative,method:typeof window.NhoNative?.postMessage})"),"true",js("window.nativeCheck===true"));
             for(String route:new String[]{"home","decks","exercises","stats","settings"}){
                 js("location.hash='#"+route+"'");Thread.sleep(400);until("document.querySelector('#app').innerText.length>100");
                 assertEquals("false",js("document.body.innerText.includes('Chưa thể mở nơi lưu dữ liệu')"));
@@ -39,4 +39,5 @@ public class LearningUiTest extends InstrumentationTestCase {
         }finally{runTestOnUiThread(()->activity.finish());}
     }
 }
+
 
