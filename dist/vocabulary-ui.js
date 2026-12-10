@@ -102,8 +102,8 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     if(!currentId()||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return;
     const s=current()?.screen;if(!s)return;
     if(e.repeat&&e.key==='Enter'){e.preventDefault();return;}
-    if(e.key==='Enter'&&(s.result||s.question.kind==='L0')&&!e.target.closest('a,[data-vocab="audio"]')){e.preventDefault();if(!e.repeat)(s.result?next():answer());return;}
-    if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+    if(e.key==='Enter'&&(s.result||s.question.kind==='L0')&&!e.target.closest?.('a,[data-vocab="audio"]')){e.preventDefault();if(!e.repeat)(s.result?next():answer());return;}
+    if(e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
     const key=e.key.toLowerCase(),i=/^[a-d]$/.test(key)?key.charCodeAt(0)-97:/^[1-4]$/.test(key)?Number(key)-1:-1;
     if(!s.result&&s.question.kind==='L1'&&i>=0&&i<s.choices.length){e.preventDefault();if(!e.repeat)answer(i);}
   });
