@@ -321,13 +321,16 @@ public class LearningUiTest extends InstrumentationTestCase {
                   const payload=q.result,card=payload.cards.find(c=>c.front==='Thẻ mới Android thử');
                   const answer=payload.logs.find(log=>log.cardId===card?.id&&log.correct);
                   if(!answer||card.proficiency.attempts!==1){window.nativeSummaryResult='missing review';return;}
-                  const native=await import('/assets/www/native-host.js');
-                  await native.nativePublished(payload);
-                  window.nativeSummaryResult='saved';
+                  try{
+                    const native=await import('https://appassets.androidplatform.net/assets/www/native-host.js');
+                    await native.nativePublished(payload);
+                    window.nativeSummaryResult='saved';
+                  }catch(error){window.nativeSummaryResult=String(error);}
                 };
               }})()
               """);
-            until("window.nativeSummaryResult==='saved'");
+            until("typeof window.nativeSummaryResult==='string'");
+            assertEquals("Android local review and widget confirmation", "\"saved\"",js("window.nativeSummaryResult"));
             JSONObject summary=new JSONObject(preferences.getString("summary","{}"));
             assertTrue(StudySummary.studiedToday(summary,System.currentTimeMillis()));
             assertTrue(StudySummary.streak(summary,System.currentTimeMillis())>=1);
