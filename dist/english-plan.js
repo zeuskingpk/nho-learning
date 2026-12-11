@@ -35,7 +35,7 @@ export function englishActivity(state,rows,now){
   return periods;
 }
 
-export function createEnglishPlan(state,rows,{id,minutes,now}){
+export function createEnglishPlan(state,rows,{id,minutes,now,newInPlan=true}){
   if(!idOk(id)||!validPlanMinutes(minutes))throw Error('Chọn thời lượng từ 1 đến 120 phút.');
   const quota=dailyVocabulary(state,now,rows);
   const due=dueVocabulary(rows,now);
@@ -44,7 +44,7 @@ export function createEnglishPlan(state,rows,{id,minutes,now}){
   const {skills}=englishActivity(state,rows,now)[2];
   const errorRate=skill=>skills[skill].total?1-skills[skill].correct/skills[skill].total:0;
   const items=[], seen=new Set();
-  let newSlots=quota.backlog?0:quota.remaining;
+  let newSlots=!newInPlan||quota.backlog?0:quota.remaining;
   function add(source, reason, getFormat){
     for(const row of source){
       if(items.length>=minutes)break;
@@ -54,7 +54,7 @@ export function createEnglishPlan(state,rows,{id,minutes,now}){
       if(fresh&&!newSlots)continue;
       seen.add(word);
       if(fresh)newSlots--;
-      items.push({cardId:row.card.id,format:fresh?'listen':getFormat(row),reason});
+      items.push({cardId:row.card.id,format:!newInPlan?'write':fresh?'listen':getFormat(row),reason});
     }
   }
   add(due,'due',()=>items.length%2?'listen':'write');

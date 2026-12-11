@@ -8,10 +8,10 @@ const DAY=86400000;
 export const analyticsPeriods=[7,30,90];
 export const analyticsSkills=[
   ['meaning','Nhận diện nghĩa','#english'],
-  ['write','Gõ từ theo nghĩa','#english/mixed'],
-  ['listen','Nghe và gõ','#english/listen'],
-  ['grammar','Ngữ pháp','#grammar'],
-  ['listening','Nghe hiểu','#comprehension/listen'],
+  ['write','Gõ từ theo nghĩa','#english/review'],
+  ['listen','Nghe và gõ trong buổi từ mới','#roadmap/lexicon'],
+  ['grammar','Ngữ pháp','#roadmap/grammar-path'],
+  ['listening','Nghe hiểu đã học',''],
   ['reading','Đọc hiểu','#comprehension/read'],
   ['writing','Viết đoạn và email','#production/write'],
   ['speaking','Nói và phát âm','#production/speak'],
@@ -86,7 +86,9 @@ export function studyAnalytics(state,days=30,now=Date.now()){
   }
   for(const entry of state.roadmapAttempts||[]){
     const day=stamped(entry,now)&&byDay.get(vnStudyDay(entry.time));
-    if(day)day.lessons++;
+    if(!day)continue;
+    day.lessons++;
+    if(entry.section==='grammar')skillAdd('grammar',entry.unitId+(entry.grammarPart?'/'+entry.grammarPart:''),entry.time,entry.correct,entry.total);
   }
   for(const entry of state.exerciseAttempts||[]){
     const day=entry.status==='submitted'&&Number.isFinite(entry.finishedAt)&&entry.finishedAt>=0&&

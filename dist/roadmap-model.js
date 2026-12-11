@@ -40,6 +40,8 @@ export function validateRoadmapAttempts(state){
       new Set(row.writingRubric).size!==row.writingRubric.length))throw Error('Bài viết đã lưu không hợp lệ.');
     if(row.reading!==undefined&&(row.section!=='reading'||!Number.isSafeInteger(row.reading?.seconds)||row.reading.seconds<1||
       !Number.isSafeInteger(row.reading.wpm)||row.reading.wpm<0))throw Error('Tốc độ đọc trong bản sao lưu không hợp lệ.');
+    if(row.grammarPart!==undefined&&(row.section!=='grammar'||row.taskId!==undefined||
+      !['p1','p2','p3','p4','p5'].includes(row.grammarPart)))throw Error('Phần luyện ngữ pháp không hợp lệ.');
     ids.add(row.id);
   }
 }
@@ -49,14 +51,15 @@ export function roadmapProgress(rows=[],unitId){
   for(const row of rows){
     if(row.retry||row.unitId==='placement'||(unitId&&row.unitId!==unitId))continue;
     const key=row.unitId+'/'+row.section;
-    const award=row.taskId?key+'/'+row.taskId:key;
-    if(pass(row))awards.add(award);
-    if(row.taskId){
+    const task=row.taskId||row.grammarPart;
+    const award=task?key+'/'+task:key;
+    if(pass(row)&&!row.grammarPart)awards.add(award);
+    if(task){
       if(!tasks.has(key))tasks.set(key,{count:0,entries:new Map()});
       const group=tasks.get(key);
-      group.count=Math.max(group.count,row.taskCount);
-      const previous=group.entries.get(row.taskId);
-      if(!previous||row.correct/row.total>previous.correct/previous.total)group.entries.set(row.taskId,row);
+      group.count=Math.max(group.count,row.grammarPart?5:row.taskCount);
+      const previous=group.entries.get(task);
+      if(!previous||row.correct/row.total>previous.correct/previous.total)group.entries.set(task,row);
       continue;
     }
     const previous=best.get(key);
@@ -69,12 +72,14 @@ export function roadmapProgress(rows=[],unitId){
     const completed=attempts.filter(pass).length;
     const score=attempts.reduce((sum,row)=>sum+row.correct/row.total,0);
     best.set(key,{section:attempts[0].section,correct:score,total:group.count});
-    if(completed>=group.count)cleared.add(key);
+    if(attempts[0].section==='grammar'&&attempts.length===group.count&&score/group.count>=.7){
+      cleared.add(key);awards.add(key);
+    }else if(completed>=group.count)cleared.add(key);
   }
   return {
     xp:awards.size*10,
     points(section){return unitId?Math.round(100*(best.get(unitId+'/'+section)?.correct||0)/(best.get(unitId+'/'+section)?.total||1)):0;},
-    unit(id){return Math.round(100*Object.keys(sections).filter(section=>cleared.has(id+'/'+section)).length/Object.keys(sections).length);},
+    unit(id,keys=Object.keys(sections)){return keys.length?Math.round(100*keys.filter(section=>cleared.has(id+'/'+section)).length/keys.length):0;},
     next(id,keys=Object.keys(sections)){return keys.find(section=>!cleared.has(id+'/'+section));},
     skill(section){return [...cleared].filter(key=>key.endsWith('/'+section)).length;}
   };

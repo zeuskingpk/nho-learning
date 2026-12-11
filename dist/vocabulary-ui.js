@@ -2,7 +2,7 @@ import {dailyVocabulary,recordIntroduction} from './vocabulary-daily.js';
 import {assessmentFeedback} from './grading-feedback.js';
 import {isVocabularyDeck,vocabularyWord} from './vocabulary-model.js';
 import {learningSessionSummary,nextLearningQuestion} from './learning-queue.js';
-import {sameCardSignature,openLearningRecord,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
+import {sameCardSignature,openLearningRecord,setLearningListening,advanceLearningRecord,answerLearningRecord,persistLearningAnswer} from './learning-session-store.js';
 import {createLearningAudio} from './learning-audio.js';
 
 const stages={L0:'Làm quen',L1:'Chọn nghĩa',L2:'Nghe rồi gõ',L3:'Tự nhớ từ',final:'Chốt nhóm từ',review:'Ôn xen kẽ',practice:'Củng cố'};
@@ -26,7 +26,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
   const currentId=()=>location.hash.startsWith('#learn/')?location.hash.slice(7):null;
   const current=()=>getState()?.vocabularySessions?.find(r=>r.id===currentId());
   const audio=createLearningAudio({notify:toast,changed:value=>{playing=value;document.querySelectorAll('[data-vocab="audio"]').forEach(b=>b.classList.toggle('speaking',value));}});
-  const button=deck=>isVocabularyDeck(deck)?`<button class="vocab-entry" data-vocab="start" data-deck="${esc(deck.id)}">✦ Học từ mới <span>L0 → L3</span></button>`:'';
+  const button=deck=>isVocabularyDeck(deck)?`<button class="vocab-entry" data-vocab="start" data-deck="${esc(deck.id)}">✦ Học từ mới <span>Có chọn chế độ nghe</span></button>`:'';
   const audioButtons=(s,limit=false)=>`<div class="vocab-audio"><button type="button" data-vocab="audio" ${limit&&s.listens>=4?'disabled':''} aria-label="Nghe phát âm">♫ ${limit?(s.listens?'Nghe lại':'Nghe từ'):'Nghe phát âm'}</button><button type="button" data-vocab="audio" data-slow="yes" ${limit&&s.listens>=4?'disabled':''}>Nghe chậm · 0,7×</button></div>${limit?`<p class="sub" id="vocab-listens">${s.listens?`Còn ${4-s.listens} lượt nghe lại`:'1 lượt đầu + tối đa 3 lượt nghe lại'}</p>`:''}`;
   const details=v=>`<h2 class="vocab-word" lang="en">${esc(v.word)}</h2><p class="vocab-ipa">${esc([v.ipa,v.pos].filter(Boolean).join(' · '))}</p><p class="vocab-meaning">${esc(v.meaning_vi)}</p>${v.examples.length?`<div class="vocab-examples"><h3>Đặt từ trong ngữ cảnh</h3>${v.examples.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'<p class="sub">Thẻ này chưa có câu ví dụ.</p>'}${v.collocations.length?`<p>Cụm từ: ${esc(v.collocations.join(' · '))}</p>`:''}${v.mnemonic?`<p>Mẹo nhớ: ${esc(v.mnemonic)}</p>`:''}`;
   function view(id) {
@@ -35,6 +35,10 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     const deck=getState().decks.find(d=>d.id===row.deckId),sum=learningSessionSummary(row.queue),s=row.screen,quota=daily();
     const curriculum=row.deckId.startsWith('cefr-'),back=curriculum?'#roadmap/lexicon':'#study';
     const header=`<header class="vocab-header"><a href="${back}">← Tạm dừng</a><span>${esc(deck?.name||(curriculum?'Kho từ vựng CEFR':'Bộ thẻ đã xóa'))}</span><b>${sum.graduates.length}/${row.queue.words.length} từ hoàn thành</b><span>Từ mới hôm nay: ${quota.used}/${quota.limit}</span></header>`;
+    if(row.queue.listening===false&&row.screen?.question.kind==='L2'&&!row.screen.result)return header+
+      '<section class="panel"><button type="button" class="primary" data-vocab="mode-silent">Tiếp tục học yên lặng</button></section>';
+    if(row.queue.phase!=='complete'&&row.queue.words.length&&row.queue.listening===undefined)return header+
+      '<section class="panel"><h1>Bạn muốn làm phần nghe không?</h1><p>Có nghe sẽ thêm bước nghe từ rồi gõ lại. Học yên lặng sẽ chuyển thẳng sang gõ từ theo nghĩa.</p><div class="actions"><button type="button" class="primary" data-vocab="mode-listen">Có, luyện nghe</button><button type="button" data-vocab="mode-silent">Học yên lặng</button></div></section>';
     const budgetMessage=quota.limit===0?'Giới hạn từ mới đang là 0.':quota.backlog?`Còn ${quota.due} từ đến hạn. Ôn bớt để mở từ mới.`:quota.remaining===0?'Bạn đã dùng hết số từ mới hôm nay. Hạn mức làm mới lúc 00:00 giờ Việt Nam.':'';
     const dueLink=`<a class="vocab-entry" href="#english/due/${esc(row.deckId)}">Ôn từ đến hạn <span>${quota.due} từ →</span></a>`;
     if(!s && budgetMessage && !row.queue.words.length)return header+`<section class="panel"><h1>Hạn mức từ mới</h1><p>${budgetMessage}</p>${quota.due?dueLink:''}<a href="#settings">Chỉnh giới hạn</a></section>`;
@@ -46,8 +50,9 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     const q=s.question,card=getState().cards.find(c=>c.id===q.cardId),d=getState().decks.find(d=>d.id===card?.deckId),v=card&&vocabularyWord(card,d);
     if(!v)return header+'<section class="panel"><h1>Thẻ đã thay đổi</h1><p>Thẻ này không còn trong bộ Tiếng Anh. Hãy chọn lại nhóm học.</p><a href="#study">Chọn bộ thẻ →</a></section>';
     if(!s.result&&!sameCardSignature(s.signature,card,d))return header+`<section class="panel"><h1>Nội dung thẻ đã thay đổi</h1><p>Tiến trình cũ đã được giữ. Mở nhóm mới để học theo nội dung vừa sửa.</p><button class="primary" data-vocab="restart" data-deck="${esc(row.deckId)}">Mở lại nhóm học →</button></section>`;
-    const stageIndex=['L0','L1','L2','L3'].indexOf(q.kind);
-    const progress=`<ol class="vocab-steps" aria-label="Các bước học">${['L0','L1','L2','L3'].map((k,i)=>`<li class="${i===stageIndex?'current':i<stageIndex?'done':''}" ${i===stageIndex?'aria-current="step"':''}><b>${k}</b><span>${stages[k]}</span></li>`).join('')}</ol>`;
+    const order=['L0','L1','L2','L3'];
+    const stageIndex=order.indexOf(q.kind);
+    const progress=`<ol class="vocab-steps" aria-label="Các bước học">${order.filter(k=>k!=='L2'||row.queue.listening!==false).map(k=>`<li class="${k===q.kind?'current':order.indexOf(k)<stageIndex?'done':''}" ${k===q.kind?'aria-current="step"':''}><b>${k}</b><span>${stages[k]}</span></li>`).join('')}</ol>`;
     let body='',action='';
     if(s.result){
       const assessment=s.result.assessment,feedback=assessment?assessmentFeedback(assessment,esc):null;
@@ -64,7 +69,8 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
       body+=`<form id="vocab-answer-form"><label for="vocab-answer">Từ tiếng Anh</label><input id="vocab-answer" name="answer" value="${esc(drafts.get(q.token)||'')}" maxlength="10000" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ câu trả lời…" aria-describedby="vocab-answer-help"><small id="vocab-answer-help">Nhấn Enter để kiểm tra câu trả lời.</small></form>`;
       action=`<button class="primary next-answer" type="submit" form="vocab-answer-form" ${listening&&!s.listens?'disabled':''}>Kiểm tra → <kbd>Enter ↵</kbd></button>`;
     }
-    return `<div class="vocab-study" data-kind="${esc(q.kind)}">${header}${progress}<section class="panel vocab-card"><div class="vocab-stage">${esc(stages[q.kind])} <span>· Lượt ${row.queue.turn+(s.result?0:1)}</span></div>${body}<div class="answer-heading vocab-action">${action}</div></section>${q.shortened?'<p class="sub vocab-gap">Nhóm ít thẻ xen kẽ, khoảng cách lượt này được rút ngắn.</p>':''}<p class="sub vocab-save">✓ Mỗi câu được lưu ngay · Đồng bộ qua kết nối GitHub đã thiết lập.</p></div>`;
+    if(row.queue.listening===false)body=body.replace(/<div class="vocab-audio">[\s\S]*?<\/div>/g,'');
+    return `<div class="vocab-study" data-kind="${esc(q.kind)}" ${row.queue.listening===false?'data-quiet-session':''}>${header}${row.queue.listening===true?'<button type="button" data-vocab="mode-silent">Chuyển sang học yên lặng</button>':''}${progress}<section class="panel vocab-card"><div class="vocab-stage">${esc(stages[q.kind])} <span>· Lượt ${row.queue.turn+(s.result?0:1)}</span></div>${body}<div class="answer-heading vocab-action">${action}</div></section>${q.shortened?'<p class="sub vocab-gap">Nhóm ít thẻ xen kẽ, khoảng cách lượt này được rút ngắn.</p>':''}<p class="sub vocab-save">✓ Mỗi câu được lưu ngay · Đồng bộ qua kết nối GitHub đã thiết lập.</p></div>`;
   }
   async function run(task){if(pending||isBusy())return;pending=true;setBusy(true);try{await task();}catch(e){toast(e.message);}finally{pending=false;setBusy(false);render();}}
   async function saveQuestion(row,now,quota){
@@ -111,7 +117,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     // A remote device may already have advanced. Keep its current unanswered question.
     if(row.screen&&!row.screen.result)return;
     const state=getState(),now=Date.now(),quota=dailyVocabulary(state,now);
-    if(await saveQuestion(advanceLearningRecord(state,row,now,Math.random,quota),now,quota))sound('swipe');
+    if(await saveQuestion(advanceLearningRecord(state,row,now,Math.random,quota),now,quota)&&row.queue.listening!==false)sound('swipe');
   });}
   async function answer(choice=null){await run(async()=>{
     const row=current();if(!row||row.screen?.result)return;
@@ -119,14 +125,14 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     if(q.kind==='L0'&&!daily().introduced.has(q.wordKey))return;
     const updated=answerLearningRecord(getState(),row,{token:q.token,answer:input,choice,now:Date.now()});
     audio.stop();const ok=await change(()=>persistLearningAnswer(getState(),updated));
-    if(ok){drafts.delete(q.token);sound((updated.screen.result.assessment?updated.screen.result.assessment.rating!=='again':updated.screen.result.correct)?'correct':'incorrect');document.activeElement?.blur();}
+    if(ok){drafts.delete(q.token);if(row.queue.listening!==false)sound((updated.screen.result.assessment?updated.screen.result.assessment.rating!=='again':updated.screen.result.correct)?'correct':'incorrect');document.activeElement?.blur();}
     if(ok&&q.kind==='L0'){
       const state=getState(),now=Date.now(),quota=dailyVocabulary(state,now);
       await saveQuestion(advanceLearningRecord(state,updated,now,Math.random,quota),now,quota);
     }
   });}
   async function listen(slow){
-    if(audioPending||pending||isBusy())return;
+    if(audioPending||pending||isBusy()||current()?.queue.listening!==true)return;
     const row=current(),s=row?.screen;if(!s)return;
     if(s.question.kind==='L0'&&!s.result&&!daily().introduced.has(s.question.wordKey))return;
     const limited=s.question.kind==='L2'&&!s.result;if(limited&&s.listens>=4)return;
@@ -141,6 +147,12 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     }finally{audioPending=false;document.querySelectorAll('[data-vocab="audio"]').forEach(b=>{b.disabled=!!(current()?.screen?.question.kind==='L2'&&!current()?.screen?.result&&current().screen.listens>=4);b.classList.toggle('speaking',playing);});}
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-vocab]');if(!b)return;const {vocab,deck,index,slow,afterDue}=b.dataset;
+    if(vocab==='mode-listen'||vocab==='mode-silent')void run(async()=>{
+      const row=current();if(!row)return;
+      audio.stop();
+      const now=Date.now(),state=getState(),quota=dailyVocabulary(state,now);
+      await saveQuestion(setLearningListening(state,row,vocab==='mode-listen',now,quota),now,quota);
+    });
     if(vocab==='resume-daily')resumeDaily();
     if(vocab==='start'||vocab==='restart')start(deck,vocab==='restart',afterDue==='yes');
     if(vocab==='continue')answer();if(vocab==='choice')answer(Number(index));if(vocab==='next')next();if(vocab==='audio')listen(slow==='yes');
@@ -149,7 +161,7 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
   document.addEventListener('input',e=>{if(e.target.id==='vocab-answer'&&current()?.screen)drafts.set(current().screen.question.token,e.target.value);});
   document.addEventListener('keydown',e=>{
     if(!currentId()||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return;
-    const s=current()?.screen;if(!s)return;
+    const s=current()?.screen;if(!s||current().queue.listening===undefined)return;
     if(e.repeat&&e.key==='Enter'){e.preventDefault();return;}
     if(e.key==='Enter'&&(s.result||s.question.kind==='L0')&&!e.target.closest?.('a,[data-vocab="audio"]')){e.preventDefault();if(!e.repeat)(s.result?next():answer());return;}
     if(e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;

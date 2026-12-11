@@ -100,6 +100,8 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
         ${item.audioEn?`<button type="button" data-unit-hear="${esc(item.id)}">▶ Nghe lại</button>`:''}</div>`).join('')}
       ${result.writingText?`<h3>Bài viết của bạn</h3><p class="unit-written" lang="en">${esc(result.writingText)}</p>
         <h3>Bài mẫu để đối chiếu</h3><p lang="en">${esc(unit.writing[1].modelEn)}</p>`:''}
+      ${unit.grammarPart&&unit.grammarParts.findIndex(part=>part.id===unit.grammarPart)<unit.grammarParts.length-1?
+        `<p><a class="english-start" href="#roadmap/grammar-path/${unit.id}/${unit.grammarParts[unit.grammarParts.findIndex(part=>part.id===unit.grammarPart)+1].id}">Bài luyện tiếp theo →</a></p>`:''}
       ${retry?`<div class="unit-tools">${pendingQuiz(rows(),unit.id).size?'<button type="button" data-unit-action="again">Luyện lại câu còn sai</button>':''}
         <a href="${unitRoute(unit.id,'quiz')}">Về bài kiểm tra đầy đủ</a></div>`:'<button type="button" data-unit-action="again">Làm lại</button>'}</section>`;
   }
@@ -222,6 +224,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     const words=seconds?session.unit.reading[0].paragraphs.flat().reduce((sum,line)=>sum+countWords(line.text),0):0;
     const reading=seconds?{seconds,wpm:Math.round(words*60/seconds)}:null;
     const row={unitId:session.unit.id,section:session.section,correct,total,
+      ...(session.unit.grammarPart?{grammarPart:session.unit.grammarPart}:{}),
       missed:[...new Set(items.filter(item=>!item.correct).map(({item})=>item.wordId).filter(Boolean))],
       ...(reading?{reading}:{}),...(writingText?{writingText,writingRubric}:{}),
       ...(session.section==='quiz'?{review:items.map(({item,correct})=>({id:item.id,ok:correct})),...(session.retry?{retry:true}:{})}:{})};
@@ -229,7 +232,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     session.saving=true;
     try{
       if(await save(row)&&current===session){
-        session.result={items,correct,total,reading,writingText,earned:!session.retry&&!previousPass&&correct/total>=.7};
+        session.result={items,correct,total,reading,writingText,earned:!session.unit.grammarPart&&!session.retry&&!previousPass&&correct/total>=.7};
         root().querySelector('[data-unit-work-body]').innerHTML=content(session);
         if(session.unit.vocabulary)document.querySelector('[data-unit-work-cards]').innerHTML=wordActions(session.unit);
         const writingArchive=document.querySelector('[data-unit-archive]');
@@ -239,5 +242,5 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
       }
     }finally{session.saving=false;}
   });
-  return {view};
+  return {view,grammar};
 }

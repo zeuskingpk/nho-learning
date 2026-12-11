@@ -65,19 +65,20 @@ test('merging notes, corrected mistakes and independent answers preserves old lo
   assert.equal(result.cards[0].vocabulary.audioUrl,'https://example.com/apple.mp3');
   assert.equal(result.logs.length,2);assert.equal(row(result,'a').pending,null);
 });
-test('listening screen opens from the hub and reveals only the input once audio starts',async()=>{
-  const s=seed(),drillCalls=[],handlers={};
-  const original=Object.fromEntries(['document','window','location','Audio'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
-  const install=(key,value)=>Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
-  try {
-    install('document',{addEventListener:(name,callback)=>{handlers[name]=callback;},querySelector:()=>null,querySelectorAll:()=>[]});
-    install('window',{addEventListener(){},scrollTo(){}});install('location',{hash:'#english/listen/en'});
-    install('Audio',class {constructor(url){drillCalls.push(url);}play(){queueMicrotask(()=>this.onplaying());return Promise.resolve();}pause(){}removeAttribute(){}load(){}});
-    s.cards[0].vocabulary.audioUrl='https://example.com/apple.mp3';s.cards[0].learning={...s.cards[0].learning,state:'review',step:null};
-    let html='';const ui=createEnglishReview({getState:()=>s,esc:String,top:x=>x,toast:()=>{},isBusy:()=>false,render:()=>{html=ui.view('listen','en');}});
-    assert.match(ui.links(),/#english\/listen/);
-    html=ui.view('listen','en');assert.match(html,/Phát file nghe/);assert.doesNotMatch(html,/apple|nghĩa a|vocab-review-form/);assert.deepEqual(drillCalls,[]);
-    handlers.click({target:{closest:()=>({dataset:{eng:'play'}})}});await new Promise(resolve=>setImmediate(resolve));
-    assert.deepEqual(drillCalls,['https://example.com/apple.mp3']);assert.match(html,/vocab-review-form/);assert.doesNotMatch(html,/apple|nghĩa a/);
-  } finally {for(const [key,descriptor] of Object.entries(original)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}
+test('the English hub exposes one review entry and old listening bookmarks open that hub',()=>{
+  const s=seed(),old={document:globalThis.document,window:globalThis.window,location:globalThis.location};
+  try{
+    globalThis.document={addEventListener(){}};
+    globalThis.window={addEventListener(){}};
+    globalThis.location={hash:'#english/listen/en'};
+    const ui=createEnglishReview({getState:()=>s,esc:String,top:x=>x});
+    const links=ui.links();
+    assert.match(links,/#english\/review/);
+    assert.doesNotMatch(links,/#english\/(listen|mixed|mistakes)/);
+    const html=ui.view('listen','en');
+    assert.match(html,/#english\/review\/start/);
+    assert.doesNotMatch(html,/data-eng="play"/);
+  }finally{
+    for(const [key,value] of Object.entries(old))if(value===undefined)delete globalThis[key];else globalThis[key]=value;
+  }
 });

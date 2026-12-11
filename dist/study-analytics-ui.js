@@ -59,7 +59,7 @@ function mastery(skills){
   return `<section class="panel study-analytics-panel">
     <h2>Thuần thục theo kỹ năng tiếng Anh</h2>
     <div class="study-skill-grid">${skills.map(skill=>`<article>
-      <h3><a href="${skill.href}">${skill.label} <span aria-hidden="true">→</span></a></h3>
+      <h3>${skill.href?`<a href="${skill.href}">${skill.label} <span aria-hidden="true">→</span></a>`:skill.label}</h3>
       <strong>${displayed(skill.percent)}</strong>
       ${skill.total?`<meter min="0" max="100" value="${skill.percent}" aria-label="${skill.label}"></meter>`:''}
       <p class="sub">${skill.total?`${skill.correct}/${skill.total} ${skill.rubric?'tiêu chí đã đánh dấu':'câu đúng'}`:

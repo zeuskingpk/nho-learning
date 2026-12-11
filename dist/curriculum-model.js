@@ -89,8 +89,11 @@ export function grammarSchedule(attempts,id){
   return history.reduce((summary,row)=>{
     const ratio=row.correct/row.total;
     const next=ratio>=.7&&summary.due>row.time?summary:sm2Schedule(summary,ratio>=.7?2:0,row.time);
-    return {...next,best:Math.max(summary.best,ratio),wrong:summary.wrong+row.total-row.correct,attempts:summary.attempts+1};
-  },{due:0,best:0,wrong:0,attempts:0});
+    if(row.grammarPart)summary.parts.set(row.grammarPart,Math.max(summary.parts.get(row.grammarPart)||0,ratio));
+    const groupScore=[...summary.parts.values()].reduce((sum,score)=>sum+score,0)/5;
+    return {...next,parts:summary.parts,best:Math.max(summary.best,row.grammarPart?groupScore:ratio),
+      wrong:summary.wrong+row.total-row.correct,attempts:summary.attempts+1};
+  },{due:0,best:0,wrong:0,attempts:0,parts:new Map()});
 }
 export function clozeCards(state,lesson,fresh){
   const deckId='cefr-grammar';

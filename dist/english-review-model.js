@@ -11,7 +11,7 @@ const isMistake = log => !isCorrect(log) && (typeof log.correct === 'boolean' ||
 const isListening = log => log?.englishPractice?.format === 'listen' || log?.learningKind === 'L2';
 function resolvesMistake(log, pending) {
   if (!pending || !isCorrect(log)) return false;
-  if (isListening(pending)) return isListening(log);
+  if (isListening(pending)) return isListening(log)||log.englishPractice?.reviewedInWriting===true;
   if (log.format==='flash'||log.format==='mcq'||log.learningKind==='L1')
     return !pending.vocabularyGrade && !pending.englishPractice && !['L3','final','review','practice'].includes(pending.learningKind);
   return true;

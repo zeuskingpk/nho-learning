@@ -1,4 +1,4 @@
-import {createLearningSession, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
+import {createLearningSession, learningListening, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
 import {limitPendingWords} from './vocabulary-daily.js';
 import {canonical} from './sync-core.js';
 import {vocabularyWord} from './vocabulary-model.js';
@@ -63,6 +63,14 @@ export function meaningChoices(state, card, deck, random = Math.random) {
 export function openLearningRecord(state, {id, deckId, now, random = Math.random, daily = null, cardIds = null}) {
   const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId:cardIds?null:deckId,now,daily,cardIds}), screen:null};
   return advanceLearningRecord(state, record, now, random, daily);
+}
+export function setLearningListening(state,input,enabled,now,daily){
+  const row=clone(input);
+  row.queue=learningListening(row.queue,enabled);
+  if(!row.screen?.result&&row.screen?.question.kind!==row.queue.current?.kind)
+    return advanceLearningRecord(state,row,now,Math.random,daily);
+  row.updatedAt=now;
+  return row;
 }
 export function advanceLearningRecord(state, input, now, random = Math.random, daily = null) {
   const row = clone(input);

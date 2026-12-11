@@ -46,7 +46,7 @@ test('L2 markup never leaks the target word or meaning; L3 has no spelling hint;
  globalThis.document={addEventListener(){}};globalThis.window={addEventListener(){}};
  try{
  const state=seed();state.cards[0].learning.state='learning';state.cards[0].learning.step='L2';
- const row=openLearningRecord(state,{id:'hidden',deckId:'en',now});state.vocabularySessions=[row];
+ const row=openLearningRecord(state,{id:'hidden',deckId:'en',now});row.queue.listening=true;state.vocabularySessions=[row];
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const ui=createVocabularyUI({getState:()=>state,esc});let html=ui.view(row.id);
  assert.ok(!html.includes('apple'));assert.ok(!html.includes('nghĩa 0'));assert.ok(html.includes('vocab-letters'));

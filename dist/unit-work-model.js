@@ -10,7 +10,9 @@ export function itemResult(item,value){
   }
   const list=item.answers||[];
   if(list.length){
-    return {item,correct:list.some(answer=>comparable(value)===comparable(answer)),answer:list.join(' / ')};
+    const plain=text=>String(text||'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+    const match=item.punctuation?plain:comparable;
+    return {item,correct:list.some(answer=>match(value)===match(answer)),answer:list.join(' / ')};
   }
   return {item,correct:value===String(item.answer),answer:item.options[item.answer]};
 }

@@ -66,6 +66,7 @@ export function validateLearningSession(session) {
   if (!object(session) || session.version !== LEARNING_QUEUE_VERSION || !idOk(session.id) || !timeOk(session.createdAt) || !natural(session.turn) ||
       !['learning', 'final', 'complete'].includes(session.phase) || !Array.isArray(session.words) || session.words.length > 5 ||
       !Array.isArray(session.review) || !Array.isArray(session.events) || session.events.length !== session.turn) fail();
+  if(session.listening!==undefined&&typeof session.listening!=='boolean')fail();
   const ids = new Set(), keys = new Set();
   for (const row of [...session.words, ...session.review]) {
     if (!object(row) || !idOk(row.cardId) || ids.has(row.cardId) || typeof row.wordKey !== 'string' || !row.wordKey || row.wordKey !== keyOf(row.wordKey) || keys.has(row.wordKey) ||
@@ -113,9 +114,23 @@ function present(session, row, kind) {
     notice: question.shortened ? `Chưa đủ thẻ xen kẽ: lượt này cách ${actualGap} thẻ khác, thay vì ${requiredGap}.` : ''};
 }
 
+export function learningListening(input,enabled){
+  const session=structuredClone(input);
+  session.listening=enabled;
+  if(!enabled){
+    for(const word of session.words)if(word.step==='L2')word.step='L3';
+    if(session.current?.kind==='L2'){
+      const row=session.words.find(word=>word.cardId===session.current.cardId);
+      const updated=present(session,row,'L3');
+      return validateLearningSession(updated.session);
+    }
+  }
+  return validateLearningSession(session);
+}
+
 export function nextLearningQuestion(input) {
   validateLearningSession(input);
-  const session = structuredClone(input);
+  const session=input.listening===false?learningListening(input,false):structuredClone(input);
   if (session.current) return {session, question: structuredClone(session.current), status: 'question',
     notice: session.current.shortened ? `Chưa đủ thẻ xen kẽ: lượt này cách ${session.current.actualGap} thẻ khác, thay vì ${session.current.requiredGap}.` : ''};
   session.phase = phaseOf(session);
@@ -161,6 +176,7 @@ export function answerLearningQuestion(input, {token, rating, now, skill = null}
         row.status = 'deferred'; row.deferredUntil = nextLearningDay(now); feedback.deferred = true;
       } else {
         row.status = 'active'; row.step = ['L3', 'final'].includes(question.kind) ? 'L2' : 'L1';
+        if(session.listening===false&&row.step==='L2')row.step='L3';
         row.notBefore = session.turn + LEARNING_GAPS[row.step];
       }
     } else if (question.kind === 'final') {
@@ -168,7 +184,9 @@ export function answerLearningQuestion(input, {token, rating, now, skill = null}
     } else if (question.kind === 'L3') {
       row.status = 'ready'; row.notBefore = session.turn + LEARNING_GAPS.final;
     } else {
-      row.step = STEPS[STEPS.indexOf(question.kind) + 1]; row.notBefore = session.turn + LEARNING_GAPS[row.step];
+      row.step = STEPS[STEPS.indexOf(question.kind) + 1];
+      if(session.listening===false&&row.step==='L2')row.step='L3';
+      row.notBefore = session.turn + LEARNING_GAPS[row.step];
     }
   }
   session.phase = phaseOf(session);
