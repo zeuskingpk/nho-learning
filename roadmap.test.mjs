@@ -14,9 +14,9 @@ const attempt=(id,section,correct=3)=>({version:1,id,unitId:unit.id,section,time
 
 test('sample covers all seven sections and each objective answer has a Vietnamese explanation',()=>{
   assert.equal(unit.vocabulary.length,15);
-  assert.deepEqual(Object.keys(sections).map(section=>questionsFor(unit,section).length),[3,3,5,0,3,0,10]);
+  assert.deepEqual(Object.keys(sections).map(section=>questionsFor(unit,section).length),[3,4,5,0,5,0,10]);
   for(const section of Object.keys(sections))for(const question of questionsFor(unit,section)){
-    assert.ok(question.options[question.answer]);
+    assert.ok(question.options?.[question.answer]||question.answers?.length||question.modelEn);
     assert.ok(question.explanationVi);
     if(question.wordId)assert.ok(unit.vocabulary.some(word=>word.id===question.wordId));
   }

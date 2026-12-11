@@ -30,6 +30,16 @@ export function validateRoadmapAttempts(state){
     if(row.taskId!==undefined&&(!idOk(row.taskId)||!['listening','speaking'].includes(row.section)||
       !Number.isInteger(row.taskCount)||row.taskCount<1||row.taskCount>50))
       throw Error('Bài Nghe hoặc Nói trong bản sao lưu không hợp lệ.');
+    if(row.review!==undefined&&(row.section!=='quiz'||!Array.isArray(row.review)||row.review.length!==row.total||
+      !row.review.every(item=>idOk(item?.id)&&typeof item.ok==='boolean')||new Set(row.review.map(item=>item.id)).size!==row.total))
+      throw Error('Danh sách câu cần ôn trong bản sao lưu không hợp lệ.');
+    if(row.retry!==undefined&&(row.retry!==true||row.review===undefined))throw Error('Lượt luyện lại không hợp lệ.');
+    if((row.writingText!==undefined||row.writingRubric!==undefined)&&(row.section!=='writing'||typeof row.writingText!=='string'||
+      row.writingText.length>4000||!row.writingText.trim()||!Array.isArray(row.writingRubric)||
+      !row.writingRubric.every(key=>['structure','linking','grammar','vocabulary'].includes(key))||
+      new Set(row.writingRubric).size!==row.writingRubric.length))throw Error('Bài viết đã lưu không hợp lệ.');
+    if(row.reading!==undefined&&(row.section!=='reading'||!Number.isSafeInteger(row.reading?.seconds)||row.reading.seconds<1||
+      !Number.isSafeInteger(row.reading.wpm)||row.reading.wpm<0))throw Error('Tốc độ đọc trong bản sao lưu không hợp lệ.');
     ids.add(row.id);
   }
 }
@@ -37,7 +47,7 @@ const pass=row=>row.correct/row.total>=.7;
 export function roadmapProgress(rows=[],unitId){
   const best=new Map(),cleared=new Set(),awards=new Set(),tasks=new Map();
   for(const row of rows){
-    if(row.unitId==='placement'||(unitId&&row.unitId!==unitId))continue;
+    if(row.retry||row.unitId==='placement'||(unitId&&row.unitId!==unitId))continue;
     const key=row.unitId+'/'+row.section;
     const award=row.taskId?key+'/'+row.taskId:key;
     if(pass(row))awards.add(award);
@@ -73,7 +83,7 @@ export function suggestWords(unit,rows=[]){
   const counts=new Map(),speechMisses=new Set();
   for(const row of rows){
     if(row.unitId!==unit.id)continue;
-    for(const id of row.missed){if(row.taskId)speechMisses.add(id);counts.set(id,(counts.get(id)||0)+1);}
+    for(const id of row.missed){if(row.taskId||row.review)speechMisses.add(id);counts.set(id,(counts.get(id)||0)+1);}
   }
   return unit.vocabulary.filter(word=>speechMisses.has(word.id)||(counts.get(word.id)||0)>=2);
 }

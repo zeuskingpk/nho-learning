@@ -79,11 +79,411 @@
       }
     }
   ],
-  "vocabularyQuestions": [],
-  "grammar": null,
-  "reading": [],
-  "writing": [],
-  "quiz": [],
+  "vocabularyQuestions": [
+    {
+      "id": "unit-vocab-1",
+      "kind": "choice",
+      "prompt": "Từ nào có nghĩa là “tiết học”?",
+      "explanationVi": "Đối chiếu nghĩa trong danh sách từ.",
+      "options": [
+        "lunch",
+        "lesson",
+        "clock"
+      ],
+      "wordId": "lesson",
+      "answer": 1
+    }
+  ],
+  "grammar": {
+    "title": "At và in để chỉ thời gian",
+    "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+    "formula": [
+      [
+        "Giờ cụ thể",
+        "at + giờ",
+        "at eight"
+      ],
+      [
+        "Buổi trong ngày",
+        "in + the + buổi",
+        "in the morning"
+      ]
+    ],
+    "examples": [
+      {
+        "en": "at eight",
+        "vi": "Giờ cụ thể · at + giờ"
+      },
+      {
+        "en": "in the morning",
+        "vi": "Buổi trong ngày · in + the + buổi"
+      }
+    ],
+    "commonErrorsVi": [
+      "I have lunch in twelve → I have lunch at twelve.",
+      "I study at the morning → I study in the morning."
+    ],
+    "questions": [
+      {
+        "id": "gram-choice",
+        "kind": "choice",
+        "prompt": "We start class ___ eight.",
+        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+        "options": [
+          "in",
+          "at",
+          "on"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gram-fill",
+        "kind": "fill",
+        "prompt": "I study ___ the morning.",
+        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+        "answers": [
+          "in"
+        ]
+      },
+      {
+        "id": "gram-correct",
+        "kind": "correction",
+        "prompt": "I have lunch in twelve.",
+        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+        "answers": [
+          "I have lunch at twelve"
+        ]
+      },
+      {
+        "id": "gram-order",
+        "kind": "order",
+        "prompt": "Sắp xếp từ thành câu.",
+        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+        "tokens": [
+          "at",
+          "start",
+          "eight",
+          "we"
+        ],
+        "answers": [
+          "We start at eight"
+        ]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "id": "read-01",
+      "title": "Lịch học của Linh",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "My name is Linh."
+          },
+          {
+            "id": "s2",
+            "text": "My first lesson starts at eight in the morning."
+          },
+          {
+            "id": "s3",
+            "text": "I study in the library at ten."
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "I have lunch at twelve."
+          },
+          {
+            "id": "s5",
+            "text": "After lunch, I go back to class."
+          },
+          {
+            "id": "s6",
+            "text": "I go home at four."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-choice",
+          "kind": "choice",
+          "prompt": "Tiết đầu tiên bắt đầu lúc mấy giờ?",
+          "explanationVi": "Chi tiết nằm trong câu được tô sáng.",
+          "options": [
+            "7 giờ",
+            "8 giờ",
+            "10 giờ"
+          ],
+          "evidence": [
+            "s2"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "read-tfng",
+          "kind": "tfng",
+          "prompt": "Linh đến trường bằng xe buýt.",
+          "explanationVi": "Đoạn văn không nêu phương tiện đi học.",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Không được đề cập"
+          ],
+          "evidence": [],
+          "answer": 2
+        },
+        {
+          "id": "read-gap",
+          "kind": "fill",
+          "prompt": "I study in the ___ at ten.",
+          "explanationVi": "Đoạn đầu nói Linh học ở thư viện lúc mười giờ.",
+          "evidence": [
+            "s3"
+          ],
+          "wordId": "library",
+          "answers": [
+            "library"
+          ]
+        },
+        {
+          "id": "read-heading",
+          "kind": "heading",
+          "prompt": "Chọn tiêu đề cho đoạn hai.",
+          "explanationVi": "Tiêu đề đúng bao quát thông tin chính của đoạn.",
+          "options": [
+            "Bữa trưa và giờ về nhà",
+            "Sách trong thư viện",
+            "Tiết đầu tiên buổi sáng"
+          ],
+          "evidence": [
+            "s4",
+            "s6"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "read-short",
+          "kind": "short",
+          "prompt": "Linh ăn trưa lúc mấy giờ?",
+          "explanationVi": "Câu “I have lunch at twelve” cho biết giờ ăn trưa.",
+          "evidence": [
+            "s4"
+          ],
+          "answers": [
+            "twelve",
+            "12",
+            "12:00",
+            "at twelve",
+            "twelve o’clock",
+            "She has lunch at twelve"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-exercises",
+      "title": "Luyện viết câu",
+      "questions": [
+        {
+          "id": "write-order",
+          "kind": "order",
+          "prompt": "Sắp xếp các từ thành câu.",
+          "explanationVi": "Xếp chủ ngữ trước động từ, rồi đến phần bổ nghĩa.",
+          "tokens": [
+            "at",
+            "start",
+            "eight",
+            "we"
+          ],
+          "answers": [
+            "We start at eight"
+          ]
+        },
+        {
+          "id": "write-translate",
+          "kind": "translation",
+          "prompt": "Mình ăn trưa lúc mười hai giờ.",
+          "explanationVi": "Đối chiếu nghĩa và kiểm tra chủ ngữ, động từ.",
+          "answers": [
+            "I have lunch at twelve",
+            "I eat lunch at twelve",
+            "I have lunch at twelve o’clock"
+          ]
+        },
+        {
+          "id": "write-correct",
+          "kind": "correction",
+          "prompt": "I have lunch in twelve.",
+          "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+          "answers": [
+            "I have lunch at twelve"
+          ]
+        },
+        {
+          "id": "write-rewrite",
+          "kind": "rewrite",
+          "prompt": "Đổi “ten” thành “eight”: I start class at ten.",
+          "explanationVi": "Đổi đúng phần đề yêu cầu và giữ nghĩa của thông tin còn lại.",
+          "answers": [
+            "I start class at eight",
+            "I start class at eight o’clock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "write-paragraph",
+      "title": "Ngày đi học của mình",
+      "promptVi": "Viết đoạn ngắn, có ít nhất hai mốc giờ và một cụm từ nối.",
+      "hints": [
+        "in the morning",
+        "at eight",
+        "then",
+        "after lunch"
+      ],
+      "modelEn": "I start class at eight in the morning. Then I study in the library. I have lunch at twelve, and I go home at four.",
+      "minWords": 25,
+      "maxWords": 45,
+      "rubricVi": {
+        "structure": "Mở đầu nêu chủ đề, các câu sau thêm chi tiết.",
+        "linking": "Dùng ít nhất một từ nối hợp lý như and hoặc then.",
+        "grammar": "Kiểm tra chủ ngữ, động từ và dấu kết câu.",
+        "vocabulary": "Dùng ít nhất hai từ hoặc cụm từ của unit."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check-vocab",
+      "kind": "choice",
+      "prompt": "Từ nào có nghĩa là “tiết học”?",
+      "explanationVi": "Đối chiếu từ với mục Từ vựng.",
+      "options": [
+        "lunch",
+        "lesson",
+        "clock"
+      ],
+      "skill": "vocabulary",
+      "wordId": "lesson",
+      "answer": 1
+    },
+    {
+      "id": "check-grammar",
+      "kind": "choice",
+      "prompt": "We start class ___ eight.",
+      "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "skill": "grammar",
+      "answer": 1
+    },
+    {
+      "id": "check-read",
+      "kind": "choice",
+      "prompt": "Tiết đầu tiên bắt đầu lúc mấy giờ?",
+      "explanationVi": "Đọc kỹ câu chứa thông tin chính.",
+      "options": [
+        "7 giờ",
+        "8 giờ",
+        "10 giờ"
+      ],
+      "skill": "reading",
+      "passageEn": "My name is Linh. My first lesson starts at eight in the morning. I study in the library at ten. I have lunch at twelve. After lunch, I go back to class. I go home at four.",
+      "answer": 1
+    },
+    {
+      "id": "check-listen",
+      "kind": "choice",
+      "prompt": "Tiết học bắt đầu lúc mấy giờ?",
+      "explanationVi": "Nghe lại cụm từ chỉ người, lớp hoặc thời gian.",
+      "options": [
+        "8 giờ",
+        "10 giờ"
+      ],
+      "skill": "listening",
+      "audioEn": "Our lesson starts at eight in the morning.",
+      "wordId": "lesson",
+      "answer": 0
+    },
+    {
+      "id": "check-write",
+      "kind": "translation",
+      "prompt": "Mình ăn trưa lúc mười hai giờ.",
+      "explanationVi": "Đối chiếu câu mình viết với các cách diễn đạt mẫu.",
+      "skill": "writing",
+      "answers": [
+        "I have lunch at twelve",
+        "I eat lunch at twelve",
+        "I have lunch at twelve o’clock"
+      ]
+    },
+    {
+      "id": "check-speak",
+      "kind": "spoken",
+      "prompt": "Nói giờ bắt đầu học và một việc bạn làm ở trường.",
+      "skill": "speaking",
+      "modelEn": "I start class at eight. I study in the library.",
+      "explanationVi": "Tự đối chiếu xem bạn đã nói đủ hai ý và người nghe có thể hiểu được."
+    },
+    {
+      "id": "check-grammar-2",
+      "kind": "fill",
+      "prompt": "I study ___ the morning.",
+      "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+      "skill": "grammar",
+      "answers": [
+        "in"
+      ]
+    },
+    {
+      "id": "check-read-2",
+      "kind": "short",
+      "prompt": "Linh ăn trưa lúc mấy giờ?",
+      "explanationVi": "Câu “I have lunch at twelve” cho biết giờ ăn trưa.",
+      "skill": "reading",
+      "passageEn": "My name is Linh. My first lesson starts at eight in the morning. I study in the library at ten. I have lunch at twelve. After lunch, I go back to class. I go home at four.",
+      "answers": [
+        "twelve",
+        "12",
+        "12:00",
+        "at twelve",
+        "twelve o’clock",
+        "She has lunch at twelve"
+      ]
+    },
+    {
+      "id": "check-write-2",
+      "kind": "rewrite",
+      "prompt": "Đổi “ten” thành “eight”: I start class at ten.",
+      "explanationVi": "Đối chiếu cấu trúc và thông tin trong câu.",
+      "skill": "writing",
+      "answers": [
+        "I start class at eight",
+        "I start class at eight o’clock"
+      ]
+    },
+    {
+      "id": "check-vocab-2",
+      "kind": "choice",
+      "prompt": "I study in the ___ at ten.",
+      "explanationVi": "Đoạn đầu nói Linh học ở thư viện lúc mười giờ.",
+      "options": [
+        "library",
+        "ready",
+        "goodbye"
+      ],
+      "skill": "vocabulary",
+      "wordId": "library",
+      "answer": 0
+    }
+  ],
   "listening": [
     {
       "id": "listen-choice",

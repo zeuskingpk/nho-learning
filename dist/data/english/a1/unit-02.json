@@ -79,11 +79,409 @@
       }
     }
   ],
-  "vocabularyQuestions": [],
-  "grammar": null,
-  "reading": [],
-  "writing": [],
-  "quiz": [],
+  "vocabularyQuestions": [
+    {
+      "id": "unit-vocab-1",
+      "kind": "choice",
+      "prompt": "Từ nào có nghĩa là “mẹ”?",
+      "explanationVi": "Đối chiếu nghĩa trong danh sách từ.",
+      "options": [
+        "father",
+        "mother",
+        "sister"
+      ],
+      "wordId": "mother",
+      "answer": 1
+    }
+  ],
+  "grammar": {
+    "title": "Have và has để nói về sở hữu",
+    "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+    "formula": [
+      [
+        "I / You / We / They",
+        "have + danh từ",
+        "I have one sister."
+      ],
+      [
+        "He / She / It",
+        "has + danh từ",
+        "She has one brother."
+      ]
+    ],
+    "examples": [
+      {
+        "en": "I have one sister.",
+        "vi": "I / You / We / They · have + danh từ"
+      },
+      {
+        "en": "She has one brother.",
+        "vi": "He / She / It · has + danh từ"
+      }
+    ],
+    "commonErrorsVi": [
+      "She have a sister → She has a sister.",
+      "I has a brother → I have a brother."
+    ],
+    "questions": [
+      {
+        "id": "gram-choice",
+        "kind": "choice",
+        "prompt": "They ___ lunch at home.",
+        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+        "options": [
+          "has",
+          "have",
+          "is"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gram-fill",
+        "kind": "fill",
+        "prompt": "Mia ___ one sister.",
+        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+        "answers": [
+          "has"
+        ]
+      },
+      {
+        "id": "gram-correct",
+        "kind": "correction",
+        "prompt": "She have a brother.",
+        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+        "answers": [
+          "She has a brother"
+        ]
+      },
+      {
+        "id": "gram-order",
+        "kind": "order",
+        "prompt": "Sắp xếp từ thành câu.",
+        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+        "tokens": [
+          "brother",
+          "have",
+          "I",
+          "one"
+        ],
+        "answers": [
+          "I have one brother"
+        ]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "id": "read-01",
+      "title": "Bức ảnh gia đình",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "This is my family."
+          },
+          {
+            "id": "s2",
+            "text": "My mother is a teacher, and my father works at home."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "I have one sister."
+          },
+          {
+            "id": "s4",
+            "text": "Her name is Mia."
+          },
+          {
+            "id": "s5",
+            "text": "She is ten years old."
+          },
+          {
+            "id": "s6",
+            "text": "We have lunch at home on Sundays."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-choice",
+          "kind": "choice",
+          "prompt": "Mẹ của người kể làm nghề gì?",
+          "explanationVi": "Chi tiết nằm trong câu được tô sáng.",
+          "options": [
+            "Giáo viên",
+            "Bác sĩ",
+            "Đầu bếp"
+          ],
+          "evidence": [
+            "s2"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "read-tfng",
+          "kind": "tfng",
+          "prompt": "Người kể có hai chị em gái.",
+          "explanationVi": "Người kể chỉ nói có một em gái.",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Không được đề cập"
+          ],
+          "evidence": [
+            "s3"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "read-gap",
+          "kind": "fill",
+          "prompt": "My father works at ___.",
+          "explanationVi": "Đoạn đầu cho biết bố làm việc ở nhà.",
+          "evidence": [
+            "s2"
+          ],
+          "wordId": "home",
+          "answers": [
+            "home"
+          ]
+        },
+        {
+          "id": "read-heading",
+          "kind": "heading",
+          "prompt": "Chọn tiêu đề cho đoạn hai.",
+          "explanationVi": "Tiêu đề đúng bao quát thông tin chính của đoạn.",
+          "options": [
+            "Em gái Mia và bữa trưa Chủ nhật",
+            "Một buổi họp ở trường",
+            "Nhà mới của bố"
+          ],
+          "evidence": [
+            "s3",
+            "s6"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "read-short",
+          "kind": "short",
+          "prompt": "Em gái người kể bao nhiêu tuổi?",
+          "explanationVi": "Câu “She is ten years old” cho biết tuổi của Mia.",
+          "evidence": [
+            "s5"
+          ],
+          "answers": [
+            "ten",
+            "10",
+            "ten years old",
+            "She is ten",
+            "She is ten years old"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-exercises",
+      "title": "Luyện viết câu",
+      "questions": [
+        {
+          "id": "write-order",
+          "kind": "order",
+          "prompt": "Sắp xếp các từ thành câu.",
+          "explanationVi": "Xếp chủ ngữ trước động từ, rồi đến phần bổ nghĩa.",
+          "tokens": [
+            "brother",
+            "have",
+            "I",
+            "one"
+          ],
+          "answers": [
+            "I have one brother"
+          ]
+        },
+        {
+          "id": "write-translate",
+          "kind": "translation",
+          "prompt": "Mình có một chị hoặc em gái.",
+          "explanationVi": "Đối chiếu nghĩa và kiểm tra chủ ngữ, động từ.",
+          "answers": [
+            "I have one sister",
+            "I have a sister"
+          ]
+        },
+        {
+          "id": "write-correct",
+          "kind": "correction",
+          "prompt": "She have a brother.",
+          "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+          "answers": [
+            "She has a brother"
+          ]
+        },
+        {
+          "id": "write-rewrite",
+          "kind": "rewrite",
+          "prompt": "Viết lại với chủ ngữ She: I have one brother.",
+          "explanationVi": "Đổi đúng phần đề yêu cầu và giữ nghĩa của thông tin còn lại.",
+          "answers": [
+            "She has one brother",
+            "She has a brother"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "write-paragraph",
+      "title": "Giới thiệu gia đình",
+      "promptVi": "Viết một đoạn giới thiệu hai người thân và một việc bạn làm cùng họ.",
+      "hints": [
+        "I live with…",
+        "I have…",
+        "and",
+        "at home"
+      ],
+      "modelEn": "I live with my mother and father. My mother is a teacher, and my father works at home. We have lunch together at home on Sundays.",
+      "minWords": 25,
+      "maxWords": 45,
+      "rubricVi": {
+        "structure": "Mở đầu nêu chủ đề, các câu sau thêm chi tiết.",
+        "linking": "Dùng ít nhất một từ nối hợp lý như and hoặc then.",
+        "grammar": "Kiểm tra chủ ngữ, động từ và dấu kết câu.",
+        "vocabulary": "Dùng ít nhất hai từ hoặc cụm từ của unit."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check-vocab",
+      "kind": "choice",
+      "prompt": "Từ nào có nghĩa là “mẹ”?",
+      "explanationVi": "Đối chiếu từ với mục Từ vựng.",
+      "options": [
+        "father",
+        "mother",
+        "sister"
+      ],
+      "skill": "vocabulary",
+      "wordId": "mother",
+      "answer": 1
+    },
+    {
+      "id": "check-grammar",
+      "kind": "choice",
+      "prompt": "They ___ lunch at home.",
+      "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+      "options": [
+        "has",
+        "have",
+        "is"
+      ],
+      "skill": "grammar",
+      "answer": 1
+    },
+    {
+      "id": "check-read",
+      "kind": "choice",
+      "prompt": "Mẹ của người kể làm nghề gì?",
+      "explanationVi": "Đọc kỹ câu chứa thông tin chính.",
+      "options": [
+        "Giáo viên",
+        "Bác sĩ",
+        "Đầu bếp"
+      ],
+      "skill": "reading",
+      "passageEn": "This is my family. My mother is a teacher, and my father works at home. I have one sister. Her name is Mia. She is ten years old. We have lunch at home on Sundays.",
+      "answer": 0
+    },
+    {
+      "id": "check-listen",
+      "kind": "choice",
+      "prompt": "Người nói giới thiệu ai?",
+      "explanationVi": "Nghe lại cụm từ chỉ người, lớp hoặc thời gian.",
+      "options": [
+        "Em hoặc chị gái",
+        "Bố"
+      ],
+      "skill": "listening",
+      "audioEn": "This is my sister. Her name is Mia.",
+      "wordId": "sister",
+      "answer": 0
+    },
+    {
+      "id": "check-write",
+      "kind": "translation",
+      "prompt": "Mình có một chị hoặc em gái.",
+      "explanationVi": "Đối chiếu câu mình viết với các cách diễn đạt mẫu.",
+      "skill": "writing",
+      "answers": [
+        "I have one sister",
+        "I have a sister"
+      ]
+    },
+    {
+      "id": "check-speak",
+      "kind": "spoken",
+      "prompt": "Nói tên và một thông tin về một người thân.",
+      "skill": "speaking",
+      "modelEn": "This is my sister. Her name is Mia.",
+      "explanationVi": "Tự đối chiếu xem bạn đã nói đủ hai ý và người nghe có thể hiểu được."
+    },
+    {
+      "id": "check-grammar-2",
+      "kind": "fill",
+      "prompt": "Mia ___ one sister.",
+      "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+      "skill": "grammar",
+      "answers": [
+        "has"
+      ]
+    },
+    {
+      "id": "check-read-2",
+      "kind": "short",
+      "prompt": "Em gái người kể bao nhiêu tuổi?",
+      "explanationVi": "Câu “She is ten years old” cho biết tuổi của Mia.",
+      "skill": "reading",
+      "passageEn": "This is my family. My mother is a teacher, and my father works at home. I have one sister. Her name is Mia. She is ten years old. We have lunch at home on Sundays.",
+      "answers": [
+        "ten",
+        "10",
+        "ten years old",
+        "She is ten",
+        "She is ten years old"
+      ]
+    },
+    {
+      "id": "check-write-2",
+      "kind": "rewrite",
+      "prompt": "Viết lại với chủ ngữ She: I have one brother.",
+      "explanationVi": "Đối chiếu cấu trúc và thông tin trong câu.",
+      "skill": "writing",
+      "answers": [
+        "She has one brother",
+        "She has a brother"
+      ]
+    },
+    {
+      "id": "check-vocab-2",
+      "kind": "choice",
+      "prompt": "My father works at ___.",
+      "explanationVi": "Đoạn đầu cho biết bố làm việc ở nhà.",
+      "options": [
+        "home",
+        "ready",
+        "goodbye"
+      ],
+      "skill": "vocabulary",
+      "wordId": "home",
+      "answer": 0
+    }
+  ],
   "listening": [
     {
       "id": "listen-choice",
