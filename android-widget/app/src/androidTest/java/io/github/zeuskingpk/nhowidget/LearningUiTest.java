@@ -284,4 +284,64 @@ public class LearningUiTest extends InstrumentationTestCase {
             assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
         }finally{stopStudy();}
     }
+
+    public void testNewCardReviewAndFlameReachNativeSummary()throws Throwable{
+        Context context=getInstrumentation().getTargetContext();
+        SharedPreferences preferences=Vault.prefs(context);
+        String priorSummary=preferences.getString("summary",null),priorError=preferences.getString("error",null);
+        long priorUpdatedAt=preferences.getLong("updatedAt",0);
+        launchStudy(context);
+        try{
+            until("!!document.querySelector('#app h1')");
+            js("""
+              (()=>{const r=indexedDB.open('nho-learning');r.onsuccess=()=>{
+                const tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('state');
+                q.onsuccess=()=>{const st=q.result;s.put(st,'sync-android-original');st.decks.push({id:'sync-android-test',name:'Đồng bộ thử',subject:'Toán',description:''});s.put(st,'state');};
+                tx.oncomplete=()=>{r.result.close();window.syncAndroidSeeded=true};
+              }})()
+              """);
+            until("window.syncAndroidSeeded===true");
+            js("location.hash='#deck/sync-android-test'");
+            runTestOnUiThread(()->activity.web.reload());
+            until("!window.syncAndroidSeeded && !!document.querySelector('[data-act=card-new]')");
+            js("document.querySelector('[data-act=card-new]').click()");
+            until("!!document.querySelector('#card-form')");
+            js("(()=>{const f=document.querySelector('#card-form');f.elements.front.value='Thẻ mới Android thử';f.elements.back.value='Đáp án Android thử';f.requestSubmit()})()");
+            until("document.querySelector('#card-list')?.innerText.includes('Thẻ mới Android thử')");
+            js("location.hash='#study/sync-android-test'");
+            until("!!document.querySelector('[data-act=start-session][data-id=sync-android-test]')");
+            js("document.querySelector('[data-act=start-session][data-id=sync-android-test]').click()");
+            until("!!document.querySelector('#flip-card')");
+            js("document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))");
+            until("document.querySelector('.top .sub')?.textContent.includes('Lượt 2')");
+            js("""
+              (()=>{const r=indexedDB.open('nho-learning');r.onsuccess=()=>{
+                const q=r.result.transaction('data').objectStore('data').get('state');
+                q.onsuccess=async()=>{
+                  const payload=q.result,card=payload.cards.find(c=>c.front==='Thẻ mới Android thử');
+                  const answer=payload.logs.find(log=>log.cardId===card?.id&&log.correct);
+                  if(!answer||card.proficiency.attempts!==1){window.nativeSummaryResult='missing review';return;}
+                  const native=await import('/assets/www/native-host.js');
+                  await native.nativePublished(payload);
+                  window.nativeSummaryResult='saved';
+                };
+              }})()
+              """);
+            until("window.nativeSummaryResult==='saved'");
+            JSONObject summary=new JSONObject(preferences.getString("summary","{}"));
+            assertTrue(StudySummary.studiedToday(summary,System.currentTimeMillis()));
+            assertTrue(StudySummary.streak(summary,System.currentTimeMillis())>=1);
+        }finally{
+            js("""
+              (()=>{const r=indexedDB.open('nho-learning');r.onsuccess=()=>{
+                const tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('sync-android-original');
+                q.onsuccess=()=>{if(q.result)s.put(q.result,'state');s.delete('sync-android-original');};
+                tx.oncomplete=()=>{r.result.close();window.syncAndroidRestored=true};
+              }})()
+              """);
+            until("window.syncAndroidRestored===true");
+            preferences.edit().putString("summary",priorSummary).putString("error",priorError).putLong("updatedAt",priorUpdatedAt).commit();
+            stopStudy();
+        }
+    }
 }

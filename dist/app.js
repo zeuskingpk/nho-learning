@@ -225,7 +225,7 @@ window.addEventListener('hashchange',event=>{
 const exercises=createExercises({getState:()=>state,change,render,math,top,esc,confirmAction,toast});
 cloud=createSync({getDB:()=>db,getState:()=>state,apply:applyCloud,refreshLocal:async expected=>{const latest=await readKey(db,'state');if(!busy&&!syncApplying&&same(state,expected)&&latest){state=reconcileCompanion(latest);render();}},
 canApply:()=>!!state&&(!busy||syncAtBoundary)&&!syncApplying&&(!['review','learn','attempt','exercise-import'].includes(location.hash.slice(1).split('/')[0])||syncAtBoundary)&&!/^#production\/(lesson|speaking)\//.test(location.hash)&&!$('#editor').open&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select'),
-validate,normalize:migrateVocabulary,esc,confirmAction,toast});
+validate,normalize:next=>reconcileCompanion(migrateVocabulary(next)),esc,confirmAction,toast});
 pet=createCompanion({getState:()=>state,change,render,toast});
 installUI();
 installNativeUI({toast});

@@ -9,6 +9,7 @@ import {migrateLearning} from './dist/learning.js';
 import {migrateStage1} from './dist/scheduler.js';
 import {recordAnswer,chooseContinuousCard} from './dist/adaptive.js';
 import {validate} from './dist/core.js';
+import {reconcileCompanion,companionStats} from './dist/companion-core.js';
 const fresh=()=>migrateStage1(migrateLearning(newCatalogState()),123),clone=structuredClone;
 const cfg={owner:'example',repo:'nho-data',token:'test-placeholder-not-a-real-token'};
 function answer(s,index,correct,time,eventId){const c=s.cards[index];s.cards[index]=recordAnswer(c,{correct,format:'flash',now:time});s.logs.push({eventId,cardId:c.id,correct,time,format:'flash',scheduler:'adaptive',grade:correct?2:0,isNew:!c.seen});}
@@ -81,4 +82,68 @@ test('two devices upload, download, merge same-card offline work and retry after
   offline=true;await a.answer(true,400000,'a3');await a.sync.sync();assert.equal(remote.logs.length,3);assert.equal(a.get().logs.length,4);
   offline=false;await a.sync.sync();b.allow(false);await b.sync.sync();assert.equal(b.get().logs.length,3);b.allow(true);await b.sync.sync();assert.equal(b.get().logs.length,4);assert.deepEqual(remote,b.get());
  }finally{db1.close();db2.close();for(const [key,desc]of original)if(desc)Object.defineProperty(globalThis,key,desc);else delete globalThis[key];}
+});
+
+test('a saved Android edit queues a new upload when the timer would expire during another sync',async()=>{
+ const keys=['document','window','fetch','setInterval','setTimeout','clearTimeout'],original=new Map(keys.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ let remote=null,revision=0,nextTimer=0,holdNextRead=null;
+ const timers=new Map();
+ Object.assign(globalThis,{document:{querySelector:()=>null,addEventListener(){},visibilityState:'visible'},window:{addEventListener(){},dispatchEvent(){}},setInterval:()=>0,
+  setTimeout:callback=>{timers.set(++nextTimer,callback);return nextTimer;},clearTimeout:id=>timers.delete(id),fetch:async(url,opt)=>{
+   if(!url.includes('/contents/'))return response({private:true,default_branch:'main'});
+   if(opt.method==='PUT'){
+    const req=JSON.parse(opt.body);
+    if(remote&&req.sha!=='sha'+revision)return response({},409);
+    remote=JSON.parse(Buffer.from(req.content,'base64').toString()).payload;
+    return response({content:{sha:'sha'+(++revision)}});
+   }
+   if(holdNextRead){const hold=holdNextRead;holdNextRead=null;hold.started();await hold.wait;}
+   return remote?response({type:'file',sha:'sha'+revision,size:100,encoding:'base64',content:Buffer.from(JSON.stringify({schema:1,payload:remote})).toString('base64')}):response({},404);
+  }});
+ const phoneDB=await database(),desktopDB=await database();
+ const now=Date.parse('2026-12-11T07:00:00Z');
+ try{
+  const start=fresh();
+  answer(start,0,true,now-86400000,'old-review');
+  reconcileCompanion(start);
+  async function device(db,initial){
+   let state=clone(initial);
+   await writeSnapshot(db,state);await putGitHubConfig(db,cfg);
+   const sync=createGitHubSync({getDB:()=>db,getState:()=>state,apply:async(next,opts)=>{await writeSnapshot(db,next,opts);state=next;},
+    refreshLocal:async()=>{state=await readKey(db,'state');},canApply:()=>true,validate,normalize:reconcileCompanion,esc:String,
+    confirmAction:async()=>true,toast(){},onConnectionChange(){},otherBusy:()=>false});
+   await sync.init();await sync.sync();
+   return {sync,get:()=>state,save:async next=>{await writeSnapshot(db,next,{expected:state});state=next;sync.schedule();}};
+  }
+  const phone=await device(phoneDB,start),desktop=await device(desktopDB,start);
+  let release,started;
+  const begun=new Promise(resolve=>{started=resolve;});
+  const wait=new Promise(resolve=>{release=resolve;});
+  holdNextRead={started,wait};
+  const inFlight=phone.sync.sync();
+  await begun;
+  const latest=clone(phone.get());
+  latest.cards.push({...latest.cards[0],id:'android-new-card',front:'Thẻ mới của Android'});
+  answer(latest,0,false,now,'new-android-review');
+  latest.grammarAttempts=[{version:1,id:'android-grammar-attempt',itemId:'present-simple-1',time:now,input:'Example.',correct:true}];
+  reconcileCompanion(latest);
+  await phone.save(latest);
+  // The pending timer should neither fire prematurely nor be lost until the 15-second poll.
+  assert.equal(timers.size,0);
+  release();await inFlight;
+  assert.equal(timers.size,1);
+  const [id,callback]=timers.entries().next().value;
+  timers.delete(id);callback();
+  for(let i=0;i<100&&phone.sync.isRunning();i++)await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(phone.sync.isRunning(),false);
+  await desktop.sync.sync();
+  const desktopState=desktop.get();
+  assert.equal(desktopState.cards.at(-1).id,'android-new-card');
+  assert.deepEqual(desktopState.cards[0],latest.cards[0]);
+  assert.equal(desktopState.cards[0].consecutiveLapses,1);
+  assert.deepEqual(desktopState.logs.map(row=>row.eventId),['old-review','new-android-review']);
+  assert.deepEqual(desktopState.grammarAttempts,latest.grammarAttempts);
+  assert.equal(companionStats(desktopState,now).streak,2);
+  assert.deepEqual(await readKey(desktopDB,'state'),desktopState);
+ }finally{phoneDB.close();desktopDB.close();for(const [key,desc]of original)if(desc)Object.defineProperty(globalThis,key,desc);else delete globalThis[key];}
 });

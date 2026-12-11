@@ -51,8 +51,18 @@ export function reconcileCompanion(state) {
   for (const a of earned.awards) if (!byWord.has(a.key) || a.at < byWord.get(a.key).at) byWord.set(a.key,a);
   earned.awards = [...byWord.values()];
   const days = new Set();
-  for (const log of state.logs) if (!log.exposure && Number.isFinite(log.time) && log.time >= 0) days.add(studyDay(log.time));
-  for (const attempt of state.exerciseAttempts || []) if (attempt.status === 'submitted' && Object.keys(attempt.answers || {}).length && Number.isFinite(attempt.finishedAt) && attempt.finishedAt >= 0) days.add(studyDay(attempt.finishedAt));
+  const addStudyDay=time=>{
+    if(!Number.isFinite(time)||time<0||time>8640000000000000-7*3600000)return;
+    const day=studyDay(time);
+    if(validDay(day))days.add(day);
+  };
+  for (const log of state.logs) if (!log.exposure&&!log.englishPlanSkipped) addStudyDay(log.time);
+  for (const attempt of state.exerciseAttempts || []) {
+    if (attempt.status === 'submitted' && Object.keys(attempt.answers || {}).length) addStudyDay(attempt.finishedAt);
+  }
+  for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts']) {
+    for (const attempt of state[key]||[]) addStudyDay(attempt.time);
+  }
   earned.days = [...days];
   state.companion = mergeCompanions(state.companion, earned);
   return state;

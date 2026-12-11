@@ -88,3 +88,19 @@ test('invalid reward data is rejected rather than silently accepted on restore o
  assert.equal(validCompanion({version:1,awards:[{word:'...',key:'',at:0}],days:[]}),false);
  const b=fresh();b.settings.petSound='false';assert.throws(()=>validate(b),/linh vật/);
 });
+
+test('saved grammar, listening, reading, writing and speaking count on their Vietnam study days',()=>{
+ const s=fresh();
+ s.companion.days=['2026-12-04'];
+ s.grammarAttempts=[{time:Date.parse('2026-12-04T17:00:00Z')}];
+ s.comprehensionAttempts=[{time:Date.parse('2026-12-06T06:00:00Z')},{time:Date.parse('2026-12-07T06:00:00Z')}];
+ s.productionAttempts=[{kind:'write',time:Date.parse('2026-12-08T06:00:00Z')},{kind:'speak',time:epoch}];
+ s.logs.push({time:epoch+86400000,exposure:true},{time:8.64e15});
+ const before=clone(s);
+ reconcileCompanion(s);
+ assert.equal(companionStats(s,epoch).streak,6);
+ assert.equal(companionStats(s,epoch).studiedToday,true);
+ assert.equal(companionStats(s,epoch+86400000).studiedToday,false);
+ assert.deepEqual({...s,companion:before.companion},before);
+ assert.equal(companionStats(s,epoch).xp,0);
+});
