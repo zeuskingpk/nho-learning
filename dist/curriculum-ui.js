@@ -1,4 +1,5 @@
 import {CEFR,priorities,curriculumCards,findCurriculumCard,wordSelection,wordProgress,importCurriculumWords,grammarSchedule,clozeCards,placementResult,publishedWords} from './curriculum-model.js';
+import {createEnglishTopics} from './english-topic-ui.js';
 import {createLearningAudio} from './learning-audio.js';
 const root='#roadmap/lexicon';
 const grammarRoot='#roadmap/grammar-path';
@@ -11,6 +12,7 @@ export const curriculumCredits=`<section class="panel"><h2>Nguồn dữ liệu &
   <button type="button" data-cefr="export">Xuất báo lỗi nội dung đã lưu</button></section>`;
 
 export function createCurriculum({state,read,missing,change,render,top,esc,toast,freshCard,isBusy,setBusy,learn,review,work,rows}){
+  const topics=createEnglishTopics({state,esc});
   const data=()=>read('curriculum.json').data;
   const audio=createLearningAudio({notify:toast});
   const back='<a href="#roadmap">← Lộ trình tiếng Anh</a>';
@@ -20,19 +22,6 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     return `<details class="cefr-report"><summary>Báo lỗi nội dung</summary>
       <form class="cefr-report-form" id="roadmap-cefr-report-${esc(id)}" data-context="${esc(id)}"><label>Mô tả lỗi<textarea name="note" required maxlength="800" rows="2"></textarea></label>
       <button type="submit">Lưu báo lỗi trên thiết bị</button></form></details>`;
-  }
-  function cell(topic,level,words,index){
-    const query=words.filter(word=>word.cefr===level&&word.topics.includes(topic.id));
-    if(!query.length)return '<td><span aria-label="Chưa có dữ liệu">—</span></td>';
-    const {percent,known,total}=wordProgress(query,index);
-    return `<td><a href="${root}/topic/${topic.id}-${level.toLowerCase()}" class="cefr-cell"
-      style="--known:${percent}%" aria-label="${esc(topic.name)} ${level}, ${known}/${total} từ thuộc">${percent}%</a></td>`;
-  }
-  function matrix(catalog,index){
-    const words=publishedWords(catalog);
-    return `<section class="panel"><h2>Bản đồ từ vựng</h2><p>Tỉ lệ thuộc dựa trên mức nhớ từ 85% trong Bộ thẻ.</p>
-      <div class="unit-table"><table><thead><tr><th scope="col">Chủ đề</th>${CEFR.map(level=>`<th scope="col">${level}</th>`).join('')}</tr></thead>
-      <tbody>${catalog.topics.map(topic=>`<tr><th scope="row">${esc(topic.name)}</th>${CEFR.map(level=>cell(topic,level,words,index)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   }
   function settings(catalog){
     const saved=state().settings,goal=saved.curriculumTargets||catalog.targets;
@@ -49,10 +38,6 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       const pack=catalog.packs.find(item=>item.id===key);
       return pack?pack.words.map(id=>catalog.words[id]):[];
     }
-    if(mode==='topic'){
-      const topic=key?.slice(0,-3),level=key?.slice(-2).toUpperCase();
-      return wordSelection(catalog,{priority:'topic',topic}).filter(word=>word.cefr===level);
-    }
     const {curriculumPriority='mixed',curriculumLevel='A1',curriculumTopic='identity'}=state().settings;
     return wordSelection(catalog,{priority:curriculumPriority,level:curriculumLevel,topic:curriculumTopic}).slice(0,20);
   }
@@ -62,17 +47,18 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     return `<section class="panel"><h2>${mode==='priority'?'Từ theo ưu tiên':esc(catalog.packs.find(pack=>pack.id===key)?.title||'Từ theo chủ đề')}</h2>
       ${words.length?`<div class="actions"><button type="button" class="primary" data-cefr="learn" data-mode="${mode}" data-key="${esc(key||'')}">Học từ mới</button>
       <button type="button" data-cefr="review" data-mode="${mode}" data-key="${esc(key||'')}">Ôn những từ đã học</button></div>
-      <ul class="roadmap-words cefr-words">${words.map(word=>{
-        const card=findCurriculumCard(index,word);
-        const pos={noun:'danh từ',verb:'động từ',adjective:'tính từ',adverb:'trạng từ',phrase:'cụm từ'};
-        return `<li><h3 lang="en">${esc(word.headword)}</h3><p>${esc(word.ipa)} · ${esc(pos[word.pos]||word.pos)} · ${word.cefr}</p><p>${esc(word.viMeaning)}</p>
-          ${word.examples.map(example=>`<p><span lang="en">${esc(example.en)}</span><br>${esc(example.vi)}</p>`).join('')}
-          ${[word.collocations,word.wordFamily].filter(list=>list.length).map(list=>`<p lang="en">${esc(list.join(' · '))}</p>`).join('')}
-          ${word.note?`<p>${esc(word.note)}</p>`:''}
-          <p><button type="button" data-cefr="speak" data-key="${word.id}">Phát âm</button>
-          ${card?`<a href="#deck/${card.deckId}">Mở Bộ thẻ · ${wordProgress([word],index).known?'Đã thuộc':card.seen||card.learning?.state!=='new'?'Đang học':'Đã thêm'}</a>`:`<button type="button" data-cefr="add" data-key="${word.id}">Thêm vào Bộ thẻ</button>`}</p>
-          ${word.reviewed?'':'<small>Chưa duyệt nội dung</small>'}${sourceReport(word.id)}</li>`;
-      }).join('')}</ul>`:'<p>Gói này chưa có từ đã soạn.</p>'}</section>`;
+      <ul class="roadmap-words cefr-words">${words.map(word=>wordCard(word,index)).join('')}</ul>`:'<p>Gói này chưa có từ đã soạn.</p>'}</section>`;
+  }
+  function wordCard(word,index){
+    const card=findCurriculumCard(index,word);
+    const pos={noun:'danh từ',verb:'động từ',adjective:'tính từ',adverb:'trạng từ',phrase:'cụm từ'};
+    return `<li><h3 lang="en">${esc(word.headword)}</h3><p>${esc(word.ipa)} · ${esc(pos[word.pos]||word.pos)} · ${word.cefr}</p><p>${esc(word.viMeaning)}</p>
+      ${word.examples.map(example=>`<p><span lang="en">${esc(example.en)}</span><br>${esc(example.vi)}</p>`).join('')}
+      ${[word.collocations,word.wordFamily].filter(list=>list.length).map(list=>`<p lang="en">${esc(list.join(' · '))}</p>`).join('')}
+      ${word.note?`<p>${esc(word.note)}</p>`:''}
+      <p><button type="button" data-cefr="speak" data-key="${word.id}">Phát âm</button>
+      ${card?`<a href="#deck/${card.deckId}">Mở Bộ thẻ · ${wordProgress([word],index).known?'Đã thuộc':card.seen||card.learning?.state!=='new'?'Đang học':'Đã thêm'}</a>`:`<button type="button" data-cefr="add" data-key="${word.id}">Thêm vào Bộ thẻ</button>`}</p>
+      ${word.reviewed?'':'<small>Chưa duyệt nội dung</small>'}${sourceReport(word.id)}</li>`;
   }
   function quiz(catalog){
     if(placement)return `<section class="panel"><h2>Gợi ý bắt đầu từ ${placement.suggestion}</h2>
@@ -89,12 +75,16 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const header=top('Kho từ vựng CEFR','Học cùng một bộ thẻ theo cấp độ hoặc theo chủ đề.',mode?`<a href="${root}">← Kho từ vựng</a>`:back);
     if(!catalog)return header+missing('curriculum.json');
     if(mode==='placement')return header+quiz(catalog);
+    if(mode==='topic'){
+      const index=curriculumCards(state());
+      return header+topics.view(catalog,key,word=>wordCard(word,index));
+    }
     if(mode)return header+packet(catalog,mode,key);
     return header+`<div class="roadmap-shortcuts"><a class="english-start" href="${root}/priority">Học theo ưu tiên</a>
-      <a href="${root}/placement">Thử xếp trình độ · 40 mục</a><a href="${grammarRoot}">Lộ trình ngữ pháp</a></div>
-      <section class="panel"><h2>Từ vựng theo CEFR</h2><div class="roadmap-grid">${CEFR.map(level=>`<div class="deck"><h3>${level}</h3>
-        ${catalog.packs.filter(pack=>pack.level===level).map(pack=>`<p><a href="${root}/pack/${pack.id}">${esc(pack.title)} · ${pack.words.length} từ</a></p>`).join('')||'<p>Đang soạn</p>'}</div>`).join('')}</div></section>
-      ${matrix(catalog,curriculumCards(state()))}${settings(catalog)}`;
+      <a href="${root}/placement">Thử xếp trình độ · 40 mục</a><a href="${grammarRoot}">Lộ trình ngữ pháp</a><button type="button" data-act="deck-new" data-subject="Tiếng Anh">+ Tạo bộ thẻ</button></div>
+      ${topics.grid(catalog)}<details class="panel"><summary>Từ vựng theo CEFR</summary><div class="roadmap-grid">${CEFR.map(level=>`<div class="deck"><h3>${level}</h3>
+        ${catalog.packs.filter(pack=>pack.level===level).map(pack=>`<p><a href="${root}/pack/${pack.id}">${esc(pack.title)} · ${pack.words.length} từ</a></p>`).join('')||'<p>Đang soạn</p>'}</div>`).join('')}</div></details>
+      ${topics.matrix(catalog)}${settings(catalog)}`;
   }
   function grammar(id){
     const catalog=data();
@@ -127,17 +117,19 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     if(!catalog)return '';
     const index=curriculumCards(state());
     const words=publishedWords(catalog);
-    const progress=(label,items)=>{
-      const {percent,total,known}=wordProgress(items,index);
-      return `<li>${esc(label)} · ${total?`${percent}% (${known}/${total} từ)`:'chưa có gói'}</li>`;
-    };
     const goals=state().settings.curriculumTargets||catalog.targets;
-    return `<section class="panel"><h2>Tiến độ kho từ vựng</h2><ul>${CEFR.map(level=>progress(level,words.filter(word=>word.cefr===level))).join('')}</ul>
+    const grouped=[...topics.library(catalog).values()].filter(group=>group.rows.length);
+    const all=grouped.flatMap(group=>group.rows);
+    const current=(label,items)=>{
+      const count=items.filter(row=>row.mastery>=85).length;
+      return `<li>${esc(label)} · ${items.length?Math.round(count/items.length*100)+'% ('+count+'/'+items.length+' thẻ)':'chưa có thẻ'}</li>`;
+    };
+    return `<section class="panel"><h2>Tiến độ kho từ vựng</h2><ul>${[...CEFR,''].map(level=>current(level||'Chưa xếp cấp',all.filter(row=>row.level===level))).join('')}</ul>
       <h3>Mục tiêu cốt lõi tích lũy</h3><ul>${Object.entries(catalog.targets).map(([level,target])=>{
         const inclusive=words.filter(word=>word.tier==='core'&&CEFR.indexOf(word.cefr)<=CEFR.indexOf(level));
         return `<li>${level} · ${wordProgress(inclusive,index).known}/${goals[level]??target} từ</li>`;
       }).join('')}</ul>
-      <h3>Theo chủ đề có gói</h3><ul>${catalog.topics.filter(topic=>words.some(w=>w.topics.includes(topic.id))).map(topic=>progress(topic.name,words.filter(word=>word.topics.includes(topic.id)))).join('')}</ul>
+      <h3>Theo chủ đề có gói</h3><ul>${grouped.map(group=>current(group.name,group.rows)).join('')}</ul>
       <a href="${root}">Mở bản đồ từ vựng →</a></section>`;
   }
   document.addEventListener('click',async event=>{
@@ -153,19 +145,22 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     if(!catalog||isBusy())return;
     if(action==='reset'){placement=null;render();return;}
     if(action==='speak'){void audio.play({word:catalog.words[key].headword});return;}
-    const entries=action==='add'?[catalog.words[key]]:slice(catalog,mode,key);
+    const collection=mode==='topic'?topics.get(catalog,key).rows:[];
+    const directIds=collection.filter(row=>row.word||row.entry&&row.card).map(row=>row.card.id);
+    const entries=action==='add'?[catalog.words[key]]:mode==='topic'?collection.filter(row=>row.entry&&!row.card).map(row=>row.entry):slice(catalog,mode,key);
     let ids=[],ok=false,n=0;
     if(action==='review'){
       const index=curriculumCards(state());
-      review(entries.map(word=>findCurriculumCard(index,word)?.id).filter(Boolean));return;
+      review([...new Set([...directIds,...entries.map(word=>findCurriculumCard(index,word)?.id).filter(Boolean)])]);return;
     }
     setBusy(true);
     try{
       if(action==='cloze')ok=await change(()=>{n=clozeCards(state(),catalog.grammar.find(item=>item.id===key),freshCard);});
+      else if(!entries.length)ok=true;
       else ok=await change(()=>{ids=importCurriculumWords(state(),entries,freshCard);});
     }finally{setBusy(false);}
     if(!ok)return;
-    if(action==='learn')await learn('cefr-'+mode+'-'+(key||'current'),ids);
+    if(action==='learn')await learn('cefr-'+mode+'-'+(key||'current'),[...new Set([...ids,...directIds])]);
     else {toast(action==='cloze'?`Đã thêm ${n} thẻ điền chỗ trống.`:'Đã lưu từ vào Bộ thẻ.');render();}
   });
   document.addEventListener('submit',async event=>{

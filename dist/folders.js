@@ -1,7 +1,7 @@
 export function subjectFolder(deck){
   const subject=(deck.subject||'').trim(),text=(subject+' '+deck.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   if((/\btoan\b/.test(text)&&!/an toan|thuat toan/.test(text))||/\ba1 kma\b|\bkma.*\bc[12]\./.test(text))return 'Toán';
-  if(/tieng anh|english|tu vung/.test(text))return 'Tiếng Anh';
+  if(/tieng anh|english|tu vung|\btoeic\b|\bielts\b/.test(text))return 'Tiếng Anh';
   if(/triet hoc/.test(text))return 'Triết học';
   if(/lap trinh|programming/.test(text))return 'Lập trình';
   return subject||'Kiến thức khác';

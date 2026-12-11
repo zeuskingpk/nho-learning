@@ -25,7 +25,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if((file==='curriculum.json'&&hash.startsWith('#stats'))||hash.startsWith('#roadmap')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if((file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);

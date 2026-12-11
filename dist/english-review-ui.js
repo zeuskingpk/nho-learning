@@ -1,3 +1,4 @@
+import {englishLibraryLink} from './english-topic-ui.js';
 import {dailyVocabulary,dueVocabulary,isFreshVocabulary,recordIntroduction} from './vocabulary-daily.js';
 import {createEnglishPlan,englishActivity,planEventId,planStatus,validPlanMinutes} from './english-plan.js';
 import {assessmentFeedback} from './grading-feedback.js';
@@ -28,6 +29,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     const eligible=reviewCandidates(rows(),'mixed'), quota=dailyVocabulary(getState(),Date.now(),rows());
     return `<section class="panel english-hub"><h2>Luyện tiếng Anh</h2><p class="sub">Từ mới hôm nay: <b>${quota.used}/${quota.limit}</b> · <a href="#settings">Chỉnh giới hạn</a></p><div class="english-links">
       ${location.hash!=='#english'?'<a class="vocab-entry" href="#english">Kế hoạch và tiến độ <span>→</span></a>':''}
+      ${location.hash.startsWith('#study')?'':englishLibraryLink}
       ${quota.due?`<a class="vocab-entry" href="#english/due">✓ Ôn từ đến hạn <span>${quota.due} từ →</span></a>`:''}
       <a class="vocab-entry" href="#english/listen">♫ Nghe rồi điền từ <span>→</span></a>
       <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${quota.due} đến hạn · ${eligible.length} từ</span></a>
