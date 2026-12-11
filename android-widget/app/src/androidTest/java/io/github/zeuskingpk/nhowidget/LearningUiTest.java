@@ -251,4 +251,36 @@ public class LearningUiTest extends InstrumentationTestCase {
             assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
         }finally{runTestOnUiThread(()->activity.finish());}
     }
+
+    public void testWritingDraftAndSpeakingRecording()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();
+        shell("pm grant "+c.getPackageName()+" android.permission.RECORD_AUDIO");
+        launchStudy(c);
+        try{
+            until("!!document.querySelector('.english-hub a[href=\"#production/write\"]')");
+            js("document.querySelector('.english-hub a[href=\"#production/write\"]').click()");
+            until("!!document.querySelector('a[href^=\"#production/lesson/\"]')");
+            js("document.querySelector('a[href^=\"#production/lesson/\"]').click()");
+            until("!!document.querySelector('#production-form [name=draft]')");
+            js("(()=>{const f=document.querySelector('#production-form');f.elements.draft.value='I study English after class.';f.elements.draft.dispatchEvent(new Event('input',{bubbles:true}));f.querySelector('[name=check]').click();window.productionReload=1})()");
+            until("document.querySelector('#production-count').textContent==='5'");
+            runTestOnUiThread(()->activity.web.reload());
+            until("!window.productionReload && document.querySelector('#production-form [name=draft]')?.value==='I study English after class.'");
+            assertEquals("true",js("!!document.querySelector('#production-form [name=check]:checked')"));
+            js("document.querySelector('#production-form').requestSubmit()");
+            until("location.hash.startsWith('#production/result/') && document.querySelector('#app').innerText.includes('I study English after class.')");
+            js("location.hash='#production/speaking/leave-message'");
+            until("!!document.querySelector('[data-production=record]:not(:disabled)')");
+            js("document.querySelector('[data-production=record]').click()");
+            until("document.querySelector('[data-production=record]').textContent.includes('Dừng ghi')");
+            Thread.sleep(1300);
+            js("document.querySelector('[data-production=record]').click()");
+            until("!!document.querySelector('#production-playback audio') && !document.querySelector('#production-submit').disabled");
+            js("document.querySelector('#production-form').requestSubmit()");
+            until("!!document.querySelector('#production-result-audio audio')");
+            js("window.productionReload=1");runTestOnUiThread(()->activity.web.reload());
+            until("!window.productionReload && !!document.querySelector('#production-result-audio audio')");
+            assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
+        }finally{stopStudy();}
+    }
 }

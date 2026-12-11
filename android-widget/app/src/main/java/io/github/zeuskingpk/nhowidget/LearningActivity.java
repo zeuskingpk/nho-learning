@@ -1,6 +1,8 @@
 package io.github.zeuskingpk.nhowidget;
 
+import android.Manifest;
 import android.app.*;
+import android.content.pm.PackageManager;
 import android.appwidget.AppWidgetManager;
 import android.content.*;
 import android.graphics.Color;
@@ -22,6 +24,8 @@ public class LearningActivity extends Activity {
     static final String ORIGIN="https://appassets.androidplatform.net";
     static final String HOME=ORIGIN+"/assets/www/index.html";
     WebView web; private boolean appReady; private AppUpdates updates; private File selectedUpdate; private ValueCallback<Uri[]> picker;private byte[] exportBytes;
+    private static final int MICROPHONE_REQUEST=73;
+    private PermissionRequest pendingMicrophone;
     private TextToSpeech speech;private boolean speechReady;
     static boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
     @Override public void onCreate(Bundle saved){super.onCreate(saved);
@@ -40,14 +44,27 @@ public class LearningActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
                 Uri u=request.getUrl();if(trusted(u)){WebResourceResponse r=assets.shouldInterceptRequest(u);if(r==null)return blocked();
                     if(u.getPath()!=null&&u.getPath().endsWith(".mjs"))r.setMimeType("text/javascript");
-                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
+                    if("text/html".equals(r.getMimeType()))r.setResponseHeaders(Map.of("Cache-Control","no-store","Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https: blob:; connect-src 'self' https://api.github.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"));return r;}
                 if("https".equals(u.getScheme())&&"api.github.com".equals(u.getHost())&&u.getPort()==-1)return null;
                 if("GET".equals(request.getMethod())&&!request.isForMainFrame()&&audioUrls.contains(u.toString()))return null;
                 return blocked();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){if(trusted(request.getUrl()))return false;if(request.isForMainFrame()&&request.hasGesture())external(request.getUrl());return true;}
         });
-        web.setWebChromeClient(new WebChromeClient(){@Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
+        web.setWebChromeClient(new WebChromeClient(){
+            @Override public void onPermissionRequest(PermissionRequest request){
+                if(pendingMicrophone!=null||!microphoneAllowed(request)){request.deny();return;}
+                if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED){
+                    request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    return;
+                }
+                pendingMicrophone=request;
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MICROPHONE_REQUEST);
+            }
+            @Override public void onPermissionRequestCanceled(PermissionRequest request){
+                if(request==pendingMicrophone)pendingMicrophone=null;
+            }
+            @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
             if(picker!=null)picker.onReceiveValue(null);picker=callback;
             try{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);startActivityForResult(i,71);}catch(Exception e){picker.onReceiveValue(null);picker=null;}return true;
         }});
@@ -61,6 +78,20 @@ public class LearningActivity extends Activity {
         web.loadUrl(HOME+("#study".equals(getIntent().getStringExtra("route"))?"#study":"#home"));
         SyncJob.schedule(this,false);
     }
+    private boolean microphoneAllowed(PermissionRequest request){
+        String current=web.getUrl();
+        return trusted(request.getOrigin())&&current!=null&&current.startsWith(HOME+"#production/speaking/")
+            &&Arrays.equals(request.getResources(),new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(code,permissions,results);
+        if(code!=MICROPHONE_REQUEST||pendingMicrophone==null)return;
+        PermissionRequest request=pendingMicrophone;
+        pendingMicrophone=null;
+        if(results.length==1&&results[0]==PackageManager.PERMISSION_GRANTED&&microphoneAllowed(request))
+            request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else request.deny();
+    }
     private final java.util.Set<String> audioUrls=java.util.concurrent.ConcurrentHashMap.newKeySet();
     private WebResourceResponse blocked(){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     private void notice(String message){runOnUiThread(()->Toast.makeText(this,message,Toast.LENGTH_LONG).show());}
@@ -68,7 +99,7 @@ public class LearningActivity extends Activity {
     private void handle(String id,String action,JSONObject data,JavaScriptReplyProxy proxy)throws Exception{
         switch(action){
             case "appReady":appReady=true;updates.ready(selectedUpdate);reply(proxy,id,true,null);break;
-            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)).put("capabilities",new JSONObject().put("speechRate",true).put("audioFile",true)),null);break;
+            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)).put("capabilities",new JSONObject().put("speechRate",true).put("audioFile",true).put("microphone",true)),null);break;
             case "config":GitHubSync.EXEC.execute(()->{try{
                 JSONObject c=data.optJSONObject("config");if(c==null){SyncJob.cancel(this);Vault.clear(this);}else{
                     if(!GitHubSync.valid(c.getString("owner"),c.getString("repo"),c.getString("token")))throw new Exception();
@@ -108,6 +139,6 @@ public class LearningActivity extends Activity {
     }}
     @Override protected void onPause(){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new Event('nho-native-background'))",null);if(speech!=null)speech.stop();super.onPause();}
     @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",value->{if("true".equals(value))return;if(web.canGoBack())web.goBack();else finish();});}
-    @Override protected void onDestroy(){if(picker!=null)picker.onReceiveValue(null);if(speech!=null){speech.stop();speech.shutdown();}if(web!=null)web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){if(pendingMicrophone!=null){pendingMicrophone.deny();pendingMicrophone=null;}if(picker!=null)picker.onReceiveValue(null);if(speech!=null){speech.stop();speech.shutdown();}if(web!=null)web.destroy();super.onDestroy();}
 }
 

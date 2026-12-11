@@ -8,7 +8,7 @@ import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
 const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
-export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>''}) {
+export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>''}) {
   let session = null, playing = false, opening = false;
   let cachedState, cachedRows, cachedById, cachedAt = 0;
   const day = time => new Date(time).toLocaleDateString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
@@ -33,6 +33,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
       <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${quota.due} đến hạn · ${eligible.length} từ</span></a>
       ${grammarLink()}
       ${comprehensionLinks()}
+      ${productionLinks()}
       <a class="vocab-entry" href="#english/mistakes">✎ Từ sai cuối ngày <span>${reviewCandidates(rows(),'mistakes').length} từ còn sai</span></a>
     </div></section>`;
   }

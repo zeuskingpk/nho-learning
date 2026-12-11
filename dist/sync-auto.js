@@ -30,8 +30,8 @@ export function mergeIndependent(base,local,remote){
       if(r.some(x=>planLogs.has(x.eventId)&&!same(x,planLogs.get(x.eventId))))return null;
       out[key]=[...l,...r.filter(x=>!ls.has(enc(x)))].sort((a,b)=>a.time-b.time);continue;
     }
-    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions','englishPlans','grammarAttempts','comprehensionAttempts'].includes(key)&&[b,l,r].every(Array.isArray)){
-      const maps=[b,l,r].map(xs=>new Map(xs.map(x=>[x.id,x])));const rows=[];
+    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions','englishPlans','grammarAttempts','comprehensionAttempts','productionAttempts'].includes(key)&&[b,l,r].every(value=>Array.isArray(value)||(key==='productionAttempts'&&value===undefined))){
+      const maps=[b,l,r].map(xs=>new Map((xs||[]).map(x=>[x.id,x])));const rows=[];
       for(const id of new Set([...maps[0].keys(),...maps[1].keys(),...maps[2].keys()])){
         const [bv,lv,rv]=maps.map(m=>m.get(id));let chosen;
         if(same(lv,rv)||same(bv,rv))chosen=lv;else if(same(bv,lv))chosen=rv;else return null;
