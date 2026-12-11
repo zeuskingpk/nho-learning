@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "id": "a1-unit-03",
+  "level": "A1",
+  "topic": "school-time",
+  "title": {
+    "en": "A day at school",
+    "vi": "Trường học và giờ giấc"
+  },
+  "objectivesVi": [
+    "Nghe giờ học, tên môn và địa điểm ở trường.",
+    "Nói về một ngày đi học bằng các mốc giờ đơn giản."
+  ],
+  "vocabulary": [
+    {
+      "id": "lesson",
+      "word": "lesson",
+      "ipa": "/ˈlesən/",
+      "pos": "danh từ",
+      "meaningVi": "tiết học",
+      "example": {
+        "en": "The lesson starts at nine.",
+        "vi": "Tiết học bắt đầu lúc chín giờ."
+      }
+    },
+    {
+      "id": "library",
+      "word": "library",
+      "ipa": "/ˈlaɪbrəri/",
+      "pos": "danh từ",
+      "meaningVi": "thư viện",
+      "example": {
+        "en": "I go to the library.",
+        "vi": "Mình đến thư viện."
+      }
+    },
+    {
+      "id": "clock",
+      "word": "clock",
+      "ipa": "/klɒk/",
+      "pos": "danh từ",
+      "meaningVi": "đồng hồ",
+      "example": {
+        "en": "Look at the clock.",
+        "vi": "Hãy nhìn đồng hồ."
+      }
+    },
+    {
+      "id": "lunch",
+      "word": "lunch",
+      "ipa": "/lʌntʃ/",
+      "pos": "danh từ",
+      "meaningVi": "bữa trưa",
+      "example": {
+        "en": "I have lunch at twelve.",
+        "vi": "Mình ăn trưa lúc mười hai giờ."
+      }
+    },
+    {
+      "id": "morning",
+      "word": "morning",
+      "ipa": "/ˈmɔːnɪŋ/",
+      "pos": "danh từ",
+      "meaningVi": "buổi sáng",
+      "example": {
+        "en": "I study in the morning.",
+        "vi": "Mình học vào buổi sáng."
+      }
+    },
+    {
+      "id": "start",
+      "word": "start",
+      "ipa": "/stɑːt/",
+      "pos": "động từ",
+      "meaningVi": "bắt đầu",
+      "example": {
+        "en": "My classes start at eight.",
+        "vi": "Các lớp của mình bắt đầu lúc tám giờ."
+      }
+    }
+  ],
+  "vocabularyQuestions": [],
+  "grammar": null,
+  "reading": [],
+  "writing": [],
+  "quiz": [],
+  "listening": [
+    {
+      "id": "listen-choice",
+      "kind": "choice",
+      "title": "Mấy giờ ăn trưa?",
+      "transcriptEn": "We have lunch at twelve.",
+      "questions": [
+        {
+          "id": "sch1",
+          "prompt": "Họ ăn trưa lúc mấy giờ?",
+          "options": [
+            "11 giờ",
+            "12 giờ",
+            "1 giờ"
+          ],
+          "answer": 1,
+          "explanationVi": "“At twelve” chỉ mốc mười hai giờ.",
+          "wordId": "lunch"
+        }
+      ]
+    },
+    {
+      "id": "listen-dictation",
+      "kind": "dictation",
+      "title": "Một việc buổi sáng",
+      "transcriptEn": "I study in the morning.",
+      "explanationVi": "Dùng “in the morning” để nói việc xảy ra vào buổi sáng."
+    },
+    {
+      "id": "listen-gap",
+      "kind": "gap",
+      "title": "Điền nơi học",
+      "transcriptEn": "We study in the library.",
+      "promptEn": "We study in the ___.",
+      "answerEn": "library",
+      "wordIds": [
+        "library"
+      ],
+      "explanationVi": "Library là thư viện."
+    },
+    {
+      "id": "listen-dialogue",
+      "kind": "dialogue",
+      "title": "Trước giờ học",
+      "transcriptEn": "What time does the lesson start? It starts at eight. Look at the clock.",
+      "turns": [
+        {
+          "speaker": "A",
+          "voice": 0,
+          "text": "What time does the lesson start?"
+        },
+        {
+          "speaker": "B",
+          "voice": 1,
+          "text": "It starts at eight. Look at the clock."
+        }
+      ],
+      "questions": [
+        {
+          "id": "sch2",
+          "prompt": "Tiết học bắt đầu lúc nào?",
+          "options": [
+            "8 giờ",
+            "9 giờ",
+            "10 giờ"
+          ],
+          "answer": 0,
+          "explanationVi": "“It starts at eight” trả lời thời gian bắt đầu.",
+          "wordId": "lesson"
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "school-shadow",
+      "kind": "shadow",
+      "title": "Nói theo câu về lịch học",
+      "promptVi": "Nghe và nhắc lại cả câu.",
+      "modelEn": "The lesson starts at eight in the morning.",
+      "explanationVi": "Ngắt nhẹ sau “eight”. Nhấn “lesson”, “eight” và “morning”."
+    },
+    {
+      "id": "school-pair",
+      "kind": "minimal",
+      "title": "Phân biệt âm đầu /l/ và /r/",
+      "promptVi": "Nghe và nói từng từ, rồi nghe lại đoạn ghi âm.",
+      "modelEn": "light, right, light, right",
+      "explanationVi": "Với /l/, đầu lưỡi chạm gần lợi trên. Với /r/, giữ đầu lưỡi cách lợi.",
+      "pair": [
+        {
+          "word": "light",
+          "ipa": "/laɪt/"
+        },
+        {
+          "word": "right",
+          "ipa": "/raɪt/"
+        }
+      ]
+    },
+    {
+      "id": "school-stress",
+      "kind": "stress",
+      "title": "Nhấn âm trong library",
+      "promptVi": "Đọc từ trước, sau đó nói câu mẫu.",
+      "modelEn": "Library. I go to the library.",
+      "explanationVi": "Nhấn âm đầu /laɪ/. Nói nhẹ các âm tiết tiếp theo.",
+      "ipa": "/ˈlaɪbrəri/"
+    },
+    {
+      "id": "school-prompt",
+      "kind": "prompt",
+      "title": "Kể về một ngày đi học",
+      "promptVi": "Trả lời “What do you do on a school day?” bằng ba câu.",
+      "modelEn": "My classes start at eight. I have lunch at twelve. I study in the library.",
+      "explanationVi": "Dùng at trước giờ và in trước địa điểm trong các câu mẫu.",
+      "hints": [
+        "My classes start at…",
+        "I have lunch…",
+        "I study in…"
+      ]
+    }
+  ]
+}

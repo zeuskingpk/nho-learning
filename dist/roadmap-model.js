@@ -11,7 +11,7 @@ export const questionsFor=(unit,section)=>{
   if(section==='vocabulary')return unit.vocabularyQuestions;
   if(section==='grammar')return unit.grammar.questions;
   if(section==='quiz')return unit.quiz;
-  if(section==='listening'||section==='reading')return unit[section].flatMap(task=>task.questions);
+  if(section==='listening'||section==='reading')return unit[section].flatMap(task=>task.questions||[]);
   return [];
 };
 export const selfCheck=section=>section==='speaking'||section==='writing';
@@ -27,34 +27,55 @@ export function validateRoadmapAttempts(state){
       !Number.isInteger(row.total)||row.total<1||row.total>200||!Number.isInteger(row.correct)||row.correct<0||row.correct>row.total||
       !Array.isArray(row.missed)||row.missed.length>row.total||!row.missed.every(idOk))
       throw Error('Lịch sử lộ trình không hợp lệ.');
+    if(row.taskId!==undefined&&(!idOk(row.taskId)||!['listening','speaking'].includes(row.section)||
+      !Number.isInteger(row.taskCount)||row.taskCount<1||row.taskCount>50))
+      throw Error('Bài Nghe hoặc Nói trong bản sao lưu không hợp lệ.');
     ids.add(row.id);
   }
 }
 const pass=row=>row.correct/row.total>=.7;
 export function roadmapProgress(rows=[],unitId){
-  const best=new Map(),cleared=new Set();
+  const best=new Map(),cleared=new Set(),awards=new Set(),tasks=new Map();
   for(const row of rows){
     if(row.unitId==='placement'||(unitId&&row.unitId!==unitId))continue;
     const key=row.unitId+'/'+row.section;
+    const award=row.taskId?key+'/'+row.taskId:key;
+    if(pass(row))awards.add(award);
+    if(row.taskId){
+      if(!tasks.has(key))tasks.set(key,{count:0,entries:new Map()});
+      const group=tasks.get(key);
+      group.count=Math.max(group.count,row.taskCount);
+      const previous=group.entries.get(row.taskId);
+      if(!previous||row.correct/row.total>previous.correct/previous.total)group.entries.set(row.taskId,row);
+      continue;
+    }
     const previous=best.get(key);
     if(!previous||row.correct/row.total>previous.correct/previous.total)best.set(key,row);
     if(pass(row))cleared.add(key);
   }
+  for(const [key,group] of tasks){
+    if(cleared.has(key))continue;
+    const attempts=[...group.entries.values()];
+    const completed=attempts.filter(pass).length;
+    const score=attempts.reduce((sum,row)=>sum+row.correct/row.total,0);
+    best.set(key,{section:attempts[0].section,correct:score,total:group.count});
+    if(completed>=group.count)cleared.add(key);
+  }
   return {
-    xp:cleared.size*10,
+    xp:awards.size*10,
     points(section){return unitId?Math.round(100*(best.get(unitId+'/'+section)?.correct||0)/(best.get(unitId+'/'+section)?.total||1)):0;},
     unit(id){return Math.round(100*Object.keys(sections).filter(section=>cleared.has(id+'/'+section)).length/Object.keys(sections).length);},
     next(id,keys=Object.keys(sections)){return keys.find(section=>!cleared.has(id+'/'+section));},
-    skill(section){return [...best.values()].filter(row=>row.section===section&&pass(row)).length;}
+    skill(section){return [...cleared].filter(key=>key.endsWith('/'+section)).length;}
   };
 }
 export function suggestWords(unit,rows=[]){
-  const counts=new Map();
+  const counts=new Map(),speechMisses=new Set();
   for(const row of rows){
     if(row.unitId!==unit.id)continue;
-    for(const id of row.missed)counts.set(id,(counts.get(id)||0)+1);
+    for(const id of row.missed){if(row.taskId)speechMisses.add(id);counts.set(id,(counts.get(id)||0)+1);}
   }
-  return unit.vocabulary.filter(word=>(counts.get(word.id)||0)>=2);
+  return unit.vocabulary.filter(word=>speechMisses.has(word.id)||(counts.get(word.id)||0)>=2);
 }
 export function importRoadmapWords(state,unit,words,freshCard){
   const id='roadmap-'+unit.id;

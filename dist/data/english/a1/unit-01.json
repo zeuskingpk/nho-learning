@@ -307,7 +307,8 @@
           "explanationVi": "Bạn ấy kết thúc bằng “I am in Class B”.",
           "wordId": "class"
         }
-      ]
+      ],
+      "kind": "choice"
     },
     {
       "id": "audio-2",
@@ -338,31 +339,109 @@
           "explanationVi": "Thầy nói “She is your new classmate”.",
           "wordId": "classmate"
         }
+      ],
+      "kind": "choice"
+    },
+    {
+      "id": "listen-dictation",
+      "kind": "dictation",
+      "title": "Câu giới thiệu ngắn",
+      "transcriptEn": "My name is Lan. I am a new student.",
+      "explanationVi": "“My name is” dùng để giới thiệu tên. “A new student” là một học sinh hoặc sinh viên mới."
+    },
+    {
+      "id": "listen-gap",
+      "kind": "gap",
+      "title": "Điền tên vai trò",
+      "transcriptEn": "She is my teacher.",
+      "promptEn": "She is my ___.",
+      "answerEn": "teacher",
+      "wordIds": [
+        "teacher"
+      ],
+      "explanationVi": "Teacher là giáo viên. Đại từ sở hữu my đứng trước danh từ."
+    },
+    {
+      "id": "listen-dialogue",
+      "kind": "dialogue",
+      "title": "Gặp bạn mới",
+      "transcriptEn": "Hello! I am Lan. Are you new here? Yes. I am a new student in Class B.",
+      "turns": [
+        {
+          "speaker": "A",
+          "voice": 0,
+          "text": "Hello! I am Lan. Are you new here?"
+        },
+        {
+          "speaker": "B",
+          "voice": 1,
+          "text": "Yes. I am a new student in Class B."
+        }
+      ],
+      "questions": [
+        {
+          "id": "dl1",
+          "prompt": "Bạn mới học lớp nào?",
+          "options": [
+            "Lớp A",
+            "Lớp B",
+            "Lớp C"
+          ],
+          "answer": 1,
+          "explanationVi": "Người nói B nói rõ “in Class B”.",
+          "wordId": "class"
+        }
       ]
     }
   ],
   "speaking": [
     {
       "id": "s1",
-      "title": "Tự giới thiệu",
-      "promptVi": "Nói ba câu gồm lời chào, tên và nơi bạn đến từ.",
-      "modelEn": "Hello! My name is Lan. I am from Huế.",
-      "checklistVi": [
-        "Mình nói rõ tên.",
-        "Mình dùng “I am from” trước tên nơi chốn."
-      ],
-      "explanationVi": "Bạn có thể thay Lan và Huế bằng thông tin của mình."
+      "kind": "shadow",
+      "title": "Nói theo lời giới thiệu",
+      "promptVi": "Nghe rồi nói lại đúng câu mẫu.",
+      "modelEn": "My name is Lan. I am a new student.",
+      "explanationVi": "Ngắt hơi sau “Lan” và nhấn “new student”."
+    },
+    {
+      "id": "s-minimal",
+      "kind": "minimal",
+      "title": "Phân biệt âm /ɪ/ và /iː/",
+      "promptVi": "Nghe từng từ, nói từng cặp rồi ghi âm để đối chiếu.",
+      "modelEn": "sit, seat, sit, seat",
+      "explanationVi": "Sit có /ɪ/ ngắn và lỏng hơn. Seat có /iː/ dài và căng hơn.",
+      "pair": [
+        {
+          "word": "sit",
+          "ipa": "/sɪt/"
+        },
+        {
+          "word": "seat",
+          "ipa": "/siːt/"
+        }
+      ]
+    },
+    {
+      "id": "s-stress",
+      "kind": "stress",
+      "title": "Nhấn trọng âm của student",
+      "promptVi": "Đọc rõ âm tiết được nhấn rồi thử dùng từ trong câu.",
+      "modelEn": "Student. I am a student.",
+      "explanationVi": "Nhấn âm đầu của student. Dấu ˈ đứng trước âm tiết nhấn.",
+      "ipa": "/ˈstjuːdənt/"
     },
     {
       "id": "s2",
-      "title": "Giới thiệu một bạn",
-      "promptVi": "Giả sử bạn tên Bình, giới thiệu một bạn mới tên An với lớp.",
-      "modelEn": "Hello, I am Binh. This is An. An is my new classmate.",
-      "checklistVi": [
-        "Mình nói tên người được giới thiệu.",
-        "Mình dùng is với tên một người."
-      ],
-      "explanationVi": "“This is” dùng để giới thiệu người đứng cạnh hoặc người đang được nhắc tới."
+      "kind": "prompt",
+      "title": "Giới thiệu bạn cùng lớp",
+      "promptVi": "Nói tên người bạn và hai thông tin đơn giản về người đó.",
+      "modelEn": "This is An. An is my classmate. An is from Hue.",
+      "explanationVi": "Có thể dùng “This is …” để mở đầu, sau đó dùng “is from” để nói xuất xứ.",
+      "hints": [
+        "This is…",
+        "my classmate",
+        "is from…"
+      ]
     }
   ],
   "reading": [

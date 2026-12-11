@@ -1,0 +1,22 @@
+.speech-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-block: 1rem;
+}
+.speech-controls label { margin: 0; }
+.speech-controls :is(button,select) { min-height: 44px; }
+.speech-inline { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.speech-inline input { width: auto; margin: 0; }
+.speech-pair,.speech-tokens { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.speech-tokens li { display: grid; gap: .15rem; padding: .4rem .65rem; border-radius: .5rem; }
+.speech-tokens .speech-right { color: var(--success); background: var(--success-paper); }
+.speech-tokens :is(.speech-wrong,.speech-missing,.speech-extra) { color: var(--danger); background: var(--danger-paper); }
+.speech-tokens li small { color: inherit; }
+.speech-tokens :is(.speech-wrong,.speech-extra) strong { text-decoration: line-through; }
+.speech-tokens .speech-missing { outline: 1px dashed var(--danger); }
+#speech-practice audio { display: block; max-width: 100%; }
+#speech-practice [data-speech-message]:empty { display: none; }
+.speech-result details { margin-bottom: 1rem; }
+.speech-practice-planned { color: var(--muted); }

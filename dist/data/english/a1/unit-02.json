@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "id": "a1-unit-02",
+  "level": "A1",
+  "topic": "family",
+  "title": {
+    "en": "People at home",
+    "vi": "Gia đình và bạn bè"
+  },
+  "objectivesVi": [
+    "Nghe tên người và quan hệ gia đình.",
+    "Nói vài câu đơn giản về người thân hoặc bạn bè."
+  ],
+  "vocabulary": [
+    {
+      "id": "family",
+      "word": "family",
+      "ipa": "/ˈfæməli/",
+      "pos": "danh từ",
+      "meaningVi": "gia đình",
+      "example": {
+        "en": "This is my family.",
+        "vi": "Đây là gia đình mình."
+      }
+    },
+    {
+      "id": "mother",
+      "word": "mother",
+      "ipa": "/ˈmʌðə/",
+      "pos": "danh từ",
+      "meaningVi": "mẹ",
+      "example": {
+        "en": "My mother is a teacher.",
+        "vi": "Mẹ mình là giáo viên."
+      }
+    },
+    {
+      "id": "father",
+      "word": "father",
+      "ipa": "/ˈfɑːðə/",
+      "pos": "danh từ",
+      "meaningVi": "bố",
+      "example": {
+        "en": "My father is at home.",
+        "vi": "Bố mình đang ở nhà."
+      }
+    },
+    {
+      "id": "sister",
+      "word": "sister",
+      "ipa": "/ˈsɪstə/",
+      "pos": "danh từ",
+      "meaningVi": "chị hoặc em gái",
+      "example": {
+        "en": "My sister is ten.",
+        "vi": "Em gái mình mười tuổi."
+      }
+    },
+    {
+      "id": "brother",
+      "word": "brother",
+      "ipa": "/ˈbrʌðə/",
+      "pos": "danh từ",
+      "meaningVi": "anh hoặc em trai",
+      "example": {
+        "en": "I have one brother.",
+        "vi": "Mình có một anh hoặc em trai."
+      }
+    },
+    {
+      "id": "home",
+      "word": "home",
+      "ipa": "/həʊm/",
+      "pos": "danh từ",
+      "meaningVi": "nhà",
+      "example": {
+        "en": "We are at home.",
+        "vi": "Chúng mình đang ở nhà."
+      }
+    }
+  ],
+  "vocabularyQuestions": [],
+  "grammar": null,
+  "reading": [],
+  "writing": [],
+  "quiz": [],
+  "listening": [
+    {
+      "id": "listen-choice",
+      "kind": "choice",
+      "title": "Ai là Anna?",
+      "transcriptEn": "Anna is my sister. She is ten.",
+      "questions": [
+        {
+          "id": "fam1",
+          "prompt": "Anna là ai?",
+          "options": [
+            "Mẹ",
+            "Chị hoặc em gái",
+            "Giáo viên"
+          ],
+          "answer": 1,
+          "explanationVi": "Câu đầu xác định Anna là sister.",
+          "wordId": "sister"
+        }
+      ]
+    },
+    {
+      "id": "listen-dictation",
+      "kind": "dictation",
+      "title": "Nói về bố",
+      "transcriptEn": "My father is at home.",
+      "explanationVi": "“At home” nghĩa là đang ở nhà."
+    },
+    {
+      "id": "listen-gap",
+      "kind": "gap",
+      "title": "Người thân còn thiếu",
+      "transcriptEn": "My mother is a teacher.",
+      "promptEn": "My ___ is a teacher.",
+      "answerEn": "mother",
+      "wordIds": [
+        "mother"
+      ],
+      "explanationVi": "Mother nghĩa là mẹ."
+    },
+    {
+      "id": "listen-dialogue",
+      "kind": "dialogue",
+      "title": "Nhìn ảnh gia đình",
+      "transcriptEn": "Is this your family? Yes. This is my mother, and this is my brother.",
+      "turns": [
+        {
+          "speaker": "A",
+          "voice": 0,
+          "text": "Is this your family?"
+        },
+        {
+          "speaker": "B",
+          "voice": 1,
+          "text": "Yes. This is my mother, and this is my brother."
+        }
+      ],
+      "questions": [
+        {
+          "id": "fam2",
+          "prompt": "Ngoài mẹ, người nói B nhắc đến ai?",
+          "options": [
+            "Bố",
+            "Chị gái",
+            "Anh hoặc em trai"
+          ],
+          "answer": 2,
+          "explanationVi": "Brother là anh hoặc em trai.",
+          "wordId": "brother"
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "family-shadow",
+      "kind": "shadow",
+      "title": "Nói theo câu về gia đình",
+      "promptVi": "Nghe mẫu rồi nói lại câu.",
+      "modelEn": "I have one brother and one sister.",
+      "explanationVi": "Đọc theo hai cụm “one brother” và “one sister”."
+    },
+    {
+      "id": "family-pair",
+      "kind": "minimal",
+      "title": "Phân biệt /æ/ và /ʌ/",
+      "promptVi": "Nghe, lặp cặp từ và ghi lại.",
+      "modelEn": "cap, cup, cap, cup",
+      "explanationVi": "/æ/ mở miệng rộng hơn. /ʌ/ ngắn và ở giữa miệng.",
+      "pair": [
+        {
+          "word": "cap",
+          "ipa": "/kæp/"
+        },
+        {
+          "word": "cup",
+          "ipa": "/kʌp/"
+        }
+      ]
+    },
+    {
+      "id": "family-stress",
+      "kind": "stress",
+      "title": "Nhấn âm trong family",
+      "promptVi": "Nhấn âm đầu, sau đó đặt từ vào câu mẫu.",
+      "modelEn": "Family. This is my family.",
+      "explanationVi": "Nhấn “fam” và nói nhẹ hai âm sau.",
+      "ipa": "/ˈfæməli/"
+    },
+    {
+      "id": "family-prompt",
+      "kind": "prompt",
+      "title": "Kể về gia đình",
+      "promptVi": "Trả lời “Tell me about your family.” bằng hai hoặc ba câu.",
+      "modelEn": "I live with my mother and father. I have one sister.",
+      "explanationVi": "Bạn có thể thay các thành viên bằng thông tin của mình.",
+      "hints": [
+        "I live with…",
+        "I have…",
+        "my mother and father"
+      ]
+    }
+  ]
+}

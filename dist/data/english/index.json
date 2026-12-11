@@ -19,14 +19,24 @@
           "title": {
             "en": "People at home",
             "vi": "Gia đình và bạn bè"
-          }
+          },
+          "file": "a1/unit-02.json",
+          "sections": [
+            "listening",
+            "speaking"
+          ]
         },
         {
           "id": "a1-unit-03",
           "title": {
             "en": "A day at school",
             "vi": "Trường học và giờ giấc"
-          }
+          },
+          "file": "a1/unit-03.json",
+          "sections": [
+            "listening",
+            "speaking"
+          ]
         }
       ]
     },
