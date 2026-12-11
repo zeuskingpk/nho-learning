@@ -1,0 +1,17 @@
+.cefr-cell {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  border-radius: var(--control-radius);
+  background: color-mix(in srgb, var(--gold) var(--known), var(--raised));
+  color: var(--ink);
+  font-weight: 700;
+}
+:root[data-nho-theme="night"] .cefr-cell {
+  background: color-mix(in srgb, var(--success-paper) var(--known), var(--raised));
+}
+.cefr-words { margin-block-start: 1.2rem; }
+.cefr-report { margin-block: .6rem; }
+.cefr-report > summary { cursor: pointer; padding-block: .55rem; }
+.cefr-report-form button, .cefr-words button { min-height: 44px; }

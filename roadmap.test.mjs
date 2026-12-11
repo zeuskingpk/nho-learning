@@ -1,3 +1,4 @@
+import {migrateCurriculumUnit} from './dist/curriculum-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,8 @@ import {validate} from './dist/core.js';
 import {mergeGitHubSnapshots} from './dist/github-core.js';
 import {reconcileCompanion} from './dist/companion-core.js';
 
-const unit=JSON.parse(readFileSync(new URL('./dist/data/english/a1/unit-01.json',import.meta.url)));
+const readUnit=path=>migrateCurriculumUnit(JSON.parse(readFileSync(new URL(path,import.meta.url))),JSON.parse(readFileSync(new URL('./dist/data/english/curriculum.json',import.meta.url))));
+const unit=readUnit('./dist/data/english/a1/unit-01.json');
 const baseline=()=>({version:1,settings:{newLimit:10,goal:20},decks:[],cards:[],logs:[]});
 const fresh=(deckId,front,back,note)=>({deckId,front,back,note,tags:'',seen:false,due:0,ease:2.5,reps:0,interval:0,lapses:0});
 const attempt=(id,section,correct=3)=>({version:1,id,unitId:unit.id,section,time:Date.parse('2026-12-12T01:00:00Z'),

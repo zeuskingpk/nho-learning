@@ -6,7 +6,7 @@ import {englishReviewRows, practiceFormat, practiceLog, reviewCandidates, vnStud
 import {gradeVocabulary, normalizeAnswer} from './vocabulary-grading.js';
 import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
-const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
+const titles = {selected:'Ôn từ trong kho CEFR',listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
 export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>''}) {
   let session = null, playing = false, opening = false;
@@ -42,7 +42,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     const quota=dailyVocabulary(state,now,all);
     const plans=(state.englishPlans||[]).filter(plan=>plan.day===today).sort((a,b)=>a.createdAt-b.createdAt||a.id.localeCompare(b.id));
     const plan=plans[0], progress=plan&&planStatus(plan,state,all);
-    const recent=[...(state.vocabularySessions||[])].filter(row=>row.queue.phase!=='complete'&&row.screen&&all.some(x=>x.deck.id===row.deckId)).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+    const recent=[...(state.vocabularySessions||[])].filter(row=>row.queue.phase!=='complete'&&row.screen&&(row.deckId.startsWith('cefr-')||all.some(x=>x.deck.id===row.deckId))).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
     const [daily,weekly,monthly]=englishActivity(state,all,now);
     const selected=period==='7'?weekly:period==='30'?monthly:daily;
     const weakness=all.filter(row=>row.pending).sort((a,b)=>b.pending.time-a.pending.time).slice(0,5);
@@ -119,13 +119,23 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     session = {route:location.hash, mode, queue:set.map(row=>row.card.id), turn:0, correct:0};
     select(session);
   }
+  function startSelection(ids){
+    const cards=new Set(ids);
+    const candidates=rows().filter(row=>cards.has(row.card.id)&&(row.eligible||row.card.learning?.state==='review'||row.card.seen))
+      .sort((a,b)=>a.due-b.due);
+    if(!candidates.length){toast('Chưa có từ đã học trong gói này.');return;}
+    session={route:'#english/selected',mode:'selected',queue:candidates.map(row=>row.card.id),turn:0,correct:0};
+    select(session);location.hash=session.route;
+  }
   function view(mode,deckId) {
+    if(mode==='selected'&&session?.route!==location.hash)return top('Ôn từ trong kho CEFR','Chọn gói hoặc chủ đề để bắt đầu.')+
+      '<a href="#roadmap/lexicon">Mở kho từ vựng →</a>';
     if (mode === 'mistakes') return mistakes();
     if (mode==='progress'||!Object.hasOwn(titles,mode)) return dashboard(deckId);
     if (session?.route !== location.hash) start(mode,deckId);
     if(session.plan&&session.question&&!session.question.result&&getState().logs.some(log=>log.eventId===session.question.id||log.eventId===session.question.id+':skip'))select(session);
     const {question:q,turn,correct,queue} = session;
-    const back = mode==='retry'?'#english/mistakes':'#english';
+    const back = mode==='selected'?'#roadmap/lexicon':mode==='retry'?'#english/mistakes':'#english';
     const header = top(titles[mode], mode==='plan'?'Chọn Tạm dừng để về bảng tiến độ. Kết quả đã làm được lưu.':mode==='due'?'Các từ đã đến hạn được xếp từ lâu chưa ôn nhất.':mode==='mixed'?'Từ đã đạt 30% được giữ để ôn. Từ lâu chưa ôn và đã đến hạn lên trước.':mode==='retry'?'Luyện lại đến khi gõ đúng từng từ.':'Bấm phát âm thanh rồi gõ chính xác từ tiếng Anh bạn nghe được.',`<a href="${back}">${mode==='plan'?'← Tạm dừng':'← Quay lại'}</a>`);
     if(!q&&mode==='plan'){
       const result=session.plan&&planStatus(session.plan,getState(),rows());
@@ -298,5 +308,5 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   });
   document.addEventListener('visibilitychange', () => {if(document.hidden)audio.stop();});
   window.addEventListener('nho-native-background',()=>audio.stop());
-  return {view,links,deckLink,cardStatus};
+  return {view,links,deckLink,cardStatus,startSelection};
 }

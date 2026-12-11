@@ -60,8 +60,8 @@ export function meaningChoices(state, card, deck, random = Math.random) {
   const shuffle = list => { for (let i=list.length-1;i>0;i--) { const j=Math.floor(random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; } return list; };
   return shuffle([answer, ...shuffle(others).slice(0,3)]);
 }
-export function openLearningRecord(state, {id, deckId, now, random = Math.random, daily = null}) {
-  const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId,now,daily}), screen:null};
+export function openLearningRecord(state, {id, deckId, now, random = Math.random, daily = null, cardIds = null}) {
+  const record = {id, deckId, updatedAt:now, queue:createLearningSession(state,{id,deckId:cardIds?null:deckId,now,daily,cardIds}), screen:null};
   return advanceLearningRecord(state, record, now, random, daily);
 }
 export function advanceLearningRecord(state, input, now, random = Math.random, daily = null) {

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "a1-unit-03",
   "level": "A1",
   "topic": "school-time",
@@ -10,74 +10,6 @@
   "objectivesVi": [
     "Nghe giờ học, tên môn và địa điểm ở trường.",
     "Nói về một ngày đi học bằng các mốc giờ đơn giản."
-  ],
-  "vocabulary": [
-    {
-      "id": "lesson",
-      "word": "lesson",
-      "ipa": "/ˈlesən/",
-      "pos": "danh từ",
-      "meaningVi": "tiết học",
-      "example": {
-        "en": "The lesson starts at nine.",
-        "vi": "Tiết học bắt đầu lúc chín giờ."
-      }
-    },
-    {
-      "id": "library",
-      "word": "library",
-      "ipa": "/ˈlaɪbrəri/",
-      "pos": "danh từ",
-      "meaningVi": "thư viện",
-      "example": {
-        "en": "I go to the library.",
-        "vi": "Mình đến thư viện."
-      }
-    },
-    {
-      "id": "clock",
-      "word": "clock",
-      "ipa": "/klɒk/",
-      "pos": "danh từ",
-      "meaningVi": "đồng hồ",
-      "example": {
-        "en": "Look at the clock.",
-        "vi": "Hãy nhìn đồng hồ."
-      }
-    },
-    {
-      "id": "lunch",
-      "word": "lunch",
-      "ipa": "/lʌntʃ/",
-      "pos": "danh từ",
-      "meaningVi": "bữa trưa",
-      "example": {
-        "en": "I have lunch at twelve.",
-        "vi": "Mình ăn trưa lúc mười hai giờ."
-      }
-    },
-    {
-      "id": "morning",
-      "word": "morning",
-      "ipa": "/ˈmɔːnɪŋ/",
-      "pos": "danh từ",
-      "meaningVi": "buổi sáng",
-      "example": {
-        "en": "I study in the morning.",
-        "vi": "Mình học vào buổi sáng."
-      }
-    },
-    {
-      "id": "start",
-      "word": "start",
-      "ipa": "/stɑːt/",
-      "pos": "động từ",
-      "meaningVi": "bắt đầu",
-      "example": {
-        "en": "My classes start at eight.",
-        "vi": "Các lớp của mình bắt đầu lúc tám giờ."
-      }
-    }
   ],
   "vocabularyQuestions": [
     {
@@ -94,83 +26,6 @@
       "answer": 1
     }
   ],
-  "grammar": {
-    "title": "At và in để chỉ thời gian",
-    "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
-    "formula": [
-      [
-        "Giờ cụ thể",
-        "at + giờ",
-        "at eight"
-      ],
-      [
-        "Buổi trong ngày",
-        "in + the + buổi",
-        "in the morning"
-      ]
-    ],
-    "examples": [
-      {
-        "en": "at eight",
-        "vi": "Giờ cụ thể · at + giờ"
-      },
-      {
-        "en": "in the morning",
-        "vi": "Buổi trong ngày · in + the + buổi"
-      }
-    ],
-    "commonErrorsVi": [
-      "I have lunch in twelve → I have lunch at twelve.",
-      "I study at the morning → I study in the morning."
-    ],
-    "questions": [
-      {
-        "id": "gram-choice",
-        "kind": "choice",
-        "prompt": "We start class ___ eight.",
-        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
-        "options": [
-          "in",
-          "at",
-          "on"
-        ],
-        "answer": 1
-      },
-      {
-        "id": "gram-fill",
-        "kind": "fill",
-        "prompt": "I study ___ the morning.",
-        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
-        "answers": [
-          "in"
-        ]
-      },
-      {
-        "id": "gram-correct",
-        "kind": "correction",
-        "prompt": "I have lunch in twelve.",
-        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
-        "answers": [
-          "I have lunch at twelve"
-        ]
-      },
-      {
-        "id": "gram-order",
-        "kind": "order",
-        "prompt": "Sắp xếp từ thành câu.",
-        "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
-        "tokens": [
-          "at",
-          "start",
-          "eight",
-          "we"
-        ],
-        "answers": [
-          "We start at eight"
-        ]
-      }
-    ]
-  },
   "reading": [
     {
       "id": "read-01",
@@ -606,5 +461,17 @@
         "I study in…"
       ]
     }
+  ],
+  "vocabularyRefs": [
+    "lesson-noun",
+    "library-noun",
+    "clock-noun",
+    "lunch-noun",
+    "morning-noun",
+    "start-verb"
+  ],
+  "grammarRef": "a1-unit-03-grammar",
+  "curriculumGrammarRefs": [
+    "a1-g02"
   ]
 }

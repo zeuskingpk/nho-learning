@@ -33,14 +33,15 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     const row=getState().vocabularySessions?.find(r=>r.id===id);
     if(!row)return '<section class="panel"><h1>Học từ mới</h1><p>Chọn một bộ Tiếng Anh để bắt đầu nhóm 5 từ.</p><a href="#study">Chọn bộ thẻ →</a></section>';
     const deck=getState().decks.find(d=>d.id===row.deckId),sum=learningSessionSummary(row.queue),s=row.screen,quota=daily();
-    const header=`<header class="vocab-header"><a href="#study">← Tạm dừng</a><span>${esc(deck?.name||'Bộ thẻ đã xóa')}</span><b>${sum.graduates.length}/${row.queue.words.length} từ hoàn thành</b><span>Từ mới hôm nay: ${quota.used}/${quota.limit}</span></header>`;
+    const curriculum=row.deckId.startsWith('cefr-'),back=curriculum?'#roadmap/lexicon':'#study';
+    const header=`<header class="vocab-header"><a href="${back}">← Tạm dừng</a><span>${esc(deck?.name||(curriculum?'Kho từ vựng CEFR':'Bộ thẻ đã xóa'))}</span><b>${sum.graduates.length}/${row.queue.words.length} từ hoàn thành</b><span>Từ mới hôm nay: ${quota.used}/${quota.limit}</span></header>`;
     const budgetMessage=quota.limit===0?'Giới hạn từ mới đang là 0.':quota.backlog?`Còn ${quota.due} từ đến hạn. Ôn bớt để mở từ mới.`:quota.remaining===0?'Bạn đã dùng hết số từ mới hôm nay. Hạn mức làm mới lúc 00:00 giờ Việt Nam.':'';
     const dueLink=`<a class="vocab-entry" href="#english/due/${esc(row.deckId)}">Ôn từ đến hạn <span>${quota.due} từ →</span></a>`;
     if(!s && budgetMessage && !row.queue.words.length)return header+`<section class="panel"><h1>Hạn mức từ mới</h1><p>${budgetMessage}</p>${quota.due?dueLink:''}<a href="#settings">Chỉnh giới hạn</a></section>`;
     if(s?.question.kind==='L0'&&!s.result&&!quota.introduced.has(s.question.wordKey))return header+`<section class="panel"><h1>Tiếp tục nhóm đang học</h1><p>${budgetMessage||`Hôm nay còn ${quota.remaining} từ mới.`}</p><button class="primary" data-vocab="resume-daily">${budgetMessage?'Tiếp tục phần đã học':'Mở từ tiếp theo'} →</button>${quota.due?dueLink:''}</section>`;
     if(!s){
       const next=nextLearningQuestion(row.queue),empty=!row.queue.words.length;
-      return header+`<section class="panel vocab-finish"><div class="vocab-finish-icon">${empty?'✦':sum.completed?'✓':'↔'}</div><h1>${empty?'Chưa có từ mới sẵn sàng':sum.completed?'Bạn đã hoàn thành nhóm này!':'Đã lưu tiến trình nhóm'}</h1><p>${empty?'Các từ đã ôn vẫn nằm trong Học liên tục. Từ khó sẽ trở lại vào ngày mai.':sum.completed?`${sum.graduates.length} từ hoàn thành · ${sum.difficult.length} từ khó để học lại ngày mai.`:esc(next.notice)}</p><div class="actions">${deck?`<button class="primary" data-vocab="restart" data-deck="${esc(deck.id)}">Học nhóm tiếp theo →</button><a href="#study/${esc(deck.id)}">Ôn bộ này</a>`:''}<a href="#study">Chọn bộ khác</a></div></section>`;
+      return header+`<section class="panel vocab-finish"><div class="vocab-finish-icon">${empty?'✦':sum.completed?'✓':'↔'}</div><h1>${empty?'Chưa có từ mới sẵn sàng':sum.completed?'Bạn đã hoàn thành nhóm này!':'Đã lưu tiến trình nhóm'}</h1><p>${empty?'Các từ đã ôn vẫn nằm trong Học liên tục. Từ khó sẽ trở lại vào ngày mai.':sum.completed?`${sum.graduates.length} từ hoàn thành · ${sum.difficult.length} từ khó để học lại ngày mai.`:esc(next.notice)}</p><div class="actions">${deck?`<button class="primary" data-vocab="restart" data-deck="${esc(deck.id)}">Học nhóm tiếp theo →</button><a href="#study/${esc(deck.id)}">Ôn bộ này</a>`:''}<a href="${back}">${curriculum?'Chọn gói hoặc chủ đề':'Chọn bộ khác'}</a></div></section>`;
     }
     const q=s.question,card=getState().cards.find(c=>c.id===q.cardId),d=getState().decks.find(d=>d.id===card?.deckId),v=card&&vocabularyWord(card,d);
     if(!v)return header+'<section class="panel"><h1>Thẻ đã thay đổi</h1><p>Thẻ này không còn trong bộ Tiếng Anh. Hãy chọn lại nhóm học.</p><a href="#study">Chọn bộ thẻ →</a></section>';
@@ -87,6 +88,16 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
     }else if(row.screen?.question.kind==='L0'&&!row.screen.result&&!quota.introduced.has(row.screen.question.wordKey)){
       row=advanceLearningRecord(state,row,now,Math.random,quota);
     }else{location.hash=`#learn/${row.id}`;return;}
+    if(await saveQuestion(row,now,quota))location.hash=`#learn/${row.id}`;
+  });}
+  async function startSelection(scope,cardIds){await run(async()=>{
+    if(!cardIds.length){toast('Chưa có thẻ phù hợp để học.');return;}
+    const state=getState(),now=Date.now(),quota=dailyVocabulary(state,now),selected=new Set(cardIds);
+    const previous=(state.vocabularySessions||[]).filter(row=>row.deckId.startsWith('cefr-')&&row.queue.phase!=='complete'&&
+      row.queue.words.every(word=>selected.has(word.cardId))).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+    if(previous){location.hash=`#learn/${previous.id}`;return;}
+    if(quota.backlog){toast('Ôn bớt từ đến hạn trước khi mở nhóm từ mới.');location.hash='#english/due';return;}
+    const row=openLearningRecord(state,{id:crypto.randomUUID(),deckId:scope,now,daily:quota,cardIds});
     if(await saveQuestion(row,now,quota))location.hash=`#learn/${row.id}`;
   });}
   async function resumeDaily(){await run(async()=>{
@@ -148,5 +159,5 @@ export function createVocabularyUI({getState,change,render,esc,toast,isBusy,setB
   window.addEventListener('hashchange',()=>audio.stop());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.stop();});
   window.addEventListener('nho-native-background',()=>audio.stop());
-  return {view,button,start};
+  return {view,button,start,startSelection};
 }

@@ -68,7 +68,8 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
   }
   function grammar(unit){
     const point=unit.grammar;
-    return `<section><h2>${esc(point.title)}</h2><p>${esc(point.explanationVi)}</p>
+    return `<section><h2>${esc(point.title)}</h2>
+      ${point.cloze?`<h3>Quan sát ví dụ</h3><ul>${point.formula.map(row=>`<li lang="en">${esc(row[2])}</li>`).join('')}</ul><h3>Quy tắc</h3>`:''}<p>${esc(point.explanationVi)}</p>
       <div class="unit-table"><table><thead><tr><th>Trường hợp</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
       <tbody>${point.formula.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <h3>Lỗi thường gặp</h3><ul>${point.commonErrorsVi.map(error=>`<li>${esc(error)}</li>`).join('')}</ul></section>`;
@@ -129,9 +130,9 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     moveOn();
     current={route,unit,section,retry,items:getItems(unit,section,retry),orders:new Map()};
   }
-  function view(unit,section,mode){
+  function view(unit,section,mode,customRoute){
     const retry=section==='quiz'&&mode==='retry';
-    const route=unitRoute(unit.id,section)+(retry?'/retry':'');
+    const route=customRoute||unitRoute(unit.id,section)+(retry?'/retry':'');
     if(current?.route!==route)start(unit,section,retry,route);
     else if(!current.result&&form()){
       const session=current,body=root().querySelector('[data-unit-work-body]');
@@ -144,7 +145,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     }
     return `<section class="panel roadmap-panel" id="unit-work"><div data-unit-work-body>${content(current)}</div></section>
       ${section==='writing'?`<div data-unit-archive>${archive(unit)}</div>`:''}
-      <div data-unit-work-cards>${current.result?wordActions(unit):''}</div>`;
+      <div data-unit-work-cards>${current.result&&unit.vocabulary?wordActions(unit):''}</div>`;
   }
   function updateOrder(group,index){
     const id=group.dataset.unitOrder;
@@ -230,7 +231,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
       if(await save(row)&&current===session){
         session.result={items,correct,total,reading,writingText,earned:!session.retry&&!previousPass&&correct/total>=.7};
         root().querySelector('[data-unit-work-body]').innerHTML=content(session);
-        document.querySelector('[data-unit-work-cards]').innerHTML=wordActions(session.unit);
+        if(session.unit.vocabulary)document.querySelector('[data-unit-work-cards]').innerHTML=wordActions(session.unit);
         const writingArchive=document.querySelector('[data-unit-archive]');
         if(writingArchive)writingArchive.innerHTML=archive(session.unit);
         root().scrollIntoView({block:'start'});

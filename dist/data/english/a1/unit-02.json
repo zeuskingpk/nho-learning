@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "a1-unit-02",
   "level": "A1",
   "topic": "family",
@@ -10,74 +10,6 @@
   "objectivesVi": [
     "Nghe tên người và quan hệ gia đình.",
     "Nói vài câu đơn giản về người thân hoặc bạn bè."
-  ],
-  "vocabulary": [
-    {
-      "id": "family",
-      "word": "family",
-      "ipa": "/ˈfæməli/",
-      "pos": "danh từ",
-      "meaningVi": "gia đình",
-      "example": {
-        "en": "This is my family.",
-        "vi": "Đây là gia đình mình."
-      }
-    },
-    {
-      "id": "mother",
-      "word": "mother",
-      "ipa": "/ˈmʌðə/",
-      "pos": "danh từ",
-      "meaningVi": "mẹ",
-      "example": {
-        "en": "My mother is a teacher.",
-        "vi": "Mẹ mình là giáo viên."
-      }
-    },
-    {
-      "id": "father",
-      "word": "father",
-      "ipa": "/ˈfɑːðə/",
-      "pos": "danh từ",
-      "meaningVi": "bố",
-      "example": {
-        "en": "My father is at home.",
-        "vi": "Bố mình đang ở nhà."
-      }
-    },
-    {
-      "id": "sister",
-      "word": "sister",
-      "ipa": "/ˈsɪstə/",
-      "pos": "danh từ",
-      "meaningVi": "chị hoặc em gái",
-      "example": {
-        "en": "My sister is ten.",
-        "vi": "Em gái mình mười tuổi."
-      }
-    },
-    {
-      "id": "brother",
-      "word": "brother",
-      "ipa": "/ˈbrʌðə/",
-      "pos": "danh từ",
-      "meaningVi": "anh hoặc em trai",
-      "example": {
-        "en": "I have one brother.",
-        "vi": "Mình có một anh hoặc em trai."
-      }
-    },
-    {
-      "id": "home",
-      "word": "home",
-      "ipa": "/həʊm/",
-      "pos": "danh từ",
-      "meaningVi": "nhà",
-      "example": {
-        "en": "We are at home.",
-        "vi": "Chúng mình đang ở nhà."
-      }
-    }
   ],
   "vocabularyQuestions": [
     {
@@ -94,83 +26,6 @@
       "answer": 1
     }
   ],
-  "grammar": {
-    "title": "Have và has để nói về sở hữu",
-    "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
-    "formula": [
-      [
-        "I / You / We / They",
-        "have + danh từ",
-        "I have one sister."
-      ],
-      [
-        "He / She / It",
-        "has + danh từ",
-        "She has one brother."
-      ]
-    ],
-    "examples": [
-      {
-        "en": "I have one sister.",
-        "vi": "I / You / We / They · have + danh từ"
-      },
-      {
-        "en": "She has one brother.",
-        "vi": "He / She / It · has + danh từ"
-      }
-    ],
-    "commonErrorsVi": [
-      "She have a sister → She has a sister.",
-      "I has a brother → I have a brother."
-    ],
-    "questions": [
-      {
-        "id": "gram-choice",
-        "kind": "choice",
-        "prompt": "They ___ lunch at home.",
-        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
-        "options": [
-          "has",
-          "have",
-          "is"
-        ],
-        "answer": 1
-      },
-      {
-        "id": "gram-fill",
-        "kind": "fill",
-        "prompt": "Mia ___ one sister.",
-        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
-        "answers": [
-          "has"
-        ]
-      },
-      {
-        "id": "gram-correct",
-        "kind": "correction",
-        "prompt": "She have a brother.",
-        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
-        "answers": [
-          "She has a brother"
-        ]
-      },
-      {
-        "id": "gram-order",
-        "kind": "order",
-        "prompt": "Sắp xếp từ thành câu.",
-        "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
-        "tokens": [
-          "brother",
-          "have",
-          "I",
-          "one"
-        ],
-        "answers": [
-          "I have one brother"
-        ]
-      }
-    ]
-  },
   "reading": [
     {
       "id": "read-01",
@@ -604,5 +459,17 @@
         "my mother and father"
       ]
     }
+  ],
+  "vocabularyRefs": [
+    "family-noun",
+    "mother-noun",
+    "father-noun",
+    "sister-noun",
+    "brother-noun",
+    "home-noun"
+  ],
+  "grammarRef": "a1-unit-02-grammar",
+  "curriculumGrammarRefs": [
+    "a1-g01"
   ]
 }

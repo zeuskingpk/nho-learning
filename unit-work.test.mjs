@@ -1,3 +1,4 @@
+import {migrateCurriculumUnit} from './dist/curriculum-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,8 @@ import {roadmapProgress,suggestWords,validateRoadmapAttempts} from './dist/roadm
 import {mergeGitHubSnapshots} from './dist/github-core.js';
 import {reconcileCompanion} from './dist/companion-core.js';
 
-const unitFiles=[1,2,3].map(i=>JSON.parse(readFileSync(new URL(`./dist/data/english/a1/unit-0${i}.json`,import.meta.url))));
+const readUnit=path=>migrateCurriculumUnit(JSON.parse(readFileSync(new URL(path,import.meta.url))),JSON.parse(readFileSync(new URL('./dist/data/english/curriculum.json',import.meta.url))));
+const unitFiles=[1,2,3].map(i=>readUnit(`./dist/data/english/a1/unit-0${i}.json`));
 const unitId=unitFiles[0].id;
 const attempt=(id,section,extra={})=>({id,section,unitId,version:1,time:Date.parse('2026-12-12T10:00:00Z'),correct:0,total:1,missed:[],...extra});
 const base={version:1,settings:{newLimit:10,goal:20},cards:[],decks:[],logs:[]};

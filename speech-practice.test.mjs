@@ -1,3 +1,4 @@
+import {migrateCurriculumUnit} from './dist/curriculum-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,7 +6,8 @@ import {alignSpeech,missedSpeechWords} from './dist/speech-practice-model.js';
 import {voiceFor} from './dist/speech-practice-audio.js';
 import {roadmapProgress,suggestWords,validateRoadmapAttempts} from './dist/roadmap-model.js';
 
-const units=[1,2,3].map(n=>JSON.parse(readFileSync(new URL(`./dist/data/english/a1/unit-0${n}.json`,import.meta.url))));
+const readUnit=path=>migrateCurriculumUnit(JSON.parse(readFileSync(new URL(path,import.meta.url))),JSON.parse(readFileSync(new URL('./dist/data/english/curriculum.json',import.meta.url))));
+const units=[1,2,3].map(n=>readUnit(`./dist/data/english/a1/unit-0${n}.json`));
 test('dictation ignores case and punctuation and labels a missing, wrong, or extra word',()=>{
   assert.equal(alignSpeech("I’m from Huế!",'Im FROM Huế.').percent,100);
   assert.deepEqual(alignSpeech('my name is lan','my lan').tokens.map(token=>token.status),['right','missing','missing','right']);

@@ -1,0 +1,2662 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "identity",
+      "name": "Bản thân & gia đình",
+      "group": "basic"
+    },
+    {
+      "id": "home",
+      "name": "Nhà cửa & đồ vật",
+      "group": "basic"
+    },
+    {
+      "id": "food",
+      "name": "Đồ ăn thức uống",
+      "group": "basic"
+    },
+    {
+      "id": "shopping",
+      "name": "Quần áo & mua sắm",
+      "group": "basic"
+    },
+    {
+      "id": "time",
+      "name": "Số, thời gian, ngày tháng",
+      "group": "basic"
+    },
+    {
+      "id": "body",
+      "name": "Cơ thể & sức khỏe",
+      "group": "basic"
+    },
+    {
+      "id": "school",
+      "name": "Trường học",
+      "group": "basic"
+    },
+    {
+      "id": "jobs",
+      "name": "Nghề nghiệp",
+      "group": "basic"
+    },
+    {
+      "id": "city",
+      "name": "Thành phố & chỉ đường",
+      "group": "basic"
+    },
+    {
+      "id": "transport",
+      "name": "Giao thông & du lịch",
+      "group": "basic"
+    },
+    {
+      "id": "weather",
+      "name": "Thời tiết",
+      "group": "basic"
+    },
+    {
+      "id": "hobbies",
+      "name": "Thể thao & sở thích",
+      "group": "basic"
+    },
+    {
+      "id": "feelings",
+      "name": "Cảm xúc & tính cách",
+      "group": "basic"
+    },
+    {
+      "id": "money",
+      "name": "Tiền & dịch vụ",
+      "group": "basic"
+    },
+    {
+      "id": "phone",
+      "name": "Điện thoại & Internet",
+      "group": "basic"
+    },
+    {
+      "id": "events",
+      "name": "Lễ hội & sự kiện",
+      "group": "basic"
+    },
+    {
+      "id": "education",
+      "name": "Giáo dục & học tập",
+      "group": "extended"
+    },
+    {
+      "id": "career",
+      "name": "Công việc & sự nghiệp",
+      "group": "extended"
+    },
+    {
+      "id": "environment",
+      "name": "Môi trường",
+      "group": "extended"
+    },
+    {
+      "id": "media",
+      "name": "Công nghệ & truyền thông",
+      "group": "extended"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Sức khỏe & lối sống",
+      "group": "extended"
+    },
+    {
+      "id": "society",
+      "name": "Xã hội & luật pháp",
+      "group": "extended"
+    },
+    {
+      "id": "science",
+      "name": "Khoa học",
+      "group": "extended"
+    },
+    {
+      "id": "arts",
+      "name": "Văn hóa & nghệ thuật",
+      "group": "extended"
+    },
+    {
+      "id": "global",
+      "name": "Du lịch & toàn cầu hóa",
+      "group": "extended"
+    },
+    {
+      "id": "business",
+      "name": "Kinh tế & kinh doanh",
+      "group": "extended"
+    },
+    {
+      "id": "security",
+      "name": "CNTT & an toàn thông tin",
+      "group": "optional"
+    }
+  ],
+  "targets": {
+    "A1": 700,
+    "A2": 1700,
+    "B1": 3000,
+    "B2": 4000
+  },
+  "packs": [
+    {
+      "id": "a1-family-01",
+      "level": "A1",
+      "title": "Bản thân và gia đình",
+      "words": [
+        "address-noun",
+        "age-noun",
+        "aunt-noun",
+        "baby-noun",
+        "boy-noun",
+        "brother-noun",
+        "child-noun",
+        "daughter-noun",
+        "family-noun",
+        "father-noun",
+        "friend-noun",
+        "girl-noun",
+        "grandfather-noun",
+        "grandmother-noun",
+        "husband-noun",
+        "man-noun",
+        "mother-noun",
+        "sister-noun",
+        "son-noun",
+        "wife-noun"
+      ]
+    }
+  ],
+  "words": {
+    "address-noun": {
+      "id": "address-noun",
+      "headword": "address",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 94,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "địa chỉ",
+      "ipa": "/əˈdres/",
+      "examples": [
+        {
+          "en": "This is my address.",
+          "vi": "Đây là địa chỉ của mình."
+        }
+      ],
+      "collocations": [
+        "home address"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "age-noun": {
+      "id": "age-noun",
+      "headword": "age",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 156,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "tuổi",
+      "ipa": "/eɪdʒ/",
+      "examples": [
+        {
+          "en": "What is your age?",
+          "vi": "Bạn bao nhiêu tuổi?"
+        }
+      ],
+      "collocations": [
+        "age group"
+      ],
+      "wordFamily": [],
+      "note": "Trong giao tiếp, How old are you? thường tự nhiên hơn.",
+      "reviewed": false
+    },
+    "aunt-noun": {
+      "id": "aunt-noun",
+      "headword": "aunt",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 463,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "cô, dì, bác gái hoặc thím, mợ",
+      "ipa": "/ɑːnt/",
+      "examples": [
+        {
+          "en": "My aunt is a teacher.",
+          "vi": "Cô mình là giáo viên."
+        }
+      ],
+      "collocations": [
+        "my aunt"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "baby-noun": {
+      "id": "baby-noun",
+      "headword": "baby",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 491,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "em bé",
+      "ipa": "/ˈbeɪbi/",
+      "examples": [
+        {
+          "en": "The baby is here.",
+          "vi": "Em bé ở đây."
+        }
+      ],
+      "collocations": [
+        "a baby boy"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "boy-noun": {
+      "id": "boy-noun",
+      "headword": "boy",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 803,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "bé trai",
+      "ipa": "/bɔɪ/",
+      "examples": [
+        {
+          "en": "The boy is my brother.",
+          "vi": "Bé trai đó là em mình."
+        }
+      ],
+      "collocations": [
+        "a little boy"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "brother-noun": {
+      "id": "brother-noun",
+      "headword": "brother",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 862,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "anh hoặc em trai",
+      "ipa": "/ˈbrʌðə/",
+      "examples": [
+        {
+          "en": "My brother is at school.",
+          "vi": "Em trai mình đang ở trường."
+        }
+      ],
+      "collocations": [
+        "my brother"
+      ],
+      "wordFamily": [],
+      "note": "Brother không cho biết người đó lớn hay nhỏ tuổi hơn.",
+      "reviewed": false,
+      "unitWordId": "brother",
+      "unitPos": "danh từ"
+    },
+    "child-noun": {
+      "id": "child-noun",
+      "headword": "child",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 1137,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "trẻ em, đứa trẻ",
+      "ipa": "/tʃaɪld/",
+      "examples": [
+        {
+          "en": "The child is at home.",
+          "vi": "Đứa trẻ đang ở nhà."
+        }
+      ],
+      "collocations": [
+        "a small child"
+      ],
+      "wordFamily": [],
+      "note": "Số nhiều là children.",
+      "reviewed": false
+    },
+    "daughter-noun": {
+      "id": "daughter-noun",
+      "headword": "daughter",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 1683,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "con gái",
+      "ipa": "/ˈdɔːtə/",
+      "examples": [
+        {
+          "en": "She is my daughter.",
+          "vi": "Cô bé là con gái mình."
+        }
+      ],
+      "collocations": [
+        "my daughter"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "family-noun": {
+      "id": "family-noun",
+      "headword": "family",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2503,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "gia đình",
+      "ipa": "/ˈfæməli/",
+      "examples": [
+        {
+          "en": "This is my family.",
+          "vi": "Đây là gia đình mình."
+        }
+      ],
+      "collocations": [
+        "my family"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "unitWordId": "family",
+      "unitPos": "danh từ"
+    },
+    "father-noun": {
+      "id": "father-noun",
+      "headword": "father",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2537,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "bố, cha",
+      "ipa": "/ˈfɑːðə/",
+      "examples": [
+        {
+          "en": "My father is a teacher.",
+          "vi": "Bố mình là giáo viên."
+        }
+      ],
+      "collocations": [
+        "my father"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "unitWordId": "father",
+      "unitPos": "danh từ"
+    },
+    "friend-noun": {
+      "id": "friend-noun",
+      "headword": "friend",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2792,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "bạn bè, người bạn",
+      "ipa": "/frend/",
+      "examples": [
+        {
+          "en": "He is my friend.",
+          "vi": "Cậu ấy là bạn mình."
+        }
+      ],
+      "collocations": [
+        "a good friend"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "unitWordId": "friend",
+      "unitPos": "danh từ"
+    },
+    "girl-noun": {
+      "id": "girl-noun",
+      "headword": "girl",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2915,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "bé gái",
+      "ipa": "/ɡɜːl/",
+      "examples": [
+        {
+          "en": "The girl is my sister.",
+          "vi": "Bé gái đó là em mình."
+        }
+      ],
+      "collocations": [
+        "a little girl"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "grandfather-noun": {
+      "id": "grandfather-noun",
+      "headword": "grandfather",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2995,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "ông nội hoặc ông ngoại",
+      "ipa": "/ˈɡrænfɑːðə/",
+      "examples": [
+        {
+          "en": "My grandfather is at home.",
+          "vi": "Ông mình đang ở nhà."
+        }
+      ],
+      "collocations": [
+        "my grandfather"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "grandmother-noun": {
+      "id": "grandmother-noun",
+      "headword": "grandmother",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 2997,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "bà nội hoặc bà ngoại",
+      "ipa": "/ˈɡrænmʌðə/",
+      "examples": [
+        {
+          "en": "My grandmother is at home.",
+          "vi": "Bà mình đang ở nhà."
+        }
+      ],
+      "collocations": [
+        "my grandmother"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "husband-noun": {
+      "id": "husband-noun",
+      "headword": "husband",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 3335,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "chồng",
+      "ipa": "/ˈhʌzbənd/",
+      "examples": [
+        {
+          "en": "This is my husband.",
+          "vi": "Đây là chồng mình."
+        }
+      ],
+      "collocations": [
+        "my husband"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "man-noun": {
+      "id": "man-noun",
+      "headword": "man",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 4064,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "đàn ông, người đàn ông",
+      "ipa": "/mæn/",
+      "examples": [
+        {
+          "en": "The man is my father.",
+          "vi": "Người đàn ông đó là bố mình."
+        }
+      ],
+      "collocations": [
+        "a young man"
+      ],
+      "wordFamily": [],
+      "note": "Số nhiều là men.",
+      "reviewed": false
+    },
+    "mother-noun": {
+      "id": "mother-noun",
+      "headword": "mother",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 4328,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "mẹ",
+      "ipa": "/ˈmʌðə/",
+      "examples": [
+        {
+          "en": "My mother is at work.",
+          "vi": "Mẹ mình đang ở chỗ làm."
+        }
+      ],
+      "collocations": [
+        "my mother"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "unitWordId": "mother",
+      "unitPos": "danh từ"
+    },
+    "sister-noun": {
+      "id": "sister-noun",
+      "headword": "sister",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 6212,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "chị hoặc em gái",
+      "ipa": "/ˈsɪstə/",
+      "examples": [
+        {
+          "en": "My sister is a student.",
+          "vi": "Chị mình là sinh viên."
+        }
+      ],
+      "collocations": [
+        "my sister"
+      ],
+      "wordFamily": [],
+      "note": "Sister không cho biết người đó lớn hay nhỏ tuổi hơn.",
+      "reviewed": false,
+      "unitWordId": "sister",
+      "unitPos": "danh từ"
+    },
+    "son-noun": {
+      "id": "son-noun",
+      "headword": "son",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 6360,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "con trai",
+      "ipa": "/sʌn/",
+      "examples": [
+        {
+          "en": "He is my son.",
+          "vi": "Cậu bé là con trai mình."
+        }
+      ],
+      "collocations": [
+        "my son"
+      ],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false
+    },
+    "wife-noun": {
+      "id": "wife-noun",
+      "headword": "wife",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": 7662,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "vợ",
+      "ipa": "/waɪf/",
+      "examples": [
+        {
+          "en": "My wife is a teacher.",
+          "vi": "Vợ mình là giáo viên."
+        }
+      ],
+      "collocations": [
+        "my wife"
+      ],
+      "wordFamily": [],
+      "note": "Số nhiều là wives.",
+      "reviewed": false
+    },
+    "hello-interjection": {
+      "id": "hello-interjection",
+      "headword": "hello",
+      "pos": "interjection",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "xin chào",
+      "ipa": "/həˈləʊ/",
+      "examples": [
+        {
+          "en": "Hello, my name is Lan.",
+          "vi": "Xin chào, mình tên Lan."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "hello",
+      "unitPos": "thán từ"
+    },
+    "name-noun": {
+      "id": "name-noun",
+      "headword": "name",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 4402,
+      "topics": [],
+      "viMeaning": "tên",
+      "ipa": "/neɪm/",
+      "examples": [
+        {
+          "en": "My name is Minh.",
+          "vi": "Mình tên Minh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "name",
+      "unitPos": "danh từ"
+    },
+    "student-noun": {
+      "id": "student-noun",
+      "headword": "student",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 6617,
+      "topics": [],
+      "viMeaning": "sinh viên",
+      "ipa": "/ˈstjuːdənt/",
+      "examples": [
+        {
+          "en": "I am a student.",
+          "vi": "Mình là sinh viên."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "student",
+      "unitPos": "danh từ"
+    },
+    "teacher-noun": {
+      "id": "teacher-noun",
+      "headword": "teacher",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 6832,
+      "topics": [],
+      "viMeaning": "giáo viên",
+      "ipa": "/ˈtiːtʃə/",
+      "examples": [
+        {
+          "en": "She is my teacher.",
+          "vi": "Cô ấy là giáo viên của mình."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "teacher",
+      "unitPos": "danh từ"
+    },
+    "class-noun": {
+      "id": "class-noun",
+      "headword": "class",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 1177,
+      "topics": [],
+      "viMeaning": "lớp học",
+      "ipa": "/klɑːs/",
+      "examples": [
+        {
+          "en": "I am in Class A.",
+          "vi": "Mình học ở lớp A."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "class",
+      "unitPos": "danh từ"
+    },
+    "classmate-noun": {
+      "id": "classmate-noun",
+      "headword": "classmate",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 1184,
+      "topics": [],
+      "viMeaning": "bạn cùng lớp",
+      "ipa": "/ˈklɑːsmeɪt/",
+      "examples": [
+        {
+          "en": "Nam is my classmate.",
+          "vi": "Nam là bạn cùng lớp của mình."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "classmate",
+      "unitPos": "danh từ"
+    },
+    "new-adjective": {
+      "id": "new-adjective",
+      "headword": "new",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 4477,
+      "topics": [],
+      "viMeaning": "mới",
+      "ipa": "/njuː/",
+      "examples": [
+        {
+          "en": "I am new here.",
+          "vi": "Mình mới đến đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "new",
+      "unitPos": "tính từ"
+    },
+    "ready-adjective": {
+      "id": "ready-adjective",
+      "headword": "ready",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 5504,
+      "topics": [],
+      "viMeaning": "sẵn sàng",
+      "ipa": "/ˈredi/",
+      "examples": [
+        {
+          "en": "We are ready for class.",
+          "vi": "Chúng mình đã sẵn sàng vào học."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "ready",
+      "unitPos": "tính từ"
+    },
+    "from-preposition": {
+      "id": "from-preposition",
+      "headword": "from",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 2802,
+      "topics": [],
+      "viMeaning": "đến từ",
+      "ipa": "/frɒm/",
+      "examples": [
+        {
+          "en": "I am from Huế.",
+          "vi": "Mình đến từ Huế."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "from",
+      "unitPos": "giới từ"
+    },
+    "city-noun": {
+      "id": "city-noun",
+      "headword": "city",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 1168,
+      "topics": [],
+      "viMeaning": "thành phố",
+      "ipa": "/ˈsɪti/",
+      "examples": [
+        {
+          "en": "Hanoi is a city.",
+          "vi": "Hà Nội là một thành phố."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "city",
+      "unitPos": "danh từ"
+    },
+    "school-noun": {
+      "id": "school-noun",
+      "headword": "school",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 5945,
+      "topics": [],
+      "viMeaning": "trường học",
+      "ipa": "/skuːl/",
+      "examples": [
+        {
+          "en": "This is my school.",
+          "vi": "Đây là trường của mình."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "school",
+      "unitPos": "danh từ"
+    },
+    "welcome-interjection": {
+      "id": "welcome-interjection",
+      "headword": "welcome",
+      "pos": "interjection",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 7596,
+      "topics": [],
+      "viMeaning": "chào mừng",
+      "ipa": "/ˈwelkəm/",
+      "examples": [
+        {
+          "en": "Welcome to our class!",
+          "vi": "Chào mừng bạn đến lớp của chúng mình!"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "welcome",
+      "unitPos": "thán từ"
+    },
+    "nice-to-meet-you-phrase": {
+      "id": "nice-to-meet-you-phrase",
+      "headword": "nice to meet you",
+      "pos": "phrase",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "rất vui được gặp bạn",
+      "ipa": "/naɪs tə miːt juː/",
+      "examples": [
+        {
+          "en": "Hello, nice to meet you.",
+          "vi": "Xin chào, rất vui được gặp bạn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "nice-to-meet-you",
+      "unitPos": "cụm từ"
+    },
+    "goodbye-interjection": {
+      "id": "goodbye-interjection",
+      "headword": "goodbye",
+      "pos": "interjection",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tạm biệt",
+      "ipa": "/ˌɡʊdˈbaɪ/",
+      "examples": [
+        {
+          "en": "Goodbye, see you tomorrow.",
+          "vi": "Tạm biệt, hẹn gặp lại ngày mai."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "goodbye",
+      "unitPos": "thán từ"
+    },
+    "home-noun": {
+      "id": "home-noun",
+      "headword": "home",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 3255,
+      "topics": [],
+      "viMeaning": "nhà",
+      "ipa": "/həʊm/",
+      "examples": [
+        {
+          "en": "We are at home.",
+          "vi": "Chúng mình đang ở nhà."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "home",
+      "unitPos": "danh từ"
+    },
+    "lesson-noun": {
+      "id": "lesson-noun",
+      "headword": "lesson",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 3884,
+      "topics": [],
+      "viMeaning": "tiết học",
+      "ipa": "/ˈlesən/",
+      "examples": [
+        {
+          "en": "The lesson starts at nine.",
+          "vi": "Tiết học bắt đầu lúc chín giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "lesson",
+      "unitPos": "danh từ"
+    },
+    "library-noun": {
+      "id": "library-noun",
+      "headword": "library",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 3898,
+      "topics": [],
+      "viMeaning": "thư viện",
+      "ipa": "/ˈlaɪbrəri/",
+      "examples": [
+        {
+          "en": "I go to the library.",
+          "vi": "Mình đến thư viện."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "library",
+      "unitPos": "danh từ"
+    },
+    "clock-noun": {
+      "id": "clock-noun",
+      "headword": "clock",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 1209,
+      "topics": [],
+      "viMeaning": "đồng hồ",
+      "ipa": "/klɒk/",
+      "examples": [
+        {
+          "en": "Look at the clock.",
+          "vi": "Hãy nhìn đồng hồ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "clock",
+      "unitPos": "danh từ"
+    },
+    "lunch-noun": {
+      "id": "lunch-noun",
+      "headword": "lunch",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 4020,
+      "topics": [],
+      "viMeaning": "bữa trưa",
+      "ipa": "/lʌntʃ/",
+      "examples": [
+        {
+          "en": "I have lunch at twelve.",
+          "vi": "Mình ăn trưa lúc mười hai giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "lunch",
+      "unitPos": "danh từ"
+    },
+    "morning-noun": {
+      "id": "morning-noun",
+      "headword": "morning",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 4316,
+      "topics": [],
+      "viMeaning": "buổi sáng",
+      "ipa": "/ˈmɔːnɪŋ/",
+      "examples": [
+        {
+          "en": "I study in the morning.",
+          "vi": "Mình học vào buổi sáng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "morning",
+      "unitPos": "danh từ"
+    },
+    "start-verb": {
+      "id": "start-verb",
+      "headword": "start",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "extended",
+      "freqRank": 6500,
+      "topics": [],
+      "viMeaning": "bắt đầu",
+      "ipa": "/stɑːt/",
+      "examples": [
+        {
+          "en": "My classes start at eight.",
+          "vi": "Các lớp của mình bắt đầu lúc tám giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": false,
+      "legacy": true,
+      "unitWordId": "start",
+      "unitPos": "động từ"
+    }
+  },
+  "unitGrammar": {
+    "a1-unit-01-grammar": {
+      "title": "Động từ be ở hiện tại",
+      "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
+      "formula": [
+        [
+          "I",
+          "am",
+          "I am new."
+        ],
+        [
+          "He / She / It",
+          "is",
+          "She is my teacher."
+        ],
+        [
+          "You / We / They",
+          "are",
+          "We are ready."
+        ]
+      ],
+      "examples": [
+        {
+          "en": "I am new.",
+          "vi": "I · am"
+        },
+        {
+          "en": "She is my teacher.",
+          "vi": "He / She / It · is"
+        },
+        {
+          "en": "We are ready.",
+          "vi": "You / We / They · are"
+        }
+      ],
+      "commonErrorsVi": [
+        "I is a student → I am a student.",
+        "I from Huế → I am from Huế."
+      ],
+      "questions": [
+        {
+          "id": "gram-choice",
+          "kind": "choice",
+          "prompt": "You ___ in Class A.",
+          "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "gram-fill",
+          "kind": "fill",
+          "prompt": "I ___ a student.",
+          "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
+          "answers": [
+            "am"
+          ]
+        },
+        {
+          "id": "gram-correct",
+          "kind": "correction",
+          "prompt": "She are my teacher.",
+          "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
+          "answers": [
+            "She is my teacher",
+            "She's my teacher"
+          ]
+        },
+        {
+          "id": "gram-order",
+          "kind": "order",
+          "prompt": "Sắp xếp từ thành câu.",
+          "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
+          "tokens": [
+            "ready",
+            "are",
+            "we"
+          ],
+          "answers": [
+            "We are ready"
+          ]
+        }
+      ],
+      "reviewed": false
+    },
+    "a1-unit-02-grammar": {
+      "title": "Have và has để nói về sở hữu",
+      "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+      "formula": [
+        [
+          "I / You / We / They",
+          "have + danh từ",
+          "I have one sister."
+        ],
+        [
+          "He / She / It",
+          "has + danh từ",
+          "She has one brother."
+        ]
+      ],
+      "examples": [
+        {
+          "en": "I have one sister.",
+          "vi": "I / You / We / They · have + danh từ"
+        },
+        {
+          "en": "She has one brother.",
+          "vi": "He / She / It · has + danh từ"
+        }
+      ],
+      "commonErrorsVi": [
+        "She have a sister → She has a sister.",
+        "I has a brother → I have a brother."
+      ],
+      "questions": [
+        {
+          "id": "gram-choice",
+          "kind": "choice",
+          "prompt": "They ___ lunch at home.",
+          "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+          "options": [
+            "has",
+            "have",
+            "is"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "gram-fill",
+          "kind": "fill",
+          "prompt": "Mia ___ one sister.",
+          "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+          "answers": [
+            "has"
+          ]
+        },
+        {
+          "id": "gram-correct",
+          "kind": "correction",
+          "prompt": "She have a brother.",
+          "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+          "answers": [
+            "She has a brother"
+          ]
+        },
+        {
+          "id": "gram-order",
+          "kind": "order",
+          "prompt": "Sắp xếp từ thành câu.",
+          "explanationVi": "Dùng have để nói mình có ai hoặc vật gì. Đổi have thành has khi chủ ngữ là he, she, it hoặc tên một người.",
+          "tokens": [
+            "brother",
+            "have",
+            "I",
+            "one"
+          ],
+          "answers": [
+            "I have one brother"
+          ]
+        }
+      ],
+      "reviewed": false
+    },
+    "a1-unit-03-grammar": {
+      "title": "At và in để chỉ thời gian",
+      "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+      "formula": [
+        [
+          "Giờ cụ thể",
+          "at + giờ",
+          "at eight"
+        ],
+        [
+          "Buổi trong ngày",
+          "in + the + buổi",
+          "in the morning"
+        ]
+      ],
+      "examples": [
+        {
+          "en": "at eight",
+          "vi": "Giờ cụ thể · at + giờ"
+        },
+        {
+          "en": "in the morning",
+          "vi": "Buổi trong ngày · in + the + buổi"
+        }
+      ],
+      "commonErrorsVi": [
+        "I have lunch in twelve → I have lunch at twelve.",
+        "I study at the morning → I study in the morning."
+      ],
+      "questions": [
+        {
+          "id": "gram-choice",
+          "kind": "choice",
+          "prompt": "We start class ___ eight.",
+          "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "gram-fill",
+          "kind": "fill",
+          "prompt": "I study ___ the morning.",
+          "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+          "answers": [
+            "in"
+          ]
+        },
+        {
+          "id": "gram-correct",
+          "kind": "correction",
+          "prompt": "I have lunch in twelve.",
+          "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+          "answers": [
+            "I have lunch at twelve"
+          ]
+        },
+        {
+          "id": "gram-order",
+          "kind": "order",
+          "prompt": "Sắp xếp từ thành câu.",
+          "explanationVi": "Dùng at với mốc giờ và in với các buổi như the morning hoặc the afternoon.",
+          "tokens": [
+            "at",
+            "start",
+            "eight",
+            "we"
+          ],
+          "answers": [
+            "We start at eight"
+          ]
+        }
+      ],
+      "reviewed": false
+    }
+  },
+  "grammar": [
+    {
+      "id": "a1-g01",
+      "level": "A1",
+      "title": "To be, đại từ chủ ngữ và tính từ sở hữu",
+      "references": [
+        {
+          "id": "1",
+          "point": "I am",
+          "level": "A1.1"
+        },
+        {
+          "id": "2",
+          "point": "you are",
+          "level": "B1.1"
+        },
+        {
+          "id": "3",
+          "point": "he/she is",
+          "level": "A1.1"
+        },
+        {
+          "id": "6",
+          "point": "tính từ sở hữu",
+          "level": "A1.1"
+        }
+      ],
+      "unitIds": [
+        "a1-unit-01",
+        "a1-unit-02"
+      ],
+      "explanationVi": "Dùng I am, he/she/it is và you/we/they are. My, your, his, her, its, our, their đứng trước danh từ.",
+      "formula": [
+        [
+          "I",
+          "I + am; my + danh từ",
+          "I am Lan. My sister is Mai."
+        ],
+        [
+          "He / She / It",
+          "Chủ ngữ + is; his/her/its + danh từ",
+          "She is Lan. Her brother is Minh."
+        ],
+        [
+          "You / We / They",
+          "Chủ ngữ + are; your/our/their + danh từ",
+          "We are friends. Our teacher is here."
+        ]
+      ],
+      "commonErrorsVi": [
+        "I is Lan → I am Lan.",
+        "She name is Lan → Her name is Lan.",
+        "My am a student → I am a student."
+      ],
+      "cloze": [
+        [
+          "I ___ a student.",
+          "am"
+        ],
+        [
+          "She ___ my sister.",
+          "is"
+        ],
+        [
+          "They ___ friends.",
+          "are"
+        ],
+        [
+          "He is Nam. ___ sister is Mai.",
+          "His"
+        ],
+        [
+          "We are students. ___ teacher is here.",
+          "Our"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "eg1-choice",
+          "kind": "choice",
+          "prompt": "I ___ Lan.",
+          "explanationVi": "I đi với am.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "eg1-fill",
+          "kind": "fill",
+          "prompt": "She is Mai. ___ brother is Nam.",
+          "explanationVi": "Her đứng trước danh từ brother.",
+          "answers": [
+            "Her"
+          ]
+        },
+        {
+          "id": "eg1-fix",
+          "kind": "correction",
+          "prompt": "He are my friend.",
+          "explanationVi": "He đi với is.",
+          "answers": [
+            "He is my friend",
+            "He's my friend"
+          ]
+        },
+        {
+          "id": "eg1-order",
+          "kind": "order",
+          "prompt": "Xếp thành câu.",
+          "explanationVi": "Đặt chủ ngữ trước are.",
+          "tokens": [
+            "friends",
+            "They",
+            "my",
+            "are"
+          ],
+          "answers": [
+            "They are my friends"
+          ]
+        },
+        {
+          "id": "eg1-write",
+          "kind": "translation",
+          "prompt": "Dịch “Mình là học sinh.”",
+          "explanationVi": "Dùng I am và a trước một danh từ đếm được số ít.",
+          "answers": [
+            "I am a student",
+            "I'm a student"
+          ]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "a1-g02",
+      "level": "A1",
+      "title": "Mạo từ, số nhiều và từ chỉ định",
+      "references": [
+        {
+          "id": "8",
+          "point": "this/that + is",
+          "level": "A1.1"
+        },
+        {
+          "id": "11",
+          "point": "this/that + danh từ",
+          "level": "A2.1"
+        },
+        {
+          "id": "12",
+          "point": "these/those + danh từ",
+          "level": "B1.2"
+        },
+        {
+          "id": "13",
+          "point": "a/an",
+          "level": "A1.1"
+        },
+        {
+          "id": "14",
+          "point": "the",
+          "level": "A1.1"
+        }
+      ],
+      "unitIds": [
+        "a1-unit-01",
+        "a1-unit-03"
+      ],
+      "explanationVi": "Dùng a/an cho một đối tượng chưa xác định, the khi có thể xác định được đối tượng. This/these chỉ vật gần; that/those chỉ vật xa.",
+      "formula": [
+        [
+          "Một danh từ chưa xác định",
+          "a + âm phụ âm / an + âm nguyên âm",
+          "a book / an apple"
+        ],
+        [
+          "Đã xác định",
+          "the + danh từ",
+          "The book is here."
+        ],
+        [
+          "Chỉ gần / xa",
+          "this/that + số ít; these/those + số nhiều",
+          "These are my books."
+        ]
+      ],
+      "commonErrorsVi": [
+        "an book → a book. Chọn a/an theo âm đầu.",
+        "these book → these books.",
+        "a books → a book / books."
+      ],
+      "cloze": [
+        [
+          "I have ___ book. (a/an)",
+          "a"
+        ],
+        [
+          "She has ___ apple. (a/an)",
+          "an"
+        ],
+        [
+          "I have a book. ___ book is here.",
+          "The"
+        ],
+        [
+          "This is one book. These are two ___.",
+          "books"
+        ],
+        [
+          "The books are near me. ___ are my books. (These/Those)",
+          "These"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "eg2-choice",
+          "kind": "choice",
+          "prompt": "She has ___ apple.",
+          "explanationVi": "Apple mở đầu bằng một âm nguyên âm.",
+          "options": [
+            "a",
+            "an",
+            "these"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "eg2-fill",
+          "kind": "fill",
+          "prompt": "I have a book. ___ book is here.",
+          "explanationVi": "Người nghe đã biết cuốn sách nào.",
+          "answers": [
+            "The"
+          ]
+        },
+        {
+          "id": "eg2-fix",
+          "kind": "correction",
+          "prompt": "These are my book.",
+          "explanationVi": "These đi với danh từ số nhiều.",
+          "answers": [
+            "These are my books"
+          ]
+        },
+        {
+          "id": "eg2-order",
+          "kind": "order",
+          "prompt": "Xếp thành câu.",
+          "explanationVi": "Those là chủ ngữ số nhiều.",
+          "tokens": [
+            "books",
+            "my",
+            "Those",
+            "are"
+          ],
+          "answers": [
+            "Those are my books"
+          ]
+        },
+        {
+          "id": "eg2-write",
+          "kind": "translation",
+          "prompt": "Dịch “Đây là một quả táo.”",
+          "explanationVi": "Dùng this is và an trước âm nguyên âm.",
+          "answers": [
+            "This is an apple"
+          ]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "a1-g03",
+      "level": "A1",
+      "title": "There is/are · Giới từ in/on/at",
+      "references": [
+        {
+          "id": "146",
+          "point": "there + be",
+          "level": "A1.2"
+        },
+        {
+          "id": "21",
+          "point": "giới từ nói chung",
+          "level": "A1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a1-g04",
+      "level": "A1",
+      "title": "Have/has (got) · Hiện tại đơn · Trạng từ tần suất",
+      "references": [
+        {
+          "id": "59",
+          "point": "hiện tại đơn khẳng định",
+          "level": "A1.1"
+        },
+        {
+          "id": "59-1",
+          "point": "hiện tại đơn phủ định",
+          "level": "A1.2"
+        },
+        {
+          "id": "59-2",
+          "point": "hiện tại đơn nghi vấn",
+          "level": "A1.2"
+        },
+        {
+          "id": "60-1",
+          "point": "ngôi ba số ít phủ định",
+          "level": "B1.1"
+        },
+        {
+          "id": "32",
+          "point": "trạng từ tần suất",
+          "level": "A1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a1-g05",
+      "level": "A1",
+      "title": "Câu hỏi Wh- và Yes/No · How much/how many · Some/any · Danh từ đếm được",
+      "references": [
+        {
+          "id": "15",
+          "point": "some/any",
+          "level": "A1.1"
+        },
+        {
+          "id": "18",
+          "point": "much",
+          "level": "A2.2"
+        },
+        {
+          "id": "53",
+          "point": "câu hỏi do/does",
+          "level": "B2.1"
+        },
+        {
+          "id": "239",
+          "point": "what",
+          "level": "A1.1"
+        },
+        {
+          "id": "237",
+          "point": "who",
+          "level": "B2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a1-g06",
+      "level": "A1",
+      "title": "Can/can’t · Câu mệnh lệnh · Like/love + V-ing",
+      "references": [
+        {
+          "id": "123",
+          "point": "can",
+          "level": "A1.2"
+        },
+        {
+          "id": "117",
+          "point": "mệnh lệnh khẳng định",
+          "level": "A1.1"
+        },
+        {
+          "id": "117-1",
+          "point": "mệnh lệnh phủ định",
+          "level": "B1.1"
+        },
+        {
+          "id": "112",
+          "point": "động từ + V-ing (mẫu tổng quát)",
+          "level": "A1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a1-g07",
+      "level": "A1",
+      "title": "Hiện tại tiếp diễn · Đại từ tân ngữ · Số, ngày, giờ",
+      "references": [
+        {
+          "id": "61",
+          "point": "hiện tại tiếp diễn khẳng định",
+          "level": "A1.3"
+        },
+        {
+          "id": "61-1",
+          "point": "hiện tại tiếp diễn phủ định",
+          "level": "B1.1"
+        },
+        {
+          "id": "7",
+          "point": "đại từ tân ngữ",
+          "level": "A1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g01",
+      "level": "A2",
+      "title": "Quá khứ đơn với be và động từ thường/bất quy tắc",
+      "references": [
+        {
+          "id": "64",
+          "point": "was/were khẳng định",
+          "level": "A1.3"
+        },
+        {
+          "id": "64-1",
+          "point": "was/were phủ định",
+          "level": "A2.1"
+        },
+        {
+          "id": "65",
+          "point": "quá khứ đơn khẳng định",
+          "level": "A1.3"
+        },
+        {
+          "id": "65-1",
+          "point": "quá khứ đơn phủ định",
+          "level": "A2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g02",
+      "level": "A2",
+      "title": "Quá khứ tiếp diễn",
+      "references": [
+        {
+          "id": "66",
+          "point": "quá khứ tiếp diễn khẳng định",
+          "level": "A2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g03",
+      "level": "A2",
+      "title": "Tương lai với going to, will và hiện tại tiếp diễn",
+      "references": [
+        {
+          "id": "122",
+          "point": "be going to",
+          "level": "A2.2"
+        },
+        {
+          "id": "141",
+          "point": "will khẳng định",
+          "level": "A2.2"
+        },
+        {
+          "id": "141-1",
+          "point": "will phủ định",
+          "level": "B1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g04",
+      "level": "A2",
+      "title": "So sánh hơn, nhất, ngang bằng · Too/enough",
+      "references": [
+        {
+          "id": "37",
+          "point": "so sánh ngang bằng",
+          "level": "B2.1"
+        },
+        {
+          "id": "38",
+          "point": "so sánh hơn với -er",
+          "level": "A1.3"
+        },
+        {
+          "id": "39",
+          "point": "so sánh hơn với more",
+          "level": "A2.2"
+        },
+        {
+          "id": "40",
+          "point": "so sánh nhất với -est",
+          "level": "A1.1"
+        },
+        {
+          "id": "41",
+          "point": "so sánh nhất với most",
+          "level": "A2.1"
+        },
+        {
+          "id": "43",
+          "point": "enough",
+          "level": "B2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g05",
+      "level": "A2",
+      "title": "Must / have to / should / might",
+      "references": [
+        {
+          "id": "127",
+          "point": "have to",
+          "level": "A2.2"
+        },
+        {
+          "id": "127-1",
+          "point": "have to phủ định",
+          "level": "B2.2"
+        },
+        {
+          "id": "135",
+          "point": "must",
+          "level": "B1"
+        },
+        {
+          "id": "139",
+          "point": "should",
+          "level": "A2.1"
+        },
+        {
+          "id": "132",
+          "point": "might",
+          "level": "B1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g06",
+      "level": "A2",
+      "title": "Hiện tại hoàn thành cơ bản",
+      "references": [
+        {
+          "id": "62",
+          "point": "hiện tại hoàn thành khẳng định",
+          "level": "A2.1"
+        },
+        {
+          "id": "62-1",
+          "point": "hiện tại hoàn thành phủ định",
+          "level": "B1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g07",
+      "level": "A2",
+      "title": "Much/many/a lot of/a few/a little",
+      "references": [
+        {
+          "id": "18",
+          "point": "much",
+          "level": "A2.2"
+        },
+        {
+          "id": "20",
+          "point": "few + danh từ số nhiều",
+          "level": ""
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g08",
+      "level": "A2",
+      "title": "To-infinitive và V-ing · To chỉ mục đích",
+      "references": [
+        {
+          "id": "101",
+          "point": "động từ + to-infinitive",
+          "level": "A1.2"
+        },
+        {
+          "id": "112",
+          "point": "động từ + V-ing",
+          "level": "A1.2"
+        },
+        {
+          "id": "95",
+          "point": "in order to",
+          "level": "B2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g09",
+      "level": "A2",
+      "title": "Mệnh đề quan hệ cơ bản · Liên từ",
+      "references": [
+        {
+          "id": "172",
+          "point": "mệnh đề quan hệ với who",
+          "level": "A1.3"
+        },
+        {
+          "id": "173",
+          "point": "mệnh đề quan hệ với which",
+          "level": "B2.2"
+        },
+        {
+          "id": "174",
+          "point": "mệnh đề quan hệ với that",
+          "level": "A1.1"
+        },
+        {
+          "id": "150",
+          "point": "liên từ đẳng lập",
+          "level": "A1.1"
+        },
+        {
+          "id": "155",
+          "point": "when",
+          "level": "A1.2"
+        },
+        {
+          "id": "161",
+          "point": "after và nhóm liên từ cùng loại",
+          "level": "A1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "a2-g10",
+      "level": "A2",
+      "title": "Điều kiện loại 1 · Used to · Sở hữu · Trạng từ cách thức",
+      "references": [
+        {
+          "id": "156",
+          "point": "mệnh đề if nói chung",
+          "level": "A2.1"
+        },
+        {
+          "id": "140",
+          "point": "used to",
+          "level": "B1.1"
+        },
+        {
+          "id": "22",
+          "point": "đại từ sở hữu",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g01",
+      "level": "B1",
+      "title": "Hiện tại hoàn thành và quá khứ đơn · Hiện tại hoàn thành tiếp diễn",
+      "references": [
+        {
+          "id": "62",
+          "point": "hiện tại hoàn thành khẳng định",
+          "level": "A2.1"
+        },
+        {
+          "id": "65",
+          "point": "quá khứ đơn khẳng định",
+          "level": "A1.3"
+        },
+        {
+          "id": "63",
+          "point": "hiện tại hoàn thành tiếp diễn",
+          "level": "B2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g02",
+      "level": "B1",
+      "title": "Quá khứ hoàn thành · Các thì khi kể chuyện",
+      "references": [
+        {
+          "id": "66",
+          "point": "quá khứ tiếp diễn khẳng định",
+          "level": "A2.1"
+        },
+        {
+          "id": "67",
+          "point": "quá khứ hoàn thành khẳng định",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g03",
+      "level": "B1",
+      "title": "Điều kiện 0, 1, 2 · Wish + quá khứ đơn",
+      "references": [
+        {
+          "id": "156",
+          "point": "mệnh đề if nói chung",
+          "level": "A2.1"
+        },
+        {
+          "id": "215",
+          "point": "giả định với dạng quá khứ (mẫu tổng quát)",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g04",
+      "level": "B1",
+      "title": "Bị động hiện tại, quá khứ, tương lai và modal",
+      "references": [
+        {
+          "id": "73",
+          "point": "bị động hiện tại",
+          "level": "A1.2"
+        },
+        {
+          "id": "76",
+          "point": "bị động quá khứ khẳng định",
+          "level": "A2.1"
+        },
+        {
+          "id": "79",
+          "point": "bị động tương lai khẳng định",
+          "level": "B2.1"
+        },
+        {
+          "id": "82",
+          "point": "bị động với modal",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g05",
+      "level": "B1",
+      "title": "Tường thuật câu trần thuật · Reporting verbs",
+      "references": [
+        {
+          "id": "200",
+          "point": "tường thuật với explain/report/say",
+          "level": "A2.2"
+        },
+        {
+          "id": "201",
+          "point": "tường thuật với tell",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g06",
+      "level": "B1",
+      "title": "Mệnh đề quan hệ xác định và không xác định",
+      "references": [
+        {
+          "id": "181",
+          "point": "mệnh đề quan hệ không xác định",
+          "level": "B1.1"
+        },
+        {
+          "id": "172",
+          "point": "mệnh đề quan hệ với who",
+          "level": "A1.3"
+        },
+        {
+          "id": "173",
+          "point": "mệnh đề quan hệ với which",
+          "level": "B2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g07",
+      "level": "B1",
+      "title": "Modal suy đoán · Would/could lịch sự",
+      "references": [
+        {
+          "id": "135",
+          "point": "must (mẫu tổng quát)",
+          "level": "B1"
+        },
+        {
+          "id": "132",
+          "point": "might (mẫu tổng quát)",
+          "level": "B1"
+        },
+        {
+          "id": "124",
+          "point": "could (mẫu tổng quát)",
+          "level": "B1.1"
+        },
+        {
+          "id": "142",
+          "point": "would (mẫu tổng quát)",
+          "level": "A2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g08",
+      "level": "B1",
+      "title": "Stop/remember/try · Be/get used to · Câu hỏi đuôi",
+      "references": [
+        {
+          "id": "101",
+          "point": "động từ + to-infinitive (mẫu tổng quát)",
+          "level": "A1.2"
+        },
+        {
+          "id": "112",
+          "point": "động từ + V-ing (mẫu tổng quát)",
+          "level": "A1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g09",
+      "level": "B1",
+      "title": "Although, however, despite, while, as soon as · So/such",
+      "references": [
+        {
+          "id": "46",
+          "point": "such + tính từ",
+          "level": "B2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b1-g10",
+      "level": "B1",
+      "title": "Phrasal verbs · Trật tự tính từ · Mạo từ nâng cao",
+      "references": [
+        {
+          "id": "55",
+          "point": "phrasal verbs V + particle",
+          "level": "A1.1"
+        },
+        {
+          "id": "56",
+          "point": "phrasal verbs V + NP + particle",
+          "level": "A2.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g01",
+      "level": "B2",
+      "title": "Điều kiện loại 3 và hỗn hợp · Wish/if only · I’d rather",
+      "references": [
+        {
+          "id": "215",
+          "point": "giả định với dạng quá khứ (mẫu tổng quát)",
+          "level": "B1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g02",
+      "level": "B2",
+      "title": "Bị động nâng cao · Have/get something done · It is said that",
+      "references": [
+        {
+          "id": "75",
+          "point": "bị động hiện tại hoàn thành",
+          "level": "B2.1"
+        },
+        {
+          "id": "77",
+          "point": "bị động quá khứ tiếp diễn",
+          "level": ""
+        },
+        {
+          "id": "81",
+          "point": "bị động tương lai hoàn thành",
+          "level": ""
+        },
+        {
+          "id": "207",
+          "point": "have/get something done",
+          "level": "B2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g03",
+      "level": "B2",
+      "title": "Tường thuật câu hỏi, mệnh lệnh và lùi thì",
+      "references": [
+        {
+          "id": "203",
+          "point": "câu hỏi gián tiếp với ask",
+          "level": "B1.1"
+        },
+        {
+          "id": "209",
+          "point": "ask/tell + tân ngữ + to-infinitive",
+          "level": "B1.1"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g04",
+      "level": "B2",
+      "title": "Tương lai hoàn thành và tiếp diễn",
+      "references": [
+        {
+          "id": "70",
+          "point": "tương lai tiếp diễn khẳng định",
+          "level": "B2.1"
+        },
+        {
+          "id": "71",
+          "point": "tương lai hoàn thành khẳng định",
+          "level": ""
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g05",
+      "level": "B2",
+      "title": "Modal quá khứ",
+      "references": [
+        {
+          "id": "145",
+          "point": "modal + perfect khẳng định",
+          "level": "B2.1"
+        },
+        {
+          "id": "145-1",
+          "point": "modal + perfect phủ định",
+          "level": "B2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g06",
+      "level": "B2",
+      "title": "Mệnh đề phân từ · Mệnh đề quan hệ rút gọn",
+      "references": [
+        {
+          "id": "171",
+          "point": "danh từ + quá khứ phân từ",
+          "level": "A1.3"
+        },
+        {
+          "id": "169",
+          "point": "danh từ + V-ing",
+          "level": "A1.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g07",
+      "level": "B2",
+      "title": "Đảo ngữ cơ bản · Câu nhấn mạnh",
+      "references": [],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g08",
+      "level": "B2",
+      "title": "Văn phong học thuật · Danh hóa · Hedging · Từ nối",
+      "references": [],
+      "unitIds": []
+    },
+    {
+      "id": "b2-g09",
+      "level": "B2",
+      "title": "Determiners/quantifiers nâng cao · Cấu trúc trang trọng",
+      "references": [
+        {
+          "id": "26",
+          "point": "none",
+          "level": "B2.2"
+        },
+        {
+          "id": "18",
+          "point": "much",
+          "level": "A2.2"
+        }
+      ],
+      "unitIds": []
+    },
+    {
+      "id": "c1-g01",
+      "level": "C1",
+      "title": "Đảo ngữ nâng cao · Giả định cách · Câu phức · Văn phong học thuật",
+      "references": [],
+      "unitIds": []
+    }
+  ],
+  "placement": [
+    {
+      "word": "chocie",
+      "level": "A2",
+      "real": false
+    },
+    {
+      "word": "expnad",
+      "level": "B1",
+      "real": false
+    },
+    {
+      "word": "perspective",
+      "level": "B2",
+      "real": true
+    },
+    {
+      "word": "preetnd",
+      "level": "A2",
+      "real": false
+    },
+    {
+      "word": "achievement",
+      "level": "B1",
+      "real": true
+    },
+    {
+      "word": "bread",
+      "level": "A1",
+      "real": true
+    },
+    {
+      "word": "powder",
+      "level": "B2",
+      "real": true
+    },
+    {
+      "word": "teacher",
+      "level": "A1",
+      "real": true
+    },
+    {
+      "word": "timeelss",
+      "level": "B2",
+      "real": false
+    },
+    {
+      "word": "scerw",
+      "level": "B2",
+      "real": false
+    },
+    {
+      "word": "imporve",
+      "level": "A2",
+      "real": false
+    },
+    {
+      "word": "freqeunt",
+      "level": "B1",
+      "real": false
+    },
+    {
+      "word": "traffic",
+      "level": "A2",
+      "real": true
+    },
+    {
+      "word": "expetced",
+      "level": "B2",
+      "real": false
+    },
+    {
+      "word": "window",
+      "level": "A1",
+      "real": true
+    },
+    {
+      "word": "journey",
+      "level": "A2",
+      "real": true
+    },
+    {
+      "word": "waetr",
+      "level": "A1",
+      "real": false
+    },
+    {
+      "word": "apple",
+      "level": "A1",
+      "real": true
+    },
+    {
+      "word": "devcie",
+      "level": "B1",
+      "real": false
+    },
+    {
+      "word": "fatehr",
+      "level": "A1",
+      "real": false
+    },
+    {
+      "word": "defeat",
+      "level": "B1",
+      "real": true
+    },
+    {
+      "word": "invite",
+      "level": "A2",
+      "real": true
+    },
+    {
+      "word": "attrbiute",
+      "level": "B2",
+      "real": false
+    },
+    {
+      "word": "pretend",
+      "level": "B2",
+      "real": true
+    },
+    {
+      "word": "boko",
+      "level": "A1",
+      "real": false
+    },
+    {
+      "word": "hosue",
+      "level": "A1",
+      "real": false
+    },
+    {
+      "word": "parodn",
+      "level": "B1",
+      "real": false
+    },
+    {
+      "word": "propser",
+      "level": "B2",
+      "real": false
+    },
+    {
+      "word": "walelt",
+      "level": "A2",
+      "real": false
+    },
+    {
+      "word": "suitcase",
+      "level": "A2",
+      "real": true
+    },
+    {
+      "word": "stuednt",
+      "level": "A1",
+      "real": false
+    },
+    {
+      "word": "defend",
+      "level": "B1",
+      "real": true
+    },
+    {
+      "word": "menu",
+      "level": "A2",
+      "real": true
+    },
+    {
+      "word": "attempt",
+      "level": "B1",
+      "real": true
+    },
+    {
+      "word": "godedss",
+      "level": "B1",
+      "real": false
+    },
+    {
+      "word": "domestic",
+      "level": "B2",
+      "real": true
+    },
+    {
+      "word": "sister",
+      "level": "A1",
+      "real": true
+    },
+    {
+      "word": "equipment",
+      "level": "B1",
+      "real": true
+    },
+    {
+      "word": "assess",
+      "level": "B2",
+      "real": true
+    },
+    {
+      "word": "casstete",
+      "level": "A2",
+      "real": false
+    }
+  ]
+}

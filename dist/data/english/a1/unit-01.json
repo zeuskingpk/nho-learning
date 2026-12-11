@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "a1-unit-01",
   "level": "A1",
   "topic": "introductions",
@@ -12,173 +12,6 @@
     "Dùng am, is, are theo chủ ngữ.",
     "Nghe và đọc để xác định tên, lớp và nơi ở.",
     "Nói và viết lời giới thiệu 3–4 câu."
-  ],
-  "vocabulary": [
-    {
-      "id": "hello",
-      "word": "hello",
-      "ipa": "/həˈləʊ/",
-      "pos": "thán từ",
-      "meaningVi": "xin chào",
-      "example": {
-        "en": "Hello, my name is Lan.",
-        "vi": "Xin chào, mình tên Lan."
-      }
-    },
-    {
-      "id": "name",
-      "word": "name",
-      "ipa": "/neɪm/",
-      "pos": "danh từ",
-      "meaningVi": "tên",
-      "example": {
-        "en": "My name is Minh.",
-        "vi": "Mình tên Minh."
-      }
-    },
-    {
-      "id": "student",
-      "word": "student",
-      "ipa": "/ˈstjuːdənt/",
-      "pos": "danh từ",
-      "meaningVi": "sinh viên",
-      "example": {
-        "en": "I am a student.",
-        "vi": "Mình là sinh viên."
-      }
-    },
-    {
-      "id": "teacher",
-      "word": "teacher",
-      "ipa": "/ˈtiːtʃə/",
-      "pos": "danh từ",
-      "meaningVi": "giáo viên",
-      "example": {
-        "en": "She is my teacher.",
-        "vi": "Cô ấy là giáo viên của mình."
-      }
-    },
-    {
-      "id": "class",
-      "word": "class",
-      "ipa": "/klɑːs/",
-      "pos": "danh từ",
-      "meaningVi": "lớp học",
-      "example": {
-        "en": "I am in Class A.",
-        "vi": "Mình học ở lớp A."
-      }
-    },
-    {
-      "id": "classmate",
-      "word": "classmate",
-      "ipa": "/ˈklɑːsmeɪt/",
-      "pos": "danh từ",
-      "meaningVi": "bạn cùng lớp",
-      "example": {
-        "en": "Nam is my classmate.",
-        "vi": "Nam là bạn cùng lớp của mình."
-      }
-    },
-    {
-      "id": "friend",
-      "word": "friend",
-      "ipa": "/frend/",
-      "pos": "danh từ",
-      "meaningVi": "bạn bè",
-      "example": {
-        "en": "Mai is my friend.",
-        "vi": "Mai là bạn của mình."
-      }
-    },
-    {
-      "id": "new",
-      "word": "new",
-      "ipa": "/njuː/",
-      "pos": "tính từ",
-      "meaningVi": "mới",
-      "example": {
-        "en": "I am new here.",
-        "vi": "Mình mới đến đây."
-      }
-    },
-    {
-      "id": "ready",
-      "word": "ready",
-      "ipa": "/ˈredi/",
-      "pos": "tính từ",
-      "meaningVi": "sẵn sàng",
-      "example": {
-        "en": "We are ready for class.",
-        "vi": "Chúng mình đã sẵn sàng vào học."
-      }
-    },
-    {
-      "id": "from",
-      "word": "from",
-      "ipa": "/frɒm/",
-      "pos": "giới từ",
-      "meaningVi": "đến từ",
-      "example": {
-        "en": "I am from Huế.",
-        "vi": "Mình đến từ Huế."
-      }
-    },
-    {
-      "id": "city",
-      "word": "city",
-      "ipa": "/ˈsɪti/",
-      "pos": "danh từ",
-      "meaningVi": "thành phố",
-      "example": {
-        "en": "Hanoi is a city.",
-        "vi": "Hà Nội là một thành phố."
-      }
-    },
-    {
-      "id": "school",
-      "word": "school",
-      "ipa": "/skuːl/",
-      "pos": "danh từ",
-      "meaningVi": "trường học",
-      "example": {
-        "en": "This is my school.",
-        "vi": "Đây là trường của mình."
-      }
-    },
-    {
-      "id": "welcome",
-      "word": "welcome",
-      "ipa": "/ˈwelkəm/",
-      "pos": "thán từ",
-      "meaningVi": "chào mừng",
-      "example": {
-        "en": "Welcome to our class!",
-        "vi": "Chào mừng bạn đến lớp của chúng mình!"
-      }
-    },
-    {
-      "id": "nice-to-meet-you",
-      "word": "nice to meet you",
-      "ipa": "/naɪs tə miːt juː/",
-      "pos": "cụm từ",
-      "meaningVi": "rất vui được gặp bạn",
-      "example": {
-        "en": "Hello, nice to meet you.",
-        "vi": "Xin chào, rất vui được gặp bạn."
-      }
-    },
-    {
-      "id": "goodbye",
-      "word": "goodbye",
-      "ipa": "/ˌɡʊdˈbaɪ/",
-      "pos": "thán từ",
-      "meaningVi": "tạm biệt",
-      "example": {
-        "en": "Goodbye, see you tomorrow.",
-        "vi": "Tạm biệt, hẹn gặp lại ngày mai."
-      }
-    }
   ],
   "vocabularyQuestions": [
     {
@@ -218,92 +51,6 @@
       "wordId": "nice-to-meet-you"
     }
   ],
-  "grammar": {
-    "title": "Động từ be ở hiện tại",
-    "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
-    "formula": [
-      [
-        "I",
-        "am",
-        "I am new."
-      ],
-      [
-        "He / She / It",
-        "is",
-        "She is my teacher."
-      ],
-      [
-        "You / We / They",
-        "are",
-        "We are ready."
-      ]
-    ],
-    "examples": [
-      {
-        "en": "I am new.",
-        "vi": "I · am"
-      },
-      {
-        "en": "She is my teacher.",
-        "vi": "He / She / It · is"
-      },
-      {
-        "en": "We are ready.",
-        "vi": "You / We / They · are"
-      }
-    ],
-    "commonErrorsVi": [
-      "I is a student → I am a student.",
-      "I from Huế → I am from Huế."
-    ],
-    "questions": [
-      {
-        "id": "gram-choice",
-        "kind": "choice",
-        "prompt": "You ___ in Class A.",
-        "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
-        "options": [
-          "am",
-          "is",
-          "are"
-        ],
-        "answer": 2
-      },
-      {
-        "id": "gram-fill",
-        "kind": "fill",
-        "prompt": "I ___ a student.",
-        "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
-        "answers": [
-          "am"
-        ]
-      },
-      {
-        "id": "gram-correct",
-        "kind": "correction",
-        "prompt": "She are my teacher.",
-        "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
-        "answers": [
-          "She is my teacher",
-          "She's my teacher"
-        ]
-      },
-      {
-        "id": "gram-order",
-        "kind": "order",
-        "prompt": "Sắp xếp từ thành câu.",
-        "explanationVi": "Dùng am, is hoặc are để nối chủ ngữ với danh tính, tính chất hoặc xuất xứ.",
-        "tokens": [
-          "ready",
-          "are",
-          "we"
-        ],
-        "answers": [
-          "We are ready"
-        ]
-      }
-    ]
-  },
   "listening": [
     {
       "id": "audio-1",
@@ -770,5 +517,27 @@
       "wordId": "teacher",
       "answer": 0
     }
+  ],
+  "vocabularyRefs": [
+    "hello-interjection",
+    "name-noun",
+    "student-noun",
+    "teacher-noun",
+    "class-noun",
+    "classmate-noun",
+    "friend-noun",
+    "new-adjective",
+    "ready-adjective",
+    "from-preposition",
+    "city-noun",
+    "school-noun",
+    "welcome-interjection",
+    "nice-to-meet-you-phrase",
+    "goodbye-interjection"
+  ],
+  "grammarRef": "a1-unit-01-grammar",
+  "curriculumGrammarRefs": [
+    "a1-g01",
+    "a1-g02"
   ]
 }

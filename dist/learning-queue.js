@@ -16,11 +16,13 @@ export const nextLearningDay = now => {
   return (Math.floor((now + VN) / DAY) + 1) * DAY - VN;
 };
 
-export function createLearningSession(input, {id, now, batchSize = 5, deckId = null, daily = null} = {}) {
+export function createLearningSession(input, {id, now, batchSize = 5, deckId = null, daily = null, cardIds = null} = {}) {
   if (!idOk(id) || !timeOk(now) || !Number.isInteger(batchSize) || batchSize < 1 || batchSize > 5 || (deckId !== null && !idOk(deckId))) fail();
   const state = migrateVocabulary(input), decks = new Map(state.decks.map(d => [d.id, d]));
   const seen = new Set(), candidates = [], review = [];
-  for (const card of state.cards) {
+  const cards=new Map(state.cards.map(card=>[card.id,card]));
+  const ordered=cardIds?cardIds.map(id=>cards.get(id)).filter(Boolean):state.cards;
+  for (const card of ordered) {
     if (deckId && card.deckId !== deckId) continue;
     const vocabulary = vocabularyWord(card, decks.get(card.deckId));
     if (!vocabulary) continue;
@@ -43,7 +45,7 @@ export function createLearningSession(input, {id, now, batchSize = 5, deckId = n
   }).slice(0, batchSize);
   // A one-word group can use already-reviewed words from other English decks.
   // Those practice turns do not use the new-word budget.
-  if (daily && deckId && words.length === 1 && !review.length) {
+  if (daily && (deckId||cardIds) && words.length === 1 && !review.length) {
     const keys=new Set(words.map(word=>word.wordKey));
     for (const card of state.cards) {
       if (card.deckId===deckId || card.learning?.state!=='review'||card.learning.deferredUntil>now)continue;
