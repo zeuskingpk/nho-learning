@@ -42,6 +42,8 @@ export function validateRoadmapAttempts(state){
       !Number.isSafeInteger(row.reading.wpm)||row.reading.wpm<0))throw Error('Tốc độ đọc trong bản sao lưu không hợp lệ.');
     if(row.grammarPart!==undefined&&(row.section!=='grammar'||row.taskId!==undefined||
       !['p1','p2','p3','p4','p5'].includes(row.grammarPart)))throw Error('Phần luyện ngữ pháp không hợp lệ.');
+    if(row.grammarPractice!==undefined&&(row.grammarPractice!==true||!row.grammarPart||row.correct!==0))
+      throw Error('Lượt tự đối chiếu ngữ pháp không hợp lệ.');
     ids.add(row.id);
   }
 }
@@ -59,7 +61,8 @@ export function roadmapProgress(rows=[],unitId){
       const group=tasks.get(key);
       group.count=Math.max(group.count,row.grammarPart?5:row.taskCount);
       const previous=group.entries.get(task);
-      if(!previous||row.correct/row.total>previous.correct/previous.total)group.entries.set(task,row);
+      if(!previous||Number(!!row.grammarPractice)>Number(!!previous.grammarPractice)||
+        (!previous.grammarPractice&&row.correct/row.total>previous.correct/previous.total))group.entries.set(task,row);
       continue;
     }
     const previous=best.get(key);
@@ -70,9 +73,10 @@ export function roadmapProgress(rows=[],unitId){
     if(cleared.has(key))continue;
     const attempts=[...group.entries.values()];
     const completed=attempts.filter(pass).length;
-    const score=attempts.reduce((sum,row)=>sum+row.correct/row.total,0);
-    best.set(key,{section:attempts[0].section,correct:score,total:group.count});
-    if(attempts[0].section==='grammar'&&attempts.length===group.count&&score/group.count>=.7){
+    const score=attempts.filter(row=>!row.grammarPractice).reduce((sum,row)=>sum+row.correct/row.total,0);
+    const gradedCount=group.count-attempts.filter(row=>row.grammarPractice).length;
+    best.set(key,{section:attempts[0].section,correct:score,total:gradedCount});
+    if(attempts[0].section==='grammar'&&attempts.length===group.count&&gradedCount>0&&score/gradedCount>=.7){
       cleared.add(key);awards.add(key);
     }else if(completed>=group.count)cleared.add(key);
   }

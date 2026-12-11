@@ -87,13 +87,14 @@ export function wordProgress(entries,index){
 export function grammarSchedule(attempts,id){
   const history=attempts.filter(row=>row.section==='grammar'&&row.unitId===id).sort((a,b)=>a.time-b.time||a.id.localeCompare(b.id));
   return history.reduce((summary,row)=>{
+    if(row.grammarPractice)summary.practice.add(row.grammarPart);
     const ratio=row.correct/row.total;
-    const next=ratio>=.7&&summary.due>row.time?summary:sm2Schedule(summary,ratio>=.7?2:0,row.time);
-    if(row.grammarPart)summary.parts.set(row.grammarPart,Math.max(summary.parts.get(row.grammarPart)||0,ratio));
-    const groupScore=[...summary.parts.values()].reduce((sum,score)=>sum+score,0)/5;
-    return {...next,parts:summary.parts,best:Math.max(summary.best,row.grammarPart?groupScore:ratio),
-      wrong:summary.wrong+row.total-row.correct,attempts:summary.attempts+1};
-  },{due:0,best:0,wrong:0,attempts:0,parts:new Map()});
+    const next=row.grammarPractice||ratio>=.7&&summary.due>row.time?summary:sm2Schedule(summary,ratio>=.7?2:0,row.time);
+    if(row.grammarPart&&!row.grammarPractice)summary.parts.set(row.grammarPart,Math.max(summary.parts.get(row.grammarPart)||0,ratio));
+    const groupScore=[...summary.parts].filter(([part])=>!summary.practice.has(part)).reduce((sum,[,score])=>sum+score,0)/(5-summary.practice.size);
+    return {...next,practice:summary.practice,parts:summary.parts,best:Math.max(summary.best,row.grammarPart?groupScore:ratio),
+      wrong:summary.wrong+(row.grammarPractice?0:row.total-row.correct),attempts:summary.attempts+1};
+  },{due:0,best:0,wrong:0,attempts:0,parts:new Map(),practice:new Set()});
 }
 export function clozeCards(state,lesson,fresh){
   const deckId='cefr-grammar';

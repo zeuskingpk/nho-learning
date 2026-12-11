@@ -5,6 +5,7 @@ export const skillNames={reading:'Đọc',writing:'Viết',listening:'Nghe',spea
 export const countWords=text=>(text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length;
 const comparable=text=>normalizeAnswer(text).replace(/[,;:]\s*/g,' ').replace(/\s+/g,' ').trim();
 export function itemResult(item,value){
+  if(item.kind==='model')return {item,correct:null,answer:item.modelEn,submitted:value};
   if(item.kind==='spoken'){
     return {item,correct:value==='done',answer:item.modelEn,self:true};
   }

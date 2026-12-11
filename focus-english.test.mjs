@@ -43,14 +43,22 @@ const course=JSON.parse(readFileSync(new URL('./dist/data/english/grammar-course
 test('all course lessons contain five ordered ten-item sets with working keys',()=>{
   assert.equal(Object.keys(course).length,37);
   for(const lesson of Object.values(course)){
-    assert.ok(lesson.explanationVi&&lesson.formula.length>=5);
-    assert.deepEqual(lesson.parts.map(part=>part.questions[0].kind),['choice','fill','correction','order','rewrite']);
+    assert.ok(lesson.theory.length&&lesson.theorySource);
     assert.deepEqual(lesson.parts.map(part=>part.questions.length),[10,10,10,10,10]);
     const items=lesson.parts.flatMap(part=>part.questions);
     assert.equal(new Set(items.map(item=>item.id)).size,50);
+    const signature=item=>[item.prompt,...(item.options||item.tokens||[])].join(' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ');
+    assert.equal(new Set(items.map(signature)).size,50);
+    assert.deepEqual(items.map(item=>item.sourceNumber),Array.from({length:50},(_,i)=>i+1));
     for(const item of items){
-      assert.ok(itemResult(item,item.answers?.[0]??String(item.answer)).correct);
-      if(item.kind==='order')assert.deepEqual([...item.tokens].sort(),item.answers[0].split(' ').sort());
+      const result=itemResult(item,item.answers?.[0]??String(item.answer));
+      if(item.kind==='model'){
+        assert.ok(item.modelEn);
+        assert.equal(result.correct,null);
+      }else{
+        assert.equal(result.correct,true);
+        assert.equal(itemResult(item,item.options?'99':'sai').correct,false);
+      }
     }
   }
 });
@@ -64,4 +72,9 @@ test('grammar stage attempts preserve old progress; XP is granted once for the c
   const old={...result(undefined,6),correct:5,total:5};
   assert.equal(roadmapProgress([...rows,old],'a1-g01').points('grammar'),100);
   assert.equal(roadmapProgress([...rows,old],'a1-g01').xp,10);
+  const practice={...rows[4],correct:0,grammarPractice:true};
+  const updated=[...rows.slice(0,4),practice];
+  validateRoadmapAttempts({roadmapAttempts:updated});
+  assert.equal(roadmapProgress(updated,'a1-g01').points('grammar'),80);
+  assert.equal(roadmapProgress(updated,'a1-g01').xp,10);
 });

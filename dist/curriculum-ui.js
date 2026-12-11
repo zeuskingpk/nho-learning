@@ -74,9 +74,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     if(!catalog)return heading('Lộ trình ngữ pháp')+missing('curriculum.json');
     const course=read('grammar-course.json').data;
     if(!course)return heading('Lộ trình ngữ pháp')+missing('grammar-course.json');
-    const a1=read('grammar-a1.json').data;
-    if(id?.startsWith('a1-')&&!a1)return heading('Ngữ pháp A1')+missing('grammar-a1.json');
-    const lessons=catalog.grammar.map(item=>({...item,...course.lessons[item.id],...a1?.lessons[item.id]}));
+    const lessons=catalog.grammar.map(({id,level,unitIds})=>({...course.lessons[id],id,level,unitIds}));
     const lesson=lessons.find(item=>item.id===id);
     const schedule=row=>grammarSchedule(rows(),row.id);
     if(lesson){
@@ -84,19 +82,19 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       const part=lesson.parts.find(item=>item.id===selectedPart);
       const unitLinks=(lesson.unitIds||[]).map(unit=>`<a href="#roadmap/${unit}">Unit ${Number(unit.slice(-2))}</a>`).join(' · ');
       return heading(esc(lesson.title),lesson.level)+`<section class="panel">
-        <p>${status.attempts?'Ôn tiếp · '+date.format(status.due)+' · Tốt nhất '+Math.round(status.best*100)+'%':'Quan sát ví dụ, rồi làm bài để mở lịch ôn.'}</p>
+        <p>${status.due?'Ôn tiếp · '+date.format(status.due)+' · Tốt nhất '+Math.round(status.best*100)+'%':'Quan sát ví dụ, rồi làm bài để mở lịch ôn.'}</p>
         ${unitLinks?`<p>Ứng dụng trong ${unitLinks}</p>`:''}
         <h2>50 câu luyện tập</h2>
         ${lesson.exerciseSource?`<p class="sub">Đề và đáp án theo ${esc(lesson.exerciseSource)}.</p>`:''}
         <div class="roadmap-grid">${lesson.parts.map((item,i)=>`<a class="deck" href="${grammarRoot}/${lesson.id}/${item.id}" ${item.id===part?.id?'aria-current="page"':''}>
-          <strong>${i+1}. ${item.title}</strong><small>${status.parts.has(item.id)?Math.round(status.parts.get(item.id)*100)+'% điểm cao nhất':'10 câu'}</small></a>`).join('')}</div>
-        <button type="button" data-cefr="cloze" data-key="${lesson.id}">Tạo ${lesson.cloze.length} thẻ điền chỗ trống</button>
-        ${lesson.reviewed?'':'<p class="sub">Chưa duyệt nội dung</p>'}</section>`+
-        (part?work.view({id:lesson.id,grammar:{...lesson,questions:part.questions.map(item=>({...item,explanationVi:item.explanationVi||lesson.explanationVi}))},grammarPart:part.id,grammarParts:lesson.parts},'grammar','',location.hash):
+          <strong>${i+1}. ${item.title}</strong><small>${status.practice.has(item.id)?'Đã luyện tự đối chiếu':status.parts.has(item.id)?Math.round(status.parts.get(item.id)*100)+'% điểm cao nhất':item.questions[0].kind==='model'?'10 câu tự đối chiếu':'10 câu'}</small></a>`).join('')}</div>
+        ${lesson.cloze.length?`<button type="button" data-cefr="cloze" data-key="${lesson.id}">Tạo ${lesson.cloze.length} thẻ điền chỗ trống</button>`:''}
+      </section>`+
+        (part?work.view({id:lesson.id,grammar:{...lesson,questions:part.questions},grammarPart:part.id,grammarParts:lesson.parts},'grammar','',location.hash):
           `<section class="panel">${work.grammar({grammar:lesson})}<a class="english-start" href="${grammarRoot}/${lesson.id}/p1">Bắt đầu bài 1 →</a></section>`);
     }
     const due=lessons.map(item=>({item,...schedule(item)}))
-      .filter(item=>item.attempts&&item.due<=Date.now()).sort((a,b)=>b.wrong-a.wrong||a.due-b.due);
+      .filter(item=>item.due>0&&item.due<=Date.now()).sort((a,b)=>b.wrong-a.wrong||a.due-b.due);
     return heading('Lộ trình ngữ pháp','Làm bài theo thứ tự gợi ý hoặc chọn bài mình cần.')+
       `<section class="panel"><h2>Đến hạn ôn</h2>${due.length?due.map(({item})=>`<p><a href="${grammarRoot}/${item.id}">${esc(item.title)}</a></p>`).join(''):'<p>Chưa có bài đến hạn.</p>'}
       <p>Các bài được xếp theo chương trình A1–B2 và phần C1 mở rộng.</p></section>`+

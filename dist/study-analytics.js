@@ -88,7 +88,7 @@ export function studyAnalytics(state,days=30,now=Date.now()){
     const day=stamped(entry,now)&&byDay.get(vnStudyDay(entry.time));
     if(!day)continue;
     day.lessons++;
-    if(entry.section==='grammar')skillAdd('grammar',entry.unitId+(entry.grammarPart?'/'+entry.grammarPart:''),entry.time,entry.correct,entry.total);
+    if(entry.section==='grammar'&&!entry.grammarPractice)skillAdd('grammar',entry.unitId+(entry.grammarPart?'/'+entry.grammarPart:''),entry.time,entry.correct,entry.total);
   }
   for(const entry of state.exerciseAttempts||[]){
     const day=entry.status==='submitted'&&Number.isFinite(entry.finishedAt)&&entry.finishedAt>=0&&

@@ -3,7 +3,7 @@ import {createLearningAudio} from './learning-audio.js';
 import {countWords,itemResult,pendingQuiz,quizBreakdown,rubric,skillNames} from './unit-work-model.js';
 import {unitRoute} from './roadmap-model.js';
 
-const names={choice:'Chọn đáp án',tfng:'Đúng / Sai / Không được đề cập',fill:'Điền từ',
+const names={model:'Viết và tự đối chiếu',choice:'Chọn đáp án',tfng:'Đúng / Sai / Không được đề cập',fill:'Điền từ',
   heading:'Nối tiêu đề',short:'Trả lời ngắn',order:'Sắp xếp từ',translation:'Dịch Việt → Anh',
   correction:'Sửa câu sai',rewrite:'Viết lại câu',spoken:'Tự đánh giá bài nói'};
 const date=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -36,7 +36,9 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
   function question(item){
     const id=esc(item.id);
     let input;
-    if(item.kind==='order'){
+    if(item.kind==='model'){
+      input=`<label>Câu trả lời<textarea required name="${id}" lang="en" maxlength="2000" rows="3"></textarea></label>`;
+    }else if(item.kind==='order'){
       input=`<div class="unit-order" data-unit-order="${id}"><div class="unit-order-tiles">${item.tokens.map((word,i)=>
         `<button type="button" data-unit-tile="${i}" lang="en">${esc(word)}</button>`).join('')}</div>
         <p data-unit-ordered aria-live="polite" lang="en">…</p><input type="hidden" name="${id}">
@@ -68,6 +70,8 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
   }
   function grammar(unit){
     const point=unit.grammar;
+    if(point.theory)return `<section><h2>Lý thuyết</h2><p class="sub">${esc(point.theorySource)}</p>
+      ${point.theory.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</section>`;
     return `<section><h2>${esc(point.title)}</h2>
       ${point.cloze?`<h3>Quan sát ví dụ</h3><ul>${point.formula.map(row=>`<li lang="en">${esc(row[2])}</li>`).join('')}</ul><h3>Quy tắc</h3>`:''}<p>${esc(point.explanationVi)}</p>
       <div class="unit-table"><table><thead><tr><th>Trường hợp</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
@@ -87,14 +91,16 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
   function scorePanel(session){
     const {result,section,unit,retry}=session;
     const evidence=[...new Set(result.items.filter(({item})=>item.evidence).flatMap(({item})=>item.evidence))];
-    return `<section class="unit-results"><h2 tabindex="-1">${result.correct}/${result.total} điểm · ${pct(result.correct,result.total)}%</h2>
+    return `<section class="unit-results"><h2 tabindex="-1">${result.total?`${result.correct}/${result.total} điểm · ${pct(result.correct,result.total)}%`:'Đối chiếu với bài mẫu'}</h2>
       ${result.earned?'<p>+10 XP</p>':''}
       ${result.reading?`<p>Tốc độ đọc · ${result.reading.wpm} từ/phút (${result.reading.seconds} giây)</p>`:''}
       ${section==='reading'?`<h3>Đoạn chứa đáp án</h3>${passage(unit.reading[0],evidence)}`:''}
       ${section==='quiz'?`<h3>Kết quả theo kỹ năng</h3><ul>${Object.entries(quizBreakdown(result.items)).map(([skill,score])=>
         `<li>${skillNames[skill]} · ${score.correct}/${score.total} ${score.correct===score.total?'':`<a href="${unitRoute(unit.id,skill)}">Ôn lại →</a>`}</li>`).join('')}</ul>
         ${retry?`<p>Cần ôn · ${pendingQuiz(rows(),unit.id).size} câu</p>`:quizLinks(unit)}`:''}
-      ${result.items.map(({item,correct,answer,self})=>`<div class="roadmap-feedback ${correct?'correct':'incorrect'}">
+      ${result.items.map(({item,correct,answer,self,submitted})=>item.kind==='model'?`<div class="roadmap-feedback">
+        <strong>Câu ${item.sourceNumber} · ${esc(item.prompt)}</strong>
+        <p>Bài của bạn</p><p class="unit-written" lang="en">${esc(submitted)}</p><p>Bài mẫu</p><p lang="en">${esc(answer)}</p></div>`:`<div class="roadmap-feedback ${correct?'correct':'incorrect'}">
         <strong>${correct?'✓ Đạt':'✕ Cần ôn'} · ${item.sourceNumber?`Câu ${item.sourceNumber} · `:''}${esc(item.prompt)}</strong>
         <p>${self?'Bài nói tự đánh giá · Câu mẫu':'Đáp án'} <span lang="en">${esc(answer)}</span></p>${item.explanationVi?`<p>${esc(item.explanationVi)}</p>`:''}
         ${item.audioEn?`<button type="button" data-unit-hear="${esc(item.id)}">▶ Nghe lại</button>`:''}</div>`).join('')}
@@ -119,7 +125,8 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
       ${latest?`<p>Lần bấm giờ gần nhất · ${latest.reading.wpm} từ/phút</p>`:''}
       ${unit.vocabulary.length?'<p>Chạm vào từ có gạch chân để tra nghĩa và nghe phát âm.</p>':''}${passage(unit.reading[0])}
       ${unit.reading[0].glossary?`<details><summary>Từ vựng gợi ý</summary><p>${esc(unit.reading[0].glossary)}</p></details><p class="sub">Tham khảo ${esc(unit.reading[0].reference)}</p>`:''}`:''}
-      ${section==='grammar'?grammar(unit):''}
+      ${section==='grammar'?(unit.grammarPart?`<details><summary>Xem lý thuyết</summary>${grammar(unit)}</details>`:grammar(unit)):''}
+      ${items[0]?.kind==='model'?'<p>Viết theo yêu cầu rồi đối chiếu với bài mẫu. Tài liệu chấp nhận nhiều cách diễn đạt đúng.</p>':''}
       ${section==='quiz'?(retry?'':quizLinks(unit))+'<p>Bài nói được tự đánh giá. Các câu còn lại có đáp án để đối chiếu.</p>':''}
       <form id="roadmap-unit-work">${items.map(question).join('')}
       ${section==='writing'?paragraph(unit.writing[1]):''}
@@ -224,12 +231,13 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     const writingText=String(answers.get('paragraph')||'').trim();
     if(session.section==='writing'&&!countWords(writingText)){toast('Hãy viết đoạn văn của bạn trước khi nộp.');return;}
     const writingRubric=Object.keys(rubric).filter(key=>answers.has('rubric-'+key));
-    const total=items.length+(writingText?Object.keys(rubric).length:0);
+    const total=items.filter(item=>item.correct!==null).length+(writingText?Object.keys(rubric).length:0);
     const correct=items.filter(item=>item.correct).length+writingRubric.length;
     const seconds=stopTimer(session);
     const words=seconds?session.unit.reading[0].paragraphs.flat().reduce((sum,line)=>sum+countWords(line.text),0):0;
     const reading=seconds?{seconds,wpm:Math.round(words*60/seconds)}:null;
-    const row={unitId:session.unit.id,section:session.section,correct,total,
+    const row={unitId:session.unit.id,section:session.section,correct,total:total||items.length,
+      ...(!total?{grammarPractice:true}:{}),
       ...(session.unit.grammarPart?{grammarPart:session.unit.grammarPart}:{}),
       missed:[...new Set(items.filter(item=>!item.correct).map(({item})=>item.wordId).filter(Boolean))],
       ...(reading?{reading}:{}),...(writingText?{writingText,writingRubric}:{}),
