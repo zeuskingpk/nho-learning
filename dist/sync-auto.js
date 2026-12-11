@@ -26,9 +26,11 @@ export function mergeIndependent(base,local,remote){
     if(key==='logs'&&[b,l,r].every(Array.isArray)){
       const enc=x=>JSON.stringify(x),bs=b.map(enc),ls=new Set(l.map(enc)),rs=new Set(r.map(enc));
       if(!bs.every(x=>ls.has(x)&&rs.has(x)))return null;
+      const planLogs=new Map(l.filter(x=>typeof x.eventId==='string'&&x.eventId.startsWith('english-plan:')).map(x=>[x.eventId,x]));
+      if(r.some(x=>planLogs.has(x.eventId)&&!same(x,planLogs.get(x.eventId))))return null;
       out[key]=[...l,...r.filter(x=>!ls.has(enc(x)))].sort((a,b)=>a.time-b.time);continue;
     }
-    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions'].includes(key)&&[b,l,r].every(Array.isArray)){
+    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions','englishPlans'].includes(key)&&[b,l,r].every(Array.isArray)){
       const maps=[b,l,r].map(xs=>new Map(xs.map(x=>[x.id,x])));const rows=[];
       for(const id of new Set([...maps[0].keys(),...maps[1].keys(),...maps[2].keys()])){
         const [bv,lv,rv]=maps.map(m=>m.get(id));let chosen;

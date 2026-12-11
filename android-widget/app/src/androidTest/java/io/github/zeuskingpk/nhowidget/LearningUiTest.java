@@ -176,4 +176,26 @@ public class LearningUiTest extends InstrumentationTestCase {
             runTestOnUiThread(()->activity.finish());
         }
     }
+
+    public void testEnglishDashboardPlanResumesAfterReload()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();
+        activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            until("!!document.querySelector('.english-hub')");
+            js("(()=>{window.planSeed=false;const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('state');q.onsuccess=()=>{store.put(q.result,'plan-test-original');const st=q.result;st.englishPlans=[];st.logs=[];st.decks.push({id:'plan-ui-deck',name:'Tiếng Anh thử kế hoạch',subject:'Tiếng Anh',description:'',englishSide:'front'});st.cards.push(...['marigold','blueberry'].map((front,i)=>({id:'plan-test-'+i,deckId:'plan-ui-deck',front,back:'nghĩa '+i,note:'',tags:'',seen:true,due:Date.now()-(2-i)*86400000,reps:3,interval:1,lapses:0,ease:2.5})));store.put(st,'state')};tx.oncomplete=()=>{r.result.close();window.planSeed=true}}})()");until("window.planSeed===true");
+            js("location.hash='#english'");runTestOnUiThread(()->activity.web.reload());until("typeof window.planSeed==='undefined' && !!document.querySelector('#vocab-plan-form')");
+            js("(()=>{const f=document.querySelector('#vocab-plan-form');f.elements.minutes.value='2';f.requestSubmit()})()");
+            until("location.hash.startsWith('#english/plan/') && !!document.querySelector('#english-practice-answer')");
+            js("document.querySelector('#english-practice-answer').value='marigold';document.querySelector('#vocab-review-form').requestSubmit()");
+            until("!!document.querySelector('.vocab-feedback.correct')");
+            js("location.hash='#english'");until("document.querySelector('.english-dashboard').innerText.includes('1/2 câu đã làm')");
+            js("window.planReload=1");runTestOnUiThread(()->activity.web.reload());until("typeof window.planReload==='undefined' && document.querySelector('.english-dashboard')?.innerText.includes('1/2 câu đã làm')");
+            js("document.querySelector('.english-dashboard a[href^=\"#english/plan/\"]').click()");
+            until("!!document.querySelector('.english-practice [data-eng=play]')");
+            assertEquals("true",js("!document.querySelector('.english-practice').innerText.includes('blueberry') && document.documentElement.scrollWidth<=innerWidth+1"));
+        }finally{
+            js("(()=>{window.planRestored=false;const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('plan-test-original');q.onsuccess=()=>{if(q.result)store.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.planRestored=true}}})()");until("window.planRestored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
 }

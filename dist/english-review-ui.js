@@ -1,11 +1,12 @@
 import {dailyVocabulary,dueVocabulary,isFreshVocabulary,recordIntroduction} from './vocabulary-daily.js';
+import {createEnglishPlan,englishActivity,planEventId,planStatus,validPlanMinutes} from './english-plan.js';
 import {assessmentFeedback} from './grading-feedback.js';
 import {createLearningAudio} from './learning-audio.js';
 import {englishReviewRows, practiceFormat, practiceLog, reviewCandidates, vnStudyDay} from './english-review-model.js';
 import {gradeVocabulary, normalizeAnswer} from './vocabulary-grading.js';
 import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
-const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn'};
+const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
 export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound}) {
   let session = null, playing = false, opening = false;
@@ -26,11 +27,40 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   function links() {
     const eligible=reviewCandidates(rows(),'mixed'), quota=dailyVocabulary(getState(),Date.now(),rows());
     return `<section class="panel english-hub"><h2>Luyện tiếng Anh</h2><p class="sub">Từ mới hôm nay: <b>${quota.used}/${quota.limit}</b> · <a href="#settings">Chỉnh giới hạn</a></p><div class="english-links">
+      ${location.hash!=='#english'?'<a class="vocab-entry" href="#english">Kế hoạch và tiến độ <span>→</span></a>':''}
       ${quota.due?`<a class="vocab-entry" href="#english/due">✓ Ôn từ đến hạn <span>${quota.due} từ →</span></a>`:''}
       <a class="vocab-entry" href="#english/listen">♫ Nghe rồi điền từ <span>→</span></a>
       <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${quota.due} đến hạn · ${eligible.length} từ</span></a>
       <a class="vocab-entry" href="#english/mistakes">✎ Từ sai cuối ngày <span>${reviewCandidates(rows(),'mistakes').length} từ còn sai</span></a>
     </div></section>`;
+  }
+  function dashboard(period='0') {
+    const state=getState(), now=Date.now(), all=rows(), today=vnStudyDay(now);
+    const quota=dailyVocabulary(state,now,all);
+    const plans=(state.englishPlans||[]).filter(plan=>plan.day===today).sort((a,b)=>a.createdAt-b.createdAt||a.id.localeCompare(b.id));
+    const plan=plans[0], progress=plan&&planStatus(plan,state,all);
+    const recent=[...(state.vocabularySessions||[])].filter(row=>row.queue.phase!=='complete'&&row.screen&&all.some(x=>x.deck.id===row.deckId)).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+    const [daily,weekly,monthly]=englishActivity(state,all,now);
+    const selected=period==='7'?weekly:period==='30'?monthly:daily;
+    const weakness=all.filter(row=>row.pending).sort((a,b)=>b.pending.time-a.pending.time).slice(0,5);
+    const minutes=Math.round(daily.minutes*10)/10;
+    const summary=top('Tiếng Anh','Tiến độ và kế hoạch học của bạn');
+    return summary+`<section class="panel english-dashboard">
+      <div class="english-overview"><div><strong>${quota.used}</strong><span>Từ mới hôm nay</span></div><div><strong>${quota.due}</strong><span>Từ đến hạn</span></div><div><strong>${daily.answered}</strong><span>Câu đã chấm</span></div><div><strong>${minutes?minutes+' phút':'—'}</strong><span>Thời gian ghi nhận</span></div></div>
+      <h2>Kế hoạch hôm nay</h2>
+      ${plan?`<p>${progress.answered}/${plan.items.length} câu đã làm${progress.skipped?` · ${progress.skipped} câu bỏ qua`:''} · Dự kiến ${plan.minutes} phút</p>
+          <progress aria-label="Tiến độ kế hoạch" value="${progress.answered+progress.skipped}" max="${plan.items.length}"></progress>
+          ${progress.remaining.length?`<a class="english-start" href="#english/plan/${esc(plan.id)}">${progress.answered||progress.skipped?'Tiếp tục kế hoạch':'Bắt đầu kế hoạch'} →</a>`:'<p>Đã hết lượt hôm nay. Bạn vẫn có thể ôn thêm bên dưới.</p>'}
+          ${plans.slice(1).map(other=>`<a class="vocab-entry" href="#english/plan/${esc(other.id)}">Kế hoạch tạo trên thiết bị khác →</a>`).join('')}`:
+        `<form id="vocab-plan-form"><label>Thời lượng dự kiến (phút)<input name="minutes" type="number" list="english-plan-minutes" value="${state.englishPlans?.at(-1)?.minutes||20}" min="1" max="120" required><datalist id="english-plan-minutes"><option value="10"><option value="15"><option value="20"><option value="30"></datalist></label><button class="primary">Tạo và bắt đầu →</button></form><p class="sub">Ôn từ đến hạn trước, sau đó luyện từ sai và các dạng bài phù hợp. Bạn có thể đổi số phút trước khi tạo.</p>`}
+      ${recent?`<a class="vocab-entry" href="#learn/${esc(recent.id)}">Tiếp tục nhóm từ đang học →</a>`:''}
+    </section><section class="panel english-dashboard"><h2>Kết quả theo kỹ năng</h2>
+      <div class="english-period"><a href="#english">Hôm nay</a><a href="#english/progress/7">7 ngày</a><a href="#english/progress/30">30 ngày</a></div>
+      <ul>${Object.entries({meaning:'Nhận diện nghĩa',write:'Gõ từ theo nghĩa',listen:'Nghe và gõ'}).map(([key,label])=>{const data=selected.skills[key];return `<li>${label}<strong>${data.total?`${data.correct}/${data.total} đúng`:'Chưa có dữ liệu'}</strong></li>`;}).join('')}</ul>
+      <p class="sub">Các chỉ số hiện đo kỹ năng từ vựng. Ngữ pháp, nghe hiểu đoạn, nói, đọc hiểu và viết đoạn chưa có kết quả riêng.</p>
+    </section><section class="panel english-dashboard"><h2>Từ cần luyện lại</h2>
+      ${weakness.length?`<ul>${weakness.map(row=>`<li><span lang="en">${esc(row.word.word)}</span><strong>${row.pending.learningKind==='L2'||row.pending.englishPractice?.format==='listen'?'Nghe và gõ':row.pending.learningKind==='L1'?'Nhận diện nghĩa':'Cần ôn lại'}</strong></li>`).join('')}</ul><a href="#english/mistakes">Xem danh sách từ sai →</a>`:'<p>Chưa có từ cần luyện lại.</p>'}
+    </section>`+links();
   }
   const deckLink = deck => `<a class="vocab-entry" href="#english/listen/${esc(deck.id)}">♫ Nghe rồi điền từ <span>→</span></a>`;
   function mistakes() {
@@ -55,6 +85,13 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   }
   function select(s) {
     const quota=s.mode==='listen'?dailyVocabulary(getState(),Date.now(),rows()):null;
+    const items=s.plan&&planStatus(s.plan,getState(),rows()).remaining;
+    if(items){
+      const item=items[0],row=item&&liveRow(item.cardId);
+      s.queue=items.map(next=>next.cardId);
+      s.question=row?{row,signature:cardSignature(row.card,row.deck),format:item.format,id:planEventId(s.plan,item.index),listens:0,slow:false,input:'',result:null,startedAt:Date.now()}:null;
+      return;
+    }
     while (s.queue.length) {
       const row = liveRow(s.queue[0]);
       const limited=row&&quota&&isFreshVocabulary(row,quota)&&(quota.remaining===0||quota.backlog);
@@ -68,17 +105,29 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     s.question = null;
   }
   function start(mode,deckId) {
+    if(mode==='plan'){
+      const plan=getState().englishPlans?.find(plan=>plan.id===deckId);
+      session={route:location.hash,mode,plan,queue:[],question:null,turn:0,correct:0};
+      if(plan)select(session);
+      return;
+    }
     const set = mode==='due'?dueVocabulary(rows(),Date.now()):reviewCandidates(rows(), mode === 'retry' ? 'mistakes' : mode, deckId);
     session = {route:location.hash, mode, queue:set.map(row=>row.card.id), turn:0, correct:0};
     select(session);
   }
   function view(mode,deckId) {
     if (mode === 'mistakes') return mistakes();
-    if (!Object.hasOwn(titles,mode)) return links();
+    if (mode==='progress'||!Object.hasOwn(titles,mode)) return dashboard(deckId);
     if (session?.route !== location.hash) start(mode,deckId);
+    if(session.plan&&session.question&&!session.question.result&&getState().logs.some(log=>log.eventId===session.question.id||log.eventId===session.question.id+':skip'))select(session);
     const {question:q,turn,correct,queue} = session;
     const back = mode==='retry'?'#english/mistakes':'#english';
-    const header = top(titles[mode], mode==='due'?'Các từ đã đến hạn được xếp từ lâu chưa ôn nhất.':mode==='mixed'?'Từ đã đạt 30% được giữ để ôn. Từ lâu chưa ôn và đã đến hạn lên trước.':mode==='retry'?'Luyện lại đến khi gõ đúng từng từ.':'Bấm phát âm thanh rồi gõ chính xác từ tiếng Anh bạn nghe được.',`<a href="${back}">← Quay lại</a>`);
+    const header = top(titles[mode], mode==='plan'?'Chọn Tạm dừng để về bảng tiến độ. Kết quả đã làm được lưu.':mode==='due'?'Các từ đã đến hạn được xếp từ lâu chưa ôn nhất.':mode==='mixed'?'Từ đã đạt 30% được giữ để ôn. Từ lâu chưa ôn và đã đến hạn lên trước.':mode==='retry'?'Luyện lại đến khi gõ đúng từng từ.':'Bấm phát âm thanh rồi gõ chính xác từ tiếng Anh bạn nghe được.',`<a href="${back}">${mode==='plan'?'← Tạm dừng':'← Quay lại'}</a>`);
+    if(!q&&mode==='plan'){
+      const result=session.plan&&planStatus(session.plan,getState(),rows());
+      return header+`<section class="panel"><h2>${result?'Đã hết lượt':'Kế hoạch không có trên thiết bị này'}</h2>
+        ${result?`<p>${result.answered}/${session.plan.items.length} câu đã làm · ${result.skipped} câu bỏ qua</p>`:''}<a href="#english">Về bảng tiến độ →</a></section>`;
+    }
     if (!q && mode==='due') {
       const quota=dailyVocabulary(getState(),Date.now(),rows());
       const target=deckId&&getState().decks.some(deck=>deck.id===deckId);
@@ -106,7 +155,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     const action = feedback ? '<button class="primary next-answer" data-eng="next">Câu tiếp theo → <kbd>Enter ↵</kbd></button>' :
       (!listening || q.listens) ? '<button class="primary next-answer" type="submit" form="vocab-review-form">Kiểm tra → <kbd>Enter ↵</kbd></button>' : '';
     return header+`<section class="panel vocab-card english-practice"><p class="sub">${label}${mode==='mixed'?` · Mức nhớ ${live.mastery}%`:''}</p>${content}
-      ${!feedback && listening ? '<button class="link" data-eng="skip">Để từ này ôn sau</button>' : ''}<div class="answer-heading vocab-action">${action}</div></section>`;
+      ${!feedback && (listening||mode==='plan') ? '<button class="link" data-eng="skip">Để từ này ôn sau</button>' : ''}<div class="answer-heading vocab-action">${action}</div></section>`;
   }
 
   async function play(slow) {
@@ -117,7 +166,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     if(!row||!sameCardSignature(q.signature,row.card,row.deck))return;
     const fresh=isFreshVocabulary(row,quota);
     if(fresh&&(quota.remaining===0||quota.backlog)){
-      s.limited=true; toast('Hạn mức đang tạm khóa từ mới. Hãy ôn từ đã học.'); next(true); return;
+      s.limited=true; toast('Hạn mức đang tạm khóa từ mới. Hãy ôn từ đã học.'); if(s.plan)skipPlan();else next(true); return;
     }
     opening = true;
     document.querySelectorAll('[data-eng="play"]').forEach(button => {button.disabled = true;});
@@ -140,6 +189,18 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
       }
     }
   }
+  async function skipPlan(){
+    const q=session?.question;
+    if(!q||q.result||isBusy())return;
+    setBusy(true);
+    try{
+      if(await change(()=>{
+        const logs=getState().logs;
+        if(!logs.some(log=>log.eventId===q.id||log.eventId===q.id+':skip'))logs.push({eventId:q.id+':skip',cardId:q.row.card.id,time:Date.now(),grade:0,exposure:true,isNew:false,englishPlanSkipped:true});
+      }))q.result={skipped:true};
+    }finally{setBusy(false);}
+    if(session?.question===q&&q.result)next(true);
+  }
   function next(skip=false) {
     const s = session, q = s?.question;
     if (!q || isBusy() || !skip && !q.result) return;
@@ -155,7 +216,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     if (!action || session?.route !== location.hash) return;
     if (action.eng === 'due-again') {start('due');render();}
     if (action.eng === 'next') next();
-    if (action.eng === 'skip') next(true);
+    if (action.eng === 'skip') session.plan?skipPlan():next(true);
     if (action.eng === 'play') play(action.slow === '1');
   });
   document.addEventListener('input', event => {
@@ -163,7 +224,22 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   });
   document.addEventListener('submit', async event => {
     const form = event.target;
-    if (form.id !== 'vocab-review-form' && !form.dataset.reviewNote) return;
+    if(form.id==='vocab-plan-form'){
+      event.preventDefault();
+      if(isBusy())return;
+      const minutes=Number(new FormData(form).get('minutes')), now=Date.now();
+      if(!validPlanMinutes(minutes))return toast('Chọn thời lượng từ 1 đến 120 phút.');
+      const existing=getState().englishPlans?.find(plan=>plan.day===vnStudyDay(now));
+      if(existing){location.hash=`#english/plan/${existing.id}`;return;}
+      const plan=createEnglishPlan(getState(),rows(),{id:crypto.randomUUID(),minutes,now});
+      if(!plan.items.length)return toast('Chưa có từ phù hợp với hạn mức và lịch ôn hôm nay.');
+      setBusy(true);
+      try{
+        if(await change(()=>{(getState().englishPlans??=[]).push(plan);}))location.hash=`#english/plan/${plan.id}`;
+      }finally{setBusy(false);}
+      return;
+    }
+    if (form.id !== 'vocab-review-form'  && !form.dataset.reviewNote) return;
     event.preventDefault();
     if (isBusy()) return;
     if (form.dataset.reviewNote) {
@@ -193,7 +269,11 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
       audio.stop();
       if (await change(() => {
         const logs = getState().logs;
-        if (!logs.some(log => log.eventId===q.id)) logs.push(practiceLog({id:q.id,row,assessment,format:q.format,now}));
+        if (!logs.some(log => log.eventId===q.id)) {
+          const log=practiceLog({id:q.id,row,assessment,format:q.format,now});
+          if(s.plan)log.durationMs=Math.min(120000,Math.max(0,now-q.startedAt));
+          logs.push(log);
+        }
       })) {
         q.result = assessment; s.turn++; s.correct += Number(assessment.correct);
         sound(assessment.correct?'correct':'incorrect');

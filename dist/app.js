@@ -101,7 +101,7 @@ const phoneLayout=matchMedia('(max-width:700px)');
 const nextDock=document.createElement('div');nextDock.id='review-next-dock';nextDock.hidden=true;document.body.append(nextDock);
 function positionNextAction(){
  const button=document.querySelector('.next-answer'),heading=document.querySelector('.answer-heading');
- const show=phoneLayout.matches&&(location.hash==='#review'||location.hash.startsWith('#learn/')||/^#english\/(listen|mixed|retry|due)(\/|$)/.test(location.hash))&&!!button&&!!heading;
+ const show=phoneLayout.matches&&(location.hash==='#review'||location.hash.startsWith('#learn/')||/^#english\/(listen|mixed|retry|due|plan)(\/|$)/.test(location.hash))&&!!button&&!!heading;
  if(show){
   if(button.parentElement!==nextDock)nextDock.append(button);
   const viewport=window.visualViewport;
