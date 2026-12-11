@@ -1,1 +1,18 @@
-{"name":"Nhớ — Học một chút, nhớ thật lâu","short_name":"Nhớ","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#0a1023","theme_color":"#0a1023","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Nhớ — Học một chút, nhớ thật lâu",
+  "short_name": "Nhớ",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf5e9",
+  "theme_color": "#fbf5e9",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ Complete offline study application and animated home-screen widget. Same package
 
 `dist/assets/mascot-cartoon-v2.png` (also `res/raw/mascot_cartoon.png`) is a new high-resolution transparent 2×2 sheet redrawn from the user's original character with imagegen editing: happy/open, happy/blink, pout/open, pout/blink. Original sheet remains preserved. Prompt direction: retain chestnut side-braid girl and cream bow blouse, chest-up aligned portraits, clean bold brown outlines, rounded flat cartoon shapes, two-tone shading, no text/logos/brand characters. Runtime CSS and Android Bitmap crops select frames without modifying the source asset. Widget holds four reused 480px-or-smaller portraits, locally animated, with only streak and progress labels.
 
-`cartoon.css` is the shared dark rounded theme, including buttons, folders, study feedback, dialogs, inputs, deadlines and mascot panels. Motion preferences remain supported on the web; launcher determines widget animation scheduling.
+`autumn.css` is the shared seasonal theme, including buttons, folders, study feedback, dialogs, inputs, deadlines and mascot panels. Motion preferences remain supported on the web; launcher determines widget animation scheduling.
 
 ## Verify and release
 
