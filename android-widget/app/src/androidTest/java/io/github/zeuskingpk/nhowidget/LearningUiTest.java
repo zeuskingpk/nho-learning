@@ -170,9 +170,9 @@ public class LearningUiTest extends InstrumentationTestCase {
             js("document.querySelector('[data-eng=next]').click()");until("!!document.querySelector('[data-after-due=yes]')");
             js("document.querySelector('[data-after-due=yes]').click()");until("location.hash.startsWith('#learn/') && !!document.querySelector('.vocab-study[data-kind=L0]')");
             assertEquals("true",js("document.querySelector('.vocab-header').innerText.includes('1/1') && document.querySelector('.vocab-card').innerText.includes('peach')"));
-            js("window.savedQuota=null;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data'),q=tx.objectStore('data').get('state');q.onsuccess=()=>{const st=q.result;window.savedQuota=st.settings.englishNewLimit===1&&st.logs.filter(l=>l.vocabularyIntro==='peach').length===1&&st.cards.find(c=>c.id==='daily-test-0').due===1};tx.oncomplete=()=>r.result.close()}");until("window.savedQuota===true");
+            js("(()=>{window.savedQuota=null;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data'),q=tx.objectStore('data').get('state');q.onsuccess=()=>{const st=q.result;window.savedQuota=st.settings.englishNewLimit===1&&st.logs.filter(l=>l.vocabularyIntro==='peach').length===1&&st.cards.find(c=>c.id==='daily-test-0').due===1};tx.oncomplete=()=>r.result.close()}})()");until("window.savedQuota===true");
         } finally {
-            js("window.dailyRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('daily-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.dailyRestored=true}}");until("window.dailyRestored===true");
+            js("(()=>{window.dailyRestored=false;let r=indexedDB.open('nho-learning');r.onsuccess=()=>{let tx=r.result.transaction('data','readwrite'),s=tx.objectStore('data'),q=s.get('daily-original');q.onsuccess=()=>{if(q.result)s.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.dailyRestored=true}}})()");until("window.dailyRestored===true");
             runTestOnUiThread(()->activity.finish());
         }
     }
