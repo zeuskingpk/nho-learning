@@ -49,6 +49,23 @@ button.unit-word {
   border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
+.grammar-theory-point {
+  border-block-start: 1px solid var(--line);
+  padding-block: .9rem;
+  overflow-wrap: anywhere;
+}
+.grammar-theory-point h3 { margin-block: 0 .55rem; }
+.grammar-theory-form, .grammar-theory-example {
+  background: var(--raised);
+  border-radius: var(--control-radius);
+  padding: .65rem .85rem;
+}
+.grammar-theory-example {
+  border-inline-start: 3px solid var(--control-line);
+}
+.grammar-theory-example p { margin-block: .2rem; }
+.grammar-theory li + li { margin-block-start: .4rem; }
+.grammar-theory summary { cursor: pointer; padding-block: .6rem; }
 .unit-written { white-space: pre-wrap; overflow-wrap: anywhere; }
 .unit-results li { margin-block: .35rem; }
 @media (max-width: 600px) {

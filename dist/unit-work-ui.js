@@ -70,6 +70,20 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
   }
   function grammar(unit){
     const point=unit.grammar;
+    if(point.expandedTheory){
+      const {sections,mistakes,sources}=point.expandedTheory;
+      return `<section class="grammar-theory"><h2>Lý thuyết chi tiết</h2>
+        ${sections.map(({title,form,explanation,example,translation})=>`<section class="grammar-theory-point">
+          <h3>${esc(title)}</h3><p class="grammar-theory-form"><strong>Mẫu câu</strong><br>${esc(form)}</p>
+          <p>${esc(explanation)}</p><div class="grammar-theory-example">
+            <p lang="en">${esc(example)}</p><p class="sub">${esc(translation)}</p>
+          </div></section>`).join('')}
+        <h3>Lỗi thường gặp</h3><ul>${mistakes.map(line=>`<li>${esc(line)}</li>`).join('')}</ul>
+        <details><summary>Tài liệu tham khảo và bản gốc</summary><ul>
+          ${sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.label)}</a></li>`).join('')}</ul>
+          <h3>${esc(point.theorySource)}</h3>${point.theory.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}
+        </details></section>`;
+    }
     if(point.theory)return `<section><h2>Lý thuyết</h2><p class="sub">${esc(point.theorySource)}</p>
       ${point.theory.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</section>`;
     return `<section><h2>${esc(point.title)}</h2>
