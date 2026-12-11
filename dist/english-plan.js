@@ -7,7 +7,7 @@ const idOk=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id);
 export const validPlanMinutes=minutes=>Number.isInteger(minutes)&&minutes>=1&&minutes<=120;
 export const planEventId=(plan,index)=>`english-plan:${plan.id}:${index}`;
 
-function skillFor(log){
+export function vocabularySkillFor(log){
   if(log.exposure||typeof log.correct!=='boolean')return null;
   if(log.learningKind==='L2'||log.englishPractice?.format==='listen')return 'listen';
   if(log.learningKind==='L1'||log.format==='mcq')return 'meaning';
@@ -22,7 +22,7 @@ export function englishActivity(state,rows,now){
   const periods=bounds.map(()=>({minutes:0,answered:0,skills:Object.fromEntries(['meaning','write','listen'].map(key=>[key,{total:0,correct:0}]))}));
   for(const log of state.logs){
     if(!ids.has(log.cardId)||!Number.isFinite(log.time)||log.time<0||log.time>now||log.exposure)continue;
-    const day=vnStudyDay(log.time), skill=skillFor(log);
+    const day=vnStudyDay(log.time), skill=vocabularySkillFor(log);
     for(const [i,period] of periods.entries()){
       if(day<bounds[i]||day>today)continue;
       if(Number.isFinite(log.durationMs)&&log.durationMs>0)period.minutes+=log.durationMs/60000;

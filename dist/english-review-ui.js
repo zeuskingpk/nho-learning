@@ -61,6 +61,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
       <div class="english-period"><a href="#english">Hôm nay</a><a href="#english/progress/7">7 ngày</a><a href="#english/progress/30">30 ngày</a></div>
       <ul>${Object.entries({meaning:'Nhận diện nghĩa',write:'Gõ từ theo nghĩa',listen:'Nghe và gõ'}).map(([key,label])=>{const data=selected.skills[key];return `<li>${label}<strong>${data.total?`${data.correct}/${data.total} đúng`:'Chưa có dữ liệu'}</strong></li>`;}).join('')}</ul>
       <p class="sub">Các chỉ số hiện đo kỹ năng từ vựng. Bài Ngữ pháp, Nghe hiểu và Đọc hiểu có lịch sử riêng ở các mục bên dưới.</p>
+      <a href="#stats">Xem kỹ năng khác và ghi nhớ lâu dài →</a>
     </section><section class="panel english-dashboard"><h2>Từ cần luyện lại</h2>
       ${weakness.length?`<ul>${weakness.map(row=>`<li><span lang="en">${esc(row.word.word)}</span><strong>${row.pending.learningKind==='L2'||row.pending.englishPractice?.format==='listen'?'Nghe và gõ':row.pending.learningKind==='L1'?'Nhận diện nghĩa':'Cần ôn lại'}</strong></li>`).join('')}</ul><a href="#english/mistakes">Xem danh sách từ sai →</a>`:'<p>Chưa có từ cần luyện lại.</p>'}
     </section>`+links();
