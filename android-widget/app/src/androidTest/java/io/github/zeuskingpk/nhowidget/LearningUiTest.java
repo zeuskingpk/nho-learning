@@ -347,4 +347,63 @@ public class LearningUiTest extends InstrumentationTestCase {
             stopStudy();
         }
     }
+
+    public void testUpdateButtonAppliesStagedReleaseAndKeepsStudyData()throws Throwable{
+        Context context=getInstrumentation().getTargetContext();
+        AppUpdates updater=new AppUpdates(context);
+        updater.prefs.edit().clear().commit();
+        android.app.Application application=(android.app.Application)context.getApplicationContext();
+        java.util.concurrent.atomic.AtomicReference<LearningActivity> latest=new java.util.concurrent.atomic.AtomicReference<>();
+        android.app.Application.ActivityLifecycleCallbacks lifecycle=new android.app.Application.ActivityLifecycleCallbacks(){
+            public void onActivityCreated(android.app.Activity a,android.os.Bundle state){if(a instanceof LearningActivity)latest.set((LearningActivity)a);}
+            public void onActivityStarted(android.app.Activity a){}
+            public void onActivityResumed(android.app.Activity a){}
+            public void onActivityPaused(android.app.Activity a){}
+            public void onActivityStopped(android.app.Activity a){}
+            public void onActivitySaveInstanceState(android.app.Activity a,android.os.Bundle state){}
+            public void onActivityDestroyed(android.app.Activity a){}
+        };
+        application.registerActivityLifecycleCallbacks(lifecycle);
+        launchStudy(context);
+        try{
+            until("!!document.querySelector('#app h1')");
+            js("location.hash='#settings'");
+            until("!!document.querySelector('#manual-app-update')");
+            js("""
+              (()=>{const r=indexedDB.open('nho-learning');r.onsuccess=()=>{
+                const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),get=store.get('state');
+                get.onsuccess=()=>store.put(get.result,'manual-update-test-before');
+                tx.oncomplete=()=>{r.result.close();window.updateTestSaved=true};
+              }})()
+              """);
+            until("window.updateTestSaved===true");
+            String revision=stageUpdate(context,updater,false);
+            js("(()=>{const goal=document.querySelector('#settings-form [name=goal]');goal.value=Number(goal.defaultValue)+1;document.querySelector('#manual-app-update').click()})()");
+            until("document.querySelector('#manual-app-update-status').textContent.includes('Hãy lưu')");
+            assertEquals("false",js("!!document.querySelector('meta[name=nho-ota-test]')"));
+            js("(()=>{const goal=document.querySelector('#settings-form [name=goal]');goal.value=goal.defaultValue;document.querySelector('#manual-app-update').click()})()");
+            final LearningActivity previous=activity;
+            for(int i=0;i<100&&activity==previous;i++){
+                android.app.Activity current=latest.get();
+                if(current==previous)current=null;
+                if(current instanceof LearningActivity)activity=(LearningActivity)current;
+                else Thread.sleep(100);
+            }
+            until("location.hash==='#settings' && !!document.querySelector('meta[name=nho-ota-test]') && !!document.querySelector('#manual-app-update')");
+            assertEquals(revision,updater.prefs.getString("active",""));
+            js("""
+              (()=>{const r=indexedDB.open('nho-learning');r.onsuccess=()=>{
+                const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data');
+                const before=store.get('manual-update-test-before'),after=store.get('state');
+                after.onsuccess=()=>{
+                  window.studyPreserved=['cards','decks','logs','companion'].every(key=>JSON.stringify(before.result[key])===JSON.stringify(after.result[key]));
+                  store.delete('manual-update-test-before');
+                };
+                tx.oncomplete=()=>r.result.close();
+              }})()
+              """);
+            until("typeof window.studyPreserved==='boolean'");
+            assertEquals("true",js("window.studyPreserved"));
+        }finally{application.unregisterActivityLifecycleCallbacks(lifecycle);stopStudy();updater.prefs.edit().clear().commit();}
+    }
 }

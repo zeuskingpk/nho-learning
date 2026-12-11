@@ -6,14 +6,14 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import org.json.*;
 
 /** Each Activity pins one immutable revision. Downloading never reloads a lesson. */
 final class AppUpdates {
     static final String BASE="https://zeuskingpk.github.io/nho-learning/";
     private static final ExecutorService EXEC=Executors.newSingleThreadExecutor();
-    private static final AtomicBoolean checking=new AtomicBoolean();
+    private static boolean checking;
     private static long lastCheck=0;
     static boolean networkEnabled=true;
     final Context context;final File root;final SharedPreferences prefs;
@@ -41,19 +41,38 @@ final class AppUpdates {
     }
     boolean hasPending(){String p=prefs.getString("pending","");return valid(p)!=null&&!p.equals(prefs.getString("bad",""));}
     void check(){
-        if(!networkEnabled)return;
-        synchronized(AppUpdates.class){if(System.currentTimeMillis()-lastCheck<60000||!checking.compareAndSet(false,true))return;lastCheck=System.currentTimeMillis();}
-        EXEC.execute(()->{try{
-            JSONObject m=new JSONObject(new String(download(BASE+"app-update.json?t="+System.currentTimeMillis(),16384),StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1||m.getInt("nativeApi")!=1||m.getInt("minVersionCode")>hostVersion())return;
-            String id=m.getString("revision");int size=m.getInt("bytes");
-            if(!UpdateArchive.revision(id)||!id.equals(m.getString("sha256"))||size<=0||size>UpdateArchive.MAX_ZIP||id.equals(prefs.getString("active",""))||id.equals(prefs.getString("pending",""))||id.equals(prefs.getString("bad","")))return;
-            if(valid(id)==null){
-                byte[] bytes=download(BASE+"app-updates/"+id+".zip",size);if(bytes.length!=size)throw new IOException("Incomplete download");
-                stage(bytes,id);
-            }
-            prefs.edit().putString("pending",id).commit();
-        }catch(Exception ignored){/* Offline, partial or incompatible release: keep the working app. */}finally{checking.set(false);}});
+        synchronized(AppUpdates.class){
+            if(!networkEnabled||checking||System.currentTimeMillis()-lastCheck<60000)return;
+            checking=true;
+        }
+        EXEC.execute(()->{
+            try{checkLatest();}catch(Exception ignored){/* Keep the working app. */}
+            finally{synchronized(AppUpdates.class){checking=false;lastCheck=System.currentTimeMillis();}}
+        });
+    }
+    void checkNow(Consumer<String> result){
+        EXEC.execute(()->{
+            String status;
+            try{
+                status=networkEnabled?checkLatest():hasPending()?"ready":"offline";
+            }catch(Exception error){status=hasPending()?"ready":"failed";}
+            result.accept(status);
+        });
+    }
+    private String checkLatest()throws Exception{
+        JSONObject m=new JSONObject(new String(download(BASE+"app-update.json?t="+System.currentTimeMillis(),16384),StandardCharsets.UTF_8));
+        if(m.getInt("schema")!=1||m.getInt("nativeApi")!=1||m.getInt("minVersionCode")>hostVersion())return "unsupported";
+        String id=m.getString("revision");int size=m.getInt("bytes");
+        if(!UpdateArchive.revision(id)||!id.equals(m.getString("sha256"))||size<=0||size>UpdateArchive.MAX_ZIP)throw new IOException("Invalid update");
+        if(id.equals(prefs.getString("bad","")))return "reverted";
+        if(id.equals(prefs.getString("active","")))return "current";
+        if(valid(id)==null){
+            byte[] bytes=download(BASE+"app-updates/"+id+".zip",size);
+            if(bytes.length!=size)throw new IOException("Incomplete download");
+            stage(bytes,id);
+        }
+        if(!prefs.edit().putString("pending",id).commit())throw new IOException("Could not save update");
+        return "ready";
     }
     void stage(byte[] bytes,String id)throws Exception{
         if(!UpdateArchive.revision(id))throw new IOException("Invalid revision");

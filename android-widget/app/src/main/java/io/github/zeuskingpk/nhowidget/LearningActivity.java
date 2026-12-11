@@ -26,6 +26,7 @@ public class LearningActivity extends Activity {
     WebView web; private boolean appReady; private AppUpdates updates; private File selectedUpdate; private ValueCallback<Uri[]> picker;private byte[] exportBytes;
     private static final int MICROPHONE_REQUEST=73;
     private PermissionRequest pendingMicrophone;
+    private boolean resumed, reopeningForUpdate, openedFromUpdate;
     private TextToSpeech speech;private boolean speechReady;
     static boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
     @Override public void onCreate(Bundle saved){super.onCreate(saved);
@@ -75,7 +76,8 @@ public class LearningActivity extends Activity {
         });else notice("Hãy cập nhật Android System WebView để đồng bộ và phát âm trong ứng dụng.");
         speech=new TextToSpeech(this,status->{speechReady=status==TextToSpeech.SUCCESS;});
         speech.setOnUtteranceProgressListener(new UtteranceProgressListener(){public void onStart(String id){}public void onDone(String id){speechEnded();}public void onError(String id){speechEnded();}});
-        web.loadUrl(HOME+("#study".equals(getIntent().getStringExtra("route"))?"#study":"#home"));
+        openedFromUpdate=saved!=null&&saved.getBoolean("manual-update");
+        web.loadUrl(HOME+(openedFromUpdate?"#settings":"#study".equals(getIntent().getStringExtra("route"))?"#study":"#home"));
         SyncJob.schedule(this,false);
     }
     private boolean microphoneAllowed(PermissionRequest request){
@@ -98,8 +100,18 @@ public class LearningActivity extends Activity {
     private void reply(JavaScriptReplyProxy proxy,String id,Object data,String error){runOnUiThread(()->{if(isDestroyed())return;try{JSONObject result=new JSONObject().put("id",id);if(error!=null)result.put("error",error);else result.put("data",data==null?JSONObject.NULL:data);proxy.postMessage(result.toString());}catch(Exception ignored){}});}
     private void handle(String id,String action,JSONObject data,JavaScriptReplyProxy proxy)throws Exception{
         switch(action){
-            case "appReady":appReady=true;updates.ready(selectedUpdate);reply(proxy,id,true,null);break;
-            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)).put("capabilities",new JSONObject().put("speechRate",true).put("audioFile",true).put("microphone",true)),null);break;
+            case "appReady":
+                appReady=true;updates.ready(selectedUpdate);reply(proxy,id,true,null);
+                if(openedFromUpdate){openedFromUpdate=false;notice("Đã áp dụng bản cập nhật Nhớ.");}
+                break;
+            case "bootstrap":reply(proxy,id,new JSONObject().put("config",Vault.config(this)==null?JSONObject.NULL:Vault.config(this)).put("capabilities",new JSONObject().put("speechRate",true).put("audioFile",true).put("microphone",true).put("manualUpdate",true)),null);break;
+            case "checkUpdate":
+                if(!isUpdateSettings()){reply(proxy,id,null,"Mở Cài đặt để cập nhật Nhớ.");break;}
+                updates.checkNow(status->reply(proxy,id,status,null));
+                break;
+            case "applyUpdate":
+                applyManualUpdate(id,proxy);
+                break;
             case "config":GitHubSync.EXEC.execute(()->{try{
                 JSONObject c=data.optJSONObject("config");if(c==null){SyncJob.cancel(this);Vault.clear(this);}else{
                     if(!GitHubSync.valid(c.getString("owner"),c.getString("repo"),c.getString("token")))throw new Exception();
@@ -133,11 +145,28 @@ public class LearningActivity extends Activity {
         if(request==72){byte[] bytes=exportBytes;exportBytes=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&bytes!=null){Uri uri=data.getData();GitHubSync.EXEC.execute(()->{try(OutputStream out=getContentResolver().openOutputStream(uri)){if(out==null)throw new IOException();out.write(bytes);notice("Đã lưu bản sao.");}catch(Exception e){notice("Chưa lưu được tệp. Dữ liệu học vẫn còn trong app.");}});}}
     }
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if("#study".equals(intent.getStringExtra("route")))web.evaluateJavascript("location.hash='#study'",null);}
-    @Override protected void onResume(){super.onResume();if(updates!=null){
+    private boolean isUpdateSettings(){return appReady&&resumed&&!isFinishing()&&!isDestroyed()&&(HOME+"#settings").equals(web.getUrl());}
+    private void applyManualUpdate(String id,JavaScriptReplyProxy proxy){
+        if(!isUpdateSettings()||!updates.hasPending()||reopeningForUpdate){reply(proxy,id,false,null);return;}
+        web.evaluateJavascript("typeof window.nhoUpdateSafe==='function' && window.nhoUpdateSafe(true)",safe->{
+            if(!"true".equals(safe)||!isUpdateSettings()||!updates.hasPending()||reopeningForUpdate){
+                reply(proxy,id,false,null);
+                return;
+            }
+            reopeningForUpdate=true;
+            reply(proxy,id,true,null);
+            recreate();
+        });
+    }
+    @Override protected void onSaveInstanceState(Bundle state){
+        super.onSaveInstanceState(state);
+        state.putBoolean("manual-update",reopeningForUpdate);
+    }
+    @Override protected void onResume(){super.onResume();resumed=true;if(updates!=null){
         if(appReady&&updates.hasPending())web.evaluateJavascript("typeof window.nhoUpdateSafe==='function' && window.nhoUpdateSafe()",safe->{if("true".equals(safe)&&!isFinishing()&&!isDestroyed())recreate();});
         updates.check();
     }}
-    @Override protected void onPause(){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new Event('nho-native-background'))",null);if(speech!=null)speech.stop();super.onPause();}
+    @Override protected void onPause(){resumed=false;if(web!=null)web.evaluateJavascript("window.dispatchEvent(new Event('nho-native-background'))",null);if(speech!=null)speech.stop();super.onPause();}
     @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false})()",value->{if("true".equals(value))return;if(web.canGoBack())web.goBack();else finish();});}
     @Override protected void onDestroy(){if(pendingMicrophone!=null){pendingMicrophone.deny();pendingMicrophone=null;}if(picker!=null)picker.onReceiveValue(null);if(speech!=null){speech.stop();speech.shutdown();}if(web!=null)web.destroy();super.onDestroy();}
 }
