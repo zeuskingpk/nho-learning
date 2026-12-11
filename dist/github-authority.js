@@ -72,7 +72,7 @@ export function mergeGitHubAuthority(base,local,remote){
   }
   const decks=new Set(out.decks.map(d=>d.id));out.cards=out.cards.filter(c=>decks.has(c.deckId));
   out.settings=fields(base?.settings,local.settings,remote.settings);
-  for(const type of ['exercises','exerciseAttempts','englishPlans','grammarAttempts','comprehensionAttempts','productionAttempts'])if(local[type]||remote[type])out[type]=rows(base?.[type],local[type]||[],remote[type]||[],(b,l,r)=>{
+  for(const type of ['exercises','exerciseAttempts','englishPlans','grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts'])if(local[type]||remote[type])out[type]=rows(base?.[type],local[type]||[],remote[type]||[],(b,l,r)=>{
     const result=fields(b,l,r);
     if(type==='exerciseAttempts'&&l.answers&&r.answers)result.answers=fields(b?.answers,l.answers,r.answers);
     return result;

@@ -1,0 +1,37 @@
+.roadmap-panel { scroll-margin-top: 90px; }
+.roadmap-shortcuts,.roadmap-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.roadmap-shortcuts { align-items: center; }
+.roadmap-grid > * { flex: 1 1 210px; min-width: 0; }
+.roadmap-grid .deck { color: var(--ink); }
+.roadmap-grid .deck:where(a) { min-height: 44px; }
+.roadmap-grid .deck:where(a):hover { border-color: var(--accent); }
+.roadmap-grid .roadmap-planned { background: var(--raised); }
+.roadmap-grid progress { margin-block: 4px; }
+.roadmap-question {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 12px;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--line);
+}
+.roadmap-question legend { padding-inline: 6px; font-weight: 700; }
+.roadmap-question label:has(input) { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px; margin: 3px 0; border-radius: var(--control-radius); }
+.roadmap-question label:has(input:checked) { background: var(--tinted); }
+.roadmap-question input { width: auto; flex: none; }
+.roadmap-passage { max-width: 65ch; font-size: 1.08rem; line-height: 1.8; }
+.roadmap-examples dd { margin: 0; color: var(--muted); }
+.roadmap-words { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 12px; }
+.roadmap-words > li,.roadmap-feedback { padding: 12px; border-radius: var(--control-radius); border: 1px solid var(--line); }
+.roadmap-words > li { background: var(--raised); }
+.roadmap-words p,.roadmap-examples { margin: 4px 0; }
+.roadmap-feedback { margin-bottom: 10px; }
+.roadmap-feedback.correct { color: var(--success); background: var(--success-paper); }
+.roadmap-feedback.incorrect { color: var(--danger); background: var(--danger-paper); }
+.roadmap-tasks { padding: 0; list-style: none; }
+.roadmap-tasks li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.roadmap-tasks li a { display: inline-flex; align-items: center; min-height: 44px; }
+.roadmap-tasks li span { text-align: right; color: var(--muted); }
+@media(max-width:700px){
+  .app-bar nav { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .roadmap-panel { scroll-margin-top: 12px; }
+}

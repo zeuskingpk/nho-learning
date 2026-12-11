@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "a1",
+      "label": "Nền tảng / A1",
+      "goal": "Giới thiệu bản thân và trao đổi thông tin rất quen thuộc.",
+      "units": [
+        {
+          "id": "a1-unit-01",
+          "title": {
+            "en": "Hello, new class!",
+            "vi": "Chào lớp mới!"
+          },
+          "file": "a1/unit-01.json"
+        },
+        {
+          "id": "a1-unit-02",
+          "title": {
+            "en": "People at home",
+            "vi": "Gia đình và bạn bè"
+          }
+        },
+        {
+          "id": "a1-unit-03",
+          "title": {
+            "en": "A day at school",
+            "vi": "Trường học và giờ giấc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "label": "A2",
+      "goal": "Xử lý tình huống hằng ngày bằng câu ngắn.",
+      "units": [
+        {
+          "id": "a2-unit-01",
+          "title": {
+            "en": "At the market",
+            "vi": "Mua sắm và giá cả"
+          }
+        },
+        {
+          "id": "a2-unit-02",
+          "title": {
+            "en": "Getting around",
+            "vi": "Chỉ đường và di chuyển"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "label": "B1",
+      "goal": "Kể trải nghiệm, giải thích ý kiến và xử lý tình huống khi đi xa.",
+      "units": [
+        {
+          "id": "b1-unit-01",
+          "title": {
+            "en": "A trip to remember",
+            "vi": "Du lịch và trải nghiệm"
+          }
+        },
+        {
+          "id": "b1-unit-02",
+          "title": {
+            "en": "Going online",
+            "vi": "Công nghệ hằng ngày"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "B2",
+      "goal": "Tóm tắt lập luận, so sánh lựa chọn và bảo vệ quan điểm.",
+      "units": [
+        {
+          "id": "b2-unit-01",
+          "title": {
+            "en": "Ideas worth sharing",
+            "vi": "Thảo luận về học tập và công việc"
+          }
+        },
+        {
+          "id": "b2-unit-02",
+          "title": {
+            "en": "Technology and society",
+            "vi": "Công nghệ và xã hội"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ielts",
+      "label": "Luyện IELTS 5.0–6.5",
+      "goal": "Luyện dạng đề và phản hồi theo tiêu chí từng kỹ năng.",
+      "units": [
+        {
+          "id": "ielts-unit-01",
+          "title": {
+            "en": "Practice by task",
+            "vi": "Luyện từng dạng đề"
+          }
+        },
+        {
+          "id": "ielts-unit-02",
+          "title": {
+            "en": "Timed practice",
+            "vi": "Luyện có giới hạn thời gian"
+          }
+        }
+      ]
+    }
+  ],
+  "placement": [
+    {
+      "id": "p1",
+      "prompt": "I ___ Lan.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 1,
+      "explanationVi": "I đi với am."
+    },
+    {
+      "id": "p2",
+      "prompt": "It is half past seven. Bây giờ là mấy giờ?",
+      "options": [
+        "7:30",
+        "6:30",
+        "7:15"
+      ],
+      "answer": 0,
+      "explanationVi": "Half past seven nghĩa là 7 giờ 30."
+    },
+    {
+      "id": "p3",
+      "prompt": "Yesterday we ___ to the market.",
+      "options": [
+        "go",
+        "goes",
+        "went"
+      ],
+      "answer": 2,
+      "explanationVi": "Went là dạng quá khứ của go."
+    },
+    {
+      "id": "p4",
+      "prompt": "I have lived here ___ 2022.",
+      "options": [
+        "since",
+        "for",
+        "during"
+      ],
+      "answer": 0,
+      "explanationVi": "Since đi với mốc bắt đầu, ở đây là năm 2022."
+    },
+    {
+      "id": "p5",
+      "prompt": "If I ___ more time, I would join the club.",
+      "options": [
+        "have",
+        "had",
+        "will have"
+      ],
+      "answer": 1,
+      "explanationVi": "Điều kiện giả định ở hiện tại dùng quá khứ đơn trong mệnh đề if."
+    },
+    {
+      "id": "p6",
+      "prompt": "“The plan is feasible, provided funding is secured.” Điều kiện thực hiện là gì?",
+      "options": [
+        "Lập kế hoạch lại",
+        "Thu hẹp mục tiêu",
+        "Có được nguồn tài trợ"
+      ],
+      "answer": 2,
+      "explanationVi": "Provided mang nghĩa “với điều kiện là”."
+    }
+  ]
+}

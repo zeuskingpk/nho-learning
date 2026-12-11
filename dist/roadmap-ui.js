@@ -1,0 +1,205 @@
+import {createLearningAudio} from './learning-audio.js';
+import {sections,skills,questionsFor,selfCheck,roadmapProgress,suggestWords,importRoadmapWords,unitRoute} from './roadmap-model.js';
+
+const source=new URL('./data/english/',import.meta.url);
+const mainSkills=['listening','speaking','reading','writing'];
+const estimate={vocabulary:5,grammar:5,listening:6,speaking:5,reading:5,writing:7,quiz:6};
+const DATE=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
+
+export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBusy,setBusy}){
+  const catalog=new Map();
+  const results=new Map();
+  const audio=createLearningAudio({notify:toast});
+  let liveSection,audioUsed=false;
+  function read(file){
+    if(!catalog.has(file)){
+      const entry={};
+      catalog.set(file,entry);
+      fetch(new URL(file,source)).then(response=>{
+        if(!response.ok)throw Error('HTTP '+response.status);
+        return response.json();
+      }).then(data=>{
+        if(data.version!==1)throw Error('Unsupported lesson version');
+        entry.data=data;
+      }).catch(()=>{entry.error=true;}).finally(()=>{
+        const hash=location.hash;
+        if(hash.startsWith('#roadmap')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+      });
+    }
+    return catalog.get(file);
+  }
+  const rows=()=>state().roadmapAttempts||[];
+  const index=()=>read('index.json').data;
+  const units=()=>index()?.levels.flatMap(level=>level.units)||[];
+  const available=()=>units().filter(unit=>unit.file);
+  const activeUnit=id=>{
+    const item=units().find(unit=>unit.id===id);
+    return item?.file?read(item.file).data:undefined;
+  };
+  const back='<a class="folder-back" href="#roadmap">← Lộ trình tiếng Anh</a>';
+  const missing=file=>`<section class="panel"><p>${read(file).error?'Chưa tải được nội dung bài học.':'Đang tải nội dung…'}</p>
+    ${read(file).error?`<button type="button" data-roadmap-retry="${esc(file)}">Tải lại</button>`:''}</section>`;
+  const progress=(value,label)=>`<progress max="100" value="${value}" aria-label="${esc(label)}"></progress>`;
+  const safeText=value=>`<p lang="en" class="roadmap-passage">${esc(value)}</p>`;
+  function roadmap(data){
+    const p=roadmapProgress(rows());
+    return top('Lộ trình tiếng Anh','Chọn cấp độ và chủ đề phù hợp. Bạn có thể học các phần theo thứ tự riêng.')+
+      `<div class="roadmap-shortcuts"><a class="english-start" href="#roadmap/placement">Thử xếp cấp độ · 6 câu</a>
+      <a class="folder-back" href="#english">Mở khu luyện tiếng Anh hiện có →</a></div>`+
+      data.levels.map(level=>`<section class="panel roadmap-panel"><h2>${esc(level.label)}</h2><p>${esc(level.goal)}</p>
+        <div class="roadmap-grid">${level.units.map(unit=>unit.file?
+          `<a class="deck" href="${unitRoute(unit.id)}"><h3>${esc(unit.title.vi)}</h3><p lang="en">${esc(unit.title.en)}</p>
+          ${progress(p.unit(unit.id),unit.title.vi)}<strong>${p.unit(unit.id)}% hoàn thành</strong></a>`:
+          `<div class="deck roadmap-planned"><h3>${esc(unit.title.vi)}</h3><p lang="en">${esc(unit.title.en)}</p><span class="sub">Chủ đề dự kiến</span></div>`).join('')}</div></section>`).join('');
+  }
+  function question(question){
+    return `<fieldset class="roadmap-question"><legend>${esc(question.prompt)}</legend>
+      ${question.options.map((option,i)=>`<label><input required type="radio" name="${esc(question.id)}" value="${i}"><span>${esc(option)}</span></label>`).join('')}</fieldset>`;
+  }
+  function questionsForm(questions,caption='Chấm bài'){
+    return `<form class="panel roadmap-panel" id="roadmap-answer">${questions.map(question).join('')}
+      <button class="primary">${caption}</button></form>`;
+  }
+  function examples(list){
+    return `<dl class="roadmap-examples">${list.map(item=>`<div><dt lang="en">${esc(item.en)}</dt><dd>${esc(item.vi)}</dd></div>`).join('')}</dl>`;
+  }
+  function sectionContent(unit,key){
+    if(key==='vocabulary')return `<section class="panel roadmap-panel"><h2>${unit.vocabulary.length} từ và cụm từ</h2><ul class="roadmap-words">${unit.vocabulary.map(item=>
+      `<li><strong lang="en">${esc(item.word)}</strong> <small>${esc(item.ipa)} · ${esc(item.pos)}</small><p>${esc(item.meaningVi)}</p>${examples([item.example])}</li>`).join('')}</ul></section>`;
+    if(key==='grammar')return `<section class="panel roadmap-panel"><h2>${esc(unit.grammar.title)}</h2><p>${esc(unit.grammar.explanationVi)}</p>
+      ${examples(unit.grammar.examples)}<h3>Lỗi hay gặp</h3><ul>${unit.grammar.commonErrorsVi.map(line=>`<li>${esc(line)}</li>`).join('')}</ul></section>`;
+    return '';
+  }
+  function comprehensionForm(unit,key){
+    return `<form class="panel roadmap-panel" id="roadmap-answer">${unit[key].map((task,i)=>`<section>
+      <h2>${esc(task.title)}</h2>${key==='listening'?`<p><button type="button" data-roadmap-audio="${i}">▶ Phát bài nghe</button></p>`:safeText(task.passageEn)}
+      ${task.questions.map(question).join('')}</section>`).join('')}<button class="primary">Chấm bài</button></form>`;
+  }
+  function guidedPractice(unit,key){
+    return `<form class="panel roadmap-panel" id="roadmap-answer">${unit[key].map((task,i)=>`
+      <fieldset class="roadmap-question"><legend>${esc(task.title)}</legend>
+        <p>${esc(task.promptVi)}</p>
+        ${key==='writing'?`<label>Bản viết<textarea name="draft-${i}" required rows="3" maxlength="2000" lang="en"></textarea></label>`:
+          `<button type="button" data-roadmap-audio="${i}">▶ Nghe mẫu</button>`}
+        <details><summary>Xem câu mẫu và gợi ý</summary>${safeText(task.modelEn)}<p>${esc(task.explanationVi)}</p></details>
+        <p>Tự kiểm tra sau khi ${key==='speaking'?'nói':'viết'}.</p>
+        ${task.checklistVi.map((line,j)=>`<label><input type="checkbox" name="check-${i}-${j}"><span>${esc(line)}</span></label>`).join('')}
+      </fieldset>`).join('')}<button class="primary">Lưu kết quả tự đánh giá</button></form>`;
+  }
+  function feedback(key,unit){
+    const result=results.get(key);
+    if(!result)return '';
+    return `<section class="panel roadmap-panel" role="status"><h2>${result.correct}/${result.total} ${result.self?'tiêu chí tự đạt':'câu đúng'}</h2>
+      ${result.recommend?`<p>Điểm bắt đầu gợi ý <strong>${result.recommend}</strong>. Bài ngắn đo từ vựng, ngữ pháp và đọc câu. Bạn có thể tự chọn cấp độ.</p>`:''}
+      ${result.items.map(({question,correct})=>`<div class="roadmap-feedback ${correct?'correct':'incorrect'}"><strong>${correct?'✓ Đúng':'✕ Chưa đúng'} · ${esc(question.prompt)}</strong>
+        <p>Đáp án <b>${esc(question.options[question.answer])}</b>. ${esc(question.explanationVi)}</p></div>`).join('')}
+      ${unit&&key.endsWith('/listening')?unit.listening.map(task=>`<details><summary>Lời thoại · ${esc(task.title)}</summary>${safeText(task.transcriptEn)}</details>`).join(''):''}
+      <button type="button" data-roadmap-again="${esc(key)}">Làm lại</button></section>`;
+  }
+  function wordActions(unit){
+    const suggestions=suggestWords(unit,rows());
+    const deck=state().decks.find(deck=>deck.id==='roadmap-'+unit.id);
+    return `<section class="panel roadmap-panel"><button class="primary" type="button" data-roadmap-words="all" data-unit="${unit.id}">Thêm từ của unit vào Bộ thẻ</button>
+      ${deck?`<p><a href="#deck/${deck.id}">Mở bộ thẻ ôn tập →</a></p>`:''}
+      ${suggestions.length?`<h3>Từ cần ôn thêm</h3><p>Sai ít nhất hai lượt · ${suggestions.map(word=>esc(word.word)).join(', ')}</p>
+        <button type="button" data-roadmap-words="suggested" data-unit="${unit.id}">Thêm các từ được gợi ý</button>`:''}</section>`;
+  }
+  function view(id,key){
+    liveSection=null;
+    const data=index();
+    if(!data)return top('Lộ trình tiếng Anh','')+missing('index.json');
+    if(!id)return roadmap(data);
+    if(id==='placement'){
+      liveSection={id,questions:data.placement};
+      return top('Bài kiểm tra đầu vào','Chọn đáp án cho 6 câu để nhận gợi ý cấp độ.',back)+
+        (results.has(id)?feedback(id):questionsForm(data.placement,'Xem cấp độ gợi ý'));
+    }
+    const item=units().find(unit=>unit.id===id);
+    if(!item)return roadmap(data);
+    if(!item.file)return top(esc(item.title.vi),'Chủ đề dự kiến',back);
+    const unit=activeUnit(id);
+    if(!unit)return top(esc(item.title.vi),'',back)+missing(item.file);
+    const p=roadmapProgress(rows(),id),next=p.next(id);
+    if(!Object.hasOwn(sections,key))return top(esc(unit.title.vi),esc(unit.title.en),back)+
+      `<section class="panel roadmap-panel"><h2>Mục tiêu</h2><ul>${unit.objectivesVi.map(line=>`<li>${esc(line)}</li>`).join('')}</ul>
+        ${progress(p.unit(id),'Tiến độ unit')}<strong>${p.unit(id)}% hoàn thành</strong><p>Hoàn thành mỗi phần khi đạt từ 70%.</p>
+        <div class="roadmap-grid">${Object.entries(sections).map(([section,label])=>`<a class="deck" href="${unitRoute(id,section)}">
+          <strong>${label}</strong><span>${next===section?'→ Nên học tiếp · ':''}${p.points(section)}%</span></a>`).join('')}</div></section>`+wordActions(unit);
+    const token=id+'/'+key;
+    liveSection={id,key,unit,questions:questionsFor(unit,key)};
+    const practice=()=>selfCheck(key)?guidedPractice(unit,key):
+      ['listening','reading'].includes(key)?comprehensionForm(unit,key):questionsForm(liveSection.questions);
+    return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+
+      sectionContent(unit,key)+(results.has(token)?feedback(token,unit):practice())+
+      (key==='vocabulary'||results.has(token)?wordActions(unit):'');
+  }
+  function today(due){
+    const p=roadmapProgress(rows());
+    const suggestions=mainSkills.map(key=>{
+      const unit=available().find(unit=>p.next(unit.id,[key]));
+      return unit?`<li><a href="${unitRoute(unit.id,key)}">${sections[key]} · ${esc(unit.title.vi)}</a><span>${estimate[key]} phút</span></li>`:'';
+    }).filter(Boolean);
+    return `<section class="panel roadmap-panel"><h2>Nhiệm vụ hôm nay</h2><p>Mục tiêu 15 phút</p>
+      <ul class="roadmap-tasks"><li><a href="#study">Ôn thẻ đến hạn</a><span>${due} thẻ</span></li>${suggestions.join('')}</ul>
+      <a href="#roadmap">Mở lộ trình tiếng Anh →</a></section>`;
+  }
+  function stats(){
+    const entries=rows(),p=roadmapProgress(entries),total=available().length;
+    const names=new Map(units().map(unit=>[unit.id,unit.title.vi]));
+    return `<section class="panel roadmap-panel"><h2>Tiến độ lộ trình tiếng Anh</h2>
+      <p><strong>${p.xp} XP lộ trình</strong> · 10 XP mỗi phần đạt lần đầu</p>
+      <div class="roadmap-grid">${skills.map(skill=>`<div class="deck"><strong>${sections[skill]}</strong>
+        ${progress(total?Math.round(p.skill(skill)/total*100):0,sections[skill])}<span>${p.skill(skill)}/${total} unit đạt</span></div>`).join('')}</div>
+      <h3>Lịch sử gần đây</h3>${entries.length?`<ul>${[...entries].sort((a,b)=>b.time-a.time).slice(0,8).map(row=>`
+        <li><a href="${row.unitId==='placement'?'#roadmap/placement':unitRoute(row.unitId,row.section)}">${row.unitId==='placement'?'Kiểm tra đầu vào':esc(names.get(row.unitId)||row.unitId)+' · '+sections[row.section]}</a>
+        · ${row.correct}/${row.total} · ${DATE.format(row.time)}</li>`).join('')}</ul>`:'<p>Chưa có lượt luyện trong lộ trình.</p>'}</section>`;
+  }
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    const {roadmapRetry,roadmapAgain,roadmapAudio,roadmapWords,unit:id}=button.dataset;
+    if(roadmapRetry){catalog.delete(roadmapRetry);render();return;}
+    if(roadmapAgain){results.delete(roadmapAgain);render();return;}
+    if(roadmapAudio!==undefined&&liveSection?.unit){
+      const task=liveSection.unit[liveSection.key][Number(roadmapAudio)];
+      if(task){audioUsed=true;void audio.play({word:task.transcriptEn||task.modelEn});}
+      return;
+    }
+    if(!roadmapWords||isBusy())return;
+    const unit=activeUnit(id);
+    if(!unit)return;
+    const words=roadmapWords==='all'?unit.vocabulary:suggestWords(unit,rows());
+    let result;
+    setBusy(true);
+    try{
+      if(await change(()=>{result=importRoadmapWords(state(),unit,words,freshCard);})){
+        toast(`Đã thêm ${result.added} thẻ · ${result.matched} từ đã có thẻ.`);
+        if(location.hash.startsWith('#roadmap'))render();
+      }
+    }finally{setBusy(false);}
+  });
+  document.addEventListener('submit',async event=>{
+    if(event.target.id!=='roadmap-answer'||!liveSection||isBusy())return;
+    event.preventDefault();
+    const session=liveSection,form=new FormData(event.target);
+    const items=session.questions.map(question=>({question,correct:form.get(question.id)===String(question.answer)}));
+    const correct=items.filter(item=>item.correct).length;
+    const placement=session.id==='placement';
+    const {unit,key= 'quiz'}=session,self=selfCheck(key);
+    if(key==='writing'&&unit.writing.some((_,i)=>!String(form.get(`draft-${i}`)||'').trim())){toast('Hãy viết câu trả lời cho cả hai đề.');return;}
+    const checks=self?unit[key].flatMap((task,i)=>task.checklistVi.map((_,j)=>form.has(`check-${i}-${j}`))):[];
+    const result={items,self,correct:self?checks.filter(Boolean).length:correct,total:self?checks.length:items.length};
+    if(placement)result.recommend=['Nền tảng / A1','Nền tảng / A1','A1','A2','A2','B1','B2'][correct];
+    const row={version:1,id:crypto.randomUUID(),unitId:session.id,section:key,time:Date.now(),correct:result.correct,total:result.total,
+      missed:[...new Set(items.filter(item=>!item.correct&&item.question.wordId).map(item=>item.question.wordId))]};
+    setBusy(true);
+    try{
+      if(await change(()=>{(state().roadmapAttempts??=[]).push(row);})){
+        results.set(placement?'placement':unit.id+'/'+key,result);
+        if(liveSection===session&&location.hash===unitRoute(session.id,placement?'':key)){render();document.querySelector('.roadmap-panel[role=status]')?.scrollIntoView({block:'start'});}
+      }
+    }finally{setBusy(false);}
+  });
+  window.addEventListener('hashchange',()=>{if(audioUsed){audioUsed=false;audio.stop();}});
+  return {view,today,stats};
+}

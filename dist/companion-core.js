@@ -60,7 +60,7 @@ export function reconcileCompanion(state) {
   for (const attempt of state.exerciseAttempts || []) {
     if (attempt.status === 'submitted' && Object.keys(attempt.answers || {}).length) addStudyDay(attempt.finishedAt);
   }
-  for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts']) {
+  for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts']) {
     for (const attempt of state[key]||[]) addStudyDay(attempt.time);
   }
   earned.days = [...days];

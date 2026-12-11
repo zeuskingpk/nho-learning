@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "id": "a1-unit-01",
+  "level": "A1",
+  "topic": "introductions",
+  "title": {
+    "en": "Hello, new class!",
+    "vi": "Chào lớp mới!"
+  },
+  "objectivesVi": [
+    "Chào hỏi và tự giới thiệu tên, quê quán.",
+    "Dùng am, is, are theo chủ ngữ.",
+    "Nghe và đọc để xác định tên, lớp và nơi ở.",
+    "Nói và viết lời giới thiệu 3–4 câu."
+  ],
+  "vocabulary": [
+    {
+      "id": "hello",
+      "word": "hello",
+      "ipa": "/həˈləʊ/",
+      "pos": "thán từ",
+      "meaningVi": "xin chào",
+      "example": {
+        "en": "Hello, my name is Lan.",
+        "vi": "Xin chào, mình tên Lan."
+      }
+    },
+    {
+      "id": "name",
+      "word": "name",
+      "ipa": "/neɪm/",
+      "pos": "danh từ",
+      "meaningVi": "tên",
+      "example": {
+        "en": "My name is Minh.",
+        "vi": "Mình tên Minh."
+      }
+    },
+    {
+      "id": "student",
+      "word": "student",
+      "ipa": "/ˈstjuːdənt/",
+      "pos": "danh từ",
+      "meaningVi": "sinh viên",
+      "example": {
+        "en": "I am a student.",
+        "vi": "Mình là sinh viên."
+      }
+    },
+    {
+      "id": "teacher",
+      "word": "teacher",
+      "ipa": "/ˈtiːtʃə/",
+      "pos": "danh từ",
+      "meaningVi": "giáo viên",
+      "example": {
+        "en": "She is my teacher.",
+        "vi": "Cô ấy là giáo viên của mình."
+      }
+    },
+    {
+      "id": "class",
+      "word": "class",
+      "ipa": "/klɑːs/",
+      "pos": "danh từ",
+      "meaningVi": "lớp học",
+      "example": {
+        "en": "I am in Class A.",
+        "vi": "Mình học ở lớp A."
+      }
+    },
+    {
+      "id": "classmate",
+      "word": "classmate",
+      "ipa": "/ˈklɑːsmeɪt/",
+      "pos": "danh từ",
+      "meaningVi": "bạn cùng lớp",
+      "example": {
+        "en": "Nam is my classmate.",
+        "vi": "Nam là bạn cùng lớp của mình."
+      }
+    },
+    {
+      "id": "friend",
+      "word": "friend",
+      "ipa": "/frend/",
+      "pos": "danh từ",
+      "meaningVi": "bạn bè",
+      "example": {
+        "en": "Mai is my friend.",
+        "vi": "Mai là bạn của mình."
+      }
+    },
+    {
+      "id": "new",
+      "word": "new",
+      "ipa": "/njuː/",
+      "pos": "tính từ",
+      "meaningVi": "mới",
+      "example": {
+        "en": "I am new here.",
+        "vi": "Mình mới đến đây."
+      }
+    },
+    {
+      "id": "ready",
+      "word": "ready",
+      "ipa": "/ˈredi/",
+      "pos": "tính từ",
+      "meaningVi": "sẵn sàng",
+      "example": {
+        "en": "We are ready for class.",
+        "vi": "Chúng mình đã sẵn sàng vào học."
+      }
+    },
+    {
+      "id": "from",
+      "word": "from",
+      "ipa": "/frɒm/",
+      "pos": "giới từ",
+      "meaningVi": "đến từ",
+      "example": {
+        "en": "I am from Huế.",
+        "vi": "Mình đến từ Huế."
+      }
+    },
+    {
+      "id": "city",
+      "word": "city",
+      "ipa": "/ˈsɪti/",
+      "pos": "danh từ",
+      "meaningVi": "thành phố",
+      "example": {
+        "en": "Hanoi is a city.",
+        "vi": "Hà Nội là một thành phố."
+      }
+    },
+    {
+      "id": "school",
+      "word": "school",
+      "ipa": "/skuːl/",
+      "pos": "danh từ",
+      "meaningVi": "trường học",
+      "example": {
+        "en": "This is my school.",
+        "vi": "Đây là trường của mình."
+      }
+    },
+    {
+      "id": "welcome",
+      "word": "welcome",
+      "ipa": "/ˈwelkəm/",
+      "pos": "thán từ",
+      "meaningVi": "chào mừng",
+      "example": {
+        "en": "Welcome to our class!",
+        "vi": "Chào mừng bạn đến lớp của chúng mình!"
+      }
+    },
+    {
+      "id": "nice-to-meet-you",
+      "word": "nice to meet you",
+      "ipa": "/naɪs tə miːt juː/",
+      "pos": "cụm từ",
+      "meaningVi": "rất vui được gặp bạn",
+      "example": {
+        "en": "Hello, nice to meet you.",
+        "vi": "Xin chào, rất vui được gặp bạn."
+      }
+    },
+    {
+      "id": "goodbye",
+      "word": "goodbye",
+      "ipa": "/ˌɡʊdˈbaɪ/",
+      "pos": "thán từ",
+      "meaningVi": "tạm biệt",
+      "example": {
+        "en": "Goodbye, see you tomorrow.",
+        "vi": "Tạm biệt, hẹn gặp lại ngày mai."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "v1",
+      "prompt": "“Bạn cùng lớp” là gì?",
+      "options": [
+        "friend",
+        "teacher",
+        "classmate"
+      ],
+      "answer": 2,
+      "explanationVi": "Classmate là người học cùng lớp. Friend nói chung về bạn bè.",
+      "wordId": "classmate"
+    },
+    {
+      "id": "v2",
+      "prompt": "“Sẵn sàng” là gì?",
+      "options": [
+        "ready",
+        "new",
+        "welcome"
+      ],
+      "answer": 0,
+      "explanationVi": "Ready diễn tả trạng thái đã chuẩn bị để bắt đầu.",
+      "wordId": "ready"
+    },
+    {
+      "id": "v3",
+      "prompt": "Bạn nói gì khi gặp một người lần đầu?",
+      "options": [
+        "Goodbye.",
+        "Nice to meet you.",
+        "I am ready."
+      ],
+      "answer": 1,
+      "explanationVi": "Nice to meet you là lời chào lịch sự khi mới gặp.",
+      "wordId": "nice-to-meet-you"
+    }
+  ],
+  "grammar": {
+    "title": "Động từ be ở hiện tại",
+    "explanationVi": "Dùng am với I, is với he, she, it và tên một người. Dùng are với you, we, they. Sau be có thể là danh từ, tính từ hoặc cụm chỉ xuất xứ.",
+    "examples": [
+      {
+        "en": "I am a student.",
+        "vi": "Mình là sinh viên."
+      },
+      {
+        "en": "She is from Huế.",
+        "vi": "Bạn ấy đến từ Huế."
+      },
+      {
+        "en": "We are ready.",
+        "vi": "Chúng mình đã sẵn sàng."
+      }
+    ],
+    "commonErrorsVi": [
+      "I is a student → I am a student. Với I, dùng am.",
+      "You is new → You are new. You luôn đi với are.",
+      "I from Huế → I am from Huế. Cần be trước from."
+    ],
+    "questions": [
+      {
+        "id": "g1",
+        "prompt": "I ___ new here.",
+        "options": [
+          "am",
+          "are",
+          "is"
+        ],
+        "answer": 0,
+        "explanationVi": "Chủ ngữ I đi với am."
+      },
+      {
+        "id": "g2",
+        "prompt": "Linh ___ my classmate.",
+        "options": [
+          "am",
+          "are",
+          "is"
+        ],
+        "answer": 2,
+        "explanationVi": "Linh chỉ một người, nên dùng is.",
+        "wordId": "classmate"
+      },
+      {
+        "id": "g3",
+        "prompt": "You and I ___ ready.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "answer": 1,
+        "explanationVi": "You and I tương đương we nên dùng are.",
+        "wordId": "ready"
+      }
+    ]
+  },
+  "listening": [
+    {
+      "id": "audio-1",
+      "title": "Người bạn mới",
+      "transcriptEn": "Hello. My name is Hana. I am a new student. I am from Da Nang. I am in Class B.",
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "Bạn mới tên gì?",
+          "options": [
+            "Mai",
+            "Hana",
+            "Hoa"
+          ],
+          "answer": 1,
+          "explanationVi": "Người nói giới thiệu tên bằng “My name is Hana”."
+        },
+        {
+          "id": "l2",
+          "prompt": "Bạn ấy học lớp nào?",
+          "options": [
+            "Lớp A",
+            "Lớp C",
+            "Lớp B"
+          ],
+          "answer": 2,
+          "explanationVi": "Bạn ấy kết thúc bằng “I am in Class B”.",
+          "wordId": "class"
+        }
+      ]
+    },
+    {
+      "id": "audio-2",
+      "title": "Chào đón vào lớp",
+      "transcriptEn": "Welcome to Class A. I am Mr. Long. I am your teacher. This is Thu. She is your new classmate.",
+      "questions": [
+        {
+          "id": "l3",
+          "prompt": "Thầy Long là ai?",
+          "options": [
+            "Giáo viên",
+            "Sinh viên mới",
+            "Bạn cùng lớp"
+          ],
+          "answer": 0,
+          "explanationVi": "Câu “I am your teacher” nêu vai trò của thầy Long.",
+          "wordId": "teacher"
+        },
+        {
+          "id": "l4",
+          "prompt": "Thu là ai?",
+          "options": [
+            "Giáo viên",
+            "Bạn cùng lớp mới",
+            "Bạn học lớp B"
+          ],
+          "answer": 1,
+          "explanationVi": "Thầy nói “She is your new classmate”.",
+          "wordId": "classmate"
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "s1",
+      "title": "Tự giới thiệu",
+      "promptVi": "Nói ba câu gồm lời chào, tên và nơi bạn đến từ.",
+      "modelEn": "Hello! My name is Lan. I am from Huế.",
+      "checklistVi": [
+        "Mình nói rõ tên.",
+        "Mình dùng “I am from” trước tên nơi chốn."
+      ],
+      "explanationVi": "Bạn có thể thay Lan và Huế bằng thông tin của mình."
+    },
+    {
+      "id": "s2",
+      "title": "Giới thiệu một bạn",
+      "promptVi": "Giả sử bạn tên Bình, giới thiệu một bạn mới tên An với lớp.",
+      "modelEn": "Hello, I am Binh. This is An. An is my new classmate.",
+      "checklistVi": [
+        "Mình nói tên người được giới thiệu.",
+        "Mình dùng is với tên một người."
+      ],
+      "explanationVi": "“This is” dùng để giới thiệu người đứng cạnh hoặc người đang được nhắc tới."
+    }
+  ],
+  "reading": [
+    {
+      "id": "reading-1",
+      "title": "Thẻ giới thiệu của Ben",
+      "passageEn": "Hello! My name is Ben. I am from Sydney. I am a student in Class A. My teacher is Ms. Linh. Hoa is my new classmate. We are ready for class.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Ben đến từ đâu?",
+          "options": [
+            "Hà Nội",
+            "Sydney",
+            "Huế"
+          ],
+          "answer": 1,
+          "explanationVi": "Đọc câu “I am from Sydney”.",
+          "wordId": "from"
+        },
+        {
+          "id": "r2",
+          "prompt": "Ai là giáo viên của Ben?",
+          "options": [
+            "Hoa",
+            "Ben",
+            "Cô Linh"
+          ],
+          "answer": 2,
+          "explanationVi": "“My teacher is Ms. Linh” cho biết tên giáo viên.",
+          "wordId": "teacher"
+        },
+        {
+          "id": "r3",
+          "prompt": "Ben và Hoa đã sẵn sàng chưa?",
+          "options": [
+            "Đã sẵn sàng",
+            "Chưa sẵn sàng",
+            "Bài không nói"
+          ],
+          "answer": 0,
+          "explanationVi": "“We are ready for class” nghĩa là cả hai đã sẵn sàng.",
+          "wordId": "ready"
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "w1",
+      "title": "Viết thẻ tên",
+      "promptVi": "Viết 3 câu có tên, nơi bạn đến từ và lớp của bạn.",
+      "modelEn": "My name is Mai. I am from Ha Noi. I am in Class A.",
+      "checklistVi": [
+        "Mình viết đủ ba thông tin.",
+        "Mình dùng am trong hai câu bắt đầu bằng I."
+      ],
+      "explanationVi": "Dùng “from” cho xuất xứ và “in Class…” cho lớp học."
+    },
+    {
+      "id": "w2",
+      "title": "Nhắn cho bạn cùng lớp",
+      "promptVi": "Viết 3–4 câu chào một bạn mới và tự giới thiệu tên, vai trò.",
+      "modelEn": "Hello, Kim! My name is Duy. I am a student in Class A. Nice to meet you!",
+      "checklistVi": [
+        "Mình mở đầu bằng lời chào.",
+        "Mình viết tên và vai trò.",
+        "Mình kết thúc bằng lời phù hợp."
+      ],
+      "explanationVi": "Bạn có thể kết bằng “Nice to meet you!” khi hai người mới làm quen."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "prompt": "Hello có nghĩa là gì?",
+      "options": [
+        "Xin chào",
+        "Tạm biệt",
+        "Xin lỗi"
+      ],
+      "answer": 0,
+      "explanationVi": "Hello là lời chào khi gặp hoặc bắt đầu trò chuyện.",
+      "wordId": "hello"
+    },
+    {
+      "id": "q2",
+      "prompt": "She ___ a student.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 1,
+      "explanationVi": "She đi với is.",
+      "wordId": "student"
+    },
+    {
+      "id": "q3",
+      "prompt": "I ___ from Huế.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 2,
+      "explanationVi": "I đi với am.",
+      "wordId": "from"
+    },
+    {
+      "id": "q4",
+      "prompt": "“Giáo viên” trong tiếng Anh là gì?",
+      "options": [
+        "teacher",
+        "student",
+        "classmate"
+      ],
+      "answer": 0,
+      "explanationVi": "Teacher là giáo viên, còn student là học sinh hoặc sinh viên.",
+      "wordId": "teacher"
+    },
+    {
+      "id": "q5",
+      "prompt": "Our teacher says “Welcome to Class B”. Thầy cô đang làm gì?",
+      "options": [
+        "Tạm biệt lớp",
+        "Chào mừng vào lớp",
+        "Hỏi tên người học"
+      ],
+      "answer": 1,
+      "explanationVi": "Welcome dùng để chào mừng ai đến một nơi hoặc nhóm.",
+      "wordId": "welcome"
+    },
+    {
+      "id": "q6",
+      "prompt": "Chọn câu đúng.",
+      "options": [
+        "We is ready.",
+        "We am ready.",
+        "We are ready."
+      ],
+      "answer": 2,
+      "explanationVi": "We đi với are. Ready nghĩa là sẵn sàng.",
+      "wordId": "ready"
+    },
+    {
+      "id": "q7",
+      "prompt": "Bạn và Nam học cùng lớp. Nam là gì của bạn?",
+      "options": [
+        "classmate",
+        "teacher",
+        "city"
+      ],
+      "answer": 0,
+      "explanationVi": "Classmate là người cùng lớp.",
+      "wordId": "classmate"
+    },
+    {
+      "id": "q8",
+      "prompt": "Trả lời phù hợp cho “Nice to meet you”.",
+      "options": [
+        "Goodbye forever.",
+        "Nice to meet you, too.",
+        "I are new."
+      ],
+      "answer": 1,
+      "explanationVi": "Too thêm nghĩa “cũng vậy” vào lời đáp.",
+      "wordId": "nice-to-meet-you"
+    },
+    {
+      "id": "q9",
+      "prompt": "Which word means “mới”?",
+      "options": [
+        "ready",
+        "from",
+        "new"
+      ],
+      "answer": 2,
+      "explanationVi": "New là tính từ chỉ người hoặc vật mới.",
+      "wordId": "new"
+    },
+    {
+      "id": "q10",
+      "prompt": "Chọn lời chào khi ra về.",
+      "options": [
+        "Goodbye!",
+        "Welcome!",
+        "My name is An."
+      ],
+      "answer": 0,
+      "explanationVi": "Goodbye phù hợp khi chia tay.",
+      "wordId": "goodbye"
+    }
+  ]
+}
