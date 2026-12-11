@@ -239,3 +239,12 @@ Hạn mức và các lượt mở từ lưu cùng tiến độ trong bản sao v
 Mở **Luyện tiếng Anh → Ngữ pháp**. Có 20 bài theo bốn nhóm với 41 câu sửa lỗi và viết lại. Mỗi bài trình bày quy tắc, cách dùng, ví dụ, điểm dễ nhầm và câu tự giải thích. Phản hồi hiển thị câu mẫu, lý do và ví dụ tương tự. Hệ thống chỉ đối chiếu với đáp án đã soạn và biến thể được chấp nhận.
 
 Các lượt làm bài được lưu trong trường tùy chọn `grammarAttempts` phiên bản 1. Lịch riêng của mỗi câu được tính lại bằng SM-2 từ các lượt làm, đúng lần đầu hẹn sau một ngày, sai hẹn sau 10 phút. Câu đúng trước hạn là lượt luyện thêm và không kéo dài lịch. Xem lời giải hoặc mở bài học không tự ghi một lượt trả lời. GitHub ghép lượt làm theo ID. Trường mới đi cùng bản sao JSON, còn bản sao cũ vẫn mở bằng định dạng hiện tại.
+
+
+## English Learning Center — Phase 3
+
+Mở **Luyện tiếng Anh → Nghe hiểu** hoặc **Đọc hiểu**. 12 bài được soạn cho Nhớ, gồm câu nghe ngắn, hội thoại và bài đọc A1–C1, tổng cộng 34 câu hỏi. Bài nghe dùng giọng tiếng Anh của trình duyệt hoặc Android, hỗ trợ phát lại và tốc độ chậm. Khi chưa nộp, giao diện không hiển thị lời thoại, đáp án hay phần giải thích. Phải phát âm thanh và điền đủ câu trả lời trước khi nộp.
+
+Bài đọc có từ vựng trong ngữ cảnh, đánh dấu đoạn cần đọc lại, ghi chú và phần tóm tắt tự soát. Chỉ các câu hỏi có đáp án đã soạn được chấm điểm. Tóm tắt của người học được lưu kèm tiêu chí đối chiếu và bài mẫu. Có thể lưu từ trong bài đọc vào bộ Tiếng Anh đang có sau khi nộp. Nhớ kiểm tra trùng trong bộ trước khi thêm.
+
+Bản nháp lưu trên trình duyệt hoặc app đang dùng. Kết quả đã nộp nằm trong trường tùy chọn `comprehensionAttempts` phiên bản 1 và được ghép theo ID khi đồng bộ GitHub hoặc xuất sao lưu. Nội dung bài được đóng gói dùng ngoại tuyến. Việc nghe ngoại tuyến cần giọng tiếng Anh đã được thiết bị tải sẵn.

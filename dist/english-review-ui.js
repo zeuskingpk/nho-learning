@@ -8,7 +8,7 @@ import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
 const titles = {listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
-export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>''}) {
+export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>''}) {
   let session = null, playing = false, opening = false;
   let cachedState, cachedRows, cachedById, cachedAt = 0;
   const day = time => new Date(time).toLocaleDateString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
@@ -32,6 +32,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
       <a class="vocab-entry" href="#english/listen">♫ Nghe rồi điền từ <span>→</span></a>
       <a class="vocab-entry" href="#english/mixed">⟳ Ôn tổng hợp <span>${quota.due} đến hạn · ${eligible.length} từ</span></a>
       ${grammarLink()}
+      ${comprehensionLinks()}
       <a class="vocab-entry" href="#english/mistakes">✎ Từ sai cuối ngày <span>${reviewCandidates(rows(),'mistakes').length} từ còn sai</span></a>
     </div></section>`;
   }
@@ -58,7 +59,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     </section><section class="panel english-dashboard"><h2>Kết quả theo kỹ năng</h2>
       <div class="english-period"><a href="#english">Hôm nay</a><a href="#english/progress/7">7 ngày</a><a href="#english/progress/30">30 ngày</a></div>
       <ul>${Object.entries({meaning:'Nhận diện nghĩa',write:'Gõ từ theo nghĩa',listen:'Nghe và gõ'}).map(([key,label])=>{const data=selected.skills[key];return `<li>${label}<strong>${data.total?`${data.correct}/${data.total} đúng`:'Chưa có dữ liệu'}</strong></li>`;}).join('')}</ul>
-      <p class="sub">Các chỉ số hiện đo kỹ năng từ vựng. Kết quả Ngữ pháp nằm trong mục Ngữ pháp bên dưới.</p>
+      <p class="sub">Các chỉ số hiện đo kỹ năng từ vựng. Bài Ngữ pháp, Nghe hiểu và Đọc hiểu có lịch sử riêng ở các mục bên dưới.</p>
     </section><section class="panel english-dashboard"><h2>Từ cần luyện lại</h2>
       ${weakness.length?`<ul>${weakness.map(row=>`<li><span lang="en">${esc(row.word.word)}</span><strong>${row.pending.learningKind==='L2'||row.pending.englishPractice?.format==='listen'?'Nghe và gõ':row.pending.learningKind==='L1'?'Nhận diện nghĩa':'Cần ôn lại'}</strong></li>`).join('')}</ul><a href="#english/mistakes">Xem danh sách từ sai →</a>`:'<p>Chưa có từ cần luyện lại.</p>'}
     </section>`+links();

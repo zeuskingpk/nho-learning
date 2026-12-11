@@ -227,4 +227,28 @@ public class LearningUiTest extends InstrumentationTestCase {
             runTestOnUiThread(()->activity.finish());
         }
     }
+
+    public void testComprehensionTranscriptGateAndReadingHistory()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();
+        activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            until("!!document.querySelector('.english-hub a[href=\"#comprehension/listen\"]')");
+            js("location.hash='#comprehension/lesson/room-change'");until("!!document.querySelector('#comprehension-player')");
+            assertEquals("true",js("document.querySelector('#comprehension-submit').disabled && !document.body.innerText.includes('not room twenty')"));
+            // Playback routing and counters are verified with a stub in the JS suite.
+            // The isolated emulator does not need a downloaded voice to verify submission.
+            js("localStorage.setItem('nho-comprehension-draft:room-change',JSON.stringify({listens:2,answers:[null,null]}));window.comprehensionReload=1");
+            runTestOnUiThread(()->activity.web.reload());until("typeof window.comprehensionReload==='undefined' && !!document.querySelector('#comprehension-submit:not(:disabled)')");
+            assertEquals("true",js("!document.body.innerText.includes('not room twenty')"));
+            js("(()=>{const f=document.querySelector('#comprehension-answer');f.elements.q0.value='9:15';f.querySelector('[name=q1][value=\"1\"]').click();f.requestSubmit()})()");
+            until("location.hash.startsWith('#comprehension/result/') && !!document.querySelector('.comprehension-panel details')");
+            js("document.querySelector('.comprehension-panel details summary').click()");until("document.body.innerText.includes('not room twenty') && document.body.innerText.includes('2/2 câu đúng')");
+            js("location.hash='#comprehension/lesson/bus-note'");until("!!document.querySelector('[name=summary]')");
+            js("(()=>{const f=document.querySelector('#comprehension-answer');document.querySelector('[data-reading-mark]').click();f.querySelector('[name=q0][value=\"0\"]').click();f.querySelector('[name=q1][value=\"1\"]').click();f.elements.summary.value='Meet early and bring water.';f.requestSubmit()})()");
+            until("document.body.innerText.includes('Meet early and bring water.') && !!document.querySelector('.comprehension-paragraph.marked')");
+            js("window.readReload=1");runTestOnUiThread(()->activity.web.reload());
+            until("typeof window.readReload==='undefined' && document.body.innerText.includes('Meet early and bring water.')");
+            assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
+        }finally{runTestOnUiThread(()->activity.finish());}
+    }
 }
