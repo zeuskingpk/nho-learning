@@ -232,3 +232,10 @@ Hạn mức và các lượt mở từ lưu cùng tiến độ trong bản sao v
 **Luyện tiếng Anh → Kế hoạch và tiến độ** mở bảng điểm theo ngày, 7 ngày hoặc 30 ngày. Chỉ tính các bài đã chấm cho ba dạng từ vựng đang có. Mục thời gian dùng các lượt có ghi thời lượng. Bảng từ cần luyện lấy từ danh sách lỗi chưa sửa, kèm lối vào nhóm L0–L3 đang học.
 
 **Kế hoạch hôm nay** chọn 1–120 phút dự kiến, khoảng một câu mỗi phút. Kế hoạch ưu tiên từ đến hạn, sau đó đến từ sai và ôn xen kẽ. Câu đã làm được ghi trong nhật ký bằng ID ổn định, mở lại sẽ tiếp tục phần còn lại. Từ mới dựa vào hạn mức đã có. Câu bỏ qua được ghi riêng và không tính là trả lời đúng. Nhật ký, kế hoạch và bản sao lưu giữ cùng dữ liệu hiện có. Hai thiết bị tạo kế hoạch ngoại tuyến có thể có hai kế hoạch cùng ngày, mỗi bản giữ lịch sử riêng và đều có đường dẫn mở lại.
+
+
+## English Learning Center — Phase 2
+
+Mở **Luyện tiếng Anh → Ngữ pháp**. Có 20 bài theo bốn nhóm với 41 câu sửa lỗi và viết lại. Mỗi bài trình bày quy tắc, cách dùng, ví dụ, điểm dễ nhầm và câu tự giải thích. Phản hồi hiển thị câu mẫu, lý do và ví dụ tương tự. Hệ thống chỉ đối chiếu với đáp án đã soạn và biến thể được chấp nhận.
+
+Các lượt làm bài được lưu trong trường tùy chọn `grammarAttempts` phiên bản 1. Lịch riêng của mỗi câu được tính lại bằng SM-2 từ các lượt làm, đúng lần đầu hẹn sau một ngày, sai hẹn sau 10 phút. Câu đúng trước hạn là lượt luyện thêm và không kéo dài lịch. Xem lời giải hoặc mở bài học không tự ghi một lượt trả lời. GitHub ghép lượt làm theo ID. Trường mới đi cùng bản sao JSON, còn bản sao cũ vẫn mở bằng định dạng hiện tại.

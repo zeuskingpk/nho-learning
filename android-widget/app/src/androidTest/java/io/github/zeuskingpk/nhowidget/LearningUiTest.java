@@ -198,4 +198,33 @@ public class LearningUiTest extends InstrumentationTestCase {
             runTestOnUiThread(()->activity.finish());
         }
     }
+
+    public void testGrammarExercisesAndScheduledReview()throws Throwable{
+        Context c=getInstrumentation().getTargetContext();
+        activity=(LearningActivity)getInstrumentation().startActivitySync(new Intent(c,LearningActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            until("!!document.querySelector('.english-hub a[href=\"#grammar\"]')");
+            js("document.querySelector('.english-hub a[href=\"#grammar\"]').click()");
+            until("!!document.querySelector('a[href=\"#grammar/present-simple\"]')");
+            js("document.querySelector('a[href=\"#grammar/present-simple\"]').click()");
+            until("!!document.querySelector('.grammar-rule')");
+            js("document.querySelector('a[href=\"#grammar/present-simple/present-simple-1\"]').click()");
+            until("!!document.querySelector('#grammar-answer-form')");
+            assertEquals("true",js("!document.querySelector('.grammar-question').innerText.includes('My brother studies English every night.')"));
+            js("(()=>{const f=document.querySelector('#grammar-answer-form');f.elements.answer.value='My brother studies English every night.';f.requestSubmit()})()");
+            until("!!document.querySelector('.grammar-question .vocab-feedback.correct')");
+            assertEquals("true",js("!!document.querySelector('#review-next-dock [data-grammar-next]')"));
+            js("document.querySelector('[data-grammar-next]').click()");
+            until("location.hash.endsWith('/present-simple-2') && !!document.querySelector('#grammar-answer-form')");
+            js("(()=>{const f=document.querySelector('#grammar-answer-form');f.elements.answer.value='Does she walks to school?';f.requestSubmit()})()");
+            until("!!document.querySelector('.grammar-question .vocab-feedback.incorrect')");
+            js("(()=>{window.grammarPersisted=false;const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('state');q.onsuccess=()=>{const st=q.result;store.put(st,'grammar-original');const first=st.grammarAttempts.find(a=>a.itemId==='present-simple-1'),second=st.grammarAttempts.find(a=>a.itemId==='present-simple-2');if(first?.correct===true&&second?.correct===false){second.time-=3600000;store.put(st,'state');tx.oncomplete=()=>{r.result.close();window.grammarPersisted=true}}}}})()");until("window.grammarPersisted===true");
+            js("location.hash='#grammar'");runTestOnUiThread(()->activity.web.reload());
+            until("typeof window.grammarPersisted==='undefined' && !!document.querySelector('a[href=\"#grammar/review/present-simple-2\"]')");
+            assertEquals("true",js("document.documentElement.scrollWidth<=innerWidth+1"));
+        }finally{
+            js("(()=>{window.grammarRestored=false;const r=indexedDB.open('nho-learning');r.onsuccess=()=>{const tx=r.result.transaction('data','readwrite'),store=tx.objectStore('data'),q=store.get('grammar-original');q.onsuccess=()=>{if(q.result)store.put(q.result,'state')};tx.oncomplete=()=>{r.result.close();window.grammarRestored=true}}})()");until("window.grammarRestored===true");
+            runTestOnUiThread(()->activity.finish());
+        }
+    }
 }
