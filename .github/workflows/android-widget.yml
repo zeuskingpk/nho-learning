@@ -33,11 +33,14 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Verify RemoteViews and capture Android previews
+        env:
+          QEMU_AUDIO_DRV: none
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
           arch: x86_64
           profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
           disable-animations: false
           script: |
             gradle -p android-widget --no-daemon connectedDebugAndroidTest

@@ -271,8 +271,9 @@ public class LearningUiTest extends InstrumentationTestCase {
             until("location.hash.startsWith('#production/result/') && document.querySelector('#app').innerText.includes('I study English after class.')");
             js("location.hash='#production/speaking/leave-message'");
             until("!!document.querySelector('[data-production=record]:not(:disabled)')");
-            js("document.querySelector('[data-production=record]').click()");
-            until("document.querySelector('[data-production=record]').textContent.includes('Dừng ghi')");
+            js("(()=>{const media=navigator.mediaDevices, gum=media.getUserMedia.bind(media);media.getUserMedia=constraints=>gum(constraints).catch(e=>{window.captureError=e.name+': '+e.message;throw e});document.querySelector('[data-production=record]').click()})()");
+            until("!!window.captureError || document.querySelector('[data-production=record]').textContent.includes('Dừng ghi')");
+            assertEquals("Android microphone initialization", "null",js("window.captureError || null"));
             Thread.sleep(1300);
             js("document.querySelector('[data-production=record]').click()");
             until("!!document.querySelector('#production-playback audio') && !document.querySelector('#production-submit').disabled");
