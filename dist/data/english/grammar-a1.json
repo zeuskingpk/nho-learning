@@ -1,0 +1,4018 @@
+{
+  "version": 1,
+  "lessons": {
+    "a1-g01": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g01-01",
+              "sourceNumber": 1,
+              "prompt": "I ___ a student.",
+              "kind": "choice",
+              "options": [
+                "am",
+                "are",
+                "is"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-02",
+              "sourceNumber": 2,
+              "prompt": "My sister ___ ten.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-03",
+              "sourceNumber": 3,
+              "prompt": "You ___ in my class.",
+              "kind": "choice",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-04",
+              "sourceNumber": 4,
+              "prompt": "We ___ at home.",
+              "kind": "choice",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-05",
+              "sourceNumber": 5,
+              "prompt": "He ___ my uncle.",
+              "kind": "choice",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-06",
+              "sourceNumber": 6,
+              "prompt": "They ___ my parents.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-07",
+              "sourceNumber": 7,
+              "prompt": "It ___ my new bag.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-08",
+              "sourceNumber": 8,
+              "prompt": "The books ___ on the table.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g01-09",
+              "sourceNumber": 9,
+              "prompt": "My name ___ Khai.",
+              "kind": "choice",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-10",
+              "sourceNumber": 10,
+              "prompt": "My brother and I ___ from Viet Nam.",
+              "kind": "choice",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g01-11",
+              "sourceNumber": 11,
+              "prompt": "Mai is my sister. ___ is ten.",
+              "kind": "choice",
+              "options": [
+                "She",
+                "He",
+                "Her"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-12",
+              "sourceNumber": 12,
+              "prompt": "I'm Ben. ___ family is small.",
+              "kind": "choice",
+              "options": [
+                "My",
+                "I",
+                "Me"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-13",
+              "sourceNumber": 13,
+              "prompt": "These are Tom and Kim. ___ are my cousins.",
+              "kind": "choice",
+              "options": [
+                "We",
+                "Their",
+                "They"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-14",
+              "sourceNumber": 14,
+              "prompt": "Nam is a student. ___ bag is blue.",
+              "kind": "choice",
+              "options": [
+                "His",
+                "Him",
+                "He"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-15",
+              "sourceNumber": 15,
+              "prompt": "The cat is small. ___ name is Mimi.",
+              "kind": "choice",
+              "options": [
+                "It's",
+                "Its",
+                "It"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g01-16",
+              "sourceNumber": 16,
+              "prompt": "This is Lan's room. ___ desk is white.",
+              "kind": "choice",
+              "options": [
+                "Her",
+                "His",
+                "She"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g01-17",
+              "sourceNumber": 17,
+              "prompt": "You and I are in Class A. ___ teacher is Mr Lee.",
+              "kind": "choice",
+              "options": [
+                "We",
+                "Your",
+                "Our"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-18",
+              "sourceNumber": 18,
+              "prompt": "Hi, Anna. Is this ___ phone?",
+              "kind": "choice",
+              "options": [
+                "you",
+                "her",
+                "your"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-19",
+              "sourceNumber": 19,
+              "prompt": "My parents work here. ___ office is on this street.",
+              "kind": "choice",
+              "options": [
+                "They",
+                "Our",
+                "Their"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g01-20",
+              "sourceNumber": 20,
+              "prompt": "The two boys are students. ___ are in Class B.",
+              "kind": "choice",
+              "options": [
+                "Their",
+                "They",
+                "He"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g01-21",
+              "sourceNumber": 21,
+              "prompt": "(+) I ___ at the bus stop.",
+              "kind": "fill",
+              "answers": [
+                "am"
+              ]
+            },
+            {
+              "id": "a1-g01-22",
+              "sourceNumber": 22,
+              "prompt": "(-) My sister ___ at school today.",
+              "kind": "fill",
+              "answers": [
+                "is not",
+                "isn't"
+              ]
+            },
+            {
+              "id": "a1-g01-23",
+              "sourceNumber": 23,
+              "prompt": "(-) We ___ from London.",
+              "kind": "fill",
+              "answers": [
+                "are not",
+                "aren't"
+              ]
+            },
+            {
+              "id": "a1-g01-24",
+              "sourceNumber": 24,
+              "prompt": "(+) His parents ___ at home.",
+              "kind": "fill",
+              "answers": [
+                "are"
+              ]
+            },
+            {
+              "id": "a1-g01-25",
+              "sourceNumber": 25,
+              "prompt": "(-) I ___ his brother.",
+              "kind": "fill",
+              "answers": [
+                "am not"
+              ]
+            },
+            {
+              "id": "a1-g01-26",
+              "sourceNumber": 26,
+              "prompt": "(+) The dog and cat ___ in the garden.",
+              "kind": "fill",
+              "answers": [
+                "are"
+              ]
+            },
+            {
+              "id": "a1-g01-27",
+              "sourceNumber": 27,
+              "prompt": "(-) This ___ my phone.",
+              "kind": "fill",
+              "answers": [
+                "is not",
+                "isn't"
+              ]
+            },
+            {
+              "id": "a1-g01-28",
+              "sourceNumber": 28,
+              "prompt": "(-) You ___ late today.",
+              "kind": "fill",
+              "answers": [
+                "are not",
+                "aren't"
+              ]
+            },
+            {
+              "id": "a1-g01-29",
+              "sourceNumber": 29,
+              "prompt": "(+) Her full name ___ Anna Lee.",
+              "kind": "fill",
+              "answers": [
+                "is"
+              ]
+            },
+            {
+              "id": "a1-g01-30",
+              "sourceNumber": 30,
+              "prompt": "(-) The chairs ___ in the kitchen.",
+              "kind": "fill",
+              "answers": [
+                "are not",
+                "aren't"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g01-31",
+              "sourceNumber": 31,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "your",
+                "Is",
+                "this",
+                "book"
+              ],
+              "answers": [
+                "Is this your book?"
+              ]
+            },
+            {
+              "id": "a1-g01-32",
+              "sourceNumber": 32,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "at",
+                "I",
+                "the shop",
+                "am"
+              ],
+              "answers": [
+                "I am at the shop."
+              ]
+            },
+            {
+              "id": "a1-g01-33",
+              "sourceNumber": 33,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "Their",
+                "red",
+                "bag",
+                "is"
+              ],
+              "answers": [
+                "Their bag is red."
+              ]
+            },
+            {
+              "id": "a1-g01-34",
+              "sourceNumber": 34,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "she",
+                "Who",
+                "is"
+              ],
+              "answers": [
+                "Who is she?"
+              ]
+            },
+            {
+              "id": "a1-g01-35",
+              "sourceNumber": 35,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "my",
+                "not",
+                "These",
+                "shoes",
+                "are"
+              ],
+              "answers": [
+                "These are not my shoes."
+              ]
+            },
+            {
+              "id": "a1-g01-36",
+              "sourceNumber": 36,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "your",
+                "Are",
+                "grandparents",
+                "they"
+              ],
+              "answers": [
+                "Are they your grandparents?"
+              ]
+            },
+            {
+              "id": "a1-g01-37",
+              "sourceNumber": 37,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "our",
+                "Where",
+                "classroom",
+                "is"
+              ],
+              "answers": [
+                "Where is our classroom?"
+              ]
+            },
+            {
+              "id": "a1-g01-38",
+              "sourceNumber": 38,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "brother's",
+                "It",
+                "is",
+                "bike",
+                "my"
+              ],
+              "answers": [
+                "It is my brother's bike."
+              ]
+            },
+            {
+              "id": "a1-g01-39",
+              "sourceNumber": 39,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "is",
+                "on",
+                "My family photo",
+                "the desk"
+              ],
+              "answers": [
+                "My family photo is on the desk."
+              ]
+            },
+            {
+              "id": "a1-g01-40",
+              "sourceNumber": 40,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "our teacher",
+                "Ms Lee",
+                "is",
+                "and",
+                "She is",
+                "her name"
+              ],
+              "answers": [
+                "She is our teacher and her name is Ms Lee."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g01-41",
+              "sourceNumber": 41,
+              "prompt": "My sister are at home.",
+              "kind": "short",
+              "answers": [
+                "My sister is at home."
+              ]
+            },
+            {
+              "id": "a1-g01-42",
+              "sourceNumber": 42,
+              "prompt": "He name is Dan.",
+              "kind": "short",
+              "answers": [
+                "His name is Dan."
+              ]
+            },
+            {
+              "id": "a1-g01-43",
+              "sourceNumber": 43,
+              "prompt": "The cats is in the garden.",
+              "kind": "short",
+              "answers": [
+                "The cats are in the garden."
+              ]
+            },
+            {
+              "id": "a1-g01-44",
+              "sourceNumber": 44,
+              "prompt": "I'm Linh and this is I brother.",
+              "kind": "short",
+              "answers": [
+                "I'm Linh and this is my brother.",
+                "I am Linh and this is my brother."
+              ]
+            },
+            {
+              "id": "a1-g01-45",
+              "sourceNumber": 45,
+              "prompt": "We is ready for class.",
+              "kind": "short",
+              "answers": [
+                "We are ready for class."
+              ]
+            },
+            {
+              "id": "a1-g01-46",
+              "sourceNumber": 46,
+              "prompt": "These are my cousins. They room is upstairs. (Chép câu thứ hai.)",
+              "kind": "short",
+              "answers": [
+                "Their room is upstairs."
+              ]
+            },
+            {
+              "id": "a1-g01-47",
+              "sourceNumber": 47,
+              "prompt": "Is your parents at work?",
+              "kind": "short",
+              "answers": [
+                "Are your parents at work?"
+              ]
+            },
+            {
+              "id": "a1-g01-48",
+              "sourceNumber": 48,
+              "prompt": "Mai is nine. She favorite book is here. (Chép câu thứ hai.)",
+              "kind": "short",
+              "answers": [
+                "Her favorite book is here."
+              ]
+            },
+            {
+              "id": "a1-g01-49",
+              "sourceNumber": 49,
+              "prompt": "Are you in Class B? — Yes, I is. (Chép câu trả lời.)",
+              "kind": "short",
+              "answers": [
+                "Yes, I am."
+              ]
+            },
+            {
+              "id": "a1-g01-50",
+              "sourceNumber": 50,
+              "prompt": "My cat is white and it's eyes are green.",
+              "kind": "short",
+              "answers": [
+                "My cat is white and its eyes are green."
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g02": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g02-01",
+              "sourceNumber": 1,
+              "prompt": "I have ___ pencil. (Nhắc lần đầu.)",
+              "kind": "choice",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-02",
+              "sourceNumber": 2,
+              "prompt": "This is ___ orange. Do you want it?",
+              "kind": "choice",
+              "options": [
+                "an",
+                "—",
+                "a"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-03",
+              "sourceNumber": 3,
+              "prompt": "She has ___ umbrella in her bag.",
+              "kind": "choice",
+              "options": [
+                "a",
+                "an",
+                "—"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-04",
+              "sourceNumber": 4,
+              "prompt": "I can see ___ dog. The dog is under a chair.",
+              "kind": "choice",
+              "options": [
+                "—",
+                "a",
+                "an"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-05",
+              "sourceNumber": 5,
+              "prompt": "There is a bag on the desk. ___ bag is mine.",
+              "kind": "choice",
+              "options": [
+                "A",
+                "The",
+                "An"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-06",
+              "sourceNumber": 6,
+              "prompt": "Mr Lee is ___ teacher.",
+              "kind": "choice",
+              "options": [
+                "a",
+                "an",
+                "—"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-07",
+              "sourceNumber": 7,
+              "prompt": "He has ___ old bike.",
+              "kind": "choice",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-08",
+              "sourceNumber": 8,
+              "prompt": "There is ___ egg in the box.",
+              "kind": "choice",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-09",
+              "sourceNumber": 9,
+              "prompt": "There is a desk in my room. ___ desk is white.",
+              "kind": "choice",
+              "options": [
+                "The",
+                "An",
+                "—"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-10",
+              "sourceNumber": 10,
+              "prompt": "My cousin is ___ student.",
+              "kind": "choice",
+              "options": [
+                "—",
+                "a",
+                "an"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g02-11",
+              "sourceNumber": 11,
+              "prompt": "two ___ (book)",
+              "kind": "fill",
+              "answers": [
+                "books"
+              ]
+            },
+            {
+              "id": "a1-g02-12",
+              "sourceNumber": 12,
+              "prompt": "three ___ (chair)",
+              "kind": "fill",
+              "answers": [
+                "chairs"
+              ]
+            },
+            {
+              "id": "a1-g02-13",
+              "sourceNumber": 13,
+              "prompt": "five ___ (box)",
+              "kind": "fill",
+              "answers": [
+                "boxes"
+              ]
+            },
+            {
+              "id": "a1-g02-14",
+              "sourceNumber": 14,
+              "prompt": "four ___ (bus)",
+              "kind": "fill",
+              "answers": [
+                "buses"
+              ]
+            },
+            {
+              "id": "a1-g02-15",
+              "sourceNumber": 15,
+              "prompt": "two ___ (watch)",
+              "kind": "fill",
+              "answers": [
+                "watches"
+              ]
+            },
+            {
+              "id": "a1-g02-16",
+              "sourceNumber": 16,
+              "prompt": "three ___ (baby)",
+              "kind": "fill",
+              "answers": [
+                "babies"
+              ]
+            },
+            {
+              "id": "a1-g02-17",
+              "sourceNumber": 17,
+              "prompt": "two ___ (child)",
+              "kind": "fill",
+              "answers": [
+                "children"
+              ]
+            },
+            {
+              "id": "a1-g02-18",
+              "sourceNumber": 18,
+              "prompt": "four ___ (woman)",
+              "kind": "fill",
+              "answers": [
+                "women"
+              ]
+            },
+            {
+              "id": "a1-g02-19",
+              "sourceNumber": 19,
+              "prompt": "three ___ (man)",
+              "kind": "fill",
+              "answers": [
+                "men"
+              ]
+            },
+            {
+              "id": "a1-g02-20",
+              "sourceNumber": 20,
+              "prompt": "five ___ (city)",
+              "kind": "fill",
+              "answers": [
+                "cities"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g02-21",
+              "sourceNumber": 21,
+              "prompt": "[Một quyển sách ngay trước mặt] ___ book is mine.",
+              "kind": "choice",
+              "options": [
+                "This",
+                "These",
+                "That"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-22",
+              "sourceNumber": 22,
+              "prompt": "[Những cái ghế ở đằng kia] ___ chairs are blue.",
+              "kind": "choice",
+              "options": [
+                "That",
+                "These",
+                "Those"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g02-23",
+              "sourceNumber": 23,
+              "prompt": "[Hai cái ly trên tay] ___ are my glasses.",
+              "kind": "choice",
+              "options": [
+                "This",
+                "These",
+                "Those"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-24",
+              "sourceNumber": 24,
+              "prompt": "[Một tòa nhà phía xa] ___ is my school.",
+              "kind": "choice",
+              "options": [
+                "This",
+                "Those",
+                "That"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g02-25",
+              "sourceNumber": 25,
+              "prompt": "[Chiếc áo đang cầm] Is ___ shirt new?",
+              "kind": "choice",
+              "options": [
+                "these",
+                "those",
+                "this"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g02-26",
+              "sourceNumber": 26,
+              "prompt": "[Hai xe đạp ngay bên cạnh] Are ___ your bikes?",
+              "kind": "choice",
+              "options": [
+                "that",
+                "this",
+                "these"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g02-27",
+              "sourceNumber": 27,
+              "prompt": "[Một cây ở xa] Look at ___ tree over there.",
+              "kind": "choice",
+              "options": [
+                "those",
+                "that",
+                "this"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g02-28",
+              "sourceNumber": 28,
+              "prompt": "[Hai chiếc túi ở xa] Are ___ your bags over there?",
+              "kind": "choice",
+              "options": [
+                "those",
+                "this",
+                "that"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g02-29",
+              "sourceNumber": 29,
+              "prompt": "[Các quả táo ngay trước mặt] ___ apples are for lunch.",
+              "kind": "choice",
+              "options": [
+                "Those",
+                "That",
+                "These"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g02-30",
+              "sourceNumber": 30,
+              "prompt": "[Một tấm ảnh trên tay] ___ is a photo of my family.",
+              "kind": "choice",
+              "options": [
+                "These",
+                "This",
+                "Those"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g02-31",
+              "sourceNumber": 31,
+              "prompt": "This is a pen.",
+              "kind": "rewrite",
+              "answers": [
+                "These are pens."
+              ]
+            },
+            {
+              "id": "a1-g02-32",
+              "sourceNumber": 32,
+              "prompt": "That is a bus.",
+              "kind": "rewrite",
+              "answers": [
+                "Those are buses."
+              ]
+            },
+            {
+              "id": "a1-g02-33",
+              "sourceNumber": 33,
+              "prompt": "This is an egg.",
+              "kind": "rewrite",
+              "answers": [
+                "These are eggs."
+              ]
+            },
+            {
+              "id": "a1-g02-34",
+              "sourceNumber": 34,
+              "prompt": "That is a watch.",
+              "kind": "rewrite",
+              "answers": [
+                "Those are watches."
+              ]
+            },
+            {
+              "id": "a1-g02-35",
+              "sourceNumber": 35,
+              "prompt": "This is a child.",
+              "kind": "rewrite",
+              "answers": [
+                "These are children."
+              ]
+            },
+            {
+              "id": "a1-g02-36",
+              "sourceNumber": 36,
+              "prompt": "That is a woman.",
+              "kind": "rewrite",
+              "answers": [
+                "Those are women."
+              ]
+            },
+            {
+              "id": "a1-g02-37",
+              "sourceNumber": 37,
+              "prompt": "This is a box.",
+              "kind": "rewrite",
+              "answers": [
+                "These are boxes."
+              ]
+            },
+            {
+              "id": "a1-g02-38",
+              "sourceNumber": 38,
+              "prompt": "That is a baby.",
+              "kind": "rewrite",
+              "answers": [
+                "Those are babies."
+              ]
+            },
+            {
+              "id": "a1-g02-39",
+              "sourceNumber": 39,
+              "prompt": "This is an old chair.",
+              "kind": "rewrite",
+              "answers": [
+                "These are old chairs."
+              ]
+            },
+            {
+              "id": "a1-g02-40",
+              "sourceNumber": 40,
+              "prompt": "That is a white dress.",
+              "kind": "rewrite",
+              "answers": [
+                "Those are white dresses."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g02-41",
+              "sourceNumber": 41,
+              "prompt": "I like ___ dogs. (Nói chung.)",
+              "kind": "fill",
+              "answers": [
+                "—",
+                "no article"
+              ]
+            },
+            {
+              "id": "a1-g02-42",
+              "sourceNumber": 42,
+              "prompt": "There is ___ orange bag by the door. (Nhắc lần đầu.)",
+              "kind": "fill",
+              "answers": [
+                "an"
+              ]
+            },
+            {
+              "id": "a1-g02-43",
+              "sourceNumber": 43,
+              "prompt": "There is only one door here. Open ___ door, please.",
+              "kind": "fill",
+              "answers": [
+                "the"
+              ]
+            },
+            {
+              "id": "a1-g02-44",
+              "sourceNumber": 44,
+              "prompt": "She's ___ English teacher at my school. (Giới thiệu nghề.)",
+              "kind": "fill",
+              "answers": [
+                "an"
+              ]
+            },
+            {
+              "id": "a1-g02-45",
+              "sourceNumber": 45,
+              "prompt": "He is ___ university student.",
+              "explanationVi": "University bắt đầu bằng âm /j/, giống âm đầu của “you”.",
+              "kind": "fill",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "id": "a1-g02-46",
+              "sourceNumber": 46,
+              "prompt": "There is ___ blue book in my bag. (Nhắc lần đầu.)",
+              "kind": "fill",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "id": "a1-g02-47",
+              "sourceNumber": 47,
+              "prompt": "We have a dog and a cat. ___ dog is big.",
+              "kind": "fill",
+              "answers": [
+                "the"
+              ]
+            },
+            {
+              "id": "a1-g02-48",
+              "sourceNumber": 48,
+              "prompt": "She has two cats. ___ cats sleep in her room. (Chính hai con mèo này.)",
+              "kind": "fill",
+              "answers": [
+                "the"
+              ]
+            },
+            {
+              "id": "a1-g02-49",
+              "sourceNumber": 49,
+              "prompt": "The lesson is ___ hour long.",
+              "explanationVi": "Chữ h trong hour là âm câm. Từ bắt đầu bằng nguyên âm khi đọc.",
+              "kind": "fill",
+              "answers": [
+                "an"
+              ]
+            },
+            {
+              "id": "a1-g02-50",
+              "sourceNumber": 50,
+              "prompt": "___ bananas are yellow when they are ready to eat. (Nói chung.)",
+              "kind": "fill",
+              "answers": [
+                "—",
+                "no article"
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g03": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g03-01",
+              "sourceNumber": 1,
+              "prompt": "There ___ a chair by the door.",
+              "kind": "choice",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-02",
+              "sourceNumber": 2,
+              "prompt": "There ___ two windows in my room.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-03",
+              "sourceNumber": 3,
+              "prompt": "There ___ a bus at the stop.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g03-04",
+              "sourceNumber": 4,
+              "prompt": "There ___ three books on the desk.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-05",
+              "sourceNumber": 5,
+              "prompt": "There ___ a new café on this street.",
+              "kind": "choice",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-06",
+              "sourceNumber": 6,
+              "prompt": "There ___ two parks near my home.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-07",
+              "sourceNumber": 7,
+              "prompt": "There ___ some milk in the fridge.",
+              "kind": "choice",
+              "options": [
+                "am",
+                "are",
+                "is"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-08",
+              "sourceNumber": 8,
+              "prompt": "There ___ some apples in the bag.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-09",
+              "sourceNumber": 9,
+              "prompt": "There ___ one ticket on the table.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g03-10",
+              "sourceNumber": 10,
+              "prompt": "There ___ four people at the door.",
+              "kind": "choice",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g03-11",
+              "sourceNumber": 11,
+              "prompt": "The keys are ___ my bag. (Bên trong.)",
+              "kind": "fill",
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "id": "a1-g03-12",
+              "sourceNumber": 12,
+              "prompt": "The cup is ___ the table. (Trên mặt bàn.)",
+              "kind": "fill",
+              "answers": [
+                "on"
+              ]
+            },
+            {
+              "id": "a1-g03-13",
+              "sourceNumber": 13,
+              "prompt": "Wait for me ___ the bus stop.",
+              "kind": "fill",
+              "answers": [
+                "at"
+              ]
+            },
+            {
+              "id": "a1-g03-14",
+              "sourceNumber": 14,
+              "prompt": "The map is ___ the wall.",
+              "kind": "fill",
+              "answers": [
+                "on"
+              ]
+            },
+            {
+              "id": "a1-g03-15",
+              "sourceNumber": 15,
+              "prompt": "There is water ___ the bottle.",
+              "kind": "fill",
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "id": "a1-g03-16",
+              "sourceNumber": 16,
+              "prompt": "They live ___ Ha Noi.",
+              "kind": "fill",
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "id": "a1-g03-17",
+              "sourceNumber": 17,
+              "prompt": "The teacher is ___ the classroom. (Bên trong.)",
+              "kind": "fill",
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "id": "a1-g03-18",
+              "sourceNumber": 18,
+              "prompt": "The bus is ___ the station now. (Tại điểm đó.)",
+              "kind": "fill",
+              "answers": [
+                "at"
+              ]
+            },
+            {
+              "id": "a1-g03-19",
+              "sourceNumber": 19,
+              "prompt": "Your name is ___ the card. (In trên thẻ.)",
+              "kind": "fill",
+              "answers": [
+                "on"
+              ]
+            },
+            {
+              "id": "a1-g03-20",
+              "sourceNumber": 20,
+              "prompt": "Meet me ___ the door. (Tại cửa.)",
+              "kind": "fill",
+              "answers": [
+                "at"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g03-21",
+              "sourceNumber": 21,
+              "prompt": "The shop opens ___ 9 a.m.",
+              "kind": "choice",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-22",
+              "sourceNumber": 22,
+              "prompt": "My birthday is ___ July.",
+              "kind": "choice",
+              "options": [
+                "at",
+                "in",
+                "on"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-23",
+              "sourceNumber": 23,
+              "prompt": "We study English ___ Monday.",
+              "kind": "choice",
+              "options": [
+                "at",
+                "on",
+                "in"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-24",
+              "sourceNumber": 24,
+              "prompt": "I go to bed ___ midnight.",
+              "kind": "choice",
+              "options": [
+                "in",
+                "at",
+                "on"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-25",
+              "sourceNumber": 25,
+              "prompt": "She works ___ the morning.",
+              "kind": "choice",
+              "options": [
+                "at",
+                "on",
+                "in"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-26",
+              "sourceNumber": 26,
+              "prompt": "The test is ___ 12 May.",
+              "kind": "choice",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-27",
+              "sourceNumber": 27,
+              "prompt": "The class starts ___ noon.",
+              "kind": "choice",
+              "options": [
+                "at",
+                "in",
+                "on"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g03-28",
+              "sourceNumber": 28,
+              "prompt": "I see him ___ Friday evening.",
+              "kind": "choice",
+              "options": [
+                "at",
+                "on",
+                "in"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g03-29",
+              "sourceNumber": 29,
+              "prompt": "It is cold here ___ winter.",
+              "kind": "choice",
+              "options": [
+                "on",
+                "at",
+                "in"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g03-30",
+              "sourceNumber": 30,
+              "prompt": "The café is open ___ lunchtime.",
+              "kind": "choice",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g03-31",
+              "sourceNumber": 31,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "there",
+                "Is",
+                "a bank",
+                "near here"
+              ],
+              "answers": [
+                "Is there a bank near here?"
+              ]
+            },
+            {
+              "id": "a1-g03-32",
+              "sourceNumber": 32,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "any books",
+                "there",
+                "Are",
+                "in the bag"
+              ],
+              "answers": [
+                "Are there any books in the bag?"
+              ]
+            },
+            {
+              "id": "a1-g03-33",
+              "sourceNumber": 33,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "not",
+                "There",
+                "a bus stop",
+                "is",
+                "on this street"
+              ],
+              "answers": [
+                "There is not a bus stop on this street."
+              ]
+            },
+            {
+              "id": "a1-g03-34",
+              "sourceNumber": 34,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "on the desk",
+                "are",
+                "two pens",
+                "There"
+              ],
+              "answers": [
+                "There are two pens on the desk."
+              ]
+            },
+            {
+              "id": "a1-g03-35",
+              "sourceNumber": 35,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "at",
+                "The train",
+                "eight",
+                "is"
+              ],
+              "answers": [
+                "The train is at eight."
+              ]
+            },
+            {
+              "id": "a1-g03-36",
+              "sourceNumber": 36,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "June",
+                "in",
+                "Our class",
+                "starts"
+              ],
+              "answers": [
+                "Our class starts in June."
+              ]
+            },
+            {
+              "id": "a1-g03-37",
+              "sourceNumber": 37,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "at the station",
+                "Meet",
+                "on Friday",
+                "me"
+              ],
+              "answers": [
+                "Meet me at the station on Friday.",
+                "Meet me on Friday at the station.",
+                "On Friday, meet me at the station."
+              ]
+            },
+            {
+              "id": "a1-g03-38",
+              "sourceNumber": 38,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "a photo",
+                "there",
+                "on the wall",
+                "Is"
+              ],
+              "answers": [
+                "Is there a photo on the wall?"
+              ]
+            },
+            {
+              "id": "a1-g03-39",
+              "sourceNumber": 39,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "at the shop",
+                "not",
+                "any people",
+                "There",
+                "are"
+              ],
+              "answers": [
+                "There are not any people at the shop.",
+                "At the shop, there are not any people."
+              ]
+            },
+            {
+              "id": "a1-g03-40",
+              "sourceNumber": 40,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "How many",
+                "there",
+                "are",
+                "in the room",
+                "tables"
+              ],
+              "answers": [
+                "How many tables are there in the room?",
+                "In the room, how many tables are there?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g03-41",
+              "sourceNumber": 41,
+              "prompt": "Điền hai từ, cách bằng dấu phẩy. The café opens ___ eight ___ Mondays.",
+              "kind": "fill",
+              "answers": [
+                "at, on"
+              ]
+            },
+            {
+              "id": "a1-g03-42",
+              "sourceNumber": 42,
+              "prompt": "Điền hai từ, cách bằng dấu phẩy. My photo is ___ the wall ___ my room.",
+              "kind": "fill",
+              "answers": [
+                "on, in"
+              ]
+            },
+            {
+              "id": "a1-g03-43",
+              "sourceNumber": 43,
+              "prompt": "Điền hai từ, cách bằng dấu phẩy. Wait ___ the bus stop ___ 5 p.m.",
+              "kind": "fill",
+              "answers": [
+                "at, at"
+              ]
+            },
+            {
+              "id": "a1-g03-44",
+              "sourceNumber": 44,
+              "prompt": "Điền hai từ, cách bằng dấu phẩy. There ___ some water ___ the bottle.",
+              "kind": "fill",
+              "answers": [
+                "is, in"
+              ]
+            },
+            {
+              "id": "a1-g03-45",
+              "sourceNumber": 45,
+              "prompt": "Sửa một từ. There are a lamp on the desk.",
+              "kind": "rewrite",
+              "answers": [
+                "There is a lamp on the desk."
+              ]
+            },
+            {
+              "id": "a1-g03-46",
+              "sourceNumber": 46,
+              "prompt": "Sửa một từ. The test is in Tuesday.",
+              "kind": "rewrite",
+              "answers": [
+                "The test is on Tuesday."
+              ]
+            },
+            {
+              "id": "a1-g03-47",
+              "sourceNumber": 47,
+              "prompt": "Sửa một từ. Are there a bank in this town?",
+              "kind": "rewrite",
+              "answers": [
+                "Is there a bank in this town?"
+              ]
+            },
+            {
+              "id": "a1-g03-48",
+              "sourceNumber": 48,
+              "prompt": "Sửa một từ. There isn't any chairs in this room.",
+              "kind": "rewrite",
+              "answers": [
+                "There aren't any chairs in this room.",
+                "There are not any chairs in this room."
+              ]
+            },
+            {
+              "id": "a1-g03-49",
+              "sourceNumber": 49,
+              "prompt": "Sửa một từ. Her birthday is at 10 April.",
+              "kind": "rewrite",
+              "answers": [
+                "Her birthday is on 10 April."
+              ]
+            },
+            {
+              "id": "a1-g03-50",
+              "sourceNumber": 50,
+              "prompt": "Sửa một từ. The keys are at the box. (Bên trong hộp.)",
+              "kind": "rewrite",
+              "answers": [
+                "The keys are in the box."
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g04": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g04-01",
+              "sourceNumber": 1,
+              "prompt": "I ___ two sisters.",
+              "kind": "choice",
+              "options": [
+                "have",
+                "am",
+                "has"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-02",
+              "sourceNumber": 2,
+              "prompt": "My uncle ___ a small shop.",
+              "kind": "choice",
+              "options": [
+                "has",
+                "have",
+                "is"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-03",
+              "sourceNumber": 3,
+              "prompt": "We ___ a class at nine.",
+              "kind": "choice",
+              "options": [
+                "have",
+                "are",
+                "has"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-04",
+              "sourceNumber": 4,
+              "prompt": "My parents ___ a car.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "has",
+                "have"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g04-05",
+              "sourceNumber": 5,
+              "prompt": "The school ___ a big library.",
+              "kind": "choice",
+              "options": [
+                "has",
+                "have",
+                "are"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-06",
+              "sourceNumber": 6,
+              "prompt": "Kim ___ got a red bag.",
+              "kind": "choice",
+              "options": [
+                "does",
+                "have",
+                "has"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g04-07",
+              "sourceNumber": 7,
+              "prompt": "My cat ___ got green eyes.",
+              "kind": "choice",
+              "options": [
+                "is",
+                "has",
+                "have"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-08",
+              "sourceNumber": 8,
+              "prompt": "They ___ got a new teacher.",
+              "kind": "choice",
+              "options": [
+                "have",
+                "has",
+                "are"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-09",
+              "sourceNumber": 9,
+              "prompt": "You ___ got a ticket, right?",
+              "kind": "choice",
+              "options": [
+                "has",
+                "do",
+                "have"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g04-10",
+              "sourceNumber": 10,
+              "prompt": "Ben and Dan ___ got bikes.",
+              "kind": "choice",
+              "options": [
+                "has",
+                "are",
+                "have"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g04-11",
+              "sourceNumber": 11,
+              "prompt": "I ___ (work) in an office.",
+              "kind": "fill",
+              "answers": [
+                "work"
+              ]
+            },
+            {
+              "id": "a1-g04-12",
+              "sourceNumber": 12,
+              "prompt": "She ___ (work) at a café.",
+              "kind": "fill",
+              "answers": [
+                "works"
+              ]
+            },
+            {
+              "id": "a1-g04-13",
+              "sourceNumber": 13,
+              "prompt": "Tom ___ (go) to class by bus.",
+              "kind": "fill",
+              "answers": [
+                "goes"
+              ]
+            },
+            {
+              "id": "a1-g04-14",
+              "sourceNumber": 14,
+              "prompt": "My parents ___ (live) in Ha Noi.",
+              "kind": "fill",
+              "answers": [
+                "live"
+              ]
+            },
+            {
+              "id": "a1-g04-15",
+              "sourceNumber": 15,
+              "prompt": "Ben ___ (watch) TV at night.",
+              "kind": "fill",
+              "answers": [
+                "watches"
+              ]
+            },
+            {
+              "id": "a1-g04-16",
+              "sourceNumber": 16,
+              "prompt": "We ___ (study) English on Mondays.",
+              "kind": "fill",
+              "answers": [
+                "study"
+              ]
+            },
+            {
+              "id": "a1-g04-17",
+              "sourceNumber": 17,
+              "prompt": "Anna ___ (study) English in the morning.",
+              "kind": "fill",
+              "answers": [
+                "studies"
+              ]
+            },
+            {
+              "id": "a1-g04-18",
+              "sourceNumber": 18,
+              "prompt": "They ___ (play) football after school.",
+              "kind": "fill",
+              "answers": [
+                "play"
+              ]
+            },
+            {
+              "id": "a1-g04-19",
+              "sourceNumber": 19,
+              "prompt": "She ___ (do) her homework at five.",
+              "kind": "fill",
+              "answers": [
+                "does"
+              ]
+            },
+            {
+              "id": "a1-g04-20",
+              "sourceNumber": 20,
+              "prompt": "The baby ___ (sleep) in the afternoon.",
+              "kind": "fill",
+              "answers": [
+                "sleeps"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g04-21",
+              "sourceNumber": 21,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "He always gets up at seven.",
+                "He gets always up at seven.",
+                "He gets up at always seven."
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-22",
+              "sourceNumber": 22,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "She is usually at home on Sundays.",
+                "She is at usually home on Sundays.",
+                "She usually at home is on Sundays."
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g04-23",
+              "sourceNumber": 23,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "My brother drinks never coffee.",
+                "My brother never drinks coffee.",
+                "My brother never drink coffee."
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-24",
+              "sourceNumber": 24,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "I go to often the library.",
+                "I often go to the library.",
+                "I often goes to the library."
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-25",
+              "sourceNumber": 25,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "We often late are for class.",
+                "We are late often for class.",
+                "We are often late for class."
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g04-26",
+              "sourceNumber": 26,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "Kim reads at sometimes lunch.",
+                "Kim sometimes reads at lunch.",
+                "Kim sometimes read at lunch."
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-27",
+              "sourceNumber": 27,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "The café always busy at noon.",
+                "The café is always busy at noon.",
+                "The café busy is always at noon."
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-28",
+              "sourceNumber": 28,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "They eat at usually home.",
+                "They usually eat at home.",
+                "They usually eats at home."
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g04-29",
+              "sourceNumber": 29,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "Do often you take this bus?",
+                "Do you take often this bus?",
+                "Do you often take this bus?"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g04-30",
+              "sourceNumber": 30,
+              "prompt": "Chọn câu đúng.",
+              "kind": "choice",
+              "options": [
+                "My sister never wears hats.",
+                "My sister wears never hats.",
+                "My sister never wear hats."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g04-31",
+              "sourceNumber": 31,
+              "prompt": "Đổi sang phủ định. I work on Sundays.",
+              "kind": "rewrite",
+              "answers": [
+                "I do not work on Sundays.",
+                "I don't work on Sundays."
+              ]
+            },
+            {
+              "id": "a1-g04-32",
+              "sourceNumber": 32,
+              "prompt": "Đổi sang phủ định. She lives here.",
+              "kind": "rewrite",
+              "answers": [
+                "She does not live here.",
+                "She doesn't live here."
+              ]
+            },
+            {
+              "id": "a1-g04-33",
+              "sourceNumber": 33,
+              "prompt": "Đổi sang câu hỏi Yes/No. He plays tennis.",
+              "kind": "rewrite",
+              "answers": [
+                "Does he play tennis?"
+              ]
+            },
+            {
+              "id": "a1-g04-34",
+              "sourceNumber": 34,
+              "prompt": "Đổi sang câu hỏi Yes/No. They study at home.",
+              "kind": "rewrite",
+              "answers": [
+                "Do they study at home?"
+              ]
+            },
+            {
+              "id": "a1-g04-35",
+              "sourceNumber": 35,
+              "prompt": "Đổi sang phủ định, giữ got. He has got a pen.",
+              "kind": "rewrite",
+              "answers": [
+                "He has not got a pen.",
+                "He hasn't got a pen."
+              ]
+            },
+            {
+              "id": "a1-g04-36",
+              "sourceNumber": 36,
+              "prompt": "Đổi sang câu hỏi Yes/No, giữ got. You have got a key.",
+              "kind": "rewrite",
+              "answers": [
+                "Have you got a key?"
+              ]
+            },
+            {
+              "id": "a1-g04-37",
+              "sourceNumber": 37,
+              "prompt": "Đổi sang phủ định. The café opens at six.",
+              "kind": "rewrite",
+              "answers": [
+                "The café does not open at six.",
+                "The café doesn't open at six.",
+                "The cafe doesn't open at six.",
+                "The cafe does not open at six."
+              ]
+            },
+            {
+              "id": "a1-g04-38",
+              "sourceNumber": 38,
+              "prompt": "Đổi sang câu hỏi Yes/No. Your sister works here.",
+              "kind": "rewrite",
+              "answers": [
+                "Does your sister work here?"
+              ]
+            },
+            {
+              "id": "a1-g04-39",
+              "sourceNumber": 39,
+              "prompt": "Đổi sang câu hỏi Yes/No, giữ got. Lisa has got a bike.",
+              "kind": "rewrite",
+              "answers": [
+                "Has Lisa got a bike?"
+              ]
+            },
+            {
+              "id": "a1-g04-40",
+              "sourceNumber": 40,
+              "prompt": "Đổi sang phủ định, giữ got. They have got a car.",
+              "kind": "rewrite",
+              "answers": [
+                "They have not got a car.",
+                "They haven't got a car."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g04-41",
+              "sourceNumber": 41,
+              "prompt": "Sửa đúng một từ. Does she works in the shop?",
+              "explanationVi": "Sau does, dùng động từ nguyên mẫu.",
+              "kind": "rewrite",
+              "answers": [
+                "Does she work in the shop?"
+              ]
+            },
+            {
+              "id": "a1-g04-42",
+              "sourceNumber": 42,
+              "prompt": "Sửa đúng một từ. Tom don't work on Fridays.",
+              "kind": "rewrite",
+              "answers": [
+                "Tom doesn't work on Fridays.",
+                "Tom does not work on Fridays."
+              ]
+            },
+            {
+              "id": "a1-g04-43",
+              "sourceNumber": 43,
+              "prompt": "Sửa đúng một từ. My friends has got two dogs.",
+              "kind": "rewrite",
+              "answers": [
+                "My friends have got two dogs."
+              ]
+            },
+            {
+              "id": "a1-g04-44",
+              "sourceNumber": 44,
+              "prompt": "Thêm always ngay sau to be. My dad is busy at 5 p.m.",
+              "kind": "short",
+              "answers": [
+                "My dad is always busy at 5 p.m."
+              ]
+            },
+            {
+              "id": "a1-g04-45",
+              "sourceNumber": 45,
+              "prompt": "Thêm often ngay trước động từ chính. We go to that shop.",
+              "kind": "short",
+              "answers": [
+                "We often go to that shop."
+              ]
+            },
+            {
+              "id": "a1-g04-46",
+              "sourceNumber": 46,
+              "prompt": "Dùng never để diễn đạt «Mai không bao giờ uống trà». (drink tea)",
+              "kind": "short",
+              "answers": [
+                "Mai never drinks tea."
+              ]
+            },
+            {
+              "id": "a1-g04-47",
+              "sourceNumber": 47,
+              "prompt": "Dùng usually và cụm get home. «Tôi thường về đến nhà lúc sáu giờ». (Viết six.)",
+              "kind": "short",
+              "answers": [
+                "I usually get home at six.",
+                "I usually get home at 6."
+              ]
+            },
+            {
+              "id": "a1-g04-48",
+              "sourceNumber": 48,
+              "prompt": "Dùng have got. «Chúng tôi có hai chiếc vé».",
+              "kind": "short",
+              "answers": [
+                "We have got two tickets.",
+                "We've got two tickets."
+              ]
+            },
+            {
+              "id": "a1-g04-49",
+              "sourceNumber": 49,
+              "prompt": "Kim takes the bus every school day. Điền always hoặc never. Kim ___ takes the bus on school days.",
+              "kind": "fill",
+              "answers": [
+                "always"
+              ]
+            },
+            {
+              "id": "a1-g04-50",
+              "sourceNumber": 50,
+              "prompt": "I don't drink coffee on any day. Viết lại bằng never.",
+              "kind": "short",
+              "answers": [
+                "I never drink coffee."
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g05": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g05-01",
+              "sourceNumber": 1,
+              "prompt": "___ is your name? — Linh.",
+              "kind": "choice",
+              "options": [
+                "What",
+                "Where",
+                "Who"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-02",
+              "sourceNumber": 2,
+              "prompt": "___ is the bus stop? — Near the school.",
+              "kind": "choice",
+              "options": [
+                "Who",
+                "When",
+                "Where"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g05-03",
+              "sourceNumber": 3,
+              "prompt": "___ is the woman at the door? — My aunt.",
+              "kind": "choice",
+              "options": [
+                "When",
+                "Where",
+                "Who"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g05-04",
+              "sourceNumber": 4,
+              "prompt": "___ do you have English class? — On Friday.",
+              "kind": "choice",
+              "options": [
+                "Who",
+                "When",
+                "Where"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-05",
+              "sourceNumber": 5,
+              "prompt": "___ are you? — I'm fine, thanks.",
+              "kind": "choice",
+              "options": [
+                "What",
+                "Who",
+                "How"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g05-06",
+              "sourceNumber": 6,
+              "prompt": "___ bag is this? — It's Kim's.",
+              "kind": "choice",
+              "options": [
+                "Whose",
+                "Who",
+                "Where"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-07",
+              "sourceNumber": 7,
+              "prompt": "___ do you take a taxi? — Because I'm late.",
+              "kind": "choice",
+              "options": [
+                "When",
+                "Why",
+                "What"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-08",
+              "sourceNumber": 8,
+              "prompt": "___ colour is your new shirt? — Blue.",
+              "kind": "choice",
+              "options": [
+                "Who",
+                "Where",
+                "What"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g05-09",
+              "sourceNumber": 9,
+              "prompt": "___ old is your sister? — Ten.",
+              "kind": "choice",
+              "options": [
+                "What",
+                "How",
+                "When"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-10",
+              "sourceNumber": 10,
+              "prompt": "___ do you work? — At the City Hotel.",
+              "kind": "choice",
+              "options": [
+                "What",
+                "Where",
+                "Who"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g05-11",
+              "sourceNumber": 11,
+              "prompt": "___ tickets do you need?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-12",
+              "sourceNumber": 12,
+              "prompt": "___ water is in the bottle?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-13",
+              "sourceNumber": 13,
+              "prompt": "___ books are on the table?",
+              "kind": "choice",
+              "options": [
+                "How many",
+                "How much"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-14",
+              "sourceNumber": 14,
+              "prompt": "___ is this jacket? — It's £20.",
+              "kind": "choice",
+              "options": [
+                "How many",
+                "How much"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-15",
+              "sourceNumber": 15,
+              "prompt": "___ chairs are there in the room?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-16",
+              "sourceNumber": 16,
+              "prompt": "___ milk do we have?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-17",
+              "sourceNumber": 17,
+              "prompt": "___ children are in your class?",
+              "kind": "choice",
+              "options": [
+                "How many",
+                "How much"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g05-18",
+              "sourceNumber": 18,
+              "prompt": "___ rice do you want?",
+              "kind": "choice",
+              "options": [
+                "How many",
+                "How much"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-19",
+              "sourceNumber": 19,
+              "prompt": "___ cups of tea do you want?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g05-20",
+              "sourceNumber": 20,
+              "prompt": "___ money is in your bag?",
+              "kind": "choice",
+              "options": [
+                "How much",
+                "How many"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g05-21",
+              "sourceNumber": 21,
+              "prompt": "We have ___ apples for lunch. (Khẳng định.)",
+              "kind": "fill",
+              "answers": [
+                "some"
+              ]
+            },
+            {
+              "id": "a1-g05-22",
+              "sourceNumber": 22,
+              "prompt": "There isn't ___ juice in the fridge.",
+              "kind": "fill",
+              "answers": [
+                "any"
+              ]
+            },
+            {
+              "id": "a1-g05-23",
+              "sourceNumber": 23,
+              "prompt": "Are there ___ eggs? (Hỏi xem còn trứng không.)",
+              "kind": "fill",
+              "answers": [
+                "any"
+              ]
+            },
+            {
+              "id": "a1-g05-24",
+              "sourceNumber": 24,
+              "prompt": "I'd like ___ bread, please.",
+              "kind": "fill",
+              "answers": [
+                "some"
+              ]
+            },
+            {
+              "id": "a1-g05-25",
+              "sourceNumber": 25,
+              "prompt": "We don't have ___ clean cups.",
+              "kind": "fill",
+              "answers": [
+                "any"
+              ]
+            },
+            {
+              "id": "a1-g05-26",
+              "sourceNumber": 26,
+              "prompt": "Would you like ___ tea? (Lời mời.)",
+              "kind": "fill",
+              "answers": [
+                "some"
+              ]
+            },
+            {
+              "id": "a1-g05-27",
+              "sourceNumber": 27,
+              "prompt": "Can I have ___ water, please? (Lời xin.)",
+              "kind": "fill",
+              "answers": [
+                "some"
+              ]
+            },
+            {
+              "id": "a1-g05-28",
+              "sourceNumber": 28,
+              "prompt": "I bought ___ books this morning.",
+              "kind": "fill",
+              "answers": [
+                "some"
+              ]
+            },
+            {
+              "id": "a1-g05-29",
+              "sourceNumber": 29,
+              "prompt": "She doesn't need ___ help.",
+              "kind": "fill",
+              "answers": [
+                "any"
+              ]
+            },
+            {
+              "id": "a1-g05-30",
+              "sourceNumber": 30,
+              "prompt": "Is there ___ milk in the fridge? (Hỏi xem còn sữa không.)",
+              "kind": "fill",
+              "answers": [
+                "any"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g05-31",
+              "sourceNumber": 31,
+              "prompt": "Đổi sang câu hỏi Yes/No. They live in Ha Noi.",
+              "kind": "rewrite",
+              "answers": [
+                "Do they live in Ha Noi?"
+              ]
+            },
+            {
+              "id": "a1-g05-32",
+              "sourceNumber": 32,
+              "prompt": "Đổi sang câu hỏi Yes/No. Kim works at the bank.",
+              "kind": "rewrite",
+              "answers": [
+                "Does Kim work at the bank?"
+              ]
+            },
+            {
+              "id": "a1-g05-33",
+              "sourceNumber": 33,
+              "prompt": "Trả lời có, dạng ngắn. Are you a student? (Trả lời về mình.)",
+              "kind": "short",
+              "answers": [
+                "Yes, I am."
+              ]
+            },
+            {
+              "id": "a1-g05-34",
+              "sourceNumber": 34,
+              "prompt": "Trả lời không, dạng ngắn. Is Tom at home?",
+              "kind": "short",
+              "answers": [
+                "No, he isn't.",
+                "No, he is not.",
+                "No, he's not."
+              ]
+            },
+            {
+              "id": "a1-g05-35",
+              "sourceNumber": 35,
+              "prompt": "Hỏi về phần trong ngoặc bằng Where. She lives [in Ha Noi].",
+              "kind": "short",
+              "answers": [
+                "Where does she live?"
+              ]
+            },
+            {
+              "id": "a1-g05-36",
+              "sourceNumber": 36,
+              "prompt": "Hỏi về phần trong ngoặc bằng When. The shop opens [on Monday].",
+              "kind": "short",
+              "answers": [
+                "When does the shop open?"
+              ]
+            },
+            {
+              "id": "a1-g05-37",
+              "sourceNumber": 37,
+              "prompt": "Hỏi về phần trong ngoặc bằng Who. [Mai] is at the door.",
+              "kind": "short",
+              "answers": [
+                "Who is at the door?",
+                "Who's at the door?"
+              ]
+            },
+            {
+              "id": "a1-g05-38",
+              "sourceNumber": 38,
+              "prompt": "Hỏi giá bằng How much. This bag is [£10].",
+              "kind": "short",
+              "answers": [
+                "How much is this bag?",
+                "How much does this bag cost?"
+              ]
+            },
+            {
+              "id": "a1-g05-39",
+              "sourceNumber": 39,
+              "prompt": "Hỏi số lượng bằng How many. We need [three] tickets. (Hỏi về nhóm của người nói.)",
+              "kind": "short",
+              "answers": [
+                "How many tickets do we need?"
+              ]
+            },
+            {
+              "id": "a1-g05-40",
+              "sourceNumber": 40,
+              "prompt": "Trả lời có, dạng ngắn. Does Linh like tea? (Linh là nữ.)",
+              "kind": "short",
+              "answers": [
+                "Yes, she does."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g05-41",
+              "sourceNumber": 41,
+              "prompt": "Sửa một từ. How many water do you want?",
+              "kind": "rewrite",
+              "answers": [
+                "How much water do you want?"
+              ]
+            },
+            {
+              "id": "a1-g05-42",
+              "sourceNumber": 42,
+              "prompt": "Sửa một từ. How much apples are there?",
+              "kind": "rewrite",
+              "answers": [
+                "How many apples are there?"
+              ]
+            },
+            {
+              "id": "a1-g05-43",
+              "sourceNumber": 43,
+              "prompt": "Sửa một từ. Do your brother live here?",
+              "kind": "rewrite",
+              "answers": [
+                "Does your brother live here?"
+              ]
+            },
+            {
+              "id": "a1-g05-44",
+              "sourceNumber": 44,
+              "prompt": "Sửa một từ. Where does your sister works?",
+              "kind": "rewrite",
+              "answers": [
+                "Where does your sister work?"
+              ]
+            },
+            {
+              "id": "a1-g05-45",
+              "sourceNumber": 45,
+              "prompt": "Sửa một từ. There isn't some milk left.",
+              "kind": "rewrite",
+              "answers": [
+                "There isn't any milk left.",
+                "There is not any milk left."
+              ]
+            },
+            {
+              "id": "a1-g05-46",
+              "sourceNumber": 46,
+              "prompt": "Còn 3 chai nước. Điền dạng đúng của bottle. There are three ___ of water.",
+              "kind": "fill",
+              "answers": [
+                "bottles"
+              ]
+            },
+            {
+              "id": "a1-g05-47",
+              "sourceNumber": 47,
+              "prompt": "Cần 2 tách trà. Hỏi số tách bằng How many. Gợi ý: … cups of tea do we need?",
+              "kind": "short",
+              "answers": [
+                "How many cups of tea do we need?"
+              ]
+            },
+            {
+              "id": "a1-g05-48",
+              "sourceNumber": 48,
+              "prompt": "Một vé £6. Cần hai vé. Trả lời bằng số và ký hiệu £. How much are the two tickets?",
+              "kind": "short",
+              "answers": [
+                "£12",
+                "12 pounds",
+                "twelve pounds"
+              ]
+            },
+            {
+              "id": "a1-g05-49",
+              "sourceNumber": 49,
+              "prompt": "Trên bàn có 2 táo và 3 cam. Điền một từ tiếng Anh. How many pieces of fruit are there? — ___.",
+              "kind": "fill",
+              "answers": [
+                "five",
+                "5"
+              ]
+            },
+            {
+              "id": "a1-g05-50",
+              "sourceNumber": 50,
+              "prompt": "Bạn chưa biết còn phòng trống không. Hoàn thành với some/any và dạng đúng của room. Are there ___ ___ at the hotel?",
+              "kind": "fill",
+              "answers": [
+                "any rooms"
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g06": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g06-01",
+              "sourceNumber": 1,
+              "prompt": "Kim can ___ a bike.",
+              "kind": "choice",
+              "options": [
+                "rides",
+                "ride",
+                "riding"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g06-02",
+              "sourceNumber": 2,
+              "prompt": "My brother can ___ English.",
+              "kind": "choice",
+              "options": [
+                "speak",
+                "speaks",
+                "speaking"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g06-03",
+              "sourceNumber": 3,
+              "prompt": "I can't ___ today.",
+              "kind": "choice",
+              "options": [
+                "swimming",
+                "swim",
+                "swims"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g06-04",
+              "sourceNumber": 4,
+              "prompt": "Can you ___ the door?",
+              "kind": "choice",
+              "options": [
+                "open",
+                "opening",
+                "opens"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g06-05",
+              "sourceNumber": 5,
+              "prompt": "We can ___ by bus.",
+              "kind": "choice",
+              "options": [
+                "going",
+                "go",
+                "goes"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g06-06",
+              "sourceNumber": 6,
+              "prompt": "My cat can ___ very high.",
+              "kind": "choice",
+              "options": [
+                "jump",
+                "jumps",
+                "jumping"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g06-07",
+              "sourceNumber": 7,
+              "prompt": "You can't ___ here.",
+              "kind": "choice",
+              "options": [
+                "parks",
+                "park",
+                "parking"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g06-08",
+              "sourceNumber": 8,
+              "prompt": "Can they ___ at six?",
+              "kind": "choice",
+              "options": [
+                "coming",
+                "comes",
+                "come"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g06-09",
+              "sourceNumber": 9,
+              "prompt": "She can ___ a song.",
+              "kind": "choice",
+              "options": [
+                "singing",
+                "sing",
+                "sings"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g06-10",
+              "sourceNumber": 10,
+              "prompt": "Can I ___ by card?",
+              "kind": "choice",
+              "options": [
+                "paying",
+                "pays",
+                "pay"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g06-11",
+              "sourceNumber": 11,
+              "prompt": "(+) ___ the door, please. (open)",
+              "kind": "fill",
+              "answers": [
+                "Open"
+              ]
+            },
+            {
+              "id": "a1-g06-12",
+              "sourceNumber": 12,
+              "prompt": "(-) ___ here. (park)",
+              "kind": "fill",
+              "answers": [
+                "Don't park",
+                "Do not park"
+              ]
+            },
+            {
+              "id": "a1-g06-13",
+              "sourceNumber": 13,
+              "prompt": "(+) ___ left at the bank. (turn)",
+              "kind": "fill",
+              "answers": [
+                "Turn"
+              ]
+            },
+            {
+              "id": "a1-g06-14",
+              "sourceNumber": 14,
+              "prompt": "(-) ___ in the library. (eat)",
+              "kind": "fill",
+              "answers": [
+                "Don't eat",
+                "Do not eat"
+              ]
+            },
+            {
+              "id": "a1-g06-15",
+              "sourceNumber": 15,
+              "prompt": "(+) ___ your book. (bring)",
+              "kind": "fill",
+              "answers": [
+                "Bring"
+              ]
+            },
+            {
+              "id": "a1-g06-16",
+              "sourceNumber": 16,
+              "prompt": "(-) ___ the window. (close)",
+              "kind": "fill",
+              "answers": [
+                "Don't close",
+                "Do not close"
+              ]
+            },
+            {
+              "id": "a1-g06-17",
+              "sourceNumber": 17,
+              "prompt": "(+) ___ your name here. (write)",
+              "kind": "fill",
+              "answers": [
+                "Write"
+              ]
+            },
+            {
+              "id": "a1-g06-18",
+              "sourceNumber": 18,
+              "prompt": "(-) ___ your bag here. (leave)",
+              "kind": "fill",
+              "answers": [
+                "Don't leave",
+                "Do not leave"
+              ]
+            },
+            {
+              "id": "a1-g06-19",
+              "sourceNumber": 19,
+              "prompt": "(+) ___ at the bus stop. (wait)",
+              "kind": "fill",
+              "answers": [
+                "Wait"
+              ]
+            },
+            {
+              "id": "a1-g06-20",
+              "sourceNumber": 20,
+              "prompt": "(-) ___ your phone in class. (use)",
+              "kind": "fill",
+              "answers": [
+                "Don't use",
+                "Do not use"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g06-21",
+              "sourceNumber": 21,
+              "prompt": "I like ___ (read) comics.",
+              "kind": "fill",
+              "answers": [
+                "reading"
+              ]
+            },
+            {
+              "id": "a1-g06-22",
+              "sourceNumber": 22,
+              "prompt": "Anna loves ___ (dance).",
+              "kind": "fill",
+              "answers": [
+                "dancing"
+              ]
+            },
+            {
+              "id": "a1-g06-23",
+              "sourceNumber": 23,
+              "prompt": "My cousins like ___ (swim).",
+              "kind": "fill",
+              "answers": [
+                "swimming"
+              ]
+            },
+            {
+              "id": "a1-g06-24",
+              "sourceNumber": 24,
+              "prompt": "We love ___ (make) cakes.",
+              "kind": "fill",
+              "answers": [
+                "making"
+              ]
+            },
+            {
+              "id": "a1-g06-25",
+              "sourceNumber": 25,
+              "prompt": "She likes ___ (run) in the park.",
+              "kind": "fill",
+              "answers": [
+                "running"
+              ]
+            },
+            {
+              "id": "a1-g06-26",
+              "sourceNumber": 26,
+              "prompt": "They like ___ (shop) on Sundays.",
+              "kind": "fill",
+              "answers": [
+                "shopping"
+              ]
+            },
+            {
+              "id": "a1-g06-27",
+              "sourceNumber": 27,
+              "prompt": "He loves ___ (ride) his bike.",
+              "kind": "fill",
+              "answers": [
+                "riding"
+              ]
+            },
+            {
+              "id": "a1-g06-28",
+              "sourceNumber": 28,
+              "prompt": "I like ___ (listen) to music.",
+              "kind": "fill",
+              "answers": [
+                "listening"
+              ]
+            },
+            {
+              "id": "a1-g06-29",
+              "sourceNumber": 29,
+              "prompt": "Kim loves ___ (sit) in the garden.",
+              "kind": "fill",
+              "answers": [
+                "sitting"
+              ]
+            },
+            {
+              "id": "a1-g06-30",
+              "sourceNumber": 30,
+              "prompt": "My brother likes ___ (take) photos.",
+              "kind": "fill",
+              "answers": [
+                "taking"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g06-31",
+              "sourceNumber": 31,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "you",
+                "Can",
+                "the piano",
+                "play"
+              ],
+              "answers": [
+                "Can you play the piano?"
+              ]
+            },
+            {
+              "id": "a1-g06-32",
+              "sourceNumber": 32,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "his name",
+                "write",
+                "can",
+                "He"
+              ],
+              "answers": [
+                "He can write his name."
+              ]
+            },
+            {
+              "id": "a1-g06-33",
+              "sourceNumber": 33,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "can't",
+                "My sister",
+                "today",
+                "come"
+              ],
+              "answers": [
+                "My sister can't come today."
+              ]
+            },
+            {
+              "id": "a1-g06-34",
+              "sourceNumber": 34,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "here",
+                "Don't",
+                "your bike",
+                "leave"
+              ],
+              "answers": [
+                "Don't leave your bike here."
+              ]
+            },
+            {
+              "id": "a1-g06-35",
+              "sourceNumber": 35,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "the map",
+                "at",
+                "Look"
+              ],
+              "answers": [
+                "Look at the map."
+              ]
+            },
+            {
+              "id": "a1-g06-36",
+              "sourceNumber": 36,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "love",
+                "I",
+                "photos",
+                "taking"
+              ],
+              "answers": [
+                "I love taking photos."
+              ]
+            },
+            {
+              "id": "a1-g06-37",
+              "sourceNumber": 37,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "books",
+                "reading",
+                "My friends",
+                "like"
+              ],
+              "answers": [
+                "My friends like reading books."
+              ]
+            },
+            {
+              "id": "a1-g06-38",
+              "sourceNumber": 38,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "by card",
+                "Can",
+                "pay",
+                "we"
+              ],
+              "answers": [
+                "Can we pay by card?"
+              ]
+            },
+            {
+              "id": "a1-g06-39",
+              "sourceNumber": 39,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "in class",
+                "Don't",
+                "your phone",
+                "use"
+              ],
+              "answers": [
+                "Don't use your phone in class."
+              ]
+            },
+            {
+              "id": "a1-g06-40",
+              "sourceNumber": 40,
+              "prompt": "Sắp xếp các cụm sau.",
+              "kind": "order",
+              "tokens": [
+                "like",
+                "after school",
+                "playing",
+                "They",
+                "tennis"
+              ],
+              "answers": [
+                "They like playing tennis after school."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g06-41",
+              "sourceNumber": 41,
+              "prompt": "«Bạn có thể giúp tôi không?» Dùng can và help.",
+              "kind": "short",
+              "answers": [
+                "Can you help me?"
+              ]
+            },
+            {
+              "id": "a1-g06-42",
+              "sourceNumber": 42,
+              "prompt": "«Đừng chạm vào cái đó.» Dùng touch và that.",
+              "kind": "short",
+              "answers": [
+                "Don't touch that.",
+                "Do not touch that."
+              ]
+            },
+            {
+              "id": "a1-g06-43",
+              "sourceNumber": 43,
+              "prompt": "«Rẽ phải ở ngân hàng.» Dùng turn và at the bank.",
+              "kind": "short",
+              "answers": [
+                "Turn right at the bank."
+              ]
+            },
+            {
+              "id": "a1-g06-44",
+              "sourceNumber": 44,
+              "prompt": "«Em trai tôi biết bơi.» Dùng my younger brother và can.",
+              "kind": "short",
+              "answers": [
+                "My younger brother can swim."
+              ]
+            },
+            {
+              "id": "a1-g06-45",
+              "sourceNumber": 45,
+              "prompt": "«Tôi rất thích vẽ.» Dùng love + dạng -ing của draw.",
+              "kind": "short",
+              "answers": [
+                "I love drawing."
+              ]
+            },
+            {
+              "id": "a1-g06-46",
+              "sourceNumber": 46,
+              "prompt": "«Bạn có thích đạp xe không?» Dùng like + riding a bike.",
+              "kind": "short",
+              "answers": [
+                "Do you like riding a bike?"
+              ]
+            },
+            {
+              "id": "a1-g06-47",
+              "sourceNumber": 47,
+              "prompt": "«Tôi không thể đến hôm nay.» Dùng can't và come.",
+              "kind": "short",
+              "answers": [
+                "I can't come today.",
+                "I cannot come today.",
+                "I can not come today."
+              ]
+            },
+            {
+              "id": "a1-g06-48",
+              "sourceNumber": 48,
+              "prompt": "Trả lời khẳng định dạng ngắn về mình. Can you speak English?",
+              "kind": "short",
+              "answers": [
+                "Yes, I can."
+              ]
+            },
+            {
+              "id": "a1-g06-49",
+              "sourceNumber": 49,
+              "prompt": "Một thư viện cấm chụp ảnh. Viết biển báo dùng Don't và take photos.",
+              "kind": "short",
+              "answers": [
+                "Don't take photos.",
+                "Do not take photos."
+              ]
+            },
+            {
+              "id": "a1-g06-50",
+              "sourceNumber": 50,
+              "prompt": "Viết lại bằng can. Anna knows how to play tennis.",
+              "kind": "short",
+              "answers": [
+                "Anna can play tennis."
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    },
+    "a1-g07": {
+      "parts": [
+        {
+          "id": "p1",
+          "title": "Cơ bản · Câu 01–10",
+          "questions": [
+            {
+              "id": "a1-g07-01",
+              "sourceNumber": 1,
+              "prompt": "Look! Kim ___ on the bus.",
+              "kind": "choice",
+              "options": [
+                "are getting",
+                "is getting",
+                "getting"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-02",
+              "sourceNumber": 2,
+              "prompt": "I ___ an email right now.",
+              "kind": "choice",
+              "options": [
+                "writing",
+                "am writing",
+                "is writing"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-03",
+              "sourceNumber": 3,
+              "prompt": "The boys ___ football now.",
+              "kind": "choice",
+              "options": [
+                "are playing",
+                "is playing",
+                "am playing"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-04",
+              "sourceNumber": 4,
+              "prompt": "We ___ lunch at the moment.",
+              "kind": "choice",
+              "options": [
+                "eat",
+                "is eating",
+                "are eating"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g07-05",
+              "sourceNumber": 5,
+              "prompt": "My mum ___ dinner now.",
+              "kind": "choice",
+              "options": [
+                "are making",
+                "is making",
+                "making"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-06",
+              "sourceNumber": 6,
+              "prompt": "Listen! The baby ___.",
+              "kind": "choice",
+              "options": [
+                "are crying",
+                "cry",
+                "is crying"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g07-07",
+              "sourceNumber": 7,
+              "prompt": "The dogs ___ in the park at the moment.",
+              "kind": "choice",
+              "options": [
+                "is running",
+                "are running",
+                "am running"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-08",
+              "sourceNumber": 8,
+              "prompt": "You ___ too fast right now.",
+              "kind": "choice",
+              "options": [
+                "is walking",
+                "am walking",
+                "are walking"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g07-09",
+              "sourceNumber": 9,
+              "prompt": "Look at Leo! He ___ a blue shirt.",
+              "kind": "choice",
+              "options": [
+                "wear",
+                "is wearing",
+                "are wearing"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-10",
+              "sourceNumber": 10,
+              "prompt": "The bus ___ now.",
+              "kind": "choice",
+              "options": [
+                "are coming",
+                "is coming",
+                "coming"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Cơ bản · Câu 11–20",
+          "questions": [
+            {
+              "id": "a1-g07-11",
+              "sourceNumber": 11,
+              "prompt": "I can see [Anna].",
+              "kind": "short",
+              "answers": [
+                "her"
+              ]
+            },
+            {
+              "id": "a1-g07-12",
+              "sourceNumber": 12,
+              "prompt": "Please call [Tom].",
+              "kind": "short",
+              "answers": [
+                "him"
+              ]
+            },
+            {
+              "id": "a1-g07-13",
+              "sourceNumber": 13,
+              "prompt": "We know [Dan and Mia].",
+              "kind": "short",
+              "answers": [
+                "them"
+              ]
+            },
+            {
+              "id": "a1-g07-14",
+              "sourceNumber": 14,
+              "prompt": "Put [the box] on the table.",
+              "kind": "short",
+              "answers": [
+                "it"
+              ]
+            },
+            {
+              "id": "a1-g07-15",
+              "sourceNumber": 15,
+              "prompt": "The teacher can see [my friend and me].",
+              "kind": "short",
+              "answers": [
+                "us"
+              ]
+            },
+            {
+              "id": "a1-g07-16",
+              "sourceNumber": 16,
+              "prompt": "Hi, Mai. This book is for [Mai, người đang nghe].",
+              "kind": "short",
+              "answers": [
+                "you"
+              ]
+            },
+            {
+              "id": "a1-g07-17",
+              "sourceNumber": 17,
+              "prompt": "This bag is for [tôi, người đang nói].",
+              "kind": "short",
+              "answers": [
+                "me"
+              ]
+            },
+            {
+              "id": "a1-g07-18",
+              "sourceNumber": 18,
+              "prompt": "I can't see [those chairs].",
+              "kind": "short",
+              "answers": [
+                "them"
+              ]
+            },
+            {
+              "id": "a1-g07-19",
+              "sourceNumber": 19,
+              "prompt": "Please help [my sister and me].",
+              "kind": "short",
+              "answers": [
+                "us"
+              ]
+            },
+            {
+              "id": "a1-g07-20",
+              "sourceNumber": 20,
+              "prompt": "Look at [the dog].",
+              "kind": "short",
+              "answers": [
+                "it"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "Vận dụng · Câu 21–30",
+          "questions": [
+            {
+              "id": "a1-g07-21",
+              "sourceNumber": 21,
+              "prompt": "13 được viết thế nào?",
+              "kind": "choice",
+              "options": [
+                "thirteen",
+                "thirty",
+                "three"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-22",
+              "sourceNumber": 22,
+              "prompt": "40 được viết thế nào?",
+              "kind": "choice",
+              "options": [
+                "forty",
+                "fourteen",
+                "fourty"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-23",
+              "sourceNumber": 23,
+              "prompt": "08:30 được đọc thế nào?",
+              "kind": "choice",
+              "options": [
+                "half past nine",
+                "eight o'clock",
+                "half past eight"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g07-24",
+              "sourceNumber": 24,
+              "prompt": "07:15 được đọc thế nào?",
+              "kind": "choice",
+              "options": [
+                "a quarter past seven",
+                "a quarter to seven",
+                "a quarter to eight"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-25",
+              "sourceNumber": 25,
+              "prompt": "09:45 được đọc thế nào?",
+              "kind": "choice",
+              "options": [
+                "a quarter past ten",
+                "a quarter to ten",
+                "a quarter to nine"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-26",
+              "sourceNumber": 26,
+              "prompt": "3 May được đọc thế nào?",
+              "kind": "choice",
+              "options": [
+                "the thirty-first of May",
+                "the thirteenth of May",
+                "the third of May"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "a1-g07-27",
+              "sourceNumber": 27,
+              "prompt": "Ngày nào đứng ngay sau Tuesday?",
+              "kind": "choice",
+              "options": [
+                "Monday",
+                "Wednesday",
+                "Thursday"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "a1-g07-28",
+              "sourceNumber": 28,
+              "prompt": "12:00 p.m. là lúc nào?",
+              "kind": "choice",
+              "options": [
+                "noon",
+                "six in the morning",
+                "midnight"
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-29",
+              "sourceNumber": 29,
+              "prompt": "20:00 tương ứng với giờ nào?",
+              "kind": "choice",
+              "options": [
+                "8 p.m.",
+                "10 p.m.",
+                "8 a.m."
+              ],
+              "answer": 0
+            },
+            {
+              "id": "a1-g07-30",
+              "sourceNumber": 30,
+              "prompt": "Cụm “the twenty-first of June” chỉ ngày nào?",
+              "kind": "choice",
+              "options": [
+                "21 June",
+                "20 June",
+                "12 June"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "title": "Vận dụng · Câu 31–40",
+          "questions": [
+            {
+              "id": "a1-g07-31",
+              "sourceNumber": 31,
+              "prompt": "Đổi sang phủ định. He is reading a book.",
+              "kind": "rewrite",
+              "answers": [
+                "He is not reading a book.",
+                "He isn't reading a book.",
+                "He's not reading a book."
+              ]
+            },
+            {
+              "id": "a1-g07-32",
+              "sourceNumber": 32,
+              "prompt": "Đổi sang câu hỏi Yes/No. They are drinking tea.",
+              "kind": "rewrite",
+              "answers": [
+                "Are they drinking tea?"
+              ]
+            },
+            {
+              "id": "a1-g07-33",
+              "sourceNumber": 33,
+              "prompt": "Đổi sang câu hỏi Yes/No. Anna is writing a note.",
+              "kind": "rewrite",
+              "answers": [
+                "Is Anna writing a note?"
+              ]
+            },
+            {
+              "id": "a1-g07-34",
+              "sourceNumber": 34,
+              "prompt": "Đổi sang phủ định. We are doing our homework.",
+              "kind": "rewrite",
+              "answers": [
+                "We are not doing our homework.",
+                "We aren't doing our homework.",
+                "We're not doing our homework."
+              ]
+            },
+            {
+              "id": "a1-g07-35",
+              "sourceNumber": 35,
+              "prompt": "Hỏi về phần trong ngoặc bằng Where. She is waiting [at the door].",
+              "kind": "rewrite",
+              "answers": [
+                "Where is she waiting?",
+                "Where's she waiting?"
+              ]
+            },
+            {
+              "id": "a1-g07-36",
+              "sourceNumber": 36,
+              "prompt": "Hỏi về phần trong ngoặc bằng What. You are reading [a book].",
+              "kind": "rewrite",
+              "answers": [
+                "What are you reading?"
+              ]
+            },
+            {
+              "id": "a1-g07-37",
+              "sourceNumber": 37,
+              "prompt": "Chia từ trong ngoặc. I ___ (not / listen) to music now.",
+              "kind": "rewrite",
+              "answers": [
+                "am not listening"
+              ]
+            },
+            {
+              "id": "a1-g07-38",
+              "sourceNumber": 38,
+              "prompt": "Chia từ trong ngoặc. My sister ___ (take) a photo now.",
+              "kind": "rewrite",
+              "answers": [
+                "is taking"
+              ]
+            },
+            {
+              "id": "a1-g07-39",
+              "sourceNumber": 39,
+              "prompt": "Chia từ trong ngoặc. The boys ___ (swim) at the moment.",
+              "kind": "rewrite",
+              "answers": [
+                "are swimming"
+              ]
+            },
+            {
+              "id": "a1-g07-40",
+              "sourceNumber": 40,
+              "prompt": "Chia từ trong ngoặc. The cat ___ (sit) by the door now.",
+              "kind": "rewrite",
+              "answers": [
+                "is sitting"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "title": "Thử thách · Câu 41–50",
+          "questions": [
+            {
+              "id": "a1-g07-41",
+              "sourceNumber": 41,
+              "prompt": "Chia động từ. I usually ___ (walk) to school.",
+              "kind": "fill",
+              "answers": [
+                "walk"
+              ]
+            },
+            {
+              "id": "a1-g07-42",
+              "sourceNumber": 42,
+              "prompt": "Chia động từ. I ___ (take) the bus right now.",
+              "kind": "fill",
+              "answers": [
+                "am taking"
+              ]
+            },
+            {
+              "id": "a1-g07-43",
+              "sourceNumber": 43,
+              "prompt": "Sửa lỗi ở đại từ. Can you see we?",
+              "kind": "rewrite",
+              "answers": [
+                "Can you see us?"
+              ]
+            },
+            {
+              "id": "a1-g07-44",
+              "sourceNumber": 44,
+              "prompt": "Sửa tất cả lỗi. Look! Tom are wait for Anna.",
+              "kind": "rewrite",
+              "answers": [
+                "Look! Tom is waiting for Anna."
+              ]
+            },
+            {
+              "id": "a1-g07-45",
+              "sourceNumber": 45,
+              "prompt": "Dùng một đại từ tân ngữ thay cho cụm trong ngoặc. I can see [Ben and Sara] at the bus stop.",
+              "kind": "short",
+              "answers": [
+                "I can see them at the bus stop."
+              ]
+            },
+            {
+              "id": "a1-g07-46",
+              "sourceNumber": 46,
+              "prompt": "Chia động từ. She usually ___ (wear) jeans to class.",
+              "kind": "fill",
+              "answers": [
+                "wears"
+              ]
+            },
+            {
+              "id": "a1-g07-47",
+              "sourceNumber": 47,
+              "prompt": "Chia động từ. Look! She ___ (wear) a blue dress today.",
+              "kind": "fill",
+              "answers": [
+                "is wearing"
+              ]
+            },
+            {
+              "id": "a1-g07-48",
+              "sourceNumber": 48,
+              "prompt": "Lớp bắt đầu lúc 09:15. Điền vào câu, viết giờ bằng chữ và dùng quarter. The class starts at ___.",
+              "kind": "fill",
+              "answers": [
+                "a quarter past nine",
+                "quarter past nine"
+              ]
+            },
+            {
+              "id": "a1-g07-49",
+              "sourceNumber": 49,
+              "prompt": "Vé ghi “Friday 16 May, 18:30”. Viết giờ ở dạng 12 giờ, kèm a.m. hoặc p.m.",
+              "kind": "short",
+              "answers": [
+                "6:30 p.m.",
+                "6:30 pm",
+                "6.30 p.m.",
+                "6.30 pm"
+              ]
+            },
+            {
+              "id": "a1-g07-50",
+              "sourceNumber": 50,
+              "prompt": "Sắp xếp các cụm thành câu hỏi. for them / waiting / Are / at the station / you",
+              "kind": "short",
+              "answers": [
+                "Are you waiting for them at the station?"
+              ]
+            }
+          ]
+        }
+      ],
+      "exerciseSource": "Bộ câu hỏi tiếng Anh A1"
+    }
+  }
+}

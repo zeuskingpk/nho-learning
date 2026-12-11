@@ -1,0 +1,1720 @@
+{
+  "version": 1,
+  "source": "Bộ câu hỏi tiếng Anh A1",
+  "tasks": [
+    {
+      "id": "a1-doc-01",
+      "title": "Thẻ thư viện của Lan",
+      "topic": "Bản thân & gia đình",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "Green Library · New card"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "First name: Lan"
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "Family name: Pham"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Age: 18"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "Class: A1 Blue"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Library card number: 042"
+          }
+        ],
+        [
+          {
+            "id": "s7",
+            "text": "A note from Lan"
+          }
+        ],
+        [
+          {
+            "id": "s8",
+            "text": "Hi! I’m Lan. I’m a student. My family and I live in Ha Noi. My brother Minh is twelve. He doesn’t have a library card. Today my dad is at the library with us. I have my library card now."
+          }
+        ]
+      ],
+      "glossary": "first name = tên, family name = họ, student = sinh viên, library card = thẻ thư viện, parent = phụ huynh",
+      "summaryPrompt": "Viết hai câu tiếng Anh, một câu về Lan và một câu về Minh.",
+      "summaryModel": "Lan is a student in Ha Noi. Her brother Minh is twelve and he doesn’t have a library card.",
+      "reference": "British Council · Student card application",
+      "questions": [
+        {
+          "id": "a1-doc-01-01",
+          "sourceNumber": 1,
+          "prompt": "What is the text mainly about?",
+          "kind": "choice",
+          "options": [
+            "Lan’s new home",
+            "Lan and her new library card",
+            "A book for Lan’s dad"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s1",
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-01-02",
+          "sourceNumber": 2,
+          "prompt": "What is Lan’s family name?",
+          "kind": "choice",
+          "options": [
+            "Minh",
+            "Pham",
+            "Lan"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-01-03",
+          "sourceNumber": 3,
+          "prompt": "Who is at the library with Lan and Minh?",
+          "kind": "choice",
+          "options": [
+            "Their teacher",
+            "Their mum",
+            "Their dad"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-01-04",
+          "sourceNumber": 4,
+          "prompt": "Minh has a library card.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Bài không nói"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-01-05",
+          "sourceNumber": 5,
+          "prompt": "Lan’s dad is forty.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 1,
+          "evidence": []
+        },
+        {
+          "id": "a1-doc-01-06",
+          "sourceNumber": 6,
+          "prompt": "What city does Lan live in? (Tên thành phố.)",
+          "kind": "short",
+          "answers": [
+            "Ha Noi",
+            "Hanoi",
+            "Hà Nội"
+          ],
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-01-07",
+          "sourceNumber": 7,
+          "prompt": "Write Minh’s age. (Chữ hoặc số.)",
+          "kind": "short",
+          "answers": [
+            "12",
+            "twelve",
+            "12 years old",
+            "twelve years old"
+          ],
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-01-08",
+          "sourceNumber": 8,
+          "prompt": "What is Lan’s library card number? (Giữ đủ các chữ số.)",
+          "kind": "short",
+          "answers": [
+            "042"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-02",
+      "title": "Hai nơi để ở",
+      "topic": "Nhà cửa & đồ vật",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "A · Flat on Hill Street"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "This small flat has one bedroom and a kitchen. There is a desk by the window. There isn’t a garden. There’s a bus stop in front of the flat. Rent: £400 a month."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "B · House on Park Street"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "This house has three bedrooms, a big kitchen and a small garden. There is a table in the garden. The nearest bus stop is on Hill Street. Rent: £650 a month."
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "A message from Anna"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "I want a place with a garden. My two children love playing outside. I can pay up to £700 a month."
+          }
+        ]
+      ],
+      "glossary": "flat = căn hộ, bedroom = phòng ngủ, kitchen = bếp, desk = bàn học, garden = vườn, rent = thuê",
+      "summaryPrompt": "Viết hai câu về sự khác nhau giữa căn hộ và căn nhà.",
+      "summaryModel": "The flat has one bedroom and no garden. The house has three bedrooms and a small garden.",
+      "reference": "British Council · Finding a home",
+      "questions": [
+        {
+          "id": "a1-doc-02-01",
+          "sourceNumber": 1,
+          "prompt": "How many bedrooms are in the flat?",
+          "kind": "choice",
+          "options": [
+            "Three",
+            "Two",
+            "One"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-02-02",
+          "sourceNumber": 2,
+          "prompt": "Where is the desk in the flat?",
+          "kind": "choice",
+          "options": [
+            "By the window",
+            "By the door",
+            "In the garden"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-02-03",
+          "sourceNumber": 3,
+          "prompt": "Which place has a bus stop right in front of it?",
+          "kind": "choice",
+          "options": [
+            "Both",
+            "The flat",
+            "The house"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-02-04",
+          "sourceNumber": 4,
+          "prompt": "There is a table in the garden on Park Street.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-02-05",
+          "sourceNumber": 5,
+          "prompt": "The flat has a TV.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Bài không nói",
+            "Sai"
+          ],
+          "answer": 1,
+          "evidence": []
+        },
+        {
+          "id": "a1-doc-02-06",
+          "sourceNumber": 6,
+          "prompt": "How much is the rent for the house per month? (Số và ký hiệu £.)",
+          "explanationVi": "Dòng “Rent” của nhà B ghi £650 a month.",
+          "kind": "short",
+          "answers": [
+            "£650",
+            "650 pounds",
+            "650"
+          ],
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-02-07",
+          "sourceNumber": 7,
+          "prompt": "Where is the house? (Tên phố.)",
+          "kind": "short",
+          "answers": [
+            "Park Street",
+            "on Park Street"
+          ],
+          "evidence": [
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-02-08",
+          "sourceNumber": 8,
+          "prompt": "Which place is better for Anna? (A hoặc B.)",
+          "explanationVi": "Nhà B có vườn và giá £650 nằm trong mức £700 của Anna.",
+          "kind": "short",
+          "answers": [
+            "B"
+          ],
+          "evidence": [
+            "s4",
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-03",
+      "title": "Một chiếc áo khoác xanh",
+      "topic": "Quần áo & mua sắm, tiền & dịch vụ",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "Hill Street Clothes"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Blue jackets: £20. White shirts: £12. Black hats: £5. Pay by cash or card at the desk."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "At the shop"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Kim: I like this blue jacket. Do you have it in size M?"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "Shop assistant: Sorry, just size S today."
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Kim: That’s OK. It’s for my sister. She wears size S. And a black hat, please. I’m paying by card."
+          }
+        ]
+      ],
+      "glossary": "jacket = áo khoác, shirt = áo sơ mi, size = cỡ, cash = tiền mặt, card = thẻ",
+      "summaryPrompt": "Viết hai câu, nêu những món Kim mua và cách Kim trả tiền.",
+      "summaryModel": "Kim buys a blue jacket for her sister and a black hat. She pays by card.",
+      "reference": "ESL Pathway · Clothes & shopping: how much is it?",
+      "questions": [
+        {
+          "id": "a1-doc-03-01",
+          "sourceNumber": 1,
+          "prompt": "What colour are the shirts?",
+          "kind": "choice",
+          "options": [
+            "Black",
+            "Blue",
+            "White"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-03-02",
+          "sourceNumber": 2,
+          "prompt": "How much is a black hat?",
+          "kind": "choice",
+          "options": [
+            "£20",
+            "£5",
+            "£12"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-03-03",
+          "sourceNumber": 3,
+          "prompt": "Who is the jacket for?",
+          "kind": "choice",
+          "options": [
+            "Kim’s mum",
+            "Kim’s sister",
+            "Kim"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-03-04",
+          "sourceNumber": 4,
+          "prompt": "The shop has blue jackets in size M today.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s5"
+          ]
+        },
+        {
+          "id": "a1-doc-03-05",
+          "sourceNumber": 5,
+          "prompt": "Kim pays by card.",
+          "kind": "tfng",
+          "options": [
+            "Bài không nói",
+            "Sai",
+            "Đúng"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-03-06",
+          "sourceNumber": 6,
+          "prompt": "What size is the jacket at the shop today? (Một chữ cái.)",
+          "kind": "short",
+          "answers": [
+            "S",
+            "size S"
+          ],
+          "evidence": [
+            "s5"
+          ]
+        },
+        {
+          "id": "a1-doc-03-07",
+          "sourceNumber": 7,
+          "prompt": "Kim takes one jacket and one hat. How much are they together? (Dùng £.)",
+          "explanationVi": "Áo khoác £20 và mũ £5.",
+          "kind": "short",
+          "answers": [
+            "£25",
+            "25 pounds",
+            "25"
+          ],
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-03-08",
+          "sourceNumber": 8,
+          "prompt": "What colour is the hat Kim wants? (Một từ.)",
+          "kind": "short",
+          "answers": [
+            "black"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-04",
+      "title": "Lịch học buổi sáng của Mia",
+      "topic": "Số, thời gian, ngày tháng",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "West School · Week of 9 June"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Monday, 09:00 — English, Room 2"
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "Tuesday, 09:30 — Art, Room 5"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Wednesday, 10:00 — Music, Room 3"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "Thursday, 09:00 — English, Room 2"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Friday, 10:30 — Art, Room 5"
+          }
+        ],
+        [
+          {
+            "id": "s7",
+            "text": "A message from Mia"
+          }
+        ],
+        [
+          {
+            "id": "s8",
+            "text": "I go to school by bus. On Friday the bus gets to school at 10:15. My English book is in my blue bag. On Thursday I eat lunch at school with Linh after class."
+          }
+        ]
+      ],
+      "glossary": "Monday = thứ Hai, Wednesday = thứ Tư, morning = buổi sáng, room = phòng, lunch = bữa trưa",
+      "summaryPrompt": "Viết hai câu về lớp Art thứ Sáu và xe buýt của Mia.",
+      "summaryModel": "Art starts at 10:30 on Friday in Room 5. Mia’s bus gets to school at 10:15.",
+      "reference": "British Council · A study timetable",
+      "questions": [
+        {
+          "id": "a1-doc-04-01",
+          "sourceNumber": 1,
+          "prompt": "Which class is on Wednesday?",
+          "kind": "choice",
+          "options": [
+            "Music",
+            "Art",
+            "English"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-04-02",
+          "sourceNumber": 2,
+          "prompt": "Where is English class?",
+          "kind": "choice",
+          "options": [
+            "Room 3",
+            "Room 5",
+            "Room 2"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s2",
+            "s5"
+          ]
+        },
+        {
+          "id": "a1-doc-04-03",
+          "sourceNumber": 3,
+          "prompt": "Who has lunch with Mia on Thursday?",
+          "kind": "choice",
+          "options": [
+            "Her teacher",
+            "Linh",
+            "Her sister"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-04-04",
+          "sourceNumber": 4,
+          "prompt": "Tuesday and Friday Art classes start at the same time.",
+          "kind": "tfng",
+          "options": [
+            "Bài không nói",
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-04-05",
+          "sourceNumber": 5,
+          "prompt": "Mia’s bus is blue.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 1,
+          "evidence": []
+        },
+        {
+          "id": "a1-doc-04-06",
+          "sourceNumber": 6,
+          "prompt": "What time does Art start on Friday? (Dùng số.)",
+          "kind": "short",
+          "answers": [
+            "10:30",
+            "10.30",
+            "10:30 a.m.",
+            "10.30 am"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-04-07",
+          "sourceNumber": 7,
+          "prompt": "What colour is Mia’s bag? (Một từ.)",
+          "kind": "short",
+          "answers": [
+            "blue"
+          ],
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-04-08",
+          "sourceNumber": 8,
+          "prompt": "How many minutes are there between Mia’s bus arrival and Art on Friday? (Chữ hoặc số.)",
+          "explanationVi": "Xe đến 10:15 và lớp bắt đầu 10:30.",
+          "kind": "short",
+          "answers": [
+            "15",
+            "fifteen",
+            "15 minutes",
+            "fifteen minutes"
+          ],
+          "evidence": [
+            "s6",
+            "s8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-05",
+      "title": "Đi xe buýt nào?",
+      "topic": "Thành phố & chỉ đường",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "Oak Street bus stop · Saturday morning"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "09:05 — Bus 4 to City Centre"
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "09:20 — Bus 7 to Train Station"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "09:40 — Bus 4 to City Centre"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "A message from Dan"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Hi Leo! It’s 09:10. Take Bus 7 from Oak Street. Get off at the train station. Go out of the main door and turn right. The café is outside, next to the bank. I’m waiting for you in the café."
+          }
+        ]
+      ],
+      "glossary": "bus stop = trạm xe buýt, station = nhà ga, city centre = trung tâm thành phố, left = bên trái, right = bên phải",
+      "summaryPrompt": "Viết hai câu chỉ đường cho Leo, bắt đầu từ Oak Street.",
+      "summaryModel": "Take Bus 7 to the train station. Turn right at the main door and go to the café next to the bank.",
+      "reference": "British Council · At the train station",
+      "questions": [
+        {
+          "id": "a1-doc-05-01",
+          "sourceNumber": 1,
+          "prompt": "Where does Bus 4 go?",
+          "kind": "choice",
+          "options": [
+            "City Centre",
+            "Train Station",
+            "The bank"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-05-02",
+          "sourceNumber": 2,
+          "prompt": "What bus does Dan tell Leo to take?",
+          "kind": "choice",
+          "options": [
+            "Bus 7",
+            "Bus 9",
+            "Bus 4"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-05-03",
+          "sourceNumber": 3,
+          "prompt": "Does Leo turn left or right at the main door?",
+          "kind": "choice",
+          "options": [
+            "The text doesn’t say",
+            "Left",
+            "Right"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-05-04",
+          "sourceNumber": 4,
+          "prompt": "The café is next to the bank.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Bài không nói"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-05-05",
+          "sourceNumber": 5,
+          "prompt": "Dan is waiting inside the train station.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-05-06",
+          "sourceNumber": 6,
+          "prompt": "What street is the bus stop on? (Tên phố.)",
+          "kind": "short",
+          "answers": [
+            "Oak Street",
+            "on Oak Street"
+          ],
+          "evidence": [
+            "s1"
+          ]
+        },
+        {
+          "id": "a1-doc-05-07",
+          "sourceNumber": 7,
+          "prompt": "What time is the bus to the train station? (Dùng số.)",
+          "kind": "short",
+          "answers": [
+            "09:20",
+            "9:20",
+            "09.20",
+            "9.20",
+            "9:20 am",
+            "9:20 a.m."
+          ],
+          "evidence": [
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-05-08",
+          "sourceNumber": 8,
+          "prompt": "It is 09:10. How many minutes until Bus 7? (Chữ hoặc số.)",
+          "explanationVi": "09:20 trừ 09:10 là 10 phút.",
+          "kind": "short",
+          "answers": [
+            "10",
+            "ten",
+            "10 minutes",
+            "ten minutes"
+          ],
+          "evidence": [
+            "s3",
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-06",
+      "title": "Bữa trưa với £8",
+      "topic": "Tiền & dịch vụ",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "Park Café · Lunch menu"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Tomato soup £4"
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "Cheese sandwich £5"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Apple juice £2"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "Tea £1"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Water £1"
+          }
+        ],
+        [
+          {
+            "id": "s7",
+            "text": "At the counter"
+          }
+        ],
+        [
+          {
+            "id": "s8",
+            "text": "Anna has £8 and no bank card. She wants one sandwich and one drink. She doesn’t like tea. Her friend Ben wants soup and water. They eat at the café today. From 12 to 2 you can sit inside or in the garden."
+          }
+        ]
+      ],
+      "glossary": "menu = thực đơn, soup = súp, sandwich = bánh mì kẹp, cup = tách, cash = tiền mặt",
+      "summaryPrompt": "Viết hai câu về món Ben chọn và tổng tiền.",
+      "summaryModel": "Ben wants tomato soup and water. His lunch costs £5.",
+      "reference": "British Council · A restaurant menu",
+      "questions": [
+        {
+          "id": "a1-doc-06-01",
+          "sourceNumber": 1,
+          "prompt": "Which sandwich is on the menu?",
+          "kind": "choice",
+          "options": [
+            "Chicken",
+            "Tomato",
+            "Cheese"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-06-02",
+          "sourceNumber": 2,
+          "prompt": "What does Ben want to drink?",
+          "kind": "choice",
+          "options": [
+            "Apple juice",
+            "Water",
+            "Tea"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-06-03",
+          "sourceNumber": 3,
+          "prompt": "How much is tomato soup?",
+          "kind": "choice",
+          "options": [
+            "£5",
+            "£2",
+            "£4"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-06-04",
+          "sourceNumber": 4,
+          "prompt": "Anna has a bank card with her.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-06-05",
+          "sourceNumber": 5,
+          "prompt": "You can sit in the garden at 1 p.m.",
+          "kind": "tfng",
+          "options": [
+            "Bài không nói",
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-06-06",
+          "sourceNumber": 6,
+          "prompt": "What drink does Anna not like? (Một từ.)",
+          "kind": "short",
+          "answers": [
+            "tea"
+          ],
+          "evidence": [
+            "s8"
+          ]
+        },
+        {
+          "id": "a1-doc-06-07",
+          "sourceNumber": 7,
+          "prompt": "How much do Ben’s soup and water cost together? (Dùng £.)",
+          "kind": "short",
+          "answers": [
+            "£5",
+            "5 pounds",
+            "5"
+          ],
+          "evidence": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-06-08",
+          "sourceNumber": 8,
+          "prompt": "Anna chooses apple juice with her sandwich. How much money does she have left? (Dùng £.)",
+          "explanationVi": "Sandwich £5 và nước táo £2. Anna còn £1.",
+          "kind": "short",
+          "answers": [
+            "£1",
+            "1 pound",
+            "one pound",
+            "1"
+          ],
+          "evidence": [
+            "s3",
+            "s4",
+            "s8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-07",
+      "title": "Hai việc làm thứ Bảy",
+      "topic": "Công việc & sự nghiệp",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "A · Hill Street Shop"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Shop assistant on Saturdays. Work from 9 a.m. to 1 p.m. Help people in the shop and put clothes on the shelves. You need to speak English. Pay: £9 an hour."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "B · Green Café"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Café worker on Saturdays. Work from 2 p.m. to 6 p.m. Make tea and take drinks to tables. You need to speak English. Pay: £10 an hour."
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "A note from Mai"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "I can speak English. I have a class on Saturday mornings. I’m free after lunch. I like working with people."
+          }
+        ]
+      ],
+      "glossary": "job = việc làm, shop assistant = nhân viên bán hàng, café worker = nhân viên quán cà phê, start = bắt đầu, pay = tiền công",
+      "summaryPrompt": "Viết hai câu giới thiệu công việc phù hợp với Mai và lý do.",
+      "summaryModel": "The café job starts at 2 p.m. on Saturday. It is good for Mai because she has class in the morning.",
+      "reference": "British Council · Job adverts",
+      "questions": [
+        {
+          "id": "a1-doc-07-01",
+          "sourceNumber": 1,
+          "prompt": "Where does job A take place?",
+          "kind": "choice",
+          "options": [
+            "At a café",
+            "At a school",
+            "At a shop"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-07-02",
+          "sourceNumber": 2,
+          "prompt": "What does the café worker make?",
+          "kind": "choice",
+          "options": [
+            "Clothes",
+            "Bread",
+            "Tea"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-07-03",
+          "sourceNumber": 3,
+          "prompt": "What language do both jobs ask for?",
+          "kind": "choice",
+          "options": [
+            "English",
+            "Vietnamese",
+            "French"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s2",
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-07-04",
+          "sourceNumber": 4,
+          "prompt": "Job A pays £10 an hour.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Đúng",
+            "Bài không nói"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-07-05",
+          "sourceNumber": 5,
+          "prompt": "Mai is free on Saturday mornings.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Bài không nói"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-07-06",
+          "sourceNumber": 6,
+          "prompt": "What time does job B start? (Viết giờ 12 giờ có p.m.)",
+          "kind": "short",
+          "answers": [
+            "2 p.m.",
+            "2 pm",
+            "2:00 pm",
+            "2.00 pm",
+            "2:00 p.m.",
+            "2.00 p.m."
+          ],
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-07-07",
+          "sourceNumber": 7,
+          "prompt": "Which job fits Mai’s Saturday, A or B?",
+          "explanationVi": "Mai học buổi sáng. Việc ở quán bắt đầu vào buổi chiều.",
+          "kind": "short",
+          "answers": [
+            "B"
+          ],
+          "evidence": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-07-08",
+          "sourceNumber": 8,
+          "prompt": "How many hours is one shift at the café? (Chữ hoặc số.)",
+          "kind": "short",
+          "answers": [
+            "4",
+            "four",
+            "4 hours",
+            "four hours"
+          ],
+          "evidence": [
+            "s4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-08",
+      "title": "Cùng vẽ nhé!",
+      "topic": "Văn hóa & nghệ thuật, số và giờ",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "Green Library · Drawing morning"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Saturday 14 June, 10 a.m. to 11:30 a.m."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "Room 3, first floor"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Free for everyone. Bring a pencil. There is paper in the room. Don’t bring food. You can bring water."
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "A message from Leo"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "Hi Mina! I can’t come at ten. My bus gets to the library at half past ten. Can I meet you in Room 3 then? I have two pencils, one for you."
+          }
+        ]
+      ],
+      "glossary": "art = nghệ thuật, draw = vẽ, pencil = bút chì, paper = giấy, free = miễn phí",
+      "summaryPrompt": "Viết hai câu về thời gian của buổi vẽ và giờ Leo đến.",
+      "summaryModel": "The drawing morning starts at 10 a.m. Leo’s bus gets to the library at 10:30.",
+      "reference": "British Council · A poster at work",
+      "questions": [
+        {
+          "id": "a1-doc-08-01",
+          "sourceNumber": 1,
+          "prompt": "What is the event?",
+          "kind": "choice",
+          "options": [
+            "A school lunch",
+            "A music class",
+            "A drawing morning"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s1"
+          ]
+        },
+        {
+          "id": "a1-doc-08-02",
+          "sourceNumber": 2,
+          "prompt": "What should people bring?",
+          "kind": "choice",
+          "options": [
+            "A pencil",
+            "Food",
+            "Paper"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-08-03",
+          "sourceNumber": 3,
+          "prompt": "How much is it to go to the event?",
+          "kind": "choice",
+          "options": [
+            "It is £10.",
+            "It is free.",
+            "It is £3."
+          ],
+          "answer": 1,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-08-04",
+          "sourceNumber": 4,
+          "prompt": "People can bring water.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Sai",
+            "Bài không nói"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-08-05",
+          "sourceNumber": 5,
+          "prompt": "Leo’s bus arrives at ten.",
+          "kind": "tfng",
+          "options": [
+            "Bài không nói",
+            "Sai",
+            "Đúng"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-08-06",
+          "sourceNumber": 6,
+          "prompt": "What is the room number? (Số hoặc cụm Room + số.)",
+          "kind": "short",
+          "answers": [
+            "3",
+            "Room 3"
+          ],
+          "evidence": [
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-08-07",
+          "sourceNumber": 7,
+          "prompt": "Who is the second pencil for? (Tên.)",
+          "kind": "short",
+          "answers": [
+            "Mina",
+            "for Mina"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-08-08",
+          "sourceNumber": 8,
+          "prompt": "What time is it when Leo’s bus gets to the library? (Dùng số.)",
+          "kind": "short",
+          "answers": [
+            "10:30",
+            "10.30",
+            "10:30 am",
+            "10.30 am",
+            "10:30 a.m.",
+            "10.30 a.m."
+          ],
+          "evidence": [
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-09",
+      "title": "Tin nhắn ở chỗ làm",
+      "topic": "Công việc & sự nghiệp, ngữ pháp & cấu trúc",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "09:00 · May to Ben"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Hi Ben. I’m in the office. Please call Mr Chen before ten. He’s a new customer. His phone number is on the yellow card on your desk."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "09:10 · Ben to May"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "OK. I usually meet our manager at 10:30 on Tuesdays. Is the meeting in Room 2 today?"
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "09:12 · May to Ben"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "No. Go to Room 4 at 11 today. Please bring the blue folder. I’m talking to a customer now. Text me if you need help."
+          }
+        ]
+      ],
+      "glossary": "manager = quản lý, office = văn phòng, customer = khách hàng, call = gọi điện, meet = gặp",
+      "summaryPrompt": "Viết hai câu nhắc Ben việc cần làm trước 10 giờ và thông tin cuộc họp.",
+      "summaryModel": "Ben needs to call Mr Chen before ten. He has a meeting in Room 4 at eleven.",
+      "reference": "British Council · Notes at work",
+      "questions": [
+        {
+          "id": "a1-doc-09-01",
+          "sourceNumber": 1,
+          "prompt": "Who does Ben need to call?",
+          "kind": "choice",
+          "options": [
+            "May",
+            "Mr Chen",
+            "The manager"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-09-02",
+          "sourceNumber": 2,
+          "prompt": "Where is the yellow card?",
+          "kind": "choice",
+          "options": [
+            "On Ben’s desk",
+            "In the blue folder",
+            "In Room 4"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-09-03",
+          "sourceNumber": 3,
+          "prompt": "What is May doing at 09:12?",
+          "kind": "choice",
+          "options": [
+            "Calling Mr Chen",
+            "Talking to a customer",
+            "Looking for a folder"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-09-04",
+          "sourceNumber": 4,
+          "prompt": "Today’s meeting is in Room 2.",
+          "kind": "tfng",
+          "options": [
+            "Bài không nói",
+            "Đúng",
+            "Sai"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-09-05",
+          "sourceNumber": 5,
+          "prompt": "Ben usually meets the manager at 10:30 on Tuesdays.",
+          "kind": "tfng",
+          "options": [
+            "Đúng",
+            "Bài không nói",
+            "Sai"
+          ],
+          "answer": 0,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-09-06",
+          "sourceNumber": 6,
+          "prompt": "What room does Ben need to go to today? (Viết Room + số.)",
+          "kind": "short",
+          "answers": [
+            "Room 4",
+            "4"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-09-07",
+          "sourceNumber": 7,
+          "prompt": "What colour is the folder Ben needs to bring? (Một từ.)",
+          "kind": "short",
+          "answers": [
+            "blue"
+          ],
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-09-08",
+          "sourceNumber": 8,
+          "prompt": "What time is today’s meeting? (Chữ hoặc số.)",
+          "kind": "short",
+          "answers": [
+            "11",
+            "eleven",
+            "11:00",
+            "11 am",
+            "11 a.m.",
+            "11:00 am",
+            "11:00 a.m.",
+            "eleven a.m."
+          ],
+          "evidence": [
+            "s6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-doc-10",
+      "title": "Ai có thể giúp?",
+      "topic": "Kinh tế & kinh doanh, công việc, TOEIC tổng hợp ở mức A1",
+      "paragraphs": [
+        [
+          {
+            "id": "s1",
+            "text": "A · Mai Tran, Green Desk Company"
+          }
+        ],
+        [
+          {
+            "id": "s2",
+            "text": "Sales assistant. Contact Mai for prices and new orders. In the office: Monday to Friday, 9 a.m. to 4 p.m."
+          }
+        ],
+        [
+          {
+            "id": "s3",
+            "text": "B · Dan Lee, Green Desk Company"
+          }
+        ],
+        [
+          {
+            "id": "s4",
+            "text": "Delivery driver. Contact Dan for your delivery day and time. At work: Tuesday to Saturday, 8 a.m. to 3 p.m."
+          }
+        ],
+        [
+          {
+            "id": "s5",
+            "text": "A message from Kim"
+          }
+        ],
+        [
+          {
+            "id": "s6",
+            "text": "I have an order for two chairs. Today is Saturday. I want to know when my chairs are coming. My sister wants a new desk, but she can call on Monday."
+          }
+        ]
+      ],
+      "glossary": "company = công ty, sales = bán hàng, order = đơn hàng, delivery = giao hàng, contact = liên hệ",
+      "summaryPrompt": "Viết hai câu, nói Kim và em/chị gái của Kim nên liên hệ ai và vì sao.",
+      "summaryModel": "Kim can contact Dan about her delivery. Her sister can contact Mai about a new desk.",
+      "reference": "British Council · Business cards",
+      "questions": [
+        {
+          "id": "a1-doc-10-01",
+          "sourceNumber": 1,
+          "prompt": "What is Mai’s job?",
+          "kind": "choice",
+          "options": [
+            "Teacher",
+            "Delivery driver",
+            "Sales assistant"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s2"
+          ]
+        },
+        {
+          "id": "a1-doc-10-02",
+          "sourceNumber": 2,
+          "prompt": "Which company do Mai and Dan work for?",
+          "kind": "choice",
+          "options": [
+            "Hill Street Shop",
+            "Green Desk Company",
+            "Park Café"
+          ],
+          "answer": 1,
+          "evidence": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "id": "a1-doc-10-03",
+          "sourceNumber": 3,
+          "prompt": "What is in Kim’s order?",
+          "kind": "choice",
+          "options": [
+            "Three chairs",
+            "A new desk",
+            "Two chairs"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-10-04",
+          "sourceNumber": 4,
+          "prompt": "Dan works on Saturdays.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 2,
+          "evidence": [
+            "s4"
+          ]
+        },
+        {
+          "id": "a1-doc-10-05",
+          "sourceNumber": 5,
+          "prompt": "Kim’s sister wants a white desk.",
+          "kind": "tfng",
+          "options": [
+            "Sai",
+            "Bài không nói",
+            "Đúng"
+          ],
+          "answer": 1,
+          "evidence": []
+        },
+        {
+          "id": "a1-doc-10-06",
+          "sourceNumber": 6,
+          "prompt": "Who can tell Kim when her chairs are coming? (Tên.)",
+          "explanationVi": "Dan phụ trách thời gian giao hàng.",
+          "kind": "short",
+          "answers": [
+            "Dan",
+            "Dan Lee"
+          ],
+          "evidence": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-10-07",
+          "sourceNumber": 7,
+          "prompt": "Who can Kim’s sister call about a new order on Monday? (Tên.)",
+          "kind": "short",
+          "answers": [
+            "Mai",
+            "Mai Tran"
+          ],
+          "evidence": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "id": "a1-doc-10-08",
+          "sourceNumber": 8,
+          "prompt": "What time does Mai finish work? (Viết giờ có p.m.)",
+          "kind": "short",
+          "answers": [
+            "4 p.m.",
+            "4 pm",
+            "4:00 pm",
+            "4:00 p.m.",
+            "4.00 pm",
+            "4.00 p.m."
+          ],
+          "evidence": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  ]
+}

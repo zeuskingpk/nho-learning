@@ -53,7 +53,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     }else{
       input=`<label>Câu trả lời<input required name="${id}" lang="en" maxlength="500" autocomplete="off" spellcheck="false"></label>`;
     }
-    return `<fieldset class="roadmap-question"><legend>${names[item.kind]} · ${esc(item.prompt)}</legend>
+    return `<fieldset class="roadmap-question"><legend>${item.sourceNumber?`Câu ${item.sourceNumber} · `:''}${names[item.kind]} · ${esc(item.prompt)}</legend>
       ${item.passageEn?`<p lang="en">${esc(item.passageEn)}</p>`:''}
       ${item.audioEn?`<p><button type="button" data-unit-hear="${id}">▶ Nghe câu</button></p>`:''}
       ${input}</fieldset>`;
@@ -95,9 +95,12 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
         `<li>${skillNames[skill]} · ${score.correct}/${score.total} ${score.correct===score.total?'':`<a href="${unitRoute(unit.id,skill)}">Ôn lại →</a>`}</li>`).join('')}</ul>
         ${retry?`<p>Cần ôn · ${pendingQuiz(rows(),unit.id).size} câu</p>`:quizLinks(unit)}`:''}
       ${result.items.map(({item,correct,answer,self})=>`<div class="roadmap-feedback ${correct?'correct':'incorrect'}">
-        <strong>${correct?'✓ Đạt':'✕ Cần ôn'} · ${esc(item.prompt)}</strong>
-        <p>${self?'Bài nói tự đánh giá · Câu mẫu':'Đáp án'} <span lang="en">${esc(answer)}</span></p><p>${esc(item.explanationVi)}</p>
+        <strong>${correct?'✓ Đạt':'✕ Cần ôn'} · ${item.sourceNumber?`Câu ${item.sourceNumber} · `:''}${esc(item.prompt)}</strong>
+        <p>${self?'Bài nói tự đánh giá · Câu mẫu':'Đáp án'} <span lang="en">${esc(answer)}</span></p>${item.explanationVi?`<p>${esc(item.explanationVi)}</p>`:''}
         ${item.audioEn?`<button type="button" data-unit-hear="${esc(item.id)}">▶ Nghe lại</button>`:''}</div>`).join('')}
+      ${section==='reading'&&unit.reading[0].summaryModel?`<h3>Tóm tắt mẫu</h3>
+        ${result.summaryText?`<p>Bài của bạn</p><p class="unit-written" lang="en">${esc(result.summaryText)}</p>`:''}
+        <p lang="en">${esc(unit.reading[0].summaryModel)}</p>`:''}
       ${result.writingText?`<h3>Bài viết của bạn</h3><p class="unit-written" lang="en">${esc(result.writingText)}</p>
         <h3>Bài mẫu để đối chiếu</h3><p lang="en">${esc(unit.writing[1].modelEn)}</p>`:''}
       ${unit.grammarPart&&unit.grammarParts.findIndex(part=>part.id===unit.grammarPart)<unit.grammarParts.length-1?
@@ -114,11 +117,14 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
       <button type="button" data-unit-action="timer">${session.started?'Dừng bấm giờ':'Bắt đầu bấm giờ đọc'}</button>
       <output data-unit-timer>${session.seconds?session.seconds+' giây':''}</output>
       ${latest?`<p>Lần bấm giờ gần nhất · ${latest.reading.wpm} từ/phút</p>`:''}
-      <p>Chạm vào từ có gạch chân để tra nghĩa và nghe phát âm.</p>${passage(unit.reading[0])}`:''}
+      ${unit.vocabulary.length?'<p>Chạm vào từ có gạch chân để tra nghĩa và nghe phát âm.</p>':''}${passage(unit.reading[0])}
+      ${unit.reading[0].glossary?`<details><summary>Từ vựng gợi ý</summary><p>${esc(unit.reading[0].glossary)}</p></details><p class="sub">Tham khảo ${esc(unit.reading[0].reference)}</p>`:''}`:''}
       ${section==='grammar'?grammar(unit):''}
       ${section==='quiz'?(retry?'':quizLinks(unit))+'<p>Bài nói được tự đánh giá. Các câu còn lại có đáp án để đối chiếu.</p>':''}
       <form id="roadmap-unit-work">${items.map(question).join('')}
       ${section==='writing'?paragraph(unit.writing[1]):''}
+      ${section==='reading'&&unit.reading[0].summaryPrompt?`<fieldset class="roadmap-question"><legend>Tóm tắt</legend>
+        <p>${esc(unit.reading[0].summaryPrompt)}</p><label>Bài tóm tắt (tự đối chiếu)<textarea name="summary" maxlength="2000" rows="3" lang="en"></textarea></label></fieldset>`:''}
       <button class="primary">Nộp bài</button></form>`;
   }
   function getItems(unit,section,retry){
@@ -232,7 +238,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
     session.saving=true;
     try{
       if(await save(row)&&current===session){
-        session.result={items,correct,total,reading,writingText,earned:!session.unit.grammarPart&&!session.retry&&!previousPass&&correct/total>=.7};
+        session.result={items,correct,total,reading,writingText,summaryText:String(answers.get('summary')||'').trim(),earned:!session.unit.grammarPart&&!session.retry&&!previousPass&&correct/total>=.7};
         root().querySelector('[data-unit-work-body]').innerHTML=content(session);
         if(session.unit.vocabulary)document.querySelector('[data-unit-work-cards]').innerHTML=wordActions(session.unit);
         const writingArchive=document.querySelector('[data-unit-archive]');

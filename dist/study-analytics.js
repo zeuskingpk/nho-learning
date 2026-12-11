@@ -12,7 +12,7 @@ export const analyticsSkills=[
   ['listen','Nghe và gõ trong buổi từ mới','#roadmap/lexicon'],
   ['grammar','Ngữ pháp','#roadmap/grammar-path'],
   ['listening','Nghe hiểu đã học',''],
-  ['reading','Đọc hiểu','#comprehension/read'],
+  ['reading','Đọc hiểu A1','#roadmap/reading-a1'],
   ['writing','Viết đoạn và email','#production/write'],
   ['speaking','Nói và phát âm','#production/speak'],
 ];
