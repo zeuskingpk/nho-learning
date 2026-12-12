@@ -308,3 +308,12 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
 .toeic-library a { display: inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
 .toeic-library small { color:var(--muted); }
 .toeic-library summary { cursor:pointer; padding-block:10px; }
+
+.toeic-practice { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.42fr); gap:16px; }
+.toeic-practice > .panel { min-width:0; margin:0; }
+.toeic-practice > .toeic-source { grid-column:1/-1; }
+.toeic-pdf canvas { width:100%; height:auto; display:block; margin-block:10px; border-radius:6px; background:white; }
+.toeic-practice audio { display:block; width:100%; margin-block:12px; }
+.toeic-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr)); gap:8px; margin-block:12px; }
+.toeic-sheet :is(select,textarea) { width:100%; min-width:0; }
+@media (max-width: 767px) { .toeic-practice { grid-template-columns:minmax(0,1fr); } }
