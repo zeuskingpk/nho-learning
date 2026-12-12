@@ -1,7 +1,7 @@
 import {authoredSentences} from './sentence-examples.js';
 import {roadmapProgress} from './roadmap-model.js';
 import {companionPath} from './companion.js';
-import {englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
+import {compactLink,englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
 import {CEFR,cefrLessons,cefrLessonWords,priorities,curriculumCards,findCurriculumCard,wordSelection,wordProgress,importCurriculumWords,grammarSchedule,clozeCards,publishedWords} from './curriculum-model.js';
 import {createEnglishTopics} from './english-topic-ui.js';
 import {createLearningAudio} from './learning-audio.js';
@@ -135,7 +135,15 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     if(!catalog)return heading('Lộ trình ngữ pháp')+missing('curriculum.json');
     const course=read('grammar-course.json').data;
     if(!course)return heading('Lộ trình ngữ pháp')+missing('grammar-course.json');
-    const lessons=catalog.grammar.map(({id,level,unitIds})=>({...course.lessons[id],id,level,unitIds}));
+    const focusFile='grammar-a1-focus.json';
+    const focus=read(focusFile).data;
+    const base=catalog.grammar.map(({id,level,unitIds})=>({...course.lessons[id],id,level,unitIds}));
+    const requestedLevel=id?.match(/^level-(.+)$/)?.[1]?.toUpperCase();
+    const savedLevel=readLayoutChoice('grammar-level');
+    const needsA1=id?.startsWith('a1-')&&!base.some(item=>item.id===id)||(!id||id==='level-a1')&&(requestedLevel||savedLevel||'A1')==='A1';
+    if(needsA1&&!focus)return heading('Ngữ pháp A1')+englishTabs('grammar')+missing(focusFile);
+    const focused=Object.values(focus?.lessons||{});
+    const lessons=[...focused,...base];
     const lesson=lessons.find(item=>item.id===id);
     const schedule=row=>grammarSchedule(rows(),row.id);
     if(lesson){
@@ -149,11 +157,10 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
           target?.scrollIntoView({block:'start'});
         });
       }
-      if(lesson.level==='A1')return heading(esc(lesson.title),'A1 · Lý thuyết')+`<section class="panel">${work.grammar({grammar:lesson})}</section>`;
       const status=schedule(lesson);
       const part=lesson.parts.find(item=>item.id===selectedPart);
       const unitLinks=(lesson.unitIds||[]).map(unit=>`<a href="#roadmap/${unit}">Unit ${Number(unit.slice(-2))}</a>`).join(' · ');
-      return heading(esc(lesson.title),lesson.level)+`<section class="panel">
+      return heading(esc(lesson.title),esc([lesson.level,lesson.titleEn].filter(Boolean).join(' · ')))+`<section class="panel">
         <p>${status.due?'Ôn tiếp · '+date.format(status.due)+' · Tốt nhất '+Math.round(status.best*100)+'%':'Quan sát ví dụ, rồi làm bài để mở lịch ôn.'}</p>
         ${unitLinks?`<p>Ứng dụng trong ${unitLinks}</p>`:''}
         <h2>50 câu luyện tập</h2>
@@ -177,14 +184,30 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const selectedRows=dataByLevel.get(selected);
     const next=[...selectedRows].filter(due).sort((a,b)=>b.wrong-a.wrong||a.due-b.due)[0]||selectedRows.find(row=>!done(row));
     const choices=levels.map(level=>{
-      const list=dataByLevel.get(level),count=list.filter(done).length;
-      if(level==='A1')return {id:level,title:level,href:grammarRoot+'/level-a1',summary:list.length+' bài lý thuyết',percent:null};
+      const list=dataByLevel.get(level).filter(row=>level!=='A1'||!focused.length||row.item.theme),count=list.filter(done).length;
       return {id:level,title:level==='C1'?'C1 mở rộng':level,href:grammarRoot+'/level-'+level.toLowerCase(),
         summary:count+'/'+list.length+' bài hoàn thành',percent:Math.round(count*100/list.length)};
     });
     const choice=choices.find(row=>row.id===selected);
+    if(selected==='A1'&&focused.length){
+      const groups=new Map();
+      for(const row of selectedRows.filter(row=>row.item.theme)){
+        if(!groups.has(row.item.theme))groups.set(row.item.theme,[]);
+        groups.get(row.item.theme).push(row);
+      }
+      const rowsHtml=rows=>rows.map(({item,...row})=>{
+        const learned=done({item}),reviewDue=due(row);
+        const status=reviewDue?'Đến hạn':learned?'Hoàn thành':row.attempts?`${Math.round(row.best*100)}% cao nhất`:'';
+        return compactLink(grammarRoot+'/'+item.id,'grammar',esc(item.title),esc([item.titleEn,status].filter(Boolean).join(' · ')));
+      }).join('');
+      const review=selectedRows.filter(row=>row.item.theme&&due(row)).sort((a,b)=>b.wrong-a.wrong||a.due-b.due)[0];
+      return heading('Lộ trình ngữ pháp','A1 · Nền tảng')+englishTabs('grammar')+levelView({choices,active:selected,esc,
+        content:`<section class="panel grammar-a1-summary"><div><h2>Ngữ pháp A1</h2><p class="sub">${choice.summary} · 50 câu mỗi bài</p></div>
+        ${review?`<a class="english-start" href="${grammarRoot}/${review.item.id}">Ôn bài đến hạn →</a>`:''}</section>
+        ${[...groups.entries()].map(([theme,group])=>`<section class="panel grammar-a1-group"><h2 class="subsection-title">${icon('grammar')}${esc(theme)}</h2><div class="compact-grid">${rowsHtml(group)}</div></section>`).join('')}
+        <details class="panel compact-group"><summary>${icon('backup')}<span>Bài tổng hợp A1</span><small>7 bài</small></summary><div class="compact-group-body compact-grid">${rowsHtml(selectedRows.filter(row=>!row.item.theme))}</div></details>`});
+    }
     const path=learningPath(selectedRows.map(row=>{
-      if(row.item.level==='A1')return {focus:false,body:`<h3>${esc(row.item.title)}</h3><a class="english-start" href="${grammarRoot}/${row.item.id}">Đọc lý thuyết →</a>`};
       const percent=Math.round(row.best*100),status=due(row)?'Đến hạn ôn':done(row)?'Đã hoàn thành':row.attempts?'Đang học':'Chưa học';
       return {focus:row===next,body:`${row===next?companionPath(state()):''}<span class="learn-symbol">${icon('grammar')}</span>
         <small class="learn-status" data-due="${due(row)}" data-done="${done(row)}">${status}</small>

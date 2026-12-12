@@ -389,3 +389,7 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
   .home-quick .compact-link { gap: 7px; padding-inline: 7px; font-size: .82rem; }
   .home-quick .compact-link > .learn-icon:last-child { display: none; }
 }
+
+.grammar-a1-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:var(--tinted); }
+.grammar-a1-summary :is(h2,p) { margin:0; }
+.grammar-a1-group .compact-link { min-height:64px; }

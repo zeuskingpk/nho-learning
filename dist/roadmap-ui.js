@@ -27,7 +27,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if((file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if((file==='grammar-a1-focus.json'&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
@@ -231,6 +231,10 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
   function stats(){
     const entries=rows(),p=roadmapProgress(entries);
     const names=new Map(units().map(unit=>[unit.id,unit.title.vi]));
+    for(const lesson of read('curriculum.json').data?.grammar||[])names.set(lesson.id,lesson.title);
+    if(entries.some(row=>/^a1-g(?:0[89]|[1-3]\d)$/.test(row.unitId))){
+      for(const lesson of Object.values(read('grammar-a1-focus.json').data?.lessons||{}))names.set(lesson.id,lesson.title);
+    }
     return `<section class="panel roadmap-panel"><h2>Tiến độ lộ trình tiếng Anh</h2>
       <p><strong>${p.xp} XP lộ trình</strong> · 10 XP mỗi phần đạt lần đầu</p>
       <div class="roadmap-grid">${skills.map(skill=>{
@@ -238,7 +242,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
           const total=skillUnits.length;
           const average=total?Math.round(skillUnits.reduce((sum,unit)=>sum+roadmapProgress(entries,unit.id).points(skill),0)/total):0;
           return `<div class="deck"><strong>${sections[skill]}</strong>
-        ${progress(average,sections[skill])}<span>${average}% · ${p.skill(skill)}/${total} unit đạt</span></div>`;}).join('')}</div>
+        ${progress(average,sections[skill])}<span>${average}% · ${skillUnits.filter(unit=>!roadmapProgress(entries,unit.id).next(unit.id,[skill])).length}/${total} unit đạt</span></div>`;}).join('')}</div>
       <h3>Lịch sử gần đây</h3>${entries.length?`<ul>${[...entries].sort((a,b)=>b.time-a.time).slice(0,8).map(row=>`
         <li><a href="${row.unitId==='placement'?'#roadmap/placement':row.unitId.endsWith('-reading-text')?unitRoute(row.unitId.slice(0,-13),'reading')+'/unit-text':row.unitId.startsWith('a1-doc-')?readingRoute+'/'+row.unitId:/^[a-c][12]-g\d+$/.test(row.unitId)?'#roadmap/grammar-path/'+row.unitId+(row.grammarPart?'/'+esc(row.grammarPart):''):unitRoute(row.unitId,row.section)+(row.taskId?'/'+esc(row.taskId):'')}">${row.unitId==='placement'?'Kiểm tra đầu vào':row.unitId.startsWith('a1-doc-')?'Bài đọc A1 · '+row.unitId.slice(-2):esc(names.get(row.unitId)||row.unitId)+' · '+sections[row.section]}</a>
         · ${row.grammarPractice?'Đã tự đối chiếu':row.correct+'/'+row.total} · ${DATE.format(row.time)}</li>`).join('')}</ul>`:'<p>Chưa có lượt luyện trong lộ trình.</p>'}</section>`;

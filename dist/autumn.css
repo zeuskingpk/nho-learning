@@ -27,8 +27,8 @@
   --shadow: #593c2312;
   --shade: #3b241b94;
   --ring: #805023;
-  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
-  --font-title: Lora, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: var(--font-body);
   --card-radius: 18px;
   --control-radius: 12px;
   --progress-fill: linear-gradient(90deg, var(--gold), var(--amber));
@@ -74,7 +74,7 @@ body {
   background: radial-gradient(ellipse at 90% 0%, var(--raised), var(--paper) 65%);
   min-height: 100vh;
 }
-h1, h2, h3, .brand { font-family: var(--font-title); font-weight: 650; }
+h1, h2, h3, .brand { font-family: var(--font-title); font-weight: 780; }
 h1 { font-size: clamp(2rem, 6vw, 3.25rem) !important; line-height: 1.13; letter-spacing: -.035em; }
 h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.25; }
 h3 { line-height: 1.35; }
@@ -149,7 +149,7 @@ button, .ui-select > button, .english-start {
   color: var(--ink);
   background: var(--surface);
   min-height: 44px;
-  font-weight: 650;
+  font-weight: 780;
   transition: background-color 160ms, transform 160ms;
 }
 button:hover, .ui-select > button:hover { color: var(--ink); background: var(--tinted); }
@@ -264,7 +264,7 @@ progress::-moz-progress-bar, meter::-moz-meter-bar { background: var(--progress-
 .companion-card::after { width: 76px; height: 70px; clip-path: var(--oak); opacity: .18; }
 .empty::before { margin: 0 auto 12px; height: 45px; width: 48px; transform: rotate(-22deg); }
 .hero { background: linear-gradient(120deg, var(--surface), var(--tinted)); }
-.hero h2 { font-family: var(--font-title); font-weight: 650; }
+.hero h2 { font-family: var(--font-title); font-weight: 780; }
 .hero p { color: var(--ink); }
 .art-card { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: 0 12px 30px var(--shadow); }
 .art-card.back, .orb { background: var(--tinted); }
@@ -283,7 +283,7 @@ progress::-moz-progress-bar, meter::-moz-meter-bar { background: var(--progress-
 .site-footer::after { width: 45px; height: 42px; top: 8px; clip-path: var(--oval); }
 .appearance-options { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
 .appearance-options fieldset { display: flex; flex-wrap: wrap; gap: 8px; border: 0; min-width: 0; padding: 0; margin: 0; }
-.appearance-options legend { font-weight: 650; }
+.appearance-options legend { font-weight: 780; }
 .appearance-options label { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--control-radius); }
 .appearance-options label:has(input:checked) { background: var(--tinted); border-color: var(--control-line); }
 .appearance-options input { width: auto; margin: 0; }
