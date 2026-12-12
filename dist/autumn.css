@@ -27,7 +27,7 @@
   --shadow: #593c2312;
   --shade: #3b241b94;
   --ring: #805023;
-  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
   --font-title: var(--font-body);
   --card-radius: 18px;
   --control-radius: 12px;
@@ -74,11 +74,11 @@ body {
   background: radial-gradient(ellipse at 90% 0%, var(--raised), var(--paper) 65%);
   min-height: 100vh;
 }
-h1, h2, h3, .brand { font-family: var(--font-title); font-weight: 780; }
-h1 { font-size: clamp(2rem, 6vw, 3.25rem) !important; line-height: 1.13; letter-spacing: -.035em; }
+h1, h2, h3, .brand { font-family: var(--font-title); font-weight: 800; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.9rem, 5.6vw, 3.25rem) !important; line-height: 1.18; letter-spacing: -.03em; }
 h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.25; }
 h3 { line-height: 1.35; }
-button, input, select, textarea { font-family: inherit; }
+button, input, select, textarea, dialog { font-family: inherit; }
 input, textarea, select, button { color: var(--ink); }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 input, textarea, select { accent-color: var(--accent); background: var(--surface); border: 1px solid var(--control-line); border-radius: var(--control-radius); }

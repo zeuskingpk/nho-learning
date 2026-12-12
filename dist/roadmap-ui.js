@@ -27,7 +27,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if(((file==='grammar-a1-focus.json'||file==='grammar-a2-c1-focus.json'||file==='grammar-c2-focus.json')&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if(((file==='grammar-a1-focus.json'||file==='grammar-a2-c1-focus.json'||file==='grammar-c2-focus.json')&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises(?:\/|$)|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
