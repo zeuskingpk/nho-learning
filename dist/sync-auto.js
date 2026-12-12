@@ -30,7 +30,7 @@ export function mergeIndependent(base,local,remote){
       if(r.some(x=>planLogs.has(x.eventId)&&!same(x,planLogs.get(x.eventId))))return null;
       out[key]=[...l,...r.filter(x=>!ls.has(enc(x)))].sort((a,b)=>a.time-b.time);continue;
     }
-    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions','englishPlans','grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts'].includes(key)&&[b,l,r].every(value=>Array.isArray(value)||(['productionAttempts','roadmapAttempts'].includes(key)&&value===undefined))){
+    if(['cards','decks','exercises','exerciseAttempts','vocabularySessions','englishPlans','grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts','toeicAttempts'].includes(key)&&[b,l,r].every(value=>Array.isArray(value)||(['productionAttempts','roadmapAttempts','toeicAttempts'].includes(key)&&value===undefined))){
       const maps=[b,l,r].map(xs=>new Map((xs||[]).map(x=>[x.id,x])));const rows=[];
       for(const id of new Set([...maps[0].keys(),...maps[1].keys(),...maps[2].keys()])){
         const [bv,lv,rv]=maps.map(m=>m.get(id));let chosen;

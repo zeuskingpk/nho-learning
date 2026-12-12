@@ -18,7 +18,9 @@ def build(root):
             if not path.is_file():
                 continue
             name = path.relative_to(root).as_posix()
-            if name.startswith(('downloads/', 'app-updates/', 'assets/widget/', 'assets/toeic-650/')) or name in {'widget.html', 'app-update.json'}:
+            if name.startswith(('downloads/', 'app-updates/', 'assets/widget/')) or name in {'widget.html', 'app-update.json'}:
+                continue
+            if name.startswith('assets/toeic-650/') and path.suffix not in {'.jpg', '.png'}:
                 continue
             if (path.suffix not in ALLOWED and not path.name.endswith('LICENSE')) or any(part.startswith('.') for part in path.relative_to(root).parts):
                 continue

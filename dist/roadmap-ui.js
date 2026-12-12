@@ -178,7 +178,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const [prompt,answer]=extension;
     return page+`<section class="panel"><details><summary>Vận dụng · ${sections[key]}</summary><p>${esc(prompt)}</p><details><summary>Gợi ý tự đối chiếu</summary><p>${esc(answer)}</p></details></details></section>`;
   }
-  const toeic=createToeicPractice({read,missing,top,esc,render});
+  const toeic=createToeicPractice({read,missing,top,esc,render,state,change,toast,isBusy,setBusy});
   const library=createResourceLibrary({read,missing,top,esc,tabs:englishTabs});
   function activityView(id,key,taskId){
     liveSection=null;

@@ -63,6 +63,7 @@ export function reconcileCompanion(state) {
   for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts']) {
     for (const attempt of state[key]||[]) addStudyDay(attempt.time);
   }
+  for(const attempt of state.toeicAttempts||[])if(attempt.time>0)addStudyDay(attempt.time);
   earned.days = [...days];
   state.companion = mergeCompanions(state.companion, earned);
   return state;
