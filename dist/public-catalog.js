@@ -1,5 +1,7 @@
 // Public study content only. Never put personal backups or progress here.
-export const publicCatalog = {
+import {toeicVocabulary} from './toeic-vocabulary.js';
+
+const baseCatalog = {
   "version": 4,
   "decks": [
     {
@@ -6903,3 +6905,8 @@ export const publicCatalog = {
     }
   ]
 };
+
+export const publicCatalog={...baseCatalog,version:baseCatalog.version+1,decks:[...baseCatalog.decks,{
+  id:'toeic650-topics',name:'TOEIC 650+ · Từ vựng theo chủ đề',subject:'Tiếng Anh',englishSide:'front',
+  description:'Từ và cụm từ từ học liệu của cô Nhung Anna.'
+}],cards:[...baseCatalog.cards,...toeicVocabulary]};

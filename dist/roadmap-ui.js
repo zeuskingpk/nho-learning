@@ -30,7 +30,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if((file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if((file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
@@ -97,7 +97,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const activities=[
       ['speaking','#production/speak','Luyện nói','Nghe mẫu, ghi âm và nghe lại'],
       ['writing','#production/write','Luyện viết','Viết theo đề và tự đối chiếu'],
-      ['listening','#comprehension/listen','Nghe hiểu','Nghe bằng giọng đọc tiếng Anh của thiết bị'],
+      ['listening','#comprehension/listen','Luyện nghe','Bài TOEIC có audio gốc và bài nghe ngắn'],
       ['reading','#comprehension/library','Đọc hiểu A1–C2','Đọc văn bản, tìm bằng chứng và viết tóm tắt']
     ];
     return top('Luyện kỹ năng','Chọn bài để luyện nghe, nói, đọc hoặc viết.')+englishTabs('skills')+
@@ -182,7 +182,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
   const library=createResourceLibrary({read,missing,top,esc,tabs:englishTabs});
   function activityView(id,key,taskId){
     liveSection=null;
-    if(id==='toeic-practice')return toeic(key,taskId);
+    if(id==='toeic-practice')return key?toeic.view(key,taskId):toeic.cards('listen')+toeic.cards('exercise');
     if(id==='library')return library();
     if(id==='skills')return skillsLibrary();
     if(id==='reading-a1')return readingLibrary(key);
@@ -307,5 +307,5 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       }
     }finally{setBusy(false);}
   });
-  return {view,today,recent,stats:()=>stats()+curriculum.stats()};
+  return {view,today,recent,toeic,stats:()=>stats()+curriculum.stats()};
 }

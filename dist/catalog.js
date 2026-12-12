@@ -6,6 +6,10 @@ const subject = d => /toán|a1|kma/i.test(d.subject + ' ' + d.name) ? 'math' :
   /tiếng anh|từ vựng/i.test(d.subject + ' ' + d.name) ? 'english' :
   /triết|kỹ năng/i.test(d.subject + ' ' + d.name) ? 'philosophy' : normalized(d.subject);
 
+const toeicDeckId='toeic650-topics';
+const wordValue=text=>normalized(text).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+const sameMeaning=(a,b)=>a===b||Math.min(a.length,b.length)>=5&&(` ${a} `.includes(` ${b} `)||` ${b} `.includes(` ${a} `));
+
 export function applyCatalog(input, catalog = publicCatalog) {
   const s = structuredClone(input);
   const previous = s.publicCatalog || {};
@@ -36,18 +40,34 @@ export function applyCatalog(input, catalog = publicCatalog) {
       s.decks = s.decks.filter(d => d.id !== old.id);
     }
   }
-  for (const definition of catalog.cards) {
-    if (s.cards.some(c => c.id === definition.id)) continue;
-    // An absent ID already offered by this catalog was intentionally removed.
-    if (knownCards.has(definition.id)) continue;
-    const deckId = deckMap.get(definition.deckId);
-    if (!deckId) continue;
-    const destination = s.decks.find(d => d.id === deckId);
-    const duplicate = s.cards.find(c => key(c) === key(definition) &&
-      subject(s.decks.find(d => d.id === c.deckId) || {}) === subject(destination));
-    if (duplicate) continue;
-    s.cards.push({...definition, deckId, createdAt:null, seen:false, due:0, ease:2.5,
-      reps:0, interval:0, lapses:0, consecutiveLapses:0, schedulerVersion:1});
+  const decksById=new Map(s.decks.map(deck=>[deck.id,deck]));
+  const currentCards=new Set(s.cards.map(card=>card.id));
+  const uniqueKey=(card,deck)=>JSON.stringify([subject(deck),key(card)]);
+  const currentContent=new Set(s.cards.map(card=>uniqueKey(card,decksById.get(card.deckId)||{})));
+  const englishByWord=new Map();
+  function rememberEnglish(card,deck){
+    if(!deck||subject(deck)!=='english'||deck.englishSide==='off')return;
+    const back=deck.englishSide==='back';
+    const word=wordValue(back?card.back:card.front);
+    const meaning=wordValue(back?card.front:card.back);
+    if(!englishByWord.has(word))englishByWord.set(word,[]);
+    englishByWord.get(word).push(meaning);
+  }
+  const hasToeic=deckMap.has(toeicDeckId);
+  if(hasToeic)for(const card of s.cards)rememberEnglish(card,decksById.get(card.deckId));
+  for(const definition of catalog.cards){
+    if(currentCards.has(definition.id)||knownCards.has(definition.id))continue;
+    const deckId=deckMap.get(definition.deckId);
+    if(!deckId)continue;
+    const destination=decksById.get(deckId);
+    const content=uniqueKey(definition,destination);
+    if(currentContent.has(content))continue;
+    if(definition.deckId===toeicDeckId&&englishByWord.get(wordValue(definition.front))?.some(meaning=>sameMeaning(meaning,wordValue(definition.back))))continue;
+    s.cards.push({...definition,deckId,createdAt:null,seen:false,due:0,ease:2.5,
+      reps:0,interval:0,lapses:0,consecutiveLapses:0,schedulerVersion:1});
+    currentCards.add(definition.id);
+    currentContent.add(content);
+    if(hasToeic)rememberEnglish(definition,destination);
   }
   s.publicCatalog = {deckAliases:{...(previous.deckAliases || {}),...Object.fromEntries(deckMap)},version:Math.max(previous.version || 0, catalog.version),
     cards:[...new Set([...knownCards, ...catalog.cards.map(c => c.id)])],

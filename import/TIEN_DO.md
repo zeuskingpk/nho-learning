@@ -137,3 +137,9 @@ Các đề từ vựng có phiếu trả lời và mở đáp án gốc sau khi 
 
 Chưa đối chiếu tổng số từ, câu hỏi và câu nghe ở cấp nội dung. Không tính 100 liên kết là 100 tài liệu đã sao chép.
 Đề, bảng từ vựng, đáp án và transcript giữ nguyên trang PDF. Phiếu trả lời chấm các câu đã xác minh và hiển thị đáp án gốc để tự đối chiếu các câu còn lại.
+
+## Đợt 5 · Nhập nội dung vào các mục học có sẵn
+
+- **Luyện nghe** có bốn buổi TOEIC với 30 bản ghi gốc. Câu hỏi và lựa chọn nhập trực tiếp. Tranh hoặc bảng được giữ dưới dạng ảnh khi cần để làm bài. Hiện transcript sau khi nộp, gồm cả ảnh gốc nếu phần lời thoại nằm trong ảnh.
+- **Bài tập → Bài tập Tiếng Anh** có 27 đề theo chủ đề nguồn, gồm nối từ, trắc nghiệm và điền từ hoặc dịch. Phần viết hiện đáp án mẫu để tự so. Đề 6 thiếu câu 19 trong phần câu hỏi mặc dù có mục tương ứng trong bảng đáp án.
+- **Từ vựng → Học theo chủ đề** bổ sung tối đa 462 từ và nghĩa trích từ các bảng trong bộ đề. Kiểm tra trùng với học liệu đã có và thẻ trên thiết bị. Từ chưa có cấp CEFR xác minh được giữ ở mục theo chủ đề.

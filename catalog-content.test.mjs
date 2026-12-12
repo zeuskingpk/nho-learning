@@ -43,8 +43,8 @@ test('every imported mathematical expression renders with the shipped KaTeX',()=
 
 test('catalog v1 upgrade retains custom cards, deleted cards and existing study history',()=>{
   const current=newCatalogState();
-  const isNew=c=>c.id.startsWith('materials-study-')||c.id.startsWith('toeic-')||c.id.startsWith('kma-a1-ch3-')||c.id.startsWith('kma-a1-ch2-taylor-');
-  const old={...current,cards:current.cards.filter(c=>!isNew(c)),decks:current.decks.filter(d=>!d.id.startsWith('toeic-')&&d.id!=='kma-a1-ch3-integrals')};
+  const isNew=c=>c.id.startsWith('materials-study-')||c.id.startsWith('toeic-')||c.deckId==='toeic650-topics'||c.id.startsWith('kma-a1-ch3-')||c.id.startsWith('kma-a1-ch2-taylor-');
+  const old={...current,cards:current.cards.filter(c=>!isNew(c)),decks:current.decks.filter(d=>!d.id.startsWith('toeic-')&&d.id!=='kma-a1-ch3-integrals'&&d.id!=='toeic650-topics')};
   assert.equal(old.cards.length,60);
   old.publicCatalog={version:1,cards:old.cards.map(c=>c.id),decks:old.decks.map(d=>d.id)};
   old.cards[0]={...old.cards[0],front:'Nội dung đã chỉnh riêng',seen:true,reps:9,due:1900000000000,interval:35,lapses:2,proficiency:{score:79,attempts:11,correct:9,streak:4,lastAnswerAt:1800000000000,lastExposureAt:1800000000000,history:[]}};
@@ -56,6 +56,17 @@ test('catalog v1 upgrade retains custom cards, deleted cards and existing study 
   for(const c of old.cards)assert.deepEqual(next.cards.find(n=>n.id===c.id),c);
   assert.equal(next.cards.find(c=>c.id===removed.id),undefined);
   assert.deepEqual(next.logs,old.logs);
-  assert.equal(next.cards.length,old.cards.length+696);
+  assert.equal(next.cards.length,old.cards.length+696+catalog.cards.filter(c=>c.deckId==='toeic650-topics').length);
   assert.deepEqual(applyCatalog(next),next);validate(next);
+});
+
+
+test('TOEIC topic imports retain a learner card with the same meaning in the reverse direction',()=>{
+  const imported=catalog.cards.find(c=>c.deckId==='toeic650-topics'&&c.tags==='transport');
+  const customDeck={id:'private-english',name:'My English',subject:'Tiếng Anh',englishSide:'back'};
+  const customCard={id:'private-word',deckId:customDeck.id,front:imported.back,back:imported.front.toUpperCase(),seen:true,reps:7};
+  const result=applyCatalog({version:1,decks:[customDeck],cards:[customCard],logs:[]});
+  assert.deepEqual(result.cards.find(c=>c.id===customCard.id),customCard);
+  assert.ok(!result.cards.some(c=>c.id===imported.id));
+  assert.deepEqual(applyCatalog(result),result);
 });

@@ -11,7 +11,7 @@ export function createResourceLibrary({read,missing,top,esc,tabs}){
     if(!catalog)return title+tabs('library')+missing('toeic-library.json');
     const {guide,vocabulary,homework,extras}=catalog;
     return title+tabs('library')+`<section class="panel toeic-library">
-      <h2>Hướng dẫn khóa học</h2><p><a class="english-start" href="#roadmap/toeic-practice">Làm bài TOEIC 650+ trong Nhớ →</a></p><ul>${card(guide)}</ul>
+      <h2>Hướng dẫn khóa học</h2><p><a class="english-start" href="#comprehension/listen">Luyện nghe TOEIC →</a> · <a href="#exercises">Bài tập Tiếng Anh →</a></p><ul>${card(guide)}</ul>
     </section><section class="panel toeic-library">
       <h2>Bài kiểm tra từ vựng</h2>
       <div class="toeic-library-grid">${vocabulary.map(unit=>`<article class="deck">

@@ -309,11 +309,11 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
 .toeic-library small { color:var(--muted); }
 .toeic-library summary { cursor:pointer; padding-block:10px; }
 
-.toeic-practice { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.42fr); gap:16px; }
-.toeic-practice > .panel { min-width:0; margin:0; }
-.toeic-practice > .toeic-source { grid-column:1/-1; }
-.toeic-pdf canvas { width:100%; height:auto; display:block; margin-block:10px; border-radius:6px; background:white; }
-.toeic-practice audio { display:block; width:100%; margin-block:12px; }
-.toeic-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr)); gap:8px; margin-block:12px; }
-.toeic-sheet :is(select,textarea) { width:100%; min-width:0; }
-@media (max-width: 767px) { .toeic-practice { grid-template-columns:minmax(0,1fr); } }
+.toeic-practice { display: grid; gap: 14px; max-width: 880px; }
+.toeic-practice > .panel { min-width: 0; margin: 0; }
+.toeic-practice audio { display: block; width: 100%; margin-block: 10px; }
+.toeic-figures { display: grid; gap: 10px; }
+.toeic-figures img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.toeic-item { min-inline-size: 0; margin-block: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.toeic-item legend { white-space: pre-line; overflow-wrap: anywhere; font-weight: 600; }
+.toeic-item :is(select,input[type="text"]) { width: 100%; min-width: 0; }

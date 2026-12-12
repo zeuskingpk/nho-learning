@@ -9,7 +9,7 @@ const stamp=time=>new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'
 const lineText=line=>typeof line==='string'?line:line.text;
 const speechText=lesson=>lesson.transcript.map(line=>typeof line==='string'?line:`${line.speaker}. ${line.text}`).join(' ');
 
-export function createComprehension({getState,change,render,esc,top,toast,isBusy,setBusy,makeCard,audioFactory=createLearningAudio}){
+export function createComprehension({getState,change,render,esc,top,toast,isBusy,setBusy,makeCard,toeicCards=()=>'',audioFactory=createLearningAudio}){
   let active=null, playing=false, opening=false;
   const draftKey=id=>'nho-comprehension-draft:'+id;
   function readDraft(lesson){
@@ -55,7 +55,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
       return `<a class="deck" href="#comprehension/lesson/${lesson.id}"><span class="tag">${lesson.level} · ${info}</span><h3>${esc(lesson.title)}</h3><p>${lesson.questions.length} câu hỏi${latest?` · Lần gần nhất ${latest.score}/${latest.total}`:''}</p></a>`;
     }).join('');
     return top(titles[kind],kind==='listen'?'Nghe rồi trả lời câu hỏi. Transcript mở sau khi nộp.':'Đọc, trả lời câu hỏi và tóm tắt bằng lời của bạn.','<a href="#english">← Tiếng Anh</a>')+
-      `<section class="grid">${cards}</section>${history.length?`<section class="panel comprehension-panel"><h2>Kết quả gần đây</h2><ul>
+      `${kind==='listen'?`<section class="panel"><h2>Luyện nghe TOEIC</h2>${toeicCards()}</section><h2>Bài nghe ngắn</h2>`:''}<section class="grid">${cards}</section>${history.length?`<section class="panel comprehension-panel"><h2>Kết quả gần đây</h2><ul>
         ${history.slice(0,10).map(attempt=>`<li><a href="#comprehension/result/${esc(attempt.id)}">${esc(comprehensionById.get(attempt.lessonId).title)} · ${attempt.score}/${attempt.total}</a><small> · ${stamp(attempt.time)}</small></li>`).join('')}</ul></section>`:''}`;
   }
   function terms(lesson,allowSave){
