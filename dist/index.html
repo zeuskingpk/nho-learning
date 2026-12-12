@@ -20,6 +20,7 @@
   <script defer src="vendor/auto-render.min.js"></script>
   <script defer src="vendor/mammoth.browser.min.js"></script>
   <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="learning-layout.css">
 </head>
 <body>
   <aside class="app-bar">
@@ -45,6 +46,10 @@
     <i style="--left:88%;--size:25px;--duration:33s;--delay:-21s;--drift:24px"></i>
     <i style="--left:95%;--size:20px;--duration:39s;--delay:-8s;--drift:-25px"></i>
   </div>
+  <header class="learn-mobile-header">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M16 1 20 8 24 5 23 13 30 9 28 15 32 17 25 21 27 25 18 24 17 31 15 31 15 24 5 26 7 22 0 17 5 15 3 9 10 13 9 5 13 8Z" fill="currentColor"/></svg></span>Nhớ</a>
+    <a class="learn-settings-link" href="#settings"><span aria-hidden="true">⚙</span> Cài đặt &amp; sao lưu</a>
+  </header>
   <main id="app" aria-live="polite"><p>Đang mở không gian học…</p></main>
   <footer class="site-footer">Mỗi ngày một chút. Kiến thức ở lại thật lâu.</footer>
   <dialog id="editor"></dialog>

@@ -1,3 +1,6 @@
+import {roadmapProgress} from './roadmap-model.js';
+import {companionPath} from './companion.js';
+import {englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
 import {CEFR,priorities,curriculumCards,findCurriculumCard,wordSelection,wordProgress,importCurriculumWords,grammarSchedule,clozeCards,publishedWords} from './curriculum-model.js';
 import {createEnglishTopics} from './english-topic-ui.js';
 import {createLearningAudio} from './learning-audio.js';
@@ -55,22 +58,43 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
   function vocabulary(mode,key){
     const catalog=data();
     const header=top('Kho từ vựng CEFR','Học cùng một bộ thẻ theo cấp độ hoặc theo chủ đề.',mode?`<a href="${root}">← Kho từ vựng</a>`:back);
-    if(!catalog)return header+missing('curriculum.json');
+    if(!catalog)return header+englishTabs('words')+missing('curriculum.json');
     if(mode==='placement')mode='';
-    if(mode==='topic'){
-      const index=curriculumCards(state());
-      return header+topics.view(catalog,key,word=>wordCard(word,index));
+    const subnav=segments([['topics',root,'Theo chủ đề'],['levels',root+'/levels','Theo CEFR'],
+      ['priority',root+'/priority','Học theo ưu tiên'],['review','#english/review','Ôn tập']],
+      mode==='levels'?'levels':mode==='priority'?'priority':mode==='pack'?'levels':'topics','Cách học từ vựng');
+    const navigation=header+englishTabs('words')+subnav;
+    const index=curriculumCards(state());
+    if(mode==='topic')return navigation+topics.view(catalog,key,word=>wordCard(word,index));
+    if(mode&&mode!=='levels')return navigation+packet(catalog,mode,key);
+    const groups=[...topics.library(catalog).values()];
+    const unique=new Map(groups.flatMap(group=>group.rows).map(row=>[
+      row.card?'card:'+row.card.id:'entry:'+row.entry.id,row]));
+    const all=[...unique.values()];
+    const total=all.length,known=all.filter(row=>row.mastery>=85).length;
+    const learned=all.filter(row=>row.card&&(row.card.seen>0||row.card.learning&&row.card.learning.state!=='new'||row.mastery>0)).length;
+    const banner=`<section class="panel learn-banner"><div><h2>Kho từ vựng của bạn</h2><p>${total} thẻ · ${learned} đã học · ${known} đang nhớ vững</p>
+      ${meter(total?Math.round(known*100/total):0,'Tỷ lệ từ đang nhớ vững')}
+      <p><a class="english-start" href="${root}/priority">Học theo ưu tiên →</a></p></div></section>`;
+    if(mode==='levels'){
+      const choices=CEFR.map(level=>{
+        const cards=all.filter(row=>row.level===level),mastered=cards.filter(row=>row.mastery>=85).length;
+        return {id:level,title:level,href:root+'/levels/'+level,summary:cards.length?mastered+'/'+cards.length+' từ thuộc':'Sắp ra mắt',
+          percent:cards.length?Math.round(mastered*100/cards.length):null};
+      }).filter(row=>row.percent!==null);
+      if(!choices.length)return navigation+banner+'<section class="panel">Chưa có từ xếp theo CEFR.</section>'+topics.matrix(catalog)+settings(catalog);
+      const level=choices.find(row=>row.id===key)?.id||choices[0].id;
+      const packs=catalog.packs.filter(pack=>pack.level===level);
+      return navigation+levelView({choices,active:level,esc,content:banner+topics.grid(catalog,level)+
+        (packs.length?`<section class="panel"><h2>Gói từ ${level}</h2><div class="roadmap-grid">${packs.map(pack=>
+          `<a class="deck learn-tile" href="${root}/pack/${pack.id}">${icon('vocabulary')}<strong>${esc(pack.title)}</strong><small>${pack.words.length} từ</small></a>`).join('')}</div></section>`:'')+
+        topics.matrix(catalog)+settings(catalog)});
     }
-    if(mode)return header+packet(catalog,mode,key);
-    return header+`<div class="roadmap-shortcuts"><a class="english-start" href="${root}/priority">Học theo ưu tiên</a>
-      <a href="${grammarRoot}">Lộ trình ngữ pháp</a></div>
-      ${topics.grid(catalog)}<details class="panel"><summary>Từ vựng theo CEFR</summary><div class="roadmap-grid">${CEFR.map(level=>`<div class="deck"><h3>${level}</h3>
-        ${catalog.packs.filter(pack=>pack.level===level).map(pack=>`<p><a href="${root}/pack/${pack.id}">${esc(pack.title)} · ${pack.words.length} từ</a></p>`).join('')||'<p>Đang soạn</p>'}</div>`).join('')}</div></details>
-      ${topics.matrix(catalog)}${settings(catalog)}`;
+    return navigation+banner+topics.grid(catalog)+topics.matrix(catalog)+settings(catalog);
   }
   function grammar(id,selectedPart){
     const catalog=data();
-    const heading=(name,description='')=>top(name,description,id?`<a href="${grammarRoot}">← Lộ trình ngữ pháp</a>`:back);
+    const heading=(name,description='')=>top(name,description,id&&!id.startsWith('level-')?`<a href="${grammarRoot}">← Lộ trình ngữ pháp</a>`:back);
     if(!catalog)return heading('Lộ trình ngữ pháp')+missing('curriculum.json');
     const course=read('grammar-course.json').data;
     if(!course)return heading('Lộ trình ngữ pháp')+missing('grammar-course.json');
@@ -103,16 +127,34 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
         (part?work.view({id:lesson.id,grammar:{...lesson,questions:part.questions},grammarPart:part.id,grammarParts:lesson.parts},'grammar','',location.hash):
           `<section class="panel">${work.grammar({grammar:lesson})}<a class="english-start" href="${grammarRoot}/${lesson.id}/p1">Bắt đầu bài 1 →</a></section>`);
     }
-    const due=lessons.map(item=>({item,...schedule(item)}))
-      .filter(item=>item.due>0&&item.due<=Date.now()).sort((a,b)=>b.wrong-a.wrong||a.due-b.due);
-    return heading('Lộ trình ngữ pháp','Làm bài theo thứ tự gợi ý hoặc chọn bài mình cần.')+
-      `<section class="panel"><h2>Đến hạn ôn</h2>${due.length?due.map(({item})=>`<p><a href="${grammarRoot}/${item.id}">${esc(item.title)}</a></p>`).join(''):'<p>Chưa có bài đến hạn.</p>'}
-      <p>Các bài được xếp theo chương trình A1–B2 và phần C1 mở rộng.</p></section>`+
-      CEFR.filter(level=>level!=='C2').map(level=>`<section class="panel"><h2>${level}</h2><ol>${lessons.filter(item=>item.level===level).map((item,i,list)=>{
-        const current=schedule(item),recommended=!current.attempts&&(!i||schedule(list[i-1]).best>=.7);
-        return `<li><a href="${grammarRoot}/${item.id}">${esc(item.title)}</a>
-          ${recommended?' <strong>· Nên học</strong>':''}${current.attempts?` · ${Math.round(current.best*100)}%`:''}</li>`;
-      }).join('')}</ol></section>`).join('');
+    const levels=CEFR.filter(level=>lessons.some(item=>item.level===level));
+    const saved=readLayoutChoice('grammar-level');
+    const selected=levels.find(level=>id==='level-'+level.toLowerCase())||levels.find(level=>level===saved)||levels[0];
+    saveLayoutChoice('grammar-level',selected);
+    const now=Date.now();
+    const dataByLevel=new Map(levels.map(level=>[level,lessons.filter(item=>item.level===level).map(item=>({item,...schedule(item)}))]));
+    const progress=roadmapProgress(rows());
+    const done=row=>!progress.next(row.item.id,['grammar']);
+    const due=row=>row.due>0&&row.due<=now;
+    const selectedRows=dataByLevel.get(selected);
+    const next=[...selectedRows].filter(due).sort((a,b)=>b.wrong-a.wrong||a.due-b.due)[0]||selectedRows.find(row=>!done(row));
+    const choices=levels.map(level=>{
+      const list=dataByLevel.get(level),count=list.filter(done).length;
+      return {id:level,title:level==='C1'?'C1 mở rộng':level,href:grammarRoot+'/level-'+level.toLowerCase(),
+        summary:count+'/'+list.length+' bài hoàn thành',percent:Math.round(count*100/list.length)};
+    });
+    const choice=choices.find(row=>row.id===selected);
+    const path=learningPath(selectedRows.map(row=>{
+      const percent=Math.round(row.best*100),status=due(row)?'Đến hạn ôn':done(row)?'Đã hoàn thành':row.attempts?'Đang học':'Chưa học';
+      return {focus:row===next,body:`${row===next?companionPath(state()):''}<span class="learn-symbol">${icon('grammar')}</span>
+        <small class="learn-status" data-due="${due(row)}" data-done="${done(row)}">${status}</small>
+        <h3>${esc(row.item.title)}</h3>${meter(percent,'Điểm cao nhất')}<p class="sub">${percent}% · ${row.item.parts.length} phần luyện</p>
+        <a class="english-start" href="${grammarRoot}/${row.item.id}">${due(row)||done(row)?'Ôn bài':row.attempts?'Học tiếp':'Bắt đầu'} →</a>`};
+    }),{label:'Hành trình ngữ pháp'});
+    return heading('Lộ trình ngữ pháp','Học theo thứ tự gợi ý hoặc chọn bài bạn cần.')+englishTabs('grammar')+
+      levelView({choices,active:selected,esc,content:`<section class="panel learn-banner"><div><p class="kicker">Ngữ pháp</p><h2>${choice.title}</h2>
+      <p>${choice.summary} · ${selectedRows.filter(due).length} bài đến hạn</p>${meter(choice.percent,'Tiến độ trình độ')}
+      ${next?`<p><a class="english-start" href="${grammarRoot}/${next.item.id}">${due(next)?'Ôn bài đến hạn':'Tiếp tục học'} →</a></p>`:''}</div></section>${path}`});
   }
   function stats(){
     const catalog=data();

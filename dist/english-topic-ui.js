@@ -1,3 +1,4 @@
+import {icon,meter} from './learning-layout.js';
 import {organizeEnglish,topicList} from './english-topics.js';
 import {CEFR} from './curriculum-model.js';
 
@@ -21,12 +22,31 @@ export function createEnglishTopics({state,esc}){
     return {known,percent:rows.length?Math.round(known*100/rows.length):0};
   };
   const label=level=>level||'Chưa xếp cấp';
-  function grid(catalog){
-    const groups=[...library(catalog).values()].filter(group=>group.rows.length||group.decks.length);
-    return `<section class="panel"><h2>Học theo chủ đề</h2><div class="roadmap-grid">${groups.map(group=>{
-      const {percent}=progress(group.rows);
-      return `<a class="deck" href="${link(group.id)}"><strong>${esc(group.name)}</strong><span>${group.rows.length} thẻ · ${percent}% thuộc</span></a>`;
-    }).join('')}</div></section>`;
+  function grid(catalog,level){
+    const groups=[...library(catalog).values()].filter(group=>level?group.rows.some(row=>row.level===level):group.rows.length||group.decks.length);
+    const topicIcons={identity:'speaking',family:'topic',education:'reading',career:'writing',media:'reading',grammar:'grammar','grammar-notes':'grammar',toeic:'quiz',other:'vocabulary'};
+    const words=new Map();
+    for(const group of groups)for(const row of group.rows){
+      if(level&&row.level!==level)continue;
+      const title=row.entry?.headword||row.word?.word;
+      if(!title)continue;
+      const meaning=row.entry?.viMeaning||row.word?.meaning_vi||'';
+      const id=row.card?.id||row.entry?.id;
+      if(!words.has(id))words.set(id,{title,meaning,group:group.name,href:row.card?.deckId?'#deck/'+encodeURIComponent(row.card.deckId):link(group.id,level||'all')});
+    }
+    const results=`<section class="learn-word-results" data-learn-words hidden><h3>Từ khóa trùng khớp</h3><ul>
+      ${[...words.values()].map(word=>`<li data-word-match="${esc(word.title+' '+word.meaning)}" hidden><a href="${word.href}">
+        <b lang="en">${esc(word.title)}</b> · ${esc(word.meaning)} <small>· ${esc(word.group)} →</small></a></li>`).join('')}</ul></section>`;
+    return `<section class="panel learn-library" data-learn-library><div class="learn-library-head"><h2>${level?'Chủ đề '+level:'Học theo chủ đề'}</h2>
+      <label>Tìm trong kho<input type="search" data-learn-filter placeholder="Tên chủ đề, từ hoặc nghĩa"></label></div>
+      ${results}<div class="learn-topic-grid">${groups.map(group=>{
+      const rows=level?group.rows.filter(row=>row.level===level):group.rows;
+      const {percent}=progress(rows);
+      const terms=rows.map(row=>[row.entry?.headword||row.word?.word||row.card?.front,row.entry?.viMeaning||row.word?.meaning_vi||row.card?.back].join(' ')).join(' ');
+      return `<a class="deck learn-tile" data-learn-match="${esc(group.name+' '+terms)}" href="${link(group.id,level||'all')}">
+        ${icon(topicIcons[group.id]||'topic')}<h3>${esc(group.name)}</h3><small>${rows.length} thẻ · ${percent}% thuộc</small>
+        ${meter(percent,'Tỷ lệ thuộc')}<span>Mở chủ đề →</span></a>`;
+    }).join('')}</div><p data-learn-empty hidden>Không tìm thấy chủ đề hoặc từ phù hợp.</p></section>`;
   }
   function matrix(catalog){
     const groups=library(catalog);
@@ -58,7 +78,7 @@ export function createEnglishTopics({state,esc}){
     const {percent}=progress(rows),routeKey=topicKey(group.id,level);
     const available=levels.filter(level=>group.rows.some(row=>row.level===level));
     const count=Math.ceil(rows.length/pageSize);
-    return `<section class="panel"><h2>${esc(group.name)}</h2><p>${rows.length} thẻ · ${percent}% thuộc</p>
+    return `<section class="panel"><h2>${esc(group.name)}</h2><p>${rows.length} thẻ · ${percent}% thuộc</p>${meter(percent,'Tỷ lệ thuộc')}
       <div class="actions topic-levels">${['all',...available].map(item=>`<a class="tag" href="${link(group.id,item)}"
         ${item===level?'aria-current="page"':''}>${item==='all'?'Tất cả cấp độ':label(item)}</a>`).join('')}</div>
       ${rows.some(row=>row.entry||row.word)?`<div class="actions"><button type="button" class="primary" data-cefr="learn" data-mode="topic" data-key="${routeKey}">Học từ mới</button>

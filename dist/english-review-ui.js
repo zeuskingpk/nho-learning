@@ -1,4 +1,4 @@
-import {englishLibraryLink} from './english-topic-ui.js';
+import {icon} from './learning-layout.js';
 import {dailyVocabulary,dueVocabulary,isFreshVocabulary,recordIntroduction} from './vocabulary-daily.js';
 import {createEnglishPlan,englishActivity,planEventId,planStatus,validPlanMinutes} from './english-plan.js';
 import {assessmentFeedback} from './grading-feedback.js';
@@ -27,10 +27,10 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   }
   function links() {
     const quota=dailyVocabulary(getState(),Date.now(),rows());
-    return `<section class="panel english-hub"><h2>Luyện tiếng Anh</h2><p class="sub">Từ mới hôm nay: <b>${quota.used}/${quota.limit}</b> · <a href="#settings">Chỉnh giới hạn</a></p><div class="english-links">
+    return `<section class="panel english-hub learn-quick"><h2>Luyện tiếng Anh</h2><p class="sub">Từ mới hôm nay: <b>${quota.used}/${quota.limit}</b> · <a href="#settings">Chỉnh giới hạn</a></p><div class="english-links learn-quick-grid">
       ${location.hash!=='#english'?'<a class="vocab-entry" href="#english">Kế hoạch và tiến độ <span>→</span></a>':''}
-      ${location.hash.startsWith('#study')?'':englishLibraryLink}
-      <a class="vocab-entry" href="#english/review">Ôn tập từ vựng <span>${quota.due} đến hạn · ${reviewCandidates(rows(),'mistakes').length} từ sai →</span></a>
+      ${location.hash.startsWith('#study')?'':`<a class="vocab-entry" href="#roadmap/lexicon">${icon('vocabulary')} Từ vựng <span>Theo chủ đề và CEFR</span></a>`}
+      <a class="vocab-entry" href="#english/review">${icon('review')} Ôn tập từ vựng <span>${quota.due} đến hạn · ${reviewCandidates(rows(),'mistakes').length} từ sai →</span></a>
       ${grammarLink()}
       ${comprehensionLinks()}
       ${productionLinks()}

@@ -1,3 +1,4 @@
+import {icon} from './learning-layout.js';
 import {productionLessons,productionById} from './production-content.js';
 import {createProductionAttempt,wordCount} from './production-model.js';
 import {createLearningAudio} from './learning-audio.js';
@@ -22,8 +23,8 @@ export function createProduction({getState,change,render,esc,top,toast,isBusy,se
 
   const history=kind=>(getState().productionAttempts||[]).filter(row=>row.kind===kind)
     .sort((a,b)=>b.time-a.time);
-  const links=()=>Object.entries(labels).map(([kind,label])=>
-    `<a class="vocab-entry" href="#production/${kind}">${label} <span>${copy[kind]} →</span></a>`).join('');
+  const links=(withIcons=false)=>Object.entries(labels).map(([kind,label])=>
+    `<a class="vocab-entry" href="#production/${kind}">${withIcons?icon(kind==='speak'?'speaking':'writing'):''}${label} <span>${copy[kind]} →</span></a>`).join('');
   function index(kind){
     const attempts=history(kind);
     const lessons=productionLessons.filter(lesson=>lesson.kind===kind).map(lesson=>{
