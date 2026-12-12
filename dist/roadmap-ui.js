@@ -27,7 +27,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if((file==='grammar-a1-focus.json'&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if(((file==='grammar-a1-focus.json'||file==='grammar-a2-c1-focus.json')&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises$|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
@@ -232,8 +232,10 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const entries=rows(),p=roadmapProgress(entries);
     const names=new Map(units().map(unit=>[unit.id,unit.title.vi]));
     for(const lesson of read('curriculum.json').data?.grammar||[])names.set(lesson.id,lesson.title);
-    if(entries.some(row=>/^a1-g(?:0[89]|[1-3]\d)$/.test(row.unitId))){
-      for(const lesson of Object.values(read('grammar-a1-focus.json').data?.lessons||{}))names.set(lesson.id,lesson.title);
+    const metadataByLevel=[['grammar-a1-focus.json',/^a1-g(?:0[89]|[1-3]\d)$/],['grammar-a2-c1-focus.json',/^(?:a2-g(?:1[1-9]|[2-9]\d)|b1-g(?:1[1-9]|[2-9]\d)|b2-g[1-9]\d|c1-g(?:0[2-9]|[1-9]\d))$/]];
+    for(const [file,matcher] of metadataByLevel){
+      if(!entries.some(row=>matcher.test(row.unitId)))continue;
+      for(const lesson of Object.values(read(file).data?.lessons||{}))names.set(lesson.id,lesson.title);
     }
     return `<section class="panel roadmap-panel"><h2>Tiến độ lộ trình tiếng Anh</h2>
       <p><strong>${p.xp} XP lộ trình</strong> · 10 XP mỗi phần đạt lần đầu</p>
