@@ -54,6 +54,15 @@ button.unit-word {
   padding-block: .9rem;
   overflow-wrap: anywhere;
 }
+.grammar-theory-point { scroll-margin-block-start: 6rem; }
+.grammar-theory-point:focus { outline: 2px solid var(--control-line); outline-offset: 3px; }
+.grammar-feedback h3 { margin-block: 0 .55rem; }
+.grammar-feedback dl { margin-block: .7rem; }
+.grammar-feedback dt { font-weight: 700; margin-block-start: .5rem; }
+.grammar-feedback dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+.grammar-feedback del { background: var(--danger-paper); color: var(--danger); }
+.grammar-feedback ins { background: var(--success-paper); color: var(--success); text-underline-offset: .15em; }
+.grammar-feedback a { display: inline-flex; align-items: center; min-height: 44px; }
 .grammar-theory-point h3 { margin-block: 0 .55rem; }
 .grammar-theory-form, .grammar-theory-example {
   background: var(--raised);

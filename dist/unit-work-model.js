@@ -13,9 +13,34 @@ export function itemResult(item,value){
   if(list.length){
     const plain=text=>String(text||'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
     const match=item.punctuation?plain:comparable;
-    return {item,correct:list.some(answer=>match(value)===match(answer)),answer:list.join(' / ')};
+    return {item,correct:list.some(answer=>match(value)===match(answer)),answer:list.join(' / '),submitted:value};
   }
-  return {item,correct:value===String(item.answer),answer:item.options[item.answer]};
+  return {item,correct:value===String(item.answer),answer:item.options[item.answer],submitted:value===""?undefined:item.options[Number(value)]};
+}
+// Align real words and punctuation while keeping the original text for display.
+export function grammarComparison(submitted,answers){
+  const tokens=text=>Array.from(text.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*|[^\s]/gu));
+  const key=match=>match[0].normalize('NFKC').toLowerCase().replace(/’/g,"'");
+  const input=tokens(submitted);
+  let best;
+  for(const answer of answers){
+    const target=tokens(answer);
+    const lengths=Array.from({length:input.length+1},()=>new Uint16Array(target.length+1));
+    for(let a=input.length-1;a>=0;a--)for(let b=target.length-1;b>=0;b--){
+      lengths[a][b]=key(input[a])===key(target[b])?1+lengths[a+1][b+1]:Math.max(lengths[a+1][b],lengths[a][b+1]);
+    }
+    const changes=input.length+target.length-2*lengths[0][0];
+    if(best&&best.changes<=changes)continue;
+    const removed=[],added=[];
+    let a=0,b=0;
+    while(a<input.length||b<target.length){
+      if(a<input.length&&b<target.length&&key(input[a])===key(target[b])){a++;b++;}
+      else if(a<input.length&&(b===target.length||lengths[a+1][b]>=lengths[a][b+1]))removed.push(input[a++]);
+      else added.push(target[b++]);
+    }
+    best={answer,removed,added,changes};
+  }
+  return best;
 }
 export function pendingQuiz(rows,unitId){
   const pending=new Set();

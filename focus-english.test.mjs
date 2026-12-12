@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createLearningSession,learningListening,nextLearningQuestion,answerLearningQuestion} from './dist/learning-queue.js';
-import {itemResult} from './dist/unit-work-model.js';
+import {grammarComparison,itemResult} from './dist/unit-work-model.js';
 import {roadmapProgress,validateRoadmapAttempts} from './dist/roadmap-model.js';
 
 const inputs={settings:{newLimit:10,goal:20},logs:[],decks:[{id:'d',name:'English',subject:'Tiếng Anh'}],
@@ -52,6 +52,9 @@ test('all course lessons contain five ordered ten-item sets with working keys',(
     assert.deepEqual(items.map(item=>item.sourceNumber),Array.from({length:50},(_,i)=>i+1));
     for(const item of items){
       const result=itemResult(item,item.answers?.[0]??String(item.answer));
+      assert.ok(Number.isInteger(item.feedback.section),item.id);
+      assert.ok(lesson.expandedTheory.sections[item.feedback.section]?.title,item.id);
+      assert.ok(item.feedback.reason.trim().length>30,item.id);
       if(item.kind==='model'){
         assert.ok(item.modelEn);
         assert.equal(result.correct,null);
@@ -61,6 +64,15 @@ test('all course lessons contain five ordered ten-item sets with working keys',(
       }
     }
   }
+});
+test('grammar feedback highlights changed words against the closest accepted answer',()=>{
+  const result=grammarComparison('He did not went.',["He didn't go.",'He did not go.']);
+  assert.equal(result.answer,'He did not go.');
+  assert.deepEqual(result.removed.map(match=>match[0]),['went']);
+  assert.deepEqual(result.added.map(match=>match[0]),['go']);
+  const missing=grammarComparison('Are ready?',['Are you ready?']);
+  assert.deepEqual(missing.removed,[]);
+  assert.deepEqual(missing.added.map(match=>match[0]),['you']);
 });
 test('grammar stage attempts preserve old progress; XP is granted once for the complete lesson',()=>{
   const result=(grammarPart,i)=>({id:'attempt-'+i,version:1,unitId:'a1-g01',time:i,section:'grammar',correct:8,total:10,missed:[],grammarPart});

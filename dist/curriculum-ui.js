@@ -78,6 +78,16 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const lesson=lessons.find(item=>item.id===id);
     const schedule=row=>grammarSchedule(rows(),row.id);
     if(lesson){
+      const reference=/^theory-(\d+)$/.exec(selectedPart||'');
+      if(reference){
+        const route=location.hash;
+        requestAnimationFrame(()=>{
+          if(location.hash!==route)return;
+          const target=document.getElementById('grammar-theory-'+reference[1]);
+          target?.focus({preventScroll:true});
+          target?.scrollIntoView({block:'start'});
+        });
+      }
       const status=schedule(lesson);
       const part=lesson.parts.find(item=>item.id===selectedPart);
       const unitLinks=(lesson.unitIds||[]).map(unit=>`<a href="#roadmap/${unit}">Unit ${Number(unit.slice(-2))}</a>`).join(' · ');
