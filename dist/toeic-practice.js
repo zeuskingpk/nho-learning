@@ -3,7 +3,7 @@ import {latestToeicAttempt,legacyToeicAttempts} from './toeic-progress.js';
 
 const mediaURL=url=>inAndroid()?
   new URL(url,'https://zeuskingpk.github.io/nho-learning/').href:url;
-const wordKey=text=>String(text||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+const wordKey=text=>String(text||'').normalize('NFKC').trim().toLowerCase().replace(/[.!?,;:/]+/g,' ').replace(/\s+/g,' ').trim();
 
 export function createToeicPractice({read,missing,top,esc,render,state,change,toast,isBusy,setBusy}){
   const file='toeic-practice.json';
@@ -47,10 +47,12 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
       message.hidden=true;
     }).catch(()=>{
       if(!player.isConnected)return;
-      message.textContent='Chưa mở được audio gốc. Chọn lại phần nghe để thử lại.';
+      delete player.dataset.opened;
+      message.querySelector('span').textContent='Chưa mở được audio gốc.';
+      message.querySelector('button').hidden=false;
     });
     if(hasNative())void permit();
-    else message.textContent='Hãy cập nhật Android System WebView để nghe trong app.';
+    else message.querySelector('span').textContent='Hãy cập nhật Android System WebView để nghe trong app.';
   }
   function resultFor(key,local){
     const latest=latestToeicAttempt(state()?.toeicAttempts,key);
@@ -84,7 +86,7 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
     const rows=listening?data.listening:data.tests;
     return `<div class="grid toeic-library-grid">${rows.map((unit,i)=>`<a class="deck" href="${paths(unit)}">
       <span class="tag">${listening?'TOEIC · Audio gốc':'TOEIC · Đề '+(i+1)}</span>
-      <h3>${esc(listening?unit.title:unit.topic)}</h3><p>${esc(listening?unit.topic:`${unit.groups.reduce((n,g)=>n+g.questions.length,0)} câu · Nối từ, trắc nghiệm và điền từ`)}</p>
+      <h3>${esc(listening?unit.title:unit.topic)}</h3><p>${esc(listening?`${unit.topic} · ${unit.tracks.length} phần có câu hỏi`:`${unit.groups.reduce((n,g)=>n+g.questions.length,0)} câu · Nối từ, trắc nghiệm và điền từ`)}</p>
       ${((unit.tracks||unit.groups).some((_,i)=>latestToeicAttempt(state()?.toeicAttempts,unit.id+'/'+i)))?'<small>Đã nộp bài</small>':''}
     </a>`).join('')}</div>`;
   }
@@ -93,22 +95,36 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
   function sheet(group,state){
     let graded=0,correct=0;
     const matching=group.title==='Nối từ';
-    const fields=group.questions.map(({number,label,prompt,options,answer})=>{
+    const fields=group.questions.map(({number,label,prompt,options,answer,picture,gradeText})=>{
       const entered=state.answers[number]||'';
       const select=Object.keys(options).length>0;
-      const comparable=select&&Object.hasOwn(options,answer);
-      const matches=wordKey(entered)===wordKey(answer);
+      const comparable=select?Object.hasOwn(options,answer):gradeText&&!!answer;
+      const matches=select?entered===answer:wordKey(entered)===wordKey(answer);
       if(comparable){graded++;correct+=Number(matches);}
       const unavailable=state.done?'disabled':'';
       const input=matching?`<select name="${number}" aria-label="Chọn nghĩa cho câu ${number}" ${unavailable}><option value="">Chọn nghĩa</option>${Object.entries(options).map(([letter,text])=>
         `<option value="${esc(letter)}" ${entered===letter?'selected':''}>${esc(letter)}. ${esc(text)}</option>`).join('')}</select>`:
         select?`<div class="comprehension-choices">${Object.entries(options).map(([letter,text])=>
           `<label class="comprehension-option"><input type="radio" name="${number}" value="${esc(letter)}" ${entered===letter?'checked':''} ${unavailable}><span>${esc(text===letter?letter:letter+'. '+text)}</span></label>`).join('')}</div>`:
-        `<label>Đáp án của bạn<input type="text" name="${number}" ${unavailable} lang="en" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(entered)}"></label>`;
-      return `<fieldset class="toeic-item"><legend>${esc(label||number)}. ${esc(prompt)}</legend>${input}${state.done?`<p class="sub">${comparable?(matches?'✓ Đúng':`Đáp án: ${esc(answer)}${options[answer]!==answer?' · '+esc(options[answer]):''}`):answer?`Đáp án mẫu: ${esc(answer)}`:'Tự so với đáp án gốc.'}</p>`:''}</fieldset>`;
+        `<label>${gradeText?'Điền phần còn thiếu':'Đáp án của bạn'}<input type="text" name="${number}" ${unavailable} lang="en" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(entered)}"></label>`;
+      return `<fieldset class="toeic-item"><legend>${esc(label||number)}. ${esc(prompt)}</legend>${picture?imageList([picture],'Hình minh họa câu '+number):''}${input}${state.done?`<p class="sub">${comparable?(matches?'✓ Đúng':`Đáp án: ${esc(answer)}${options[answer]&&options[answer]!==answer?' · '+esc(options[answer]):''}`):answer?`Đáp án mẫu: ${esc(answer)}`:'Tự so với đáp án gốc.'}</p>`:''}</fieldset>`;
     }).join('');
     return `${state.done&&graded?`<p role="status"><strong>${correct}/${graded} câu đúng</strong></p>`:''}${fields}`;
   }
+  document.addEventListener('click',event=>{
+    const jump=event.target.closest('[data-toeic-jump]');
+    if(jump){
+      const heading=document.getElementById('toeic-questions');
+      heading?.focus({preventScroll:true});
+      heading?.scrollIntoView({block:'start'});
+    }
+    const retry=event.target.closest('[data-toeic-audio-retry]');
+    if(retry){
+      retry.hidden=true;
+      retry.previousElementSibling.textContent='Đang chuẩn bị audio gốc…';
+      openNativeAudio(retry.closest('.toeic-practice'));
+    }
+  });
   document.addEventListener('input',event=>{
     const form=event.target.closest('#toeic-practice-form');
     if(!form||!event.target.name)return;
@@ -152,13 +168,17 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
     const back=`<a class="folder-back" href="${backLinks[listening?'listen':'exercise']}">← ${listening?'Luyện nghe':'Bài tập'}</a>`;
     const menu=`<nav class="learn-segments" aria-label="Chọn phần bài tập">${groups.map((item,i)=>
       `<a href="${paths(unit,i+1)}" ${selected===i?'aria-current="page"':''}>${esc(item.title)}</a>`).join('')}</nav>`;
-    const player=listening?`<section class="panel comprehension-panel"><h2>Âm thanh</h2><audio preload="none" controls ${inAndroid()?`data-native-toeic-audio="${esc(mediaURL(group.audio))}"`:`src="${esc(group.audio)}"`}></audio><p class="sub" ${inAndroid()?'':'hidden'}>Đang chuẩn bị audio gốc…</p>
-      ${imageList(group.pictures,'Hình trong đề gốc')}</section>`:'';
+    const player=listening?`<section class="panel toeic-player" aria-label="Audio và bài tập">
+      <div class="toeic-player-heading"><h2>${esc(group.title)} · ${group.questions.length} câu</h2>
+      <button type="button" class="primary" data-toeic-jump>${active.done?'Xem kết quả':'Làm bài nghe'} ↓</button></div>
+      <audio preload="none" controls aria-label="Audio gốc ${esc(group.title)}" ${inAndroid()?`data-native-toeic-audio="${esc(mediaURL(group.audio))}"`:`src="${esc(group.audio)}"`}></audio>
+      <p class="sub" ${inAndroid()?'':'hidden'}><span>Đang chuẩn bị audio gốc…</span> <button type="button" data-toeic-audio-retry hidden>Thử lại</button></p></section>`:'';
     const transcript=listening&&active.done?`<details class="panel comprehension-panel"><summary>Transcript · Xem lời thoại</summary>${(group.transcriptText||[]).map(line=>`<p>${esc(line)}</p>`).join('')}${imageList(group.transcriptPictures,'Transcript và đáp án gốc')}</details>`:'';
     const source=active.done?`<p class="sub"><a href="${esc(mediaURL(listening?unit.keyPdf:unit.pdf))}" target="_blank" rel="noopener">Xem đáp án trong tài liệu gốc ↗</a></p>`:'';
     const notes=(group.warnings||[]).map(warning=>`<p class="hint">${esc(warning)}</p>`).join('');
-    const form=`<form id="toeic-practice-form" data-key="${esc(key)}" class="panel comprehension-panel"><h2>${listening?'Câu hỏi':esc(group.title)}</h2>${notes}${sheet(group,active)}
-      <button class="primary" name="action" value="${active.done?'reset':'submit'}">${active.done?'Làm lại':'Nộp bài'}</button></form>`;
+    const form=`<form id="toeic-practice-form" data-key="${esc(key)}" class="panel comprehension-panel"><h2 id="toeic-questions" tabindex="-1">${listening?'Bài tập nghe':esc(group.title)}</h2>
+      ${listening&&group.questions.some(q=>q.gradeText)?'<p class="sub">Chỉ nhập phần còn thiếu. Nếu câu có nhiều chỗ trống, ngăn cách các cụm bằng dấu /.</p>':''}${notes}${sheet(group,active)}
+      <button class="primary" name="action" value="${active.done?'reset':'submit'}">${active.done?'Làm lại':'Nộp bài'}</button>${active.done&&selected+1<groups.length?` <a class="english-start" href="${paths(unit,selected+2)}">Phần tiếp theo →</a>`:''}</form>`;
     if(listening&&inAndroid())queueMicrotask(()=>{const root=document.querySelector('.toeic-practice');if(root)openNativeAudio(root);});
     return top(esc(title),'Cô Nhung Anna · Học liệu miễn phí',back)+menu+`<div class="toeic-practice">${player}${form}${transcript}${source}</div>`;
   }

@@ -317,3 +317,8 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
 .toeic-item { min-inline-size: 0; margin-block: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
 .toeic-item legend { white-space: pre-line; overflow-wrap: anywhere; font-weight: 600; }
 .toeic-item :is(select,input[type="text"]) { width: 100%; min-width: 0; }
+
+.toeic-player-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.toeic-player-heading h2 { margin:0; }
+.toeic-item .toeic-figures img { width:auto; max-height:240px; object-fit:contain; margin-block:4px 10px; }
+#toeic-questions { scroll-margin-block-start:92px; }
