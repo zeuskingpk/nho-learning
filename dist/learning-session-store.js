@@ -1,3 +1,4 @@
+import {makeSentenceExercise,matchesSentence,needsAudio,sentenceVariants,validSentenceExercise} from './sentence-practice.js';
 import {createLearningSession, learningListening, nextLearningQuestion, answerLearningQuestion, validateLearningSession} from './learning-queue.js';
 import {limitPendingWords} from './vocabulary-daily.js';
 import {canonical} from './sync-core.js';
@@ -24,6 +25,7 @@ export function validateLearningRecords(state) {
     for(const event of row.queue.events)if(event.assessment!==undefined&&(!validAssessment(event.assessment)||event.assessment.rating!==event.rating))fail();
     if (row.screen !== null) {
       const s = row.screen, q = s?.question;
+      if(s?.exercise&&!validSentenceExercise(s.exercise))fail();
       if(s?.slowUsed!==undefined&&typeof s.slowUsed!=='boolean')fail();
       if(s?.result?.assessment!==undefined&&(!validAssessment(s.result.assessment)||s.result.correct!==s.result.assessment.correct))fail();
       const saved=row.queue.current || row.queue.events.at(-1);
@@ -80,26 +82,32 @@ export function advanceLearningRecord(state, input, now, random = Math.random, d
   if (!result.question) { row.screen=null; return row; }
   const q=result.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);
   if (!card || !vocabularyWord(card,deck)) throw Error('Thẻ đã bị xóa hoặc chuyển môn. Hãy chọn lại bộ để học tiếp.');
-  row.screen={question:q, signature:cardSignature(card,deck), choices:q.kind==='L1'?meaningChoices(state,card,deck,random):[], listens:0, slowUsed:false, result:null};
+  const word=vocabularyWord(card,deck);
+  const exercise=makeSentenceExercise(sentenceVariants(word.sentenceExamples||[],word.word),q.format,random);
+  const choices=q.kind==='L1'||q.format==='meaning'?meaningChoices(state,card,deck,random):[];
+  row.screen={question:q, signature:cardSignature(card,deck), choices, listens:0, slowUsed:false, result:null,
+    ...(exercise?{exercise}:{})};
   return row;
 }
-export function answerLearningRecord(state, input, {token, answer='', choice=null, now}) {
+export function answerLearningRecord(state, input, {token, answer='', choice=null, self=null, now}) {
   const row=clone(input), s=row.screen;
   if (!s || s.question.token!==token || s.result) fail();
   const q=s.question, card=state.cards.find(c=>c.id===q.cardId), deck=state.decks.find(d=>d.id===card?.deckId);
   if (!card || !vocabularyWord(card,deck) || !sameCardSignature(s.signature,card,deck)) throw Error('Nội dung thẻ đã được sửa. Mở lại nhóm học để dùng nội dung mới; lượt này chưa được chấm.');
-  if(q.kind==='L2' && !s.listens) throw Error('Bấm loa nghe từ trước khi trả lời nhé.');
+  if(needsAudio(s)&&!s.listens) throw Error('Bấm loa nghe từ trước khi trả lời nhé.');
   const word=vocabularyWord(card,deck);
-  if(q.kind==='L1'&&(!Number.isInteger(choice)||!s.choices[choice]||s.choices.length<2)) throw Error('Cần thêm ít nhất một nghĩa khác để luyện chọn nghĩa.');
-  if(q.kind!=='L0'&&q.kind!=='L1'&&!answer.trim()) throw Error('Bạn chưa gõ câu trả lời.');
-  const assessment=['L0','L1'].includes(q.kind)?null:gradeVocabulary(answer,{expected:word.word,acceptedEnglish:card.acceptedEnglish||'',
+  const selecting=q.kind==='L1'||q.format==='meaning'&&s.choices.length>=2;
+  if(selecting&&(!Number.isInteger(choice)||!s.choices[choice]||s.choices.length<2)) throw Error('Cần thêm ít nhất một nghĩa khác để luyện chọn nghĩa.');
+  if(q.kind!=='L0'&&!selecting&&!answer.trim()) throw Error('Bạn chưa gõ câu trả lời.');
+  const assessment=s.exercise||q.kind==='L0'||selecting?null:gradeVocabulary(answer,{expected:word.word,acceptedEnglish:card.acceptedEnglish||'',
     mode:q.kind==='L2'?'listening':'meaning',listens:s.listens,hintUsed:q.kind==='L2',slowUsed:s.slowUsed||false});
-  const correct=assessment?assessment.correct:q.kind==='L0'||s.choices[choice]===word.meaning_vi.trim();
+  const correct=s.exercise?matchesSentence(answer,s.exercise.answers,s.exercise.kind)||s.exercise.kind==='translate'&&self===true:
+    assessment?assessment.correct:q.kind==='L0'||s.choices[choice]===word.meaning_vi.trim();
   const rating=assessment?.rating||(q.kind==='L0'?'continue':correct?'good':'again');
-  const result=answerLearningQuestion(row.queue,{token,rating,now,skill:assessment?.skill||null});
+  const result=answerLearningQuestion(row.queue,{token,rating,now,skill:s.exercise?(s.exercise.kind==='dictation'?'listening':'spelling'):assessment?.skill||null});
   row.queue=result.session;row.updatedAt=now;
   if(assessment)row.queue.events.at(-1).assessment=assessment;
-  row.screen.result={correct,input:q.kind==='L1'?s.choices[choice]:answer,...result.feedback,...(assessment?{assessment,reveal:!correct}:{})};
+  row.screen.result={correct,input:selecting?s.choices[choice]:answer,...result.feedback,...(assessment?{assessment,reveal:!correct}:{})};
   return row;
 }
 // Called inside the existing atomic state transaction. The old review schedule is untouched.
@@ -114,8 +122,9 @@ export function persistLearningAnswer(state, row) {
     card.learning={...card.learning,state:word.status==='graduated'?'review':'learning',step:word.status==='graduated'?null:word.step,
     sessionId:row.id,sessionErrors:word.sessionErrors,skillErrors:skills,deferredUntil:word.deferredUntil};
   }
-  if(!state.logs.some(l=>l.eventId===`vocab:${event.token}`)) state.logs.push({eventId:`vocab:${event.token}`,cardId:event.cardId,time:event.time,
-    grade:event.rating==='again'?0:event.rating==='hard'?1:2,isNew:false,phase:'learning',exposure:event.kind==='L0',correct:event.assessment?.correct??event.rating!=='again',learningKind:event.kind,...(event.assessment?{vocabularyGrade:clone(event.assessment)}:{})});
+  if(!state.logs.some(l=>l.eventId===`vocab:${event.token}`)) state.logs.push({
+    ...(row.screen.exercise?{sentencePractice:row.screen.exercise.kind}:{}),eventId:`vocab:${event.token}`,cardId:event.cardId,time:event.time,
+    learningFormat:event.format,grade:event.rating==='again'?0:event.rating==='hard'?1:2,isNew:false,phase:'learning',exposure:event.kind==='L0',correct:event.assessment?.correct??event.rating!=='again',learningKind:event.kind,...(event.assessment?{vocabularyGrade:clone(event.assessment)}:{})});
 }
 // A queue is atomic: never splice fields from two different branches into an invalid session.
 export function mergeLearningRecord(base,local,remote) {

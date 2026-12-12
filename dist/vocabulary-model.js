@@ -1,3 +1,9 @@
+import {authoredSentences,authoredTargets} from './sentence-examples.js';
+import {sentenceExamples} from './sentence-practice.js';
+import {normalizeAnswer} from './vocabulary-grading.js';
+
+const targetKey=(word,meaning)=>normalizeAnswer(word)+'\u0000'+normalizeAnswer(meaning);
+const bankByMeaning=new Map(Object.entries(authoredTargets).map(([id,[word,meaning]])=>[targetKey(word,meaning),id]));
 import {subjectFolder} from './folders.js';
 
 export const VOCABULARY_VERSION = 1;
@@ -77,6 +83,13 @@ export function migrateVocabulary(input) {
 export function vocabularyWord(card, deck) {
   if (!isVocabularyDeck(deck)) return null;
   const back = deck.englishSide === 'back';
-  return {word: back ? card.back : card.front, meaning_vi: back ? card.front : card.back,
-    ...structuredClone(card.vocabulary ?? fromNote(card.note))};
+  const metadata=structuredClone(card.vocabulary ?? fromNote(card.note));
+  const word=back?card.back:card.front;
+  const meaning=back?card.front:card.back;
+  const curated=authoredSentences[bankByMeaning.get(targetKey(word,meaning))]||[];
+  const notes=String(card.note||'').split(/\r?\n/).filter(line=>line.startsWith('Ví dụ:')).map(line=>line.slice(6).trim());
+  const pairs=[...sentenceExamples(notes),...curated,...sentenceExamples(metadata.examples)];
+  const distinct=[...new Map([...pairs].reverse().map(example=>[example.en,example])).values()].reverse().slice(0,5);
+  return {word,meaning_vi:meaning,...metadata,
+    sentenceExamples:distinct.map(example=>({...example,form:example.form||word}))};
 }

@@ -1,3 +1,4 @@
+import {authoredSentences} from './sentence-examples.js';
 import {roadmapProgress} from './roadmap-model.js';
 import {companionPath} from './companion.js';
 import {englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
@@ -51,7 +52,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     return `<li class="lex-word" data-learn-match="${esc(word.headword+' '+word.viMeaning)}"><details>
       <summary><span><b lang="en">${esc(word.headword)}</b> <small>${esc(pos[word.pos]||word.pos)}</small></span><span>${esc(word.viMeaning)}</span></summary>
       <div class="lex-word-body"><small>${[word.ipa,word.cefr,progress].filter(Boolean).map(esc).join(' · ')}</small>
-      ${word.examples.map(example=>`<p><span lang="en">${esc(example.en)}</span><br>${esc(example.vi)}</p>`).join('')}
+      ${(authoredSentences[word.id]||word.examples).map(example=>`<p><span lang="en">${esc(example.en)}</span><br>${esc(example.vi)}</p>`).join('')}
       ${[word.collocations,word.wordFamily].filter(list=>list.length).map(list=>`<p lang="en">${esc(list.join(' · '))}</p>`).join('')}
       ${word.note?`<p>${esc(word.note)}</p>`:''}
       <div class="actions"><button type="button" data-cefr="speak" data-key="${esc(word.id)}">Phát âm</button>
@@ -216,6 +217,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const catalog=data();
     if(!catalog||isBusy())return;
     if(action==='speak'){void audio.play({word:catalog.words[key].headword});return;}
+    if(action==='learn')document.dispatchEvent(new CustomEvent('nho-start-vocabulary',{detail:'cefr-'+mode+'-'+(key||'current')}));
     const collection=mode==='topic'?topics.get(catalog,key).rows:[];
     const directIds=collection.filter(row=>row.word||row.entry&&row.card).map(row=>row.card.id);
     const entries=action==='add'?[catalog.words[key]]:mode==='topic'?collection.filter(row=>row.entry&&!row.card).map(row=>row.entry):slice(catalog,mode,key);

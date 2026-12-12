@@ -1,4 +1,4 @@
-import {analyticsPeriods,studyAnalytics} from './study-analytics.js';
+import {analyticsPeriods,skillRadar,studyAnalytics} from './study-analytics.js';
 
 const dateLabel=day=>`${Number(day.slice(8))}/${Number(day.slice(5,7))}`;
 const displayed=value=>value===null?'—':`${value}%`;
@@ -72,11 +72,58 @@ function mastery(skills){
   </section>`;
 }
 
+function radar(skills){
+  const point=(i,r)=>{
+    const theta=(i*60-90)*Math.PI/180;
+    return [160+r*Math.cos(theta),148+r*Math.sin(theta)].map(value=>Number(value.toFixed(2)));
+  };
+  const polygon=r=>skills.map((_,i)=>point(i,r).join(',')).join(' ');
+  const scores=skills.map((skill,i)=>skill.percent===null?null:point(i,skill.percent*.96));
+  const label=skill=>skill.percent===null?'Chưa có':skill.percent+'%';
+  return `<section class="panel skill-radar"><h2>Tiến độ 6 kỹ năng</h2>
+    <div class="skill-radar-layout"><svg viewBox="0 0 320 300" aria-label="Biểu đồ sáu kỹ năng">
+      ${[24,48,72,96].map(r=>`<polygon class="radar-ring" points="${polygon(r)}"/>`).join('')}
+      ${skills.map((_,i)=>{const [x,y]=point(i,96);return `<line class="radar-ring" x1="160" y1="148" x2="${x}" y2="${y}"/>`;}).join('')}
+      ${scores.every(Boolean)?`<polygon class="radar-score" points="${scores.map(p=>p.join(',')).join(' ')}"/>`:''}
+      ${scores.map((score,i)=>{
+        if(!score)return '';
+        const [x,y]=score,[endX,endY]=scores[(i+1)%skills.length]||[];
+        return `${endX===undefined?'':`<line class="radar-edge" x1="${x}" y1="${y}" x2="${endX}" y2="${endY}"/>`}<circle class="radar-dot" cx="${x}" cy="${y}" r="4"/>`;
+      }).join('')}
+      ${skills.map((skill,i)=>{
+        const [x,y]=point(i,125);
+        return `<g role="button" tabindex="0" aria-label="${skill.label} · ${label(skill)}" data-radar-key="${skill.key}" transform="translate(${x} ${y})">
+          <rect class="radar-hit" x="-45" y="-14" width="90" height="36" rx="8"/>
+          <text y="0">${skill.label}</text><text y="15">${label(skill)}</text></g>`;
+      }).join('')}</svg>
+      <div class="radar-details" aria-live="polite">
+        ${skills.map((skill,i)=>`<div data-radar-detail="${skill.key}" ${i?'hidden':''}><h3>${skill.label}</h3><p><strong>${label(skill)}</strong></p>
+          ${skill.total?`<p>${skill.correct}/${skill.total} điểm ghi nhận${skill.rubric?' · có thể gồm tiêu chí tự soát':''}</p>`:'<p>Chưa có bài được tính điểm trong khoảng đã chọn.</p>'}
+        </div>`).join('')}</div></div>
+  </section>`;
+}
+export function installSkillRadar(root){
+  function select(target){
+    const axis=target.closest('[data-radar-key]');
+    if(!axis)return;
+    for(const detail of axis.closest('.skill-radar').querySelectorAll('[data-radar-detail]')){
+      detail.hidden=detail.dataset.radarDetail!==axis.dataset.radarKey;
+    }
+  }
+  root.addEventListener('click',event=>select(event.target));
+  root.addEventListener('keydown',event=>{
+    if(['Enter',' '].includes(event.key)&&event.target.closest('[data-radar-key]')){
+      event.preventDefault();select(event.target);
+    }
+  });
+}
+
 export function renderStudyAnalytics(state,period){
   const analytics=studyAnalytics(state,Number(period));
   return `<div class="study-analytics">
     <div class="study-period" role="group" aria-label="Khoảng thời gian thống kê">${analyticsPeriods.map(days=>
       `<a href="${days===30?'#stats':'#stats/'+days}" ${analytics.days===days?'aria-current="true"':''}>${days} ngày</a>`).join('')}</div>
-    ${activity(analytics)}${retention(analytics.retention)}${mastery(analytics.skills)}
+    ${activity(analytics)}${retention(analytics.retention)}${radar(skillRadar(analytics))}<section class="panel"><h2>Từ theo bậc học</h2><dl class="vocab-level-totals">
+      ${analytics.stageCounts.map(({stage,count})=>`<div><dt>${stage==='review'?'Đang ôn':stage}</dt><dd>${count}</dd></div>`).join('')}</dl></section><details class="panel"><summary>Chi tiết từng dạng bài</summary>${mastery(analytics.skills)}</details>
   </div>`;
 }

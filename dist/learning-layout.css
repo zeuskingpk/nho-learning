@@ -232,3 +232,72 @@ main#app, .app-bar-inner { max-width: 1480px; }
   .lex-navigation .learn-segments a { font-size: .78rem; padding-inline: 7px; }
   .lex-navigation .learn-segments + .learn-segments { justify-content: space-between; gap: 0; }
 }
+
+/* The form stays mounted while the question and feedback change. */
+.vocab-typing[hidden] { display: none; }
+.vocab-typing {
+  position: fixed; z-index: 8; inset: auto 0 calc(var(--vocab-typing-bottom, 0px) + 8px);
+  width: min(640px, calc(100% - 20px)); margin-inline: auto; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--control-line); border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow-color, transparent);
+}
+.vocab-typing label, .vocab-typing small { display: block; margin: 0 0 4px; }
+.vocab-typing small { margin: 4px 0 0; color: var(--muted); }
+.vocab-typing-controls { display: flex; gap: 8px; }
+.vocab-typing input { flex: 1 1 0; min-width: 0; width: 100%; font-size: 16px; }
+.vocab-typing button { flex: 0 0 auto; min-height: 44px; }
+body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+@media (max-width: 380px) {
+  .vocab-typing button { padding-inline: 9px; font-size: .82rem; }
+}
+
+/* One study card, with a compact progress row and feedback. */
+.vocab-study { max-width: 720px; margin-inline: auto; }
+.vocab-study-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-block: 8px; }
+.vocab-study-toolbar .vocab-steps { display: flex; margin: 0; gap: 5px; padding: 0; }
+.vocab-study-toolbar .vocab-steps li { min-width: 36px; padding: 5px 8px; border-radius: 9px; text-align: center; font-size: .85rem; }
+.vocab-study-toolbar button { padding-inline: 10px; font-size: .83rem; }
+.vocab-study .vocab-card {
+  position: relative; isolation: isolate; padding: clamp(16px,4vw,30px); min-height: 0; overflow-wrap: anywhere;
+  background: var(--surface);
+}
+.vocab-study .vocab-card::after {
+  content: ''; width: 54px; height: 55px; clip-path: var(--oak); background: var(--gold); opacity: .13;
+  position: absolute; inset: 10px 10px auto auto; z-index: -1; pointer-events: none;
+}
+.vocab-study .vocab-feedback {
+  background: var(--raised); color: var(--ink); border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--control-line); border-radius: 12px; padding: 14px;
+}
+.vocab-study .vocab-feedback.correct { border-inline-start-color: var(--success); }
+.vocab-study .vocab-feedback.correct > h2 { color: var(--success); }
+.vocab-study .vocab-feedback.incorrect { border-inline-start-color: var(--danger); }
+.vocab-study .vocab-feedback.incorrect > h2 { color: var(--danger); }
+.vocab-result-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 12px 0; }
+.vocab-result-word strong { font-size: 1.45rem; }
+.vocab-more { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+.vocab-more summary { cursor: pointer; min-height: 36px; }
+.vocab-more .vocab-word,.vocab-more .vocab-meaning { display:none; }
+.vocab-sentence { font-size: clamp(1.05rem,3.2vw,1.4rem); font-weight: 650; }
+.vocab-order button { margin-block-end: 6px; }
+.vocab-study .vocab-stage { margin-block-end: 10px; }
+.vocab-study .vocab-action:empty { display: none; }
+@media (max-width: 767px) {
+  #app:has(.vocab-study) > .companion-mini { display: none; }
+}
+
+.skill-radar-layout { display: grid; grid-template-columns: minmax(0,460px) 1fr; align-items: center; gap: 16px; }
+.skill-radar svg { display: block; width: 100%; max-width: 420px; }
+.radar-ring { stroke: var(--control-line); fill: none; stroke-width: .9; }
+.radar-score { fill: var(--accent); fill-opacity: .12; }
+.radar-edge { stroke: var(--accent); stroke-width: 2; }
+.radar-dot { fill: var(--accent); }
+.radar-hit { fill: transparent; cursor: pointer; }
+.skill-radar [data-radar-key] text { font-size: 11px; text-anchor: middle; fill: var(--ink); cursor: pointer; }
+.skill-radar [data-radar-key]:is(:hover,:focus-visible) .radar-hit { fill: var(--tinted); stroke: var(--control-line); }
+.radar-details { background: var(--raised); border-radius: 12px; padding: 14px; }
+@media (max-width: 700px) { .skill-radar-layout { grid-template-columns: minmax(0,1fr); } }
+
+.vocab-level-totals { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0; }
+.vocab-level-totals > div { background: var(--raised); border-radius: 10px; padding: 7px 12px; }
+.vocab-level-totals dd { margin: 2px 0 0; font-weight: 700; }

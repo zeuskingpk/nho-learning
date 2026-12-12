@@ -9,6 +9,8 @@ export const planEventId=(plan,index)=>`english-plan:${plan.id}:${index}`;
 
 export function vocabularySkillFor(log){
   if(log.exposure||typeof log.correct!=='boolean')return null;
+  if(log.sentencePractice)return log.sentencePractice==='dictation'?'listen':'write';
+  if(log.learningFormat==='meaning')return 'meaning';
   if(log.learningKind==='L2'||log.englishPractice?.format==='listen')return 'listen';
   if(log.learningKind==='L1'||log.format==='mcq')return 'meaning';
   if (['L3','final','review','practice'].includes(log.learningKind)||log.englishPractice?.format==='write'||log.format==='write')return 'write';

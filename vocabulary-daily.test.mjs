@@ -82,5 +82,6 @@ test('answer and budget changes keep prior answered tokens when later unshown wo
  const next=advanceLearningRecord(s,answered,now+1000,Math.random,dailyVocabulary(s,now+1000));
  s.vocabularySessions=[next];validate(s);
  assert.equal(next.queue.turn,1);assert.equal(next.queue.events[0].token,row.screen.question.token);
- assert.equal(next.queue.words.length,1);assert.equal(s.cards[1].learning.state,'new');
+ assert.equal(next.queue.words.length,1);
+ assert.equal(s.cards.find(card=>card.id!==row.screen.question.cardId).learning.state,'new');
 });

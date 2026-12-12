@@ -51,6 +51,14 @@
     <a class="learn-settings-link" href="#settings"><span aria-hidden="true">⚙</span> Cài đặt &amp; sao lưu</a>
   </header>
   <main id="app" aria-live="polite"><p>Đang mở không gian học…</p></main>
+  <form id="vocab-answer-form" class="vocab-typing" hidden>
+    <label for="vocab-answer" id="vocab-answer-label">Từ tiếng Anh</label>
+    <div class="vocab-typing-controls">
+      <input id="vocab-answer" aria-describedby="vocab-answer-help" name="answer" maxlength="10000" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Gõ câu trả lời…">
+      <button class="primary" id="vocab-typing-action" type="submit">Kiểm tra</button>
+    </div>
+    <small id="vocab-answer-help">Enter để kiểm tra, rồi nhấn Enter lần nữa để sang câu.</small>
+  </form>
   <footer class="site-footer">Mỗi ngày một chút. Kiến thức ở lại thật lâu.</footer>
   <dialog id="editor"></dialog>
   <div id="toast" role="status"></div>

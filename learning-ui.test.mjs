@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+import {authoredSentences} from './dist/sentence-examples.js';
+import {sentenceVariants} from './dist/sentence-practice.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {migrateVocabulary} from './dist/vocabulary-model.js';
@@ -72,4 +75,36 @@ test('audio files take priority, failure falls back to English TTS, cancellation
  const fallback=createLearningAudio({synth:s.synth,Utterance:utterance,AudioClass:Broken,native:false});assert.equal(await fallback.play({word:'bread',audioUrl:'https://example.com/bread.mp3'}),true);assert.equal(s.spoken.at(-1).text,'bread');
  class Pending extends File{play(){return new Promise(()=>{});}}
  const pending=createLearningAudio({synth:s.synth,Utterance:utterance,AudioClass:Pending,native:false});const playing=pending.play({word:'nope',audioUrl:'https://example.com/pending.mp3'});pending.stop();assert.equal(await playing,false);assert.ok(!s.spoken.some(x=>x.text==='nope'));fallback.destroy();pending.destroy();
+});
+
+test('sentence exercises check inflection, support a second translation, and retain legacy fallback',()=>{
+  const state=seed();
+  const old=state.cards[0];
+  const change={...old,id:'cefr-word-go-verb',front:'go',back:'đi',learning:{...old.learning,state:'learning',step:'L3'}};
+  state.cards=[change,...state.cards.slice(1)];
+  const row=openLearningRecord(state,{id:'sentence-test',deckId:'en',now,cardIds:[change.id]});
+  assert.ok(row.screen.exercise);
+  row.screen.exercise={kind:'gap',en:'She goes home at five.',vi:'Cô ấy về nhà lúc năm giờ.',prompt:'She ___ home at five.',answers:['goes']};
+  const token=row.screen.question.token;
+  const correct=answerLearningRecord(state,row,{token,answer:'goes',now});
+  assert.equal(correct.screen.result.correct,true);
+  assert.equal(answerLearningRecord(state,row,{token,answer:'go',now}).screen.result.correct,false);
+  row.screen.exercise={kind:'translate',en:'I go home.',vi:'Tôi về nhà.',answers:['I go home.','I head home.']};
+  assert.equal(answerLearningRecord(state,row,{token,answer:'I head home',now}).screen.result.correct,true);
+  assert.equal(answerLearningRecord(state,row,{token,answer:'I make my way home.',self:true,now}).screen.result.correct,true);
+  assert.equal(answerLearningRecord(state,row,{token,answer:'I make my way home.',self:false,now}).screen.result.correct,false);
+  state.vocabularySessions=[row];
+  persistLearningAnswer(state,correct);
+  validate(state);
+  assert.equal(state.logs.at(-1).sentencePractice,'gap');
+});
+
+test('every CEFR and topic catalog entry has three distinct authored sentence variants',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('./dist/data/english/curriculum.json',import.meta.url)));
+  for(const word of Object.values(catalog.words)){
+    const examples=authoredSentences[word.id];
+    assert.equal(examples?.length,3,word.id);
+    assert.equal(new Set(examples.map(item=>item.en)).size,3,word.id);
+    assert.equal(sentenceVariants(examples,word.headword).length,3,word.id);
+  }
 });

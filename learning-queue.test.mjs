@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLearningSession, nextLearningQuestion, answerLearningQuestion, learningSessionSummary, validateLearningSession, nextLearningDay} from './dist/learning-queue.js';
+import {nearSpelling,createLearningSession, nextLearningQuestion, answerLearningQuestion, learningSessionSummary, validateLearningSession, nextLearningDay} from './dist/learning-queue.js';
 const NOW = Date.parse('2026-12-10T10:00:00Z');
 function state(count = 5, old = 2) {
   const card = (n, seen = false) => ({id: 'c' + n, deckId: 'english', front: 'word' + n, back: 'nghĩa ' + n, note: '', tags: '', seen, due: NOW - 1000, ease: 2.5, reps: seen ? 3 : 0, interval: seen ? 7 : 0, lapses: 0});
@@ -28,7 +28,7 @@ test('batch defaults to five eligible English words, deduplicates words and leav
   assert.ok(!s.words.some(w => w.cardId === 'math-card')); assert.deepEqual(source, original);
   run(s); assert.deepEqual(source, original, 'no changes to schedules, logs or original cards');
 });
-test('L1/L2/L3 spacing counts 3/5/8 answered intervening cards, not elapsed time or rendering', () => {
+test('L1/L2/L3 spacing counts intervening answers, not elapsed time or rendering', () => {
   const result = run(make()); assert.equal(result.status, 'complete');
   const previous = new Map();
   for (const [i, q] of result.questions.entries()) {
@@ -41,8 +41,8 @@ test('L1/L2/L3 spacing counts 3/5/8 answered intervening cards, not elapsed time
   }
   const next = nextLearningQuestion(make()), repeated = nextLearningQuestion(next.session);
   assert.deepEqual(repeated, next); assert.equal(next.session.turn, 0);
-  const answer = answerLearningQuestion(next.session, {token: next.question.token, rating: 'continue', now: NOW + 100 * 86400000});
-  assert.equal(answer.session.words[0].notBefore, 4, '100 days do not replace three intervening cards');
+  const answer = answerLearningQuestion(next.session, {token: next.question.token, rating: ok(next.question), now: NOW + 100 * 86400000});
+  assert.notEqual(nextLearningQuestion(answer.session).question.wordKey,next.question.wordKey,'elapsed time never replaces intervening questions');
 });
 test('a word cannot graduate at L3: every non-deferred word gets a final free recall', () => {
   const {session, questions} = run(make());
@@ -91,7 +91,7 @@ test('graduation reports Good after 0/1 errors and Hard after 2 errors, without 
 test('few cards shorten intervals visibly; one lone word pauses rather than immediately repeating', () => {
   for (const count of [2, 3, 5]) {
     const result = run(make(state(count, 0))); assert.equal(result.status, 'complete');
-    assert.ok(result.questions.some(q => q.shortened)); result.questions.forEach((q, i) => assert.notEqual(q.wordKey, result.questions[i - 1]?.wordKey));
+    if(count<5)assert.ok(result.questions.some(q => q.shortened)); result.questions.forEach((q, i) => assert.notEqual(q.wordKey, result.questions[i - 1]?.wordKey));
   }
   const result = run(make(state(1, 0))); assert.equal(result.status, 'needs-other-words'); assert.equal(result.questions.length, 1);
   assert.equal(learningSessionSummary(result.session).graduates.length, 0); assert.equal(result.session.words[0].step, 'L1');
@@ -112,11 +112,11 @@ test('reopening a serialized session retains question, spacing, mistakes, and re
   assert.deepEqual(run(active.session), run(restored));
 });
 test('duplicate submissions are idempotent and stale or malformed submissions are rejected', () => {
-  const first = nextLearningQuestion(make()), command = {token:first.question.token,rating:'continue',now:NOW};
+  const first = nextLearningQuestion(make()), command = {token:first.question.token,rating:ok(first.question),now:NOW};
   const saved = answerLearningQuestion(first.session,command);
   assert.deepEqual(answerLearningQuestion(saved.session,command).session,saved.session); assert.equal(answerLearningQuestion(saved.session,command).duplicate,true);
   assert.throws(()=>answerLearningQuestion(first.session,{...command,token:'other:1'}));
-  assert.throws(()=>answerLearningQuestion(first.session,{...command,rating:'good'}));
+  assert.throws(()=>answerLearningQuestion(first.session,{...command,rating:command.rating==='good'?'continue':'good'}));
   assert.throws(()=>answerLearningQuestion(first.session,{...command,now:NaN}));
   const bad=structuredClone(first.session);bad.version=99;assert.throws(()=>validateLearningSession(bad));
 });
@@ -126,11 +126,60 @@ test('ready words return to practice on final failure; graduated fillers cannot 
   assert.ok(result.questions.some(q=>q.kind==='practice')); assert.equal(result.session.words.find(w=>w.cardId==='c1').sessionErrors,1);
 });
 test('many seeded answer patterns always end or explicitly pause, never repeat or falsely graduate', () => {
-  for(let seed=1;seed<=80;seed++){
+  for(let seed=1;seed<=1000;seed++){
     let random=seed;const source=state(1+seed%5,seed%3),before=structuredClone(source);
-    const result=run(make(source),q=>{random=(random*1664525+1013904223)>>>0;return q.kind==='L0'?'continue':random%5===0?'again':random%3===0?'hard':'good';});
+    const result=run(make(source,{id:'session-'+seed}),q=>{random=(random*1664525+1013904223)>>>0;return q.kind==='L0'?'continue':random%5===0?'again':random%3===0?'hard':'good';});
     assert.ok(['complete','needs-other-words'].includes(result.status));assert.deepEqual(source,before);
-    result.questions.forEach((q,i)=>assert.notEqual(q.wordKey,result.questions[i-1]?.wordKey));
+    const previous=new Map();
+    result.questions.forEach((q,i)=>{
+      assert.notEqual(q.wordKey,result.questions[i-1]?.wordKey);
+      if(previous.has(q.wordKey)){
+        assert.equal(q.actualGap,i-previous.get(q.wordKey)-1);
+        assert.equal(q.shortened,q.actualGap<q.requiredGap);
+      }
+      previous.set(q.wordKey,i);
+    });
     for(const w of result.session.words){assert.ok(w.sessionErrors<=3);if(w.status==='graduated')assert.ok(result.session.events.some(e=>e.cardId===w.cardId&&e.kind==='final'&&e.rating!=='again'));}
   }
+});
+
+test('one wrong answer returns in 4–6 turns when unrelated review words are available',()=>{
+  const source=state(1,8);
+  source.cards.forEach((card,i)=>card.front=['bring','alpha','clock','dream','fresh','light','north','paper','tables'][i]);
+  let failed=false;
+  const result=run(make(source),q=>q.kind==='L1'&&!failed?(failed=true,'again'):ok(q));
+  const error=result.session.events.findIndex(event=>event.rating==='again');
+  const retry=result.questions.slice(error+1).find(q=>q.wordKey==='bring');
+  assert.ok(retry.actualGap>=4&&retry.actualGap<=6);
+  assert.equal(retry.shortened,false);
+});
+
+test('similar spelling is avoided when an unrelated option is available',()=>{
+  assert.equal(nearSpelling('quiet','quite'),true);
+  assert.equal(nearSpelling('quite','father'),false);
+  const source=state(3,0);
+  source.cards.forEach((card,i)=>card.front=['quiet','quite','father'][i]);
+  const result=run(make(source));
+  const [first,second]=result.questions;
+  assert.ok(!nearSpelling(first.wordKey,second.wordKey));
+});
+
+test('when both recall and multiple choice are available, fillers break exercise type runs',()=>{
+  const source=state(1,8);
+  source.cards.forEach((card,i)=>card.front=['bring','alpha','clock','dream','fresh','light','north','paper','tables'][i]);
+  const result=run(make(source));
+  for(let i=2;i<result.questions.length;i++){
+    const previous=result.questions.slice(i-2,i+1);
+    assert.ok(previous[0].format!==previous[1].format||previous[1].format!==previous[2].format);
+  }
+});
+
+test('available due fillers precede new words and tied first questions vary across session IDs',()=>{
+  const source=state(4,4);
+  source.cards.forEach((card,i)=>card.front=['alpha','clock','dream','fresh','light','north','paper','tables'][i]);
+  const first=nextLearningQuestion(make(source)).question;
+  assert.equal(first.kind,'review');
+  const withoutDue=state(5,0);
+  const chosen=new Set(Array.from({length:30},(_,i)=>nextLearningQuestion(make(withoutDue,{id:'tie-'+i})).question.cardId));
+  assert.ok(chosen.size>1);
 });

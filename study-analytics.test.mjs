@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {studyAnalytics} from './dist/study-analytics.js';
+import {skillRadar,studyAnalytics} from './dist/study-analytics.js';
 import {comprehensionLessons} from './dist/comprehension-catalog.js';
 import {productionLessons} from './dist/production-content.js';
 
@@ -69,4 +69,14 @@ test('legacy or empty study snapshots show an honest no-data state and valid per
   assert.ok(a.skills.every(skill=>skill.percent===null));
   assert.equal(a.retention.percent,null);
   assert.equal(studyAnalytics(empty,90,now).calendar.length,90);
+});
+
+test('radar has six axes and preserves missing evidence as null',()=>{
+  const skills=skillRadar({skills:[{key:'meaning',correct:3,total:5},{key:'write',correct:1,total:3},
+    {key:'reading',correct:0,total:2}]});
+  assert.equal(skills.length,6);
+  assert.equal(skills.find(skill=>skill.key==='words').percent,50);
+  assert.equal(skills.find(skill=>skill.key==='reading').percent,0);
+  assert.equal(skills.find(skill=>skill.key==='speech')?.percent,undefined);
+  assert.equal(skills.find(skill=>skill.key==='speaking').percent,null);
 });
