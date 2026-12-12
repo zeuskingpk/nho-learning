@@ -136,8 +136,8 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     if(!course)return heading('Lộ trình ngữ pháp')+missing('grammar-course.json');
     const base=catalog.grammar.map(({id,level,unitIds})=>({...course.lessons[id],id,level,unitIds}));
     const requestedLevel=id?.match(/^level-(.+)$/)?.[1]?.toUpperCase()||id?.match(/^([a-c][12])-g\d+$/i)?.[1].toUpperCase();
-    const activeLevel=CEFR.find(level=>level===(requestedLevel||readLayoutChoice('grammar-level'))&&level!=='C2')||'A1';
-    const scopeFiles={'A1':'grammar-a1-focus.json',A2:'grammar-a2-c1-focus.json',B1:'grammar-a2-c1-focus.json',B2:'grammar-a2-c1-focus.json',C1:'grammar-a2-c1-focus.json'};
+    const activeLevel=CEFR.find(level=>level===(requestedLevel||readLayoutChoice('grammar-level')))||'A1';
+    const scopeFiles={'A1':'grammar-a1-focus.json',A2:'grammar-a2-c1-focus.json',B1:'grammar-a2-c1-focus.json',B2:'grammar-a2-c1-focus.json',C1:'grammar-a2-c1-focus.json',C2:'grammar-c2-focus.json'};
     const file=scopeFiles[activeLevel], focus=read(file).data;
     const original=base.find(item=>item.id===id);
     if(!original&&!focus)return heading('Ngữ pháp '+activeLevel)+englishTabs('grammar')+missing(file);
@@ -171,13 +171,12 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
         (part?work.view({id:lesson.id,grammar:{...lesson,questions:part.questions},grammarPart:part.id,grammarParts:lesson.parts},'grammar','',location.hash):
           `<section class="panel">${work.grammar({grammar:lesson})}<a class="english-start" href="${grammarRoot}/${lesson.id}/p1">Bắt đầu bài 1 →</a></section>`);
     }
-    const levels=CEFR.filter(level=>base.some(item=>item.level===level));
     saveLayoutChoice('grammar-level',activeLevel);
     const now=Date.now(), progress=roadmapProgress(rows());
     const done=row=>!progress.next(row.item.id,['grammar']);
     const due=row=>row.due>0&&row.due<=now;
     const current=lessons.filter(item=>item.level===activeLevel).map(item=>({item,...schedule(item)}));
-    const choices=levels.map(level=>{
+    const choices=CEFR.map(level=>{
       const list=level===activeLevel?current:lessons.filter(item=>item.level===level).map(item=>({item}));
       const hasExtra=list.some(row=>row.item.theme);
       const count=list.filter(done).length;
