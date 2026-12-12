@@ -471,5 +471,35 @@
   "grammarRef": "a1-unit-02-grammar",
   "curriculumGrammarRefs": [
     "a1-g01"
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Một bức ảnh có “my aunt and her son”. Người con có quan hệ gì với người kể? Nói một cụm thay cho her son.",
+      "My cousin. Aunt là cô, dì hoặc bác gái; con của người ấy là anh, chị hoặc em họ."
+    ],
+    "grammar": [
+      "Sửa “These is my sisters” nếu trong ảnh có hai chị em. Rồi đổi sang chỉ một người.",
+      "These are my sisters. This is my sister. Đại từ chỉ định, động từ và số của danh từ phải khớp nhau."
+    ],
+    "listening": [
+      "Trong câu “Her brother lives with our grandparents”, khoanh người đang sống cùng ông bà. Nếu bỏ qua her, ta có thể hiểu sai điều gì?",
+      "Người sống cùng ông bà là anh hoặc em trai của cô ấy. Her cho biết quan hệ với ai, không phải người đang sống cùng ông bà."
+    ],
+    "speaking": [
+      "Chỉ vào hai người trong ảnh thật hoặc tranh tưởng tượng. Giới thiệu một người theo quan hệ, người kia theo tên.",
+      "This is my aunt. Her name is Lan. This is Bao, her son. Nghe lại xem her ở câu cuối chỉ ai."
+    ],
+    "reading": [
+      "Đọc “The girl next to my father is my sister.” Ai ở cạnh bố? Viết câu mới khi thay chị/em gái bằng anh/em trai.",
+      "My sister ở cạnh bố. The boy next to my father is my brother. Next to mô tả vị trí trong ảnh."
+    ],
+    "writing": [
+      "Viết chú thích ảnh có hai câu. Câu đầu giới thiệu một người; câu sau nói rõ một món đồ thuộc về họ.",
+      "This is my grandmother. Her bag is on the chair. Đọc lại để chắc rằng her tham chiếu đúng người vừa nhắc."
+    ],
+    "quiz": [
+      "Giải thích khác biệt giữa “our family” và “their family” khi hai học sinh đứng trước hai bức ảnh.",
+      "Our family bao gồm gia đình của người đang nói. Their family chỉ gia đình của những người khác đang được nhắc tới."
+    ]
+  }
 }

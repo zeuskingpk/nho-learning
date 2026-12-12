@@ -90,6 +90,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
         const expected=question.type==='choice'?question.options[question.answer]:question.answers[0];
         return `<article class="comprehension-result"><h3>${i+1}. ${esc(question.prompt)}</h3><p><strong>${attempt.checks[i]?'✓ Đúng':'Chưa đúng'}</strong> · Bạn trả lời ${esc(input)}</p>${!attempt.checks[i]?`<p>Đáp án ${esc(expected)}</p>`:''}<p>${esc(question.why)}</p></article>`;
       }).join('')}
+      <h3>Vận dụng sau khi làm bài</h3><p>${esc(lesson.followUp[0])}</p><details><summary>Đối chiếu cách trả lời</summary><p>${esc(lesson.followUp[1])}</p></details>
       ${attempt.notes?`<p class="comprehension-preserve">Ghi chú: ${esc(attempt.notes)}</p>`:''}
       <a class="english-start" href="#comprehension/lesson/${lesson.id}">Làm lại bài →</a></section>`+
       (lesson.kind==='listen'?`<section class="panel comprehension-panel"><details><summary>Transcript · Xem lời thoại</summary>

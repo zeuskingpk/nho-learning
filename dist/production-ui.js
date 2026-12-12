@@ -103,7 +103,7 @@ export function createProduction({getState,change,render,esc,top,toast,isBusy,se
     const {draft}=session;
     if(!writing)queueMicrotask(updateAudio);
     return top(esc(lesson.title),`${lesson.level} · ${esc(lesson.mode)}`,`<a href="#production/${lesson.kind}">← ${labels[lesson.kind]}</a>`)+
-      `<section class="panel comprehension-panel"><h2>Đề bài</h2><p>${esc(lesson.prompt)}</p><p class="sub">${esc(lesson.focus)}</p>
+      `<section class="panel comprehension-panel"><h2>Đề bài</h2><p>${esc(lesson.prompt)}</p><p class="sub">${esc(lesson.focus)}</p><details><summary>Cách luyện bài này</summary><p>${esc(lesson.guide)}</p></details>
       ${writing?'':`<div id="production-record-controls"><div class="vocab-audio"><button type="button" data-production="play">▶ Nghe mẫu</button>
       <button type="button" data-production="slow">Nghe chậm</button><button class="primary" type="button" data-production="record" disabled>● Bắt đầu ghi</button></div>
       <p role="status" class="sub"></p><p class="production-upgrade" hidden><a href="https://zeuskingpk.github.io/nho-learning/widget.html">Tải bản Android mới</a></p></div>

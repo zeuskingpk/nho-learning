@@ -33,6 +33,94 @@
         "en": "We shared a whole box of apples.",
         "vi": "Chúng tôi chia nhau nguyên hộp táo."
       }
+    },
+    {
+      "id": "lex-bunch-noun",
+      "word": "bunch",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "nải hoặc chùm",
+      "example": {
+        "en": "Pick a small bunch of grapes for the picnic.",
+        "vi": "Chọn một chùm nho nhỏ cho buổi dã ngoại nhé."
+      }
+    },
+    {
+      "id": "lex-ripe-adjective",
+      "word": "ripe",
+      "pos": "adjective",
+      "ipa": "",
+      "meaningVi": "chín",
+      "example": {
+        "en": "These pears smell ripe enough to eat.",
+        "vi": "Mùi những quả lê này có vẻ đã chín để ăn."
+      }
+    },
+    {
+      "id": "lex-weigh-verb",
+      "word": "weigh",
+      "pos": "verb",
+      "ipa": "",
+      "meaningVi": "cân",
+      "example": {
+        "en": "Could you weigh these apples separately?",
+        "vi": "Bạn cân riêng số táo này giúp tôi được không?"
+      }
+    },
+    {
+      "id": "lex-stall-noun",
+      "word": "stall",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "quầy hàng",
+      "example": {
+        "en": "Meet me at the flower stall by the gate.",
+        "vi": "Gặp tôi ở quầy hoa bên cổng nhé."
+      }
+    },
+    {
+      "id": "lex-receipt-noun",
+      "word": "receipt",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "biên lai mua hàng",
+      "example": {
+        "en": "Keep the receipt in case you need it.",
+        "vi": "Hãy giữ biên lai phòng khi cần."
+      }
+    },
+    {
+      "id": "lex-refund-noun",
+      "word": "refund",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tiền hoàn lại",
+      "example": {
+        "en": "Can I get a refund?",
+        "vi": "Tôi có thể được hoàn tiền không?"
+      }
+    },
+    {
+      "id": "lex-discount-noun",
+      "word": "discount",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "mức giảm giá",
+      "example": {
+        "en": "There is a discount on these shoes.",
+        "vi": "Đôi giày này được giảm giá."
+      }
+    },
+    {
+      "id": "lex-cash-noun",
+      "word": "cash",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tiền mặt",
+      "example": {
+        "en": "Do you have any cash?",
+        "vi": "Bạn có chút tiền mặt nào không?"
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "The red apples are cheaper than the green ones today. Both cost less if you buy a whole box, but we can't sell half a box at that price.",
+      "transcriptEn": "The red apples are cheaper than the green ones today. Both cost less if you buy a whole box, but we can't sell half a box at that price. The green apples keep well, so they're a good choice if you're shopping for next week. The red ones are ready to eat now. If you're taking fruit to school today, try a red one first.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 0,
           "explanationVi": "Người bán nói không áp dụng giá cả hộp cho nửa hộp."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Khách muốn ăn ngay hôm nay nên chọn gì?",
+          "options": [
+            "Táo đỏ",
+            "Táo xanh",
+            "Chờ đến tuần sau"
+          ],
+          "answer": 0,
+          "explanationVi": "Ready to eat now nêu rõ táo đỏ ăn được ngay."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "A stall sells pears for two pounds a bag. A bag has six pears. I need eight pears, so the seller offers two extra pears for one pound. I pay three pounds in all."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "A second customer wants fruit for Friday. The yellow bananas are ready to eat today, but the green ones need two more days. The seller puts the green bananas in a paper bag and writes Friday on it."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "Một túi giá £2, hai quả thêm giá £1.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Khách thứ hai mua chuối nào và vì sao?",
+          "options": [
+            "Chuối xanh để đến thứ Sáu mới ăn",
+            "Chuối vàng để ăn ngay",
+            "Cả hai loại để được giảm giá"
+          ],
+          "answer": 0,
+          "explanationVi": "Green ones need two more days phù hợp với việc để dành. Không có thông tin giảm giá.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Người bán hỏi “A bag or a box?” Bạn cần mua lê cho hai người và chưa biết số quả mỗi túi. Hỏi một câu trước khi chọn.",
+      "How many pears are there in a bag? How many đi với pears đếm được; giá của túi lại hỏi bằng How much."
+    ],
+    "grammar": [
+      "Đổi câu hỏi “How much is one bag?” sang hỏi giá ba túi. Vì sao động từ thay đổi?",
+      "How much are three bags? Chủ ngữ đổi từ one bag sang three bags, nên is đổi thành are."
+    ],
+    "listening": [
+      "Ghi hai cột khi nghe người bán: giá từng loại và điều kiện nhận giá ưu đãi. Vì sao “half a box” có thể làm thay đổi quyết định mua?",
+      "Ưu đãi nói tới whole box. Không thể lấy giá cả hộp áp thẳng cho nửa hộp; cần hỏi lại đơn giá."
+    ],
+    "speaking": [
+      "Bạn có £4. Một túi lê giá £2, hai quả thêm giá £1. Mua một túi và phần thêm rồi kiểm tra tiền thừa.",
+      "One bag and two extra pears, please. That's three pounds, isn't it? Here are four pounds. Tiền thừa là £1."
+    ],
+    "reading": [
+      "Nếu một túi sáu quả dùng cho sáu phần ăn và khách cần tám phần, mua hai túi có gì bất tiện?",
+      "Hai túi cho 12 quả, dư bốn. Một túi và hai quả rời vừa đủ. Nêu số quả trước khi so tổng tiền."
+    ],
+    "writing": [
+      "Bạn nhờ mua tám quả nhưng cho phép mua sáu nếu quầy hết quả bán lẻ. Viết lời nhắn có phương án dự phòng.",
+      "Please get eight pears. If they only sell bags of six, one bag is fine. Từ only diễn đạt điều kiện làm thay đổi yêu cầu."
+    ],
+    "quiz": [
+      "Quầy khác bán ba quả £1.50 và sáu quả £2.70. Phương án nào có giá mỗi quả thấp hơn?",
+      "Túi sáu quả: 45p/quả so với 50p/quả. Nói “The larger bag is cheaper per pear” để không nhầm với giá cả túi."
+    ]
+  }
 }

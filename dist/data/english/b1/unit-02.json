@@ -33,6 +33,94 @@
         "en": "The original post included a map.",
         "vi": "Bài đăng ban đầu có kèm bản đồ."
       }
+    },
+    {
+      "id": "lex-headline-noun",
+      "word": "headline",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tiêu đề tin",
+      "example": {
+        "en": "The headline mentions a rise, but the chart shows a fall.",
+        "vi": "Tiêu đề nói tăng nhưng biểu đồ lại cho thấy giảm."
+      }
+    },
+    {
+      "id": "lex-source-noun",
+      "word": "source",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "nguồn thông tin",
+      "example": {
+        "en": "Can we trace this number back to its original source?",
+        "vi": "Ta có thể lần con số này về nguồn ban đầu không?"
+      }
+    },
+    {
+      "id": "lex-correction-noun",
+      "word": "correction",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "lời đính chính",
+      "example": {
+        "en": "A correction appeared below the photograph the next day.",
+        "vi": "Hôm sau có lời đính chính bên dưới bức ảnh."
+      }
+    },
+    {
+      "id": "lex-sender-noun",
+      "word": "sender",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "người gửi",
+      "example": {
+        "en": "I called the sender to check who the parcel was for.",
+        "vi": "Tôi gọi người gửi để hỏi kiện hàng dành cho ai."
+      }
+    },
+    {
+      "id": "lex-attachment-noun",
+      "word": "attachment",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tệp đính kèm",
+      "example": {
+        "en": "The menu is in the attachment, not the email itself.",
+        "vi": "Thực đơn nằm trong tệp đính kèm chứ không nằm trong phần nội dung thư."
+      }
+    },
+    {
+      "id": "lex-privacy-noun",
+      "word": "privacy",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "quyền riêng tư",
+      "example": {
+        "en": "We discussed privacy before posting photos of the class.",
+        "vi": "Chúng tôi thảo luận về quyền riêng tư trước khi đăng ảnh lớp."
+      }
+    },
+    {
+      "id": "lex-public-adjective",
+      "word": "public",
+      "pos": "adjective",
+      "ipa": "",
+      "meaningVi": "công khai",
+      "example": {
+        "en": "Do you want this album to be public?",
+        "vi": "Bạn muốn album này hiển thị công khai không?"
+      }
+    },
+    {
+      "id": "lex-profile-noun",
+      "word": "profile",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "hồ sơ cá nhân trực tuyến",
+      "example": {
+        "en": "My profile still lists my old school.",
+        "vi": "Hồ sơ của tôi vẫn ghi trường cũ."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "Before sharing the notice, I rang the library. The staff said the building was open; only the upstairs room was closed. I've added their reply underneath my original post so readers can see what changed.",
+      "transcriptEn": "Before sharing the notice, I rang the library. The staff said the building was open; only the upstairs room was closed. I've added their reply underneath my original post so readers can see what changed. I nearly deleted the post once I realised my mistake. Then I noticed that a student had already sent it to her class. I asked her to share the correction in the same chat, so anyone who'd stayed home could still come in before closing time.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 0,
           "explanationVi": "Only giới hạn phạm vi đóng cửa còn một phòng."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Vì sao nhờ sinh viên chuyển tiếp đính chính vào đúng nhóm cũ?",
+          "options": [
+            "Để những người đã đọc tin sai còn kịp đến thư viện",
+            "Để chuyển toàn bộ lớp sang học trực tuyến",
+            "Để biết ai đăng tin đầu tiên"
+          ],
+          "answer": 0,
+          "explanationVi": "Người nghe tin cũ có thể đã ở nhà. Gửi lại đúng kênh mới tiếp cận được họ."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "A photo of a flooded street appeared in our town group on Friday. The caption said it showed the station that morning. I recognised the old cinema in the background. It closed three years ago, so I checked the photographer's page. The picture came from another town."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "I put the correction at the top of my post and kept the old caption below it with a clear date. One neighbour asked why I hadn't simply removed the picture. The problem was that several people had already copied it. They needed a short explanation they could pass on to the people who'd seen their copies."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "Trang của nhiếp ảnh gia xác nhận địa điểm khác.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Tại sao người kể giữ chú thích cũ kèm ngày?",
+          "options": [
+            "Để người đã chia sẻ có thể giải thích việc sửa",
+            "Để tiếp tục khẳng định địa điểm cũ",
+            "Vì ảnh không thể xóa"
+          ],
+          "answer": 0,
+          "explanationVi": "Nhiều bản sao đã được đăng. Việc ghi rõ phần sửa cho họ thông tin có thể chuyển tiếp.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Một ảnh có caption nhưng không ghi nguồn. Bạn còn thiếu thông tin nào để kiểm chứng thời gian và địa điểm?",
+      "Cần bài đăng ban đầu hoặc thông tin từ người chụp. Caption là chú thích đang thấy, không tự chứng minh ảnh được chụp ở đó."
+    ],
+    "grammar": [
+      "Ghép “I shared a photo. It was taken in another town.” Giữ danh từ photo làm trung tâm của câu.",
+      "The photo that I shared was taken in another town. I shared xác định bức ảnh; was taken cho biết nơi ảnh được chụp."
+    ],
+    "listening": [
+      "Ghi hai phiên bản của tin đồn: lời người đăng hiểu lúc đầu và thông tin nhân viên xác nhận qua điện thoại.",
+      "Ban đầu tưởng cả thư viện đóng. Nhân viên nói chỉ phòng trên tầng đóng. Từ only thu hẹp đối tượng."
+    ],
+    "speaking": [
+      "Một người vẫn chia sẻ ảnh cũ sau khi bạn sửa bài. Nhờ họ cập nhật mà không kết luận họ cố ý đăng sai.",
+      "Could you add the photographer's correction to your post? It looks as though we both saw the earlier caption. Giọng hợp tác giúp yêu cầu dễ thực hiện."
+    ],
+    "reading": [
+      "Tách chi tiết khiến người kể nghi ngờ khỏi bằng chứng giúp xác nhận địa điểm thực. Vì sao cần hai bước?",
+      "Hình rạp cũ là dấu hiệu cần kiểm tra; trang người chụp giúp xác định thị trấn khác. Nghi ngờ tự nó chưa chứng minh nguồn ảnh."
+    ],
+    "writing": [
+      "Viết hai dòng cho đầu bài đã sửa: thông tin cũ là gì và người đọc kiểm tra thông tin đúng ở đâu.",
+      "Correction: I originally identified this as our station. The photographer's original caption names a different town. Câu sau làm rõ căn cứ sửa."
+    ],
+    "quiz": [
+      "“A photo was shared today” có dẫn đến “A photo was taken today” không? Viết một câu phản ví dụ.",
+      "No. The photo was shared today, but it was taken last winter. Shared nói sự kiện đăng; taken nói thời điểm chụp."
+    ]
+  }
 }

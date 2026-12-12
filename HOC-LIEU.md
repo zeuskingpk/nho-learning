@@ -1,5 +1,7 @@
 # Kiểm kê học liệu Nhớ
 
+[Bảng hiện hành theo từng bài, hoạt động và chủ đề](HOC-LIEU-CHI-TIET.md). Các số bên dưới ghi nhận đợt triển khai 39d05e7.
+
 Đối chiếu với 9ba5664. Các số đếm là nội dung công khai có ID và được danh mục của ứng dụng đọc. Hai cột của mỗi ô là trước → sau.
 
 ## Danh mục theo trình độ

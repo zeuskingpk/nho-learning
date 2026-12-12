@@ -33,6 +33,94 @@
         "en": "The path was flooded, so we had to turn back.",
         "vi": "Lối đi ngập nên chúng tôi phải quay lại."
       }
+    },
+    {
+      "id": "lex-departure-noun",
+      "word": "departure",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "giờ hoặc sự khởi hành",
+      "example": {
+        "en": "Check the departure board before going upstairs.",
+        "vi": "Xem bảng giờ khởi hành trước khi lên tầng."
+      }
+    },
+    {
+      "id": "lex-arrival-noun",
+      "word": "arrival",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "giờ hoặc sự đến nơi",
+      "example": {
+        "en": "A text confirmed the arrival of our guests.",
+        "vi": "Tin nhắn xác nhận khách của chúng tôi đã đến."
+      }
+    },
+    {
+      "id": "lex-delay-noun",
+      "word": "delay",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "sự chậm trễ",
+      "example": {
+        "en": "A ten-minute delay gave us time to buy water.",
+        "vi": "Chuyến xe trễ mười phút nên chúng tôi kịp mua nước."
+      }
+    },
+    {
+      "id": "lex-coast-noun",
+      "word": "coast",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "bờ biển",
+      "example": {
+        "en": "Our train followed the coast for an hour.",
+        "vi": "Tàu chạy dọc bờ biển suốt một giờ."
+      }
+    },
+    {
+      "id": "lex-passport-noun",
+      "word": "passport",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "hộ chiếu",
+      "example": {
+        "en": "The name on my passport includes a middle name.",
+        "vi": "Tên trên hộ chiếu của tôi có cả tên đệm."
+      }
+    },
+    {
+      "id": "lex-itinerary-noun",
+      "word": "itinerary",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "lịch trình",
+      "example": {
+        "en": "We left one free afternoon in the itinerary.",
+        "vi": "Chúng tôi dành một buổi chiều tự do trong lịch trình."
+      }
+    },
+    {
+      "id": "lex-accommodation-noun",
+      "word": "accommodation",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "chỗ lưu trú",
+      "example": {
+        "en": "The university arranged accommodation for visiting students.",
+        "vi": "Trường sắp xếp chỗ ở cho sinh viên tới thăm."
+      }
+    },
+    {
+      "id": "lex-reservation-noun",
+      "word": "reservation",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "việc đặt chỗ",
+      "example": {
+        "en": "I made a reservation for a table by the window.",
+        "vi": "Tôi đặt một bàn gần cửa sổ."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "I left my camera in the guesthouse. By the time I realised, we were halfway up the hill. Instead of turning back, I borrowed a pencil and drew the view. That sketch is still on my wall.",
+      "transcriptEn": "I left my camera in the guesthouse. By the time I realised, we were halfway up the hill. Instead of turning back, I borrowed a pencil and drew the view. That sketch is still on my wall. Drawing took longer than taking a photo. The others went on ahead, and I expected to feel annoyed about that. Instead, I noticed a row of orange roofs hidden behind the trees. When they saw my drawing that evening, none of them could remember seeing the roofs.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 2,
           "explanationVi": "By the time đặt sự phát hiện sau quãng đi bộ."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Người kể có được điều gì nhờ đi chậm hơn nhóm?",
+          "options": [
+            "Chụp được nhiều ảnh",
+            "Mượn được máy mới",
+            "Nhận thấy những mái nhà nhóm đã bỏ qua"
+          ],
+          "answer": 2,
+          "explanationVi": "Thời gian ngồi vẽ giúp người kể nhìn thấy dãy mái màu cam."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "Our guide had warned us that the last ferry left at six. When my watch stopped, I thought we still had an hour. A shopkeeper noticed our tickets and drove us to the pier. We boarded just as the crew lifted the rope."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "On the ferry, I noticed a small sign beside the map. Guests staying at the island hostel could ask for a morning call about changes to the boats. I had seen a similar note at breakfast but assumed it was for large groups. That evening I asked the receptionist to add my name. It was the first practical change I made after our close call."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "Just as nối hai sự việc gần như cùng lúc.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Chi tiết mới cho thấy người kể đã thay đổi thói quen gì?",
+          "options": [
+            "Tránh mọi chuyến phà cuối",
+            "Chỉ ở nhà khách lớn",
+            "Chủ động đăng ký nhận tin thay đổi"
+          ],
+          "answer": 2,
+          "explanationVi": "Người kể đề nghị lễ tân thêm tên; trước kia đã thấy thông báo nhưng cho rằng nó không dành cho mình.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "“We went back to the pier” và “we turned back halfway” nhấn điều gì khác nhau?",
+      "Went back to nêu điểm đến khi trở lại. Turned back halfway nhấn quyết định đổi hướng giữa chừng, chưa xác nhận đã về bến."
+    ],
+    "grammar": [
+      "Viết lại thành một câu: “First my watch stopped. Later I checked the time.” Làm rõ trình tự bằng by the time.",
+      "By the time I checked the time, my watch had stopped. Hành động xảy ra trước mang had + phân từ."
+    ],
+    "listening": [
+      "Phân biệt việc người kể đã định làm với điều thật sự đã làm khi thiếu máy ảnh. Tín hiệu nào đánh dấu lựa chọn?",
+      "Instead of turning back dẫn vào phương án bị bỏ. Người kể mượn bút và vẽ; đừng ghi quay lại lấy máy như một sự kiện đã xảy ra."
+    ],
+    "speaking": [
+      "Kể lại sự cố đồng hồ từ góc nhìn người bán hàng, không nhận là biết suy nghĩ của du khách.",
+      "I saw their tickets and realised the ferry was about to leave. I offered them a lift to the pier. Dùng saw cho điều quan sát được."
+    ],
+    "reading": [
+      "Chọn chi tiết làm thay đổi kết quả câu chuyện. Viết một câu giả định đơn giản nếu người bán hàng không thấy vé.",
+      "If the shopkeeper hadn't seen our tickets, we might have missed the ferry. Might thể hiện kết quả suy đoán; truyện chỉ xác nhận họ đã kịp lên phà."
+    ],
+    "writing": [
+      "Trong nhật ký, thêm một câu nói về cảm xúc lúc phát hiện mất sổ và một câu về cảm xúc sau cuộc gọi.",
+      "I felt awful when I noticed the empty pocket. Once the driver called, I could finally relax. Mốc when và once giúp thấy cảm xúc thay đổi ở đâu."
+    ],
+    "quiz": [
+      "“We reached the pier just as the boat left” có chắc là chúng ta lên được thuyền không? Chỉnh câu để khẳng định đã lên.",
+      "Chỉ đến bến chưa chứng minh đã lên. We stepped aboard just before the boat left xác nhận hành động bước lên tàu."
+    ]
+  }
 }

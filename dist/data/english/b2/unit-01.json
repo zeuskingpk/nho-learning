@@ -33,6 +33,94 @@
         "en": "Please send the agenda in advance.",
         "vi": "Vui lòng gửi trước chương trình họp."
       }
+    },
+    {
+      "id": "lex-draft-noun",
+      "word": "draft",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "bản nháp",
+      "example": {
+        "en": "I always read my first draft aloud.",
+        "vi": "Tôi luôn đọc to bản nháp đầu tiên."
+      }
+    },
+    {
+      "id": "lex-feedback-noun",
+      "word": "feedback",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "nhận xét góp ý",
+      "example": {
+        "en": "The most useful feedback was a question about my conclusion.",
+        "vi": "Góp ý có ích nhất là một câu hỏi về kết luận của tôi."
+      }
+    },
+    {
+      "id": "lex-deadline-noun",
+      "word": "deadline",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "hạn chót",
+      "example": {
+        "en": "Our deadline for booking rooms is tomorrow.",
+        "vi": "Hạn chót đặt phòng của chúng tôi là ngày mai."
+      }
+    },
+    {
+      "id": "lex-extension-noun",
+      "word": "extension",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "thời gian gia hạn",
+      "example": {
+        "en": "The tutor gave me a two-day extension.",
+        "vi": "Giảng viên cho tôi gia hạn thêm hai ngày."
+      }
+    },
+    {
+      "id": "lex-goal-noun",
+      "word": "goal",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "mục tiêu",
+      "example": {
+        "en": "My goal is to lead one workshop by July.",
+        "vi": "Mục tiêu của tôi là phụ trách một hội thảo chậm nhất vào tháng Bảy."
+      }
+    },
+    {
+      "id": "lex-mentor-noun",
+      "word": "mentor",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "người hướng dẫn",
+      "example": {
+        "en": "My mentor showed me how to give a useful critique.",
+        "vi": "Người hướng dẫn chỉ tôi cách góp ý có ích."
+      }
+    },
+    {
+      "id": "lex-workload-noun",
+      "word": "workload",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "khối lượng công việc",
+      "example": {
+        "en": "We need to reduce the workload.",
+        "vi": "Chúng ta cần giảm khối lượng công việc."
+      }
+    },
+    {
+      "id": "lex-venue-noun",
+      "word": "venue",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "địa điểm tổ chức",
+      "example": {
+        "en": "The venue seats two hundred people.",
+        "vi": "Địa điểm tổ chức có chỗ ngồi cho hai trăm người."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "Our team tried sending a short outline before each meeting. Discussions got shorter, although people spent longer preparing. I wouldn't claim we saved time overall. What changed was who had a chance to contribute: quieter colleagues began sending questions in advance.",
+      "transcriptEn": "Our team tried sending a short outline before each meeting. Discussions got shorter, although people spent longer preparing. I wouldn't claim we saved time overall. What changed was who had a chance to contribute: quieter colleagues began sending questions in advance. There was a less obvious drawback. The notes arrived late on Friday, after two part-time colleagues had logged off. By Monday their suggestions sounded like objections to a settled plan. Next time we'll send the outline during working hours and leave a blank section for questions the team hasn't considered.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 1,
           "explanationVi": "Cần tính cả thời gian chuẩn bị ngoài cuộc họp."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Điều chỉnh mới nhằm khắc phục bất lợi nào của dàn ý?",
+          "options": [
+            "Tất cả dàn ý đều quá dài",
+            "Người làm bán thời gian có ít cơ hội định hình thảo luận",
+            "Họp đầu tuần quá sớm với cả nhóm"
+          ],
+          "answer": 1,
+          "explanationVi": "Tài liệu đến sau giờ làm của hai người nên ý kiến của họ xuất hiện khi kế hoạch trông như đã chốt."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "A design tutor offered students an extra week for their final presentation on condition that they submitted an outline on time. Several welcomed the extra rehearsal time. Others pointed out that their studio bookings expired on the original date. An extension on paper would do little for them unless access was extended too."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "The tutor then asked the class to mark the hours when they could actually use a room. Almost everyone was free at some point, but the four members of one team had no evening in common. Their difficulty would have disappeared in a count of individual free hours. The team suggested booking a single lunchtime slot instead of extending all evening bookings."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "On condition that đặt điều kiện cho việc gia hạn.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Dữ liệu nào có ích nhất khi cấp phòng cho nhóm bốn người?",
+          "options": [
+            "Tổng giờ rảnh của cả lớp",
+            "Số người thích buổi tối",
+            "Khoảng giờ mà cả bốn đều rảnh"
+          ],
+          "answer": 2,
+          "explanationVi": "Số giờ riêng lẻ không cho biết giao nhau ở đâu. Một khung trưa có thể hiệu quả hơn nhiều giờ tối.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "So sánh “in advance” và “on condition that” trong thông báo cấp thêm thời gian. Cụm nào đặt điều kiện?",
+      "In advance chỉ việc xảy ra trước; on condition that giới hạn ai được hưởng ưu đãi. Có thể làm sớm mà vẫn chưa đáp ứng một điều kiện khác."
+    ],
+    "grammar": [
+      "Hai câu “Students may book a studio” và “They must submit an outline first” làm thành một quy định thế nào?",
+      "Students may book a studio provided that they submit an outline first. Đọc lại xem điều kiện gắn với quyền đặt phòng hay thời điểm mở cửa."
+    ],
+    "listening": [
+      "Tạo hai dòng ghi chú sau khi nghe: kết quả quan sát được về người tham gia, và lợi ích về thời gian chưa được chứng minh.",
+      "Đồng nghiệp ít nói gửi câu hỏi trước. Buổi họp ngắn hơn nhưng chuẩn bị lâu hơn; chưa thể kết luận tổng thời gian giảm."
+    ],
+    "speaking": [
+      "Có người phản biện rằng gửi dàn ý sẽ tăng việc. Trả lời bằng một nhượng bộ và thay đổi cụ thể cho phương án thử.",
+      "You're right that preparation takes time. Let's cap the outline at three questions and review the workload after four meetings."
+    ],
+    "reading": [
+      "Giải thích “an extension on paper” cho một sinh viên mới. Lấy một chi tiết trong bài làm bằng chứng.",
+      "The deadline moves, but students lose access to their rehearsal space on the original date. Lợi ích hành chính có thể không chuyển thành thời gian luyện thật."
+    ],
+    "writing": [
+      "Viết một tiêu chí để quyết định giữ hay bỏ hai khung tập buổi tối. Đừng coi số đặt chỗ là số người thực đến.",
+      "Record bookings and actual attendance separately. Keep the sessions if students who lack another space use them regularly."
+    ],
+    "quiz": [
+      "Đề xuất A giảm thời lượng họp 15 phút nhưng cần 20 phút chuẩn bị thêm mỗi người. Nêu một kết luận có điều kiện.",
+      "If everyone attends the same meeting, each person spends five extra minutes overall. Cần tính tổng chuẩn bị và họp trước khi khẳng định tiết kiệm thời gian."
+    ]
+  }
 }

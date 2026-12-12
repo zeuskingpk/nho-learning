@@ -4,6 +4,105 @@ const blank=(prompt, answers, why)=>({type:'blank',prompt,answers,why});
 const listening=(id,level,title,transcript,questions,glossary)=>({id,kind:'listen',level,title,transcript,questions,glossary});
 const reading=(id,level,title,paragraphs,questions,glossary,sample)=>({id,kind:'read',level,title,paragraphs,questions,glossary,sample});
 
+const followUp = {
+  "room-change": [
+    "Nghe từ not khi người nói đính chính. Bạn nghe “Room sixteen, not sixty.” Hãy viết số phòng cần tới.",
+    "16. Sixteen kết thúc bằng âm /n/; not loại bỏ phòng 60."
+  ],
+  "pickup": [
+    "So sánh “by five” và “at five”. Nếu đến lúc 4:40, bạn đáp ứng yêu cầu nào?",
+    "By five đặt hạn cuối nên 4:40 vẫn kịp. At five chỉ thời điểm hẹn cụ thể."
+  ],
+  "train-delay": [
+    "Một hành khách nói “The train leaves in twenty minutes.” Lời này có chắc đúng từ thông báo không?",
+    "Chưa chắc. Delayed by twenty minutes là muộn hơn lịch 20 phút. Phải biết giờ dự kiến mới tính được giờ khởi hành."
+  ],
+  "library-desk": [
+    "Nghe lại đoạn đặt phòng. Đổi “from two until three” thành một câu nêu thời lượng mà vẫn giữ nguyên ý.",
+    "The room is available for one hour. From ... until ... xác định hai đầu của cùng khoảng thời gian."
+  ],
+  "team-presentation": [
+    "Trong cuộc họp khác, bạn nghe “The first two slides are ready, but the last one needs checking.” Viết một ghi chú bàn giao ngắn.",
+    "Check slide three. Ghi việc còn phải làm; ready chỉ hai trang đầu."
+  ],
+  "market-pilot": [
+    "Người bán nói “We took more money, but we also paid for extra staff.” Có thể kết luận lợi nhuận tăng không?",
+    "Chưa. Doanh thu tăng nhưng chi phí cũng tăng. Cần so sánh phần chênh lệch sau khi trừ chi phí."
+  ],
+  "bus-note": [
+    "Hãy viết hai dòng lịch để bạn khác không nhầm giờ hẹn với giờ xe chạy.",
+    "6:45 – meet at the main gate. 7:00 – the bus leaves. Hai mốc cách nhau 15 phút."
+  ],
+  "repair-cafe": [
+    "Một người mang đèn nhỏ đã đặt lịch. Họ nói “I'll definitely take it home fixed today.” Sửa câu này theo bài đọc.",
+    "It may need a new part, so I might have to wait. Đặt được chỗ không bảo đảm có sẵn linh kiện."
+  ],
+  "quiet-hour": [
+    "Một sinh viên đề xuất thêm giờ yên tĩnh buổi tối. Viết câu phân biệt kế hoạch với điều đã được xác nhận.",
+    "The library will ask about an evening quiet hour; it hasn't introduced one yet. Ask whether chỉ việc thăm dò ý kiến."
+  ],
+  "heat-map": [
+    "Hãy đặt tiêu đề bằng tiếng Anh cho bản đồ trước khi có kết quả đo lặp lại.",
+    "Temperatures on ten walking routes on one afternoon. Tiêu đề nêu đúng mẫu và thời điểm, tránh coi một buổi đo là quy luật cả mùa."
+  ],
+  "remote-meetings": [
+    "Theo chính sách mới, chọn kênh cho từng việc: báo đã sửa lỗi, rồi thảo luận hai phương án có ý kiến trái chiều.",
+    "Ghi việc đã sửa trong written update. Quyết định cần nhiều góc nhìn phù hợp với live discussion."
+  ],
+  "reuse-policy": [
+    "Viết một câu chỉ rõ hai bên đồng ý về quan sát nào và khác nhau ở kết luận nào.",
+    "Both sides accept that fewer disposable cups were used, but they disagree on whether that finding warrants expansion. Giữ riêng số cốc và tác động môi trường tổng thể."
+  ],
+  "shop-bread": [
+    "Khách muốn một chiếc mỗi túi. Hãy nói lại yêu cầu đó mà không dùng từ two.",
+    "Could you put each roll in a separate bag, please? Each roll chỉ từng chiếc riêng lẻ."
+  ],
+  "hall-keys": [
+    "Viết lời nhắn cho trưởng nhóm có buổi tập vào Chủ nhật, rồi thêm một câu cho buổi tập thứ Hai.",
+    "Use the usual arrangement on Sunday. On Monday, sign the key out from the caretaker. From Monday đánh dấu thời điểm quy tắc mới bắt đầu."
+  ],
+  "survey-bias": [
+    "Đề xuất một câu hỏi khảo sát có thể tiếp cận người mà phiếu trên xe bỏ sót.",
+    "At the stop: How long have you been waiting, and what will you do if the bus doesn't come soon? Địa điểm và thời điểm hỏi quyết định ai có thể trả lời."
+  ],
+  "oral-history": [
+    "Thay dòng chú thích “The witness admits responsibility” bằng một chú thích chỉ ghi nhận những gì nghe được.",
+    "After the two questions, there is a pause and the interviewer repeats the question about the date. Miêu tả thứ tự âm thanh, tránh gán động cơ."
+  ],
+  "pool-sign": [
+    "Một bạn đến lúc mười giờ mang theo khăn tắm. Hãy chỉ cho bạn ấy đúng hồ và chỗ lấy chìa khóa.",
+    "Use the small pool. Get a locker key at the desk. Biển cho biết hồ lớn đóng cửa cả ngày."
+  ],
+  "seeds-return": [
+    "Viết lại quy tắc trả hạt bằng một câu có if, rồi nói ai có thể giúp ích cả khi gieo thất bại.",
+    "If your plants grow well, bring back some seeds. Người gieo không thành công có thể chia sẻ ghi chú để người sau tránh cùng khó khăn."
+  ],
+  "museum-label": [
+    "Đổi “The family gave the bowl freely” thành một câu chỉ khẳng định điều cuốn sổ thực sự chứng minh.",
+    "The donor's ledger describes the transfer as a gift. Câu mới quy ý kiến cho nguồn, để ngỏ mức độ tự nguyện."
+  ],
+  "cafe-hours": [
+    "Khách đến 7:40 để ăn sáng và người có đơn bánh đến cùng lúc. Viết lời hướng dẫn riêng cho mỗi người.",
+    "Breakfast starts at eight; please wait for the main door. If you ordered bread, collect it at the side door. Giờ nhận bánh là ngoại lệ có điều kiện."
+  ],
+  "funding-letter": [
+    "Một báo cáo chỉ nêu tỉ lệ trúng bằng nhau giữa các trường. Viết một câu hỏi giúp phát hiện người bị bỏ sót.",
+    "How many independent researchers heard about the draw and applied? Tỉ lệ trúng trong một nhóm không cho biết nhóm ngoài danh sách đã có cơ hội nộp đơn hay chưa."
+  ],
+  "clock-caption": [
+    "Cụm “here” trong câu về việc giữ lại câu cũ thay đổi cách đọc thế nào? Hãy diễn đạt bằng một câu tiếng Anh.",
+    "The sentence now illustrates a temptation to embellish rather than serving as evidence of the closing time. Người đọc đã nhìn thấy chứng cứ mâu thuẫn trước khi đọc lại lời kể."
+  ],
+  "quiet-donor": [
+    "“The roof is paid for, so opening in winter costs us nothing.” Chỉ ra giả định ẩn và viết câu hỏi để kiểm tra.",
+    "What would winter heating cost, and which budget would cover it? Tài trợ mái nhà chỉ giải quyết một khoản chi."
+  ],
+  "panel-footnote": [
+    "Dùng hai mốc March và June để diễn đạt nhượng bộ của người nói mà không suy diễn ý định.",
+    "A promise made in March could have been genuine even if the writer changed their mind in June. Giới hạn phạm vi thời gian khác với phủ nhận sự chân thành tại thời điểm ban đầu."
+  ]
+};
+
 export const comprehensionLessons = [
   listening('room-change','A1','Đổi phòng học',[
     'The English class starts at nine fifteen in room twelve, not room twenty.'
@@ -156,4 +255,4 @@ export const comprehensionLessons = [
     choice("Người nói chấp nhận nghĩa nào của retreat?", ["Phủ nhận lời hứa tháng Ba","Thu hẹp giai đoạn mà nhận định áp dụng","Đảo thứ tự sự kiện"], 1, "Narrowed the dates là phần người nói đồng ý."),
     choice("Câu cuối tranh luận về điều gì?", ["Việc có tồn tại chú thích","Ngày thực của các lá thư","Suy luận có thể rút ra từ trình tự sự việc"], 2, "Hai bên đồng ý về sequence nhưng bất đồng về sức chứng minh của nó.")
   ], [["overturn","bác bỏ hoặc làm thay đổi kết luận"]])
-];
+].map(lesson=>({...lesson,followUp:followUp[lesson.id]}));

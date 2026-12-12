@@ -33,6 +33,94 @@
         "en": "Turn left before the traffic lights.",
         "vi": "Rẽ trái trước đèn giao thông."
       }
+    },
+    {
+      "id": "lex-junction-noun",
+      "word": "junction",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "nút giao",
+      "example": {
+        "en": "Turn right at the junction with King Street.",
+        "vi": "Rẽ phải tại nút giao với phố King."
+      }
+    },
+    {
+      "id": "lex-crossing-noun",
+      "word": "crossing",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "chỗ qua đường",
+      "example": {
+        "en": "There's a crossing outside the school.",
+        "vi": "Ngoài cổng trường có một chỗ qua đường."
+      }
+    },
+    {
+      "id": "lex-roundabout-noun",
+      "word": "roundabout",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "vòng xuyến",
+      "example": {
+        "en": "Go straight on at the roundabout.",
+        "vi": "Đến vòng xuyến thì tiếp tục đi thẳng."
+      }
+    },
+    {
+      "id": "lex-exit-noun",
+      "word": "exit",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "lối ra",
+      "example": {
+        "en": "The museum exit leads into a courtyard.",
+        "vi": "Lối ra bảo tàng dẫn ra sân trong."
+      }
+    },
+    {
+      "id": "lex-signal-noun",
+      "word": "signal",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tín hiệu",
+      "example": {
+        "en": "The phone signal disappears inside the tunnel.",
+        "vi": "Điện thoại mất tín hiệu trong hầm."
+      }
+    },
+    {
+      "id": "lex-pavement-noun",
+      "word": "pavement",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "vỉa hè",
+      "example": {
+        "en": "Leave enough space on the pavement for a wheelchair.",
+        "vi": "Chừa đủ chỗ trên vỉa hè cho xe lăn."
+      }
+    },
+    {
+      "id": "lex-departure-noun",
+      "word": "departure",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "giờ hoặc sự khởi hành",
+      "example": {
+        "en": "Check the departure board before going upstairs.",
+        "vi": "Xem bảng giờ khởi hành trước khi lên tầng."
+      }
+    },
+    {
+      "id": "lex-arrival-noun",
+      "word": "arrival",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "giờ hoặc sự đến nơi",
+      "example": {
+        "en": "A text confirmed the arrival of our guests.",
+        "vi": "Tin nhắn xác nhận khách của chúng tôi đã đến."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "The number six bus stops outside the library on weekdays. Today is Sunday, so wait beside the sports hall. The bus leaves at ten past two.",
+      "transcriptEn": "The number six bus stops outside the library on weekdays. Today is Sunday, so wait beside the sports hall. The bus leaves at ten past two. Don't wait at the main entrance to the sports hall. The stop is on the side with the tall clock. If you see the swimming pool, walk back to the corner and turn left.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 1,
           "explanationVi": "Past đếm số phút sau giờ được nêu."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Nhìn thấy bể bơi thay vì đồng hồ thì làm gì?",
+          "options": [
+            "Đi tiếp qua hồ",
+            "Quay lại góc phố và rẽ trái",
+            "Đứng nguyên ở cửa chính"
+          ],
+          "answer": 1,
+          "explanationVi": "Walk back to the corner and turn left là hướng dẫn sửa đường."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "The bridge is closed on Saturday. Walk past the bank and turn left at the bakery. The path behind the bakery goes straight to the station. Allow ten extra minutes."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "At the bakery there are two paths. The wide path goes to the park. Take the narrow one next to the red wall. When you see the station clock, use the crossing. The ticket office is on your right."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "Allow ten extra minutes nhắc dự trù mười phút.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Một người đang nhìn thấy công viên sau khi qua tiệm bánh. Họ đã chọn lối nào?",
+          "options": [
+            "Lối hẹp sát tường đỏ",
+            "Lối rộng",
+            "Lối qua nhà ga"
+          ],
+          "answer": 1,
+          "explanationVi": "The wide path goes to the park. Muốn đến ga cần quay lại chọn lối hẹp.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "So sánh “walk past the bank” và “walk into the bank”. Vẽ hai mũi tên rồi dùng một câu Việt để phân biệt.",
+      "Past là đi ngang qua và tiếp tục trên đường; into là đi vào bên trong. Không dùng into nếu ngân hàng chỉ là mốc."
+    ],
+    "grammar": [
+      "Hướng dẫn “You turn left, then you cross the road” có thể rút gọn thế nào khi chỉ đường trực tiếp?",
+      "Turn left, then cross the road. Bỏ you trong câu mệnh lệnh; giữ then để người nghe làm đúng thứ tự."
+    ],
+    "listening": [
+      "Nghe thông báo ngày thường và Chủ nhật. Ghi riêng địa điểm quen thuộc và địa điểm thực sự phải tới hôm nay.",
+      "Bên ngoài thư viện là điểm ngày thường; cạnh nhà thi đấu là điểm Chủ nhật. Today quyết định địa điểm cần chọn."
+    ],
+    "speaking": [
+      "Người đi đường chỉ “turn left at the bakery”. Bạn thấy hai lối bên cạnh tiệm. Hãy hỏi lại bằng một câu làm rõ mốc.",
+      "Do I turn left before the bakery or just after it? Nhắc cùng một mốc rồi đối chiếu hai vị trí."
+    ],
+    "reading": [
+      "Bạn dự định đến ga đúng 10:00, thường đi mất 15 phút. Theo thông báo đi vòng, chậm nhất nên xuất phát lúc nào?",
+      "9:35 nếu cần thêm 10 phút. Allow ten extra minutes có nghĩa cộng 10 vào 15, rồi trừ 25 phút khỏi giờ đến."
+    ],
+    "writing": [
+      "Gửi cho bạn một lời nhắn sửa thông tin cũ: hôm nay không đón ở thư viện nữa. Viết sao cho người đọc hành động đúng ngay.",
+      "Meet me beside the sports hall today. The bus doesn't stop at the library on Sundays. Đặt điểm gặp đúng trước lời giải thích."
+    ],
+    "quiz": [
+      "Một người hiểu “ten past two” là 2:50. Hãy sửa và nêu cách nói 2:50.",
+      "Ten past two là 2:10, còn ten to three là 2:50. Past đếm từ giờ vừa qua; to đếm tới giờ kế."
+    ]
+  }
 }

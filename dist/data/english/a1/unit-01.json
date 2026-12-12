@@ -539,5 +539,35 @@
   "curriculumGrammarRefs": [
     "a1-g01",
     "a1-g02"
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Ở cửa lớp, em nghe “Welcome, I'm your new classmate.” Từ nào cho biết người nói học cùng lớp, từ nào là lời chào?",
+      "Classmate là bạn cùng lớp. Welcome là lời chào đón; đừng dịch cả hai từ thành “bạn”."
+    ],
+    "grammar": [
+      "Điền ở hai vị trí: “I ___ Hoa. This is Minh. ___ desk is near the door.”",
+      "I am Hoa. His desk is near the door. Am nối I với tên; his đứng trước desk để chỉ đồ của Minh."
+    ],
+    "listening": [
+      "Thử nghe lại lời giới thiệu mà không ghi từng từ. Kẻ ba ô cho tên, nơi đến và lớp. Thông tin nào còn thiếu nếu chỉ ghi “Hana, Da Nang”?",
+      "Thiếu lớp. Khi nghe “in Class B”, ghi B vào ô cuối. From và in giúp phân biệt nơi đến với lớp đang học."
+    ],
+    "speaking": [
+      "Bạn cùng lớp chưa nghe rõ tên. Nói lại tên rồi đánh vần chậm trước khi hỏi tên bạn ấy.",
+      "I'm Mai. That's M-A-I. What's your name? Nghe lại để kiểm tra tên được nói liền một lần trước khi đánh vần."
+    ],
+    "reading": [
+      "“I'm from Sydney. I'm in Class A.” Từ nào giúp bạn nhận ra đâu là thành phố, đâu là lớp học?",
+      "From giới thiệu xuất xứ; in đặt người nói trong một nhóm. Có thể ghi Sydney vào cột nơi đến và A vào cột lớp."
+    ],
+    "writing": [
+      "Sửa tin nhắn “I Hoa. My from Hue.” rồi thêm một lời chào bạn mới.",
+      "I'm Hoa. I'm from Hue. Nice to meet you! My cần một danh từ theo sau; I cần động từ am."
+    ],
+    "quiz": [
+      "Một bạn nói “This is my teacher. Her name is Jo.” Ai là Jo? Hãy đổi câu nếu Jo là bạn cùng lớp.",
+      "Jo là giáo viên. Đổi teacher thành classmate: This is my classmate. Her name is Jo."
+    ]
+  }
 }

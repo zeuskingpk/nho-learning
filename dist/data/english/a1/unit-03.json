@@ -473,5 +473,35 @@
   "grammarRef": "a1-unit-03-grammar",
   "curriculumGrammarRefs": [
     "a1-g02"
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Xếp class, classroom và classmate vào ba ô: buổi học hoặc nhóm học, nơi học, người học cùng.",
+      "Class là lớp hoặc buổi học; classroom là phòng học; classmate là bạn cùng lớp. Ví dụ: My classmate is in the classroom."
+    ],
+    "grammar": [
+      "Chọn giới từ và giải thích: “My lesson starts ___ nine ___ Monday.”",
+      "At nine on Monday. Dùng at với giờ cụ thể và on với ngày trong tuần."
+    ],
+    "listening": [
+      "Nghe lại giờ học rồi tự nói hai mốc “eight fifteen” và “eight fifty”. Dấu hiệu cuối từ nào quan trọng?",
+      "Fifteen có âm /n/ ở cuối, fifty không có. Đọc lại toàn bộ giờ 8:15 và 8:50 thay vì chỉ lặp số phút."
+    ],
+    "speaking": [
+      "Hỏi giờ bắt đầu của một tiết học rồi giả sử bạn nghe nhầm nine thành five. Xác nhận lại bằng câu hỏi ngắn.",
+      "Does it start at nine? At nine, right? Lượt thu cuối cần làm rõ nine, không đọc đều mọi từ."
+    ],
+    "reading": [
+      "Lịch ghi “Maths 9:00–9:45; Music 10:00”. Nếu tới 9:50, em đang ở tiết nào?",
+      "Đang giữa hai tiết. Maths đã kết thúc, Music chưa bắt đầu. Phải đọc cả mốc kết thúc chứ không chỉ tên tiết kế tiếp."
+    ],
+    "writing": [
+      "Gửi cho bạn một tin ngắn báo một tiết đổi phòng nhưng giữ nguyên giờ.",
+      "English starts at ten as usual. Today we are in room six. Nêu giờ và phòng ở hai câu riêng để người đọc không nhầm."
+    ],
+    "quiz": [
+      "Nếu “before school” đổi thành “after school” trong nhật ký, điều nào cần kiểm tra lại?",
+      "Thứ tự hành động. I have breakfast before school và I play football after school đặt việc ăn và chơi ở hai phía khác nhau của giờ học."
+    ]
+  }
 }

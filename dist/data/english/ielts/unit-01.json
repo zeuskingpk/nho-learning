@@ -33,6 +33,94 @@
         "en": "By contrast, the evening session drew a larger crowd.",
         "vi": "Ngược lại, buổi tối thu hút đông người hơn."
       }
+    },
+    {
+      "id": "lex-sample-noun",
+      "word": "sample",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "mẫu nghiên cứu",
+      "example": {
+        "en": "The sample included readers from three districts.",
+        "vi": "Mẫu nghiên cứu gồm độc giả từ ba quận."
+      }
+    },
+    {
+      "id": "lex-survey-noun",
+      "word": "survey",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "cuộc khảo sát",
+      "example": {
+        "en": "The survey took less than four minutes to complete.",
+        "vi": "Chỉ mất chưa đầy bốn phút để hoàn thành khảo sát."
+      }
+    },
+    {
+      "id": "lex-response-noun",
+      "word": "response",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "câu trả lời khảo sát",
+      "example": {
+        "en": "We received only one response from a night worker.",
+        "vi": "Chúng tôi chỉ nhận được một câu trả lời từ người làm ca đêm."
+      }
+    },
+    {
+      "id": "lex-bias-noun",
+      "word": "bias",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "sự thiên lệch",
+      "example": {
+        "en": "Inviting only members could introduce bias.",
+        "vi": "Chỉ mời thành viên có thể tạo thiên lệch."
+      }
+    },
+    {
+      "id": "lex-measurement-noun",
+      "word": "measurement",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "phép đo",
+      "example": {
+        "en": "Repeat the measurement after the room cools.",
+        "vi": "Hãy đo lại sau khi phòng nguội bớt."
+      }
+    },
+    {
+      "id": "lex-prediction-noun",
+      "word": "prediction",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "dự đoán",
+      "example": {
+        "en": "Make a prediction before you open the envelope.",
+        "vi": "Hãy đưa ra dự đoán trước khi mở phong bì."
+      }
+    },
+    {
+      "id": "lex-accuracy-noun",
+      "word": "accuracy",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "độ chính xác",
+      "example": {
+        "en": "We checked the clock's accuracy against a known reference.",
+        "vi": "Chúng tôi đối chiếu độ chính xác của đồng hồ với một mốc chuẩn."
+      }
+    },
+    {
+      "id": "lex-quarter-noun",
+      "word": "quarter",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "quý, một phần tư năm",
+      "example": {
+        "en": "Sales rose in the last quarter of the year.",
+        "vi": "Doanh số tăng trong quý cuối năm."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "Applicants can book either a morning or an afternoon interview. Morning candidates must bring their portfolio to room seven. Afternoon candidates should email theirs by noon because the projector will be in another building. The interview itself is still in room seven.",
+      "transcriptEn": "Applicants can book either a morning or an afternoon interview. Morning candidates must bring their portfolio to room seven. Afternoon candidates should email theirs by noon because the projector will be in another building. The interview itself is still in room seven. A final point about travel expenses: bring any receipts to the interview, even if you've already sent us copies. We'll check the originals and give them straight back. If you don't have a paper ticket because you travelled with a mobile pass, a dated screenshot is fine. Please don't email your bank details with the portfolio; we'll collect payment information separately after the interviews.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 0,
           "explanationVi": "Only the portfolio is sent electronically; cuộc phỏng vấn vẫn ở phòng 7."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Người dùng vé trên điện thoại cần chuẩn bị gì cho chi phí đi lại?",
+          "options": [
+            "Ảnh chụp màn hình có ngày",
+            "Thông tin ngân hàng trong hồ sơ",
+            "Vé giấy mua thêm"
+          ],
+          "answer": 0,
+          "explanationVi": "A dated screenshot is fine áp dụng khi không có vé giấy. Chi tiết thanh toán được thu sau."
         }
       ]
     }
@@ -142,6 +242,18 @@
           {
             "id": "p1",
             "text": "Two branches recorded monthly workshop attendance. In April, North had 80 visits and South had 40. In May, both had 60. Staff recorded visits rather than individual visitors, so one person attending twice counted twice. Equal totals in May therefore tell us little about the number of people reached."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "A volunteer proposed comparing workshop visits with the number of seats offered. In April, North offered 100 seats and South offered 50. In May each offered 75. On that measure, both branches filled four seats in every five during both months. A headline about declining interest in North would therefore need a qualification: fewer visits coincided with fewer places being offered. The figures alone cannot establish why capacity changed."
+          }
+        ],
+        [
+          {
+            "id": "extension-2",
+            "text": "The manager still wants to know whether the workshops reached a wider audience. One suggestion is to ask each visitor, anonymously, whether it is their first workshop that term. That would distinguish new visits from repeat visits without requiring people to give their names. The proportion of visitors who choose to answer would also need to be reported."
           }
         ]
       ],
@@ -174,6 +286,22 @@
           "explanationVi": "Tháng Tư là 80 + 40, tháng Năm là 60 + 60.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Cách tính theo số ghế làm thay đổi diễn giải thế nào?",
+          "options": [
+            "North mất một nửa nhu cầu",
+            "Cả hai chi nhánh luôn kín chỗ",
+            "Tỉ lệ lấp đầy vẫn là 80% ở cả hai nơi"
+          ],
+          "answer": 2,
+          "explanationVi": "80/100, 40/50 và 60/75 đều bằng 80%. Số lượt thay đổi chưa đủ để kết luận mức quan tâm thay đổi.",
+          "evidence": [
+            "extension-1",
+            "extension-2"
           ]
         }
       ]
@@ -267,5 +395,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Phân biệt attendance figures và the number of individual visitors bằng ví dụ một người dự ba buổi.",
+      "That person accounts for three visits but only one individual visitor. Chọn đúng đơn vị trước khi dùng số liệu làm bằng chứng."
+    ],
+    "grammar": [
+      "Viết lại đối chiếu 80 với 40 theo cả hai hướng, tránh “twice more”.",
+      "North recorded twice as many visits as South. South recorded half as many visits as North. Hướng so sánh đổi khi chủ ngữ đổi."
+    ],
+    "listening": [
+      "Kẻ hai cột thời gian và việc cần làm. Nếu nghe “email by noon”, vì sao không ghi noon vào ô interview time?",
+      "Noon là hạn gửi hồ sơ. Không có căn cứ suy ra phỏng vấn bắt đầu lúc 12 giờ; phòng phỏng vấn vẫn là phòng bảy."
+    ],
+    "speaking": [
+      "Trong 45 giây, so hai chi nhánh bằng một câu tổng quan, một cặp số và một giới hạn. Có cần đọc mọi số không?",
+      "Both branches finished level in May, after North had led by forty visits in April. These are counts of visits, so they do not identify repeat visitors."
+    ],
+    "reading": [
+      "Tính tỉ lệ thay đổi ở từng chi nhánh và giải thích tại sao cùng biến động 20 lượt nhưng tỉ lệ không bằng nhau.",
+      "North giảm 20/80 = 25%; South tăng 20/40 = 50%. Mẫu số là lượng đầu kỳ của từng chi nhánh, không dùng cùng một mẫu số."
+    ],
+    "writing": [
+      "Rà hai câu “North fell to 20” và “North fell by 20”. Câu nào mô tả đúng thay đổi 80 xuống 60? Viết kèm đơn vị.",
+      "North fell by 20 visits, to 60. By chỉ độ thay đổi; to chỉ giá trị cuối."
+    ],
+    "quiz": [
+      "Từ hai tháng dữ liệu có thể dự báo hai chi nhánh giữ bằng nhau cả năm không? Nêu câu giới hạn kết luận.",
+      "The branches were level in May; later attendance is unknown. Hai thời điểm giúp mô tả quá khứ, chưa tạo được xu hướng dài hạn."
+    ]
+  }
 }

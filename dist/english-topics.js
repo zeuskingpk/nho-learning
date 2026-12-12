@@ -87,7 +87,7 @@ export function organizeEnglish(state,catalog,now=Date.now()){
   for(const word of new Set([...publishedWords(catalog),...topicWords(catalog)])){
     const card=findCurriculumCard(index,word);
     if(card){represented.set(card.id,word);claimed.add(card.id);}
-    for(const topic of word.topics)groups.get(topic)?.rows.push({entry:word,card,level:word.cefr,mastery:mastery.get(card?.id)||0});
+    for(const topic of word.topics)groups.get(topic)?.rows.push({entry:word,card,level:(card&&getLevel(card.tags))||(card&&getLevel(byDeck.get(card.deckId)?.name||''))||word.cefr||'',mastery:mastery.get(card?.id)||0});
   }
   const knownByWord=new Map();
   for(const word of Object.values(catalog.words)){

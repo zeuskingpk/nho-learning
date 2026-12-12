@@ -33,6 +33,72 @@
         "en": "Regular attendees are eligible for a refund.",
         "vi": "Người tham dự đều đặn đủ điều kiện nhận tiền hoàn."
       }
+    },
+    {
+      "id": "lex-refund-noun",
+      "word": "refund",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "tiền hoàn lại",
+      "example": {
+        "en": "Can I get a refund?",
+        "vi": "Tôi có thể được hoàn tiền không?"
+      }
+    },
+    {
+      "id": "lex-evidence-noun",
+      "word": "evidence",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "bằng chứng, căn cứ",
+      "example": {
+        "en": "The report provides clear evidence.",
+        "vi": "Báo cáo đưa ra bằng chứng rõ ràng."
+      }
+    },
+    {
+      "id": "lex-statement-noun",
+      "word": "statement",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "lời khai",
+      "example": {
+        "en": "Her statement described what she saw from the balcony.",
+        "vi": "Lời khai mô tả những gì cô nhìn thấy từ ban công."
+      }
+    },
+    {
+      "id": "lex-sample-noun",
+      "word": "sample",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "mẫu nghiên cứu",
+      "example": {
+        "en": "The sample included readers from three districts.",
+        "vi": "Mẫu nghiên cứu gồm độc giả từ ba quận."
+      }
+    },
+    {
+      "id": "lex-assumption-noun",
+      "word": "assumption",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "giả định",
+      "example": {
+        "en": "Our decision was based on an assumption.",
+        "vi": "Quyết định của chúng tôi dựa trên một giả định."
+      }
+    },
+    {
+      "id": "lex-deadline-noun",
+      "word": "deadline",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "hạn chót",
+      "example": {
+        "en": "Our deadline for booking rooms is tomorrow.",
+        "vi": "Hạn chót đặt phòng của chúng tôi là ngày mai."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +160,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "You'll have three minutes to read the notes before the discussion. Use the final minute to pick a detail that challenges your first impression. You won't be asked to summarise every figure. What matters is whether your conclusion follows from the evidence you've selected.",
+      "transcriptEn": "You'll have three minutes to read the notes before the discussion. Use the final minute to pick a detail that challenges your first impression. You won't be asked to summarise every figure. What matters is whether your conclusion follows from the evidence you've selected. For example, a fall in the number of complaints may look encouraging. If the office shortened its opening hours in the same month, however, it might simply have become harder to complain. In your response, state what the figure measures, identify one competing explanation, and say what observation would help you choose between them. The chair will stop you after a minute, so put your qualification before your final sentence.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +185,18 @@
           ],
           "answer": 1,
           "explanationVi": "What matters is whether ... nêu tiêu chí đánh giá lập luận."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Nếu số lời phàn nàn giảm cùng lúc văn phòng rút ngắn giờ mở, nên nói gì trong một phút?",
+          "options": [
+            "Dịch vụ chắc chắn tốt lên",
+            "Nêu cách tiếp cận khó hơn như một giả thuyết và đề xuất kiểm tra",
+            "Bỏ số liệu vì hoàn toàn vô nghĩa"
+          ],
+          "answer": 1,
+          "explanationVi": "Có ít nhất hai cách giải thích số liệu. Đề cần một quan sát giúp phân biệt chúng."
         }
       ]
     }
@@ -142,6 +220,18 @@
           {
             "id": "p1",
             "text": "A six-week swimming course advertised free admission for local residents. A note below the timetable required participants to pay a refundable deposit. Anyone attending at least five sessions could claim it back. The report recorded twenty deposits but only twelve refunds. It did not record how many eligible swimmers actually requested a refund."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "The coordinator later explained that claims had to be submitted in person on a weekday morning. Several swimmers worked those hours. That arrangement gives us a plausible reason why somebody who qualified might never have applied. It doesn't tell us how many people faced that difficulty, and it leaves open other explanations, such as simply forgetting the deadline."
+          }
+        ],
+        [
+          {
+            "id": "extension-2",
+            "text": "For the next course the centre will compare the attendance register with the list of claims. Staff will report only the totals for three groups: eligible swimmers who claimed, eligible swimmers who did not claim, and swimmers who attended fewer than five sessions. Those counts would allow the council to evaluate the refund process separately from participation."
           }
         ]
       ],
@@ -174,6 +264,22 @@
           "explanationVi": "Ít nhất năm buổi là điều kiện; đủ điều kiện chưa đồng nghĩa đã nhận.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Dữ liệu mới nào tách được việc dự đủ buổi khỏi việc xin hoàn tiền?",
+          "options": [
+            "Danh sách người nghe quảng cáo",
+            "Đối chiếu sổ điểm danh với danh sách yêu cầu hoàn tiền",
+            "Tổng số tiền giữ lại"
+          ],
+          "answer": 1,
+          "explanationVi": "Đối chiếu cùng một nhóm người giúp phân biệt đủ điều kiện có nộp yêu cầu, đủ điều kiện không nộp, và chưa đủ điều kiện.",
+          "evidence": [
+            "extension-1",
+            "extension-2"
           ]
         }
       ]
@@ -267,5 +373,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Giải thích khác biệt giữa eligible for a refund và received a refund cho người chưa biết điều kiện của khóa bơi.",
+      "Đủ điều kiện là có quyền yêu cầu hoàn tiền. Đã nhận hoàn tiền là một kết quả thực tế. Người đủ điều kiện có thể quên yêu cầu."
+    ],
+    "grammar": [
+      "Chọn mức chắc chắn cho hai câu: người đã nhận hoàn tiền dự đủ số buổi; người chưa yêu cầu có thể đã dự đủ.",
+      "Those who received refunds must have met the attendance condition. Others may have qualified without claiming. Must have dựa vào điều kiện; may have nêu khả năng."
+    ],
+    "listening": [
+      "Lập kế hoạch ba phút theo lời hướng dẫn. Viết một hành động cụ thể cho phút cuối; tránh dành hết giờ chép số liệu.",
+      "Use the final minute to find one detail that challenges the initial conclusion. Ví dụ: hồ sơ chỉ ghi người đã nhận hoàn tiền."
+    ],
+    "speaking": [
+      "Bạn có 30 giây chuẩn bị. Dùng hai mệnh đề “at least” và “we cannot tell whether” để giải thích con số 12.",
+      "At least twelve swimmers qualified. We cannot tell whether all the others missed sessions, because the record tracks payments rather than attendance."
+    ],
+    "reading": [
+      "Nếu thêm một dữ kiện “all eligible swimmers requested a refund”, kết luận nào mới được phép rút ra?",
+      "Khi đó 12 là đúng số người đủ điều kiện. Vẫn chưa thể nói tám người bỏ hẳn khóa học: có thể họ tham gia nhưng dưới năm buổi."
+    ],
+    "writing": [
+      "Dành phút cuối gạch dưới một từ quá mạnh trong “The figures prove that eight swimmers dropped out.” Viết câu thay thế dựa đúng dữ liệu.",
+      "The figures show that eight deposits were not refunded. Câu mới mô tả giao dịch; nguyên nhân cần nguồn độc lập như sổ điểm danh."
+    ],
+    "quiz": [
+      "Một nhóm có 30 người đặt cọc và 18 người được hoàn. Hãy nêu giới hạn dưới, giới hạn trên của số người đủ điều kiện khi chưa có sổ điểm danh.",
+      "Ít nhất 18, nhiều nhất 30. Mọi người đã nhận hoàn tiền đều đủ điều kiện; dữ liệu không loại trừ khả năng 12 người còn lại cũng đủ điều kiện."
+    ]
+  }
 }

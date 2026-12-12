@@ -83,7 +83,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         <a class="english-start" href="${unitRoute(unit.id)}">${complete(unit)?'Ôn lại':score(unit)?'Học tiếp':'Bắt đầu'} →</a>`};
     }),{label:'Hành trình học theo unit',list:layout==='list'});
     return top('Lộ trình tiếng Anh','Chọn unit và hoạt động phù hợp với bạn.')+englishTabs('route')+levelView({choices,active:level.id,esc,
-      content:`<section class="panel learn-banner"><div><p class="kicker">Unit theo chủ đề</p><h2>${esc(level.label)}</h2><p>${esc(level.goal)}</p>
+      content:`<section class="panel learn-banner"><div><p class="kicker">Unit theo chủ đề</p><h2>${esc(level.label)}</h2><p>${esc(level.goal)}</p><p><a href="#roadmap/placement">Tự kiểm tra điểm bắt đầu · 6 câu</a></p>
       ${meter(choices.find(row=>row.id===level.id).percent,'Tiến độ trình độ')}
       <p class="sub">${units.filter(complete).length}/${units.length} unit đạt</p>
       ${next?`<a class="english-start" href="${unitRoute(next.id)}">Học tiếp · ${esc(next.title.vi)} →</a>`:''}</div></section>
@@ -138,6 +138,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       <button type="button" data-roadmap-again="${esc(key)}">Làm lại</button></section>`;
   }
   function wordActions(unit){
+    if(unit.sourceUnitId)unit=activeUnit(unit.sourceUnitId)||unit;
     const suggestions=suggestWords(unit,rows());
     const deck=state().decks.find(deck=>deck.id==='cefr-vocabulary')||state().decks.find(deck=>deck.id==='roadmap-'+unit.id);
     return `<section class="panel roadmap-panel"><button class="primary" type="button" data-roadmap-words="all" data-unit="${unit.id}">Thêm từ của unit vào Bộ thẻ</button>
@@ -154,7 +155,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const attempts=rows();
     return top('Đọc hiểu','Bài đọc và câu hỏi theo chủ đề.')+englishTabs('reading')+
       `<section class="panel learn-library" data-learn-library><div class="learn-library-head"><div><span class="tag">A1</span>
-      <h2>${esc(data.source)}</h2><p>${data.tasks.length} bài đọc</p></div>
+      <h2>${esc(data.source)}</h2><p>${data.tasks.length} bài đọc · <a href="#comprehension/library">Bài đọc theo cấp A1–C2</a></p></div>
       <label>Chủ đề<select data-learn-filter><option value="">Tất cả chủ đề</option>
       ${[...new Set(data.tasks.map(task=>task.topic))].map(topic=>`<option>${esc(topic)}</option>`).join('')}</select></label></div>
       <div class="roadmap-grid">${data.tasks.map((item,i)=>{
@@ -168,6 +169,14 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       }).join('')}</div><p data-learn-empty hidden>Chưa có bài đọc phù hợp.</p></section>`;
   }
   function view(id,key,taskId){
+    const page=activityView(id,key,taskId);
+    if(!Object.hasOwn(sections,key))return page;
+    const extension=activeUnit(id)?.extensions?.[key];
+    if(!extension)return page;
+    const [prompt,answer]=extension;
+    return page+`<section class="panel"><details><summary>Vận dụng · ${sections[key]}</summary><p>${esc(prompt)}</p><details><summary>Gợi ý tự đối chiếu</summary><p>${esc(answer)}</p></details></details></section>`;
+  }
+  function activityView(id,key,taskId){
     liveSection=null;
     if(id==='skills')return skillsLibrary();
     if(id==='reading-a1')return readingLibrary(key);
@@ -176,7 +185,11 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const data=index();
     if(!data)return top('Lộ trình tiếng Anh','')+missing('index.json');
     if(!id||id==='level')return roadmap(data,key,taskId);
-    if(id==='placement')return roadmap(data);
+    if(id==='placement'){
+      liveSection={id,key:'quiz',questions:data.placement};
+      return top('Kiểm tra đầu vào','6 câu từ vựng, ngữ pháp và đọc câu. Kết quả chỉ gợi ý điểm bắt đầu; bạn vẫn có thể chọn mọi unit.',back)+
+        (results.has(id)?feedback(id):questionsForm(data.placement,'Đối chiếu và xem gợi ý'));
+    }
     const item=units().find(unit=>unit.id===id);
     if(!item)return roadmap(data);
     if(!item.file)return top(esc(item.title.vi),'Chủ đề dự kiến',back);
@@ -196,13 +209,14 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     if(!offered.includes(key)&&!(extraListening&&key==='listening'))return top(sections[key],key==='listening'?'Bài nghe đoạn dài sẽ mở khi có tệp âm thanh.':'Chủ đề dự kiến',`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`);
     if(key==='listening'||key==='speaking')return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+speech.view(unit,key,taskId);
     if(key==='reading'&&unit.level==='A1'){
+      if(taskId==='unit-text')return top(esc(unit.reading[0].title),esc(unit.title.vi),`<a href="${unitRoute(id,'reading')}">← Đọc trong unit</a>`)+work.view({...unit,id:id+'-reading-text',sourceUnitId:id},'reading','',location.hash);
       const reading=read('reading-a1.json').data;
       if(!reading)return top('Đọc hiểu A1','',back)+missing('reading-a1.json');
       const index={'a1-unit-01':0,'a1-unit-02':1,'a1-unit-03':3};
       const task=reading.tasks[index[id]];
       if(!task)return readingLibrary();
       return top(esc(task.title),esc(task.topic),`<a href="${readingRoute}">← Các bài đọc A1</a>`)+
-        work.view({...unit,reading:[task]},'reading','',location.hash);
+        `<p><a href="${unitRoute(id,'reading')}/unit-text">Bài đọc cùng chủ đề · ${esc(unit.reading[0].title)}</a></p>`+work.view({...unit,reading:[task]},'reading','',location.hash);
     }
     if(key==='grammar'&&unit.curriculumGrammarRefs?.length)return top('Ngữ pháp',esc(unit.title.vi),`<a href="${unitRoute(id)}">← Về unit</a>`)+
       '<section class="panel"><h2>Bài ngữ pháp của unit</h2>'+unit.curriculumGrammarRefs.map(lesson=>`<p><a href="#roadmap/grammar-path/${lesson}">${esc(read('curriculum.json').data?.grammar.find(item=>item.id===lesson)?.title||lesson)}</a></p>`).join('')+'</section>'+(unit.version===1&&unit.grammar.theory?work.view(unit,key,taskId):'');
@@ -236,7 +250,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
           return `<div class="deck"><strong>${sections[skill]}</strong>
         ${progress(average,sections[skill])}<span>${average}% · ${p.skill(skill)}/${total} unit đạt</span></div>`;}).join('')}</div>
       <h3>Lịch sử gần đây</h3>${entries.length?`<ul>${[...entries].sort((a,b)=>b.time-a.time).slice(0,8).map(row=>`
-        <li><a href="${row.unitId==='placement'?'#roadmap/placement':row.unitId.startsWith('a1-doc-')?readingRoute+'/'+row.unitId:/^[a-c][12]-g\d+$/.test(row.unitId)?'#roadmap/grammar-path/'+row.unitId+(row.grammarPart?'/'+esc(row.grammarPart):''):unitRoute(row.unitId,row.section)+(row.taskId?'/'+esc(row.taskId):'')}">${row.unitId==='placement'?'Kiểm tra đầu vào':row.unitId.startsWith('a1-doc-')?'Bài đọc A1 · '+row.unitId.slice(-2):esc(names.get(row.unitId)||row.unitId)+' · '+sections[row.section]}</a>
+        <li><a href="${row.unitId==='placement'?'#roadmap/placement':row.unitId.endsWith('-reading-text')?unitRoute(row.unitId.slice(0,-13),'reading')+'/unit-text':row.unitId.startsWith('a1-doc-')?readingRoute+'/'+row.unitId:/^[a-c][12]-g\d+$/.test(row.unitId)?'#roadmap/grammar-path/'+row.unitId+(row.grammarPart?'/'+esc(row.grammarPart):''):unitRoute(row.unitId,row.section)+(row.taskId?'/'+esc(row.taskId):'')}">${row.unitId==='placement'?'Kiểm tra đầu vào':row.unitId.startsWith('a1-doc-')?'Bài đọc A1 · '+row.unitId.slice(-2):esc(names.get(row.unitId)||row.unitId)+' · '+sections[row.section]}</a>
         · ${row.grammarPractice?'Đã tự đối chiếu':row.correct+'/'+row.total} · ${DATE.format(row.time)}</li>`).join('')}</ul>`:'<p>Chưa có lượt luyện trong lộ trình.</p>'}</section>`;
   }
   document.addEventListener('click',async event=>{
@@ -252,6 +266,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     await addWords(unit,words);
   });
   async function addWords(unit,words,redraw=true){
+    if(unit.sourceUnitId)unit=activeUnit(unit.sourceUnitId)||unit;
     if(isBusy())return;
     let result;
     setBusy(true);

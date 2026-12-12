@@ -33,6 +33,94 @@
         "en": "A ramp would remove an obstacle for wheelchair users.",
         "vi": "Đường dốc sẽ gỡ một trở ngại cho người dùng xe lăn."
       }
+    },
+    {
+      "id": "lex-access-noun",
+      "word": "access",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "quyền truy cập",
+      "example": {
+        "en": "Former staff no longer have access to the archive.",
+        "vi": "Nhân viên đã nghỉ việc không còn quyền truy cập kho lưu trữ."
+      }
+    },
+    {
+      "id": "lex-device-noun",
+      "word": "device",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "thiết bị",
+      "example": {
+        "en": "Only one device can play the recording at a time.",
+        "vi": "Mỗi lần chỉ một thiết bị có thể phát bản ghi âm."
+      }
+    },
+    {
+      "id": "lex-settings-noun",
+      "word": "settings",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "phần cài đặt",
+      "example": {
+        "en": "You can change the text size in settings.",
+        "vi": "Bạn có thể đổi cỡ chữ trong phần cài đặt."
+      }
+    },
+    {
+      "id": "lex-permission-noun",
+      "word": "permission",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "sự cho phép",
+      "example": {
+        "en": "The club needs your permission to publish the photo.",
+        "vi": "Câu lạc bộ cần bạn cho phép mới được đăng ảnh."
+      }
+    },
+    {
+      "id": "lex-privacy-noun",
+      "word": "privacy",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "quyền riêng tư",
+      "example": {
+        "en": "We discussed privacy before posting photos of the class.",
+        "vi": "Chúng tôi thảo luận về quyền riêng tư trước khi đăng ảnh lớp."
+      }
+    },
+    {
+      "id": "lex-fee-noun",
+      "word": "fee",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "phí dịch vụ",
+      "example": {
+        "en": "Is there a fee for changing the ticket?",
+        "vi": "Đổi vé có mất phí không?"
+      }
+    },
+    {
+      "id": "lex-payment-noun",
+      "word": "payment",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "khoản thanh toán",
+      "example": {
+        "en": "Your payment arrived this morning.",
+        "vi": "Khoản thanh toán của bạn đã tới sáng nay."
+      }
+    },
+    {
+      "id": "lex-restriction-noun",
+      "word": "restriction",
+      "pos": "noun",
+      "ipa": "",
+      "meaningVi": "hạn chế",
+      "example": {
+        "en": "A temporary restriction limits downloads to members.",
+        "vi": "Hạn chế tạm thời chỉ cho phép thành viên tải xuống."
+      }
     }
   ],
   "vocabularyQuestions": [
@@ -94,7 +182,7 @@
       "id": "listen-brief",
       "title": "Nghe và chọn thông tin",
       "kind": "choice",
-      "transcriptEn": "The kiosk trial looked expensive per transaction in its first week. That figure included installation, though, and hardly anyone knew the kiosks were there. Rather than dropping them now, I'd separate running costs from setup costs and count transactions again after the signs go up.",
+      "transcriptEn": "The kiosk trial looked expensive per transaction in its first week. That figure included installation, though, and hardly anyone knew the kiosks were there. Rather than dropping them now, I'd separate running costs from setup costs and count transactions again after the signs go up. I'd also ask the shop opposite to count, for one week, how many drivers come in looking for help. If kiosk use rises while those requests fall, we might be moving existing users to a service they can find more easily. That's a different benefit from bringing entirely new drivers into town.",
       "questions": [
         {
           "id": "listen-detail",
@@ -119,6 +207,18 @@
           ],
           "answer": 2,
           "explanationVi": "Setup costs cần tách khỏi chi phí vận hành thường xuyên."
+        },
+        {
+          "id": "listen-transfer",
+          "kind": "choice",
+          "prompt": "Nếu lượt dùng quầy tăng và số lần hỏi cửa hàng giảm, điều gì có thể đang xảy ra?",
+          "options": [
+            "Thành phố đã thu hút thêm tài xế mới",
+            "Mọi tài xế đều bỏ ứng dụng",
+            "Người vốn đã đến tìm được kênh thanh toán dễ hơn"
+          ],
+          "answer": 2,
+          "explanationVi": "Người nói phân biệt chuyển kênh của người cũ với thu hút người mới."
         }
       ]
     }
@@ -142,6 +242,12 @@
           {
             "id": "p1",
             "text": "A council published its parking app in four languages. Downloads rose, yet complaints about payment continued. Interviews revealed that some drivers shared a phone with relatives who needed it during working hours. Translation had removed one obstacle without addressing access to a device at the moment of payment."
+          }
+        ],
+        [
+          {
+            "id": "extension-1",
+            "text": "At the end of the pilot, officials invited feedback through the app. The comments praised the translations, but the most frequent request was for a brighter screen. A shopkeeper pointed out that drivers who had borrowed her phone to pay rarely stayed long enough to answer a survey. She suggested leaving reply cards next to the machines and counting how many were taken as well as how many came back."
           }
         ]
       ],
@@ -174,6 +280,21 @@
           "explanationVi": "Tải ứng dụng và có thiết bị đúng lúc là hai việc khác nhau.",
           "evidence": [
             "p1"
+          ]
+        },
+        {
+          "id": "read-application",
+          "kind": "choice",
+          "prompt": "Vì sao nên ghi cả số phiếu phát đi lẫn số phiếu nhận lại?",
+          "options": [
+            "Để biết ngân sách dịch thuật",
+            "Để thấy mức phản hồi ngoài ứng dụng",
+            "Để xác định chắc ai có điện thoại"
+          ],
+          "answer": 1,
+          "explanationVi": "Hai số cho biết phản hồi ở kênh giấy ra sao; chúng không tự tiết lộ danh tính hay thiết bị của người đi xe.",
+          "evidence": [
+            "extension-1"
           ]
         }
       ]
@@ -267,5 +388,35 @@
       "wordId": "term-1",
       "skill": "vocabulary"
     }
-  ]
+  ],
+  "extensions": {
+    "vocabulary": [
+      "Xếp tiền mua máy, tiền điện mỗi tháng và công bảo trì hằng tuần vào hai cột setup costs và running costs.",
+      "Tiền mua máy thuộc setup costs. Điện và bảo trì định kỳ thuộc running costs; tách hai cột giúp so chi phí vận hành qua nhiều tuần."
+    ],
+    "grammar": [
+      "Viết hai phiên bản cùng ý dùng despite và although: ứng dụng có bốn ngôn ngữ nhưng không phải ai cũng trả được.",
+      "Despite supporting four languages, the app still leaves some drivers unable to pay. Although the app supports four languages, some drivers still cannot pay."
+    ],
+    "listening": [
+      "Người nói đề nghị chờ biển chỉ dẫn trước khi đo lại. Hãy chỉ ra hai yếu tố làm tuần đầu khó đại diện cho các tuần sau.",
+      "Chi phí lắp đặt được tính ngay tuần đầu và ít người biết vị trí quầy. Một yếu tố ảnh hưởng tử số chi phí, yếu tố kia ảnh hưởng số giao dịch."
+    ],
+    "speaking": [
+      "Bạn đại diện một tài xế dùng chung điện thoại. Đề nghị một giải pháp với hội đồng mà không phủ nhận ích lợi của bản dịch.",
+      "The translated instructions help me understand the app. When my partner has our phone, though, I still need a way to pay at the car park."
+    ],
+    "reading": [
+      "Phân loại “downloads rose”, “drivers shared phones” và “translation solved access” thành quan sát, lời kể hoặc kết luận không đủ căn cứ.",
+      "Lượt tải là số quan sát; dùng chung máy là thông tin phỏng vấn. Việc dịch giải quyết toàn bộ tiếp cận là kết luận vượt quá cả hai nguồn."
+    ],
+    "writing": [
+      "Gợi ý cách thu thập ý kiến người không dùng ứng dụng mà vẫn bảo vệ quyền riêng tư của họ.",
+      "Offer a short anonymous question at the kiosk about why people chose it. An in-app survey alone would miss drivers without a phone."
+    ],
+    "quiz": [
+      "Năm giao dịch đầu chịu cả £100 tiền lắp và £10 tiền chạy. Vì sao không thể dự báo mỗi giao dịch sau cũng tốn £22?",
+      "£110/5 = £22 chỉ mô tả giai đoạn đầu. Phí lắp một lần không phát sinh lại ở mỗi đợt năm giao dịch."
+    ]
+  }
 }

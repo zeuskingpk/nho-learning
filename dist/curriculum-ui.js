@@ -51,7 +51,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const progress=wordProgress([word],index).known?'Đã thuộc':card?.seen||card?.learning&&card.learning.state!=='new'?'Đang học':'Chưa học';
     return `<li class="lex-word" data-learn-match="${esc(word.headword+' '+word.viMeaning)}"><details>
       <summary><span><b lang="en">${esc(word.headword)}</b> <small>${esc(pos[word.pos]||word.pos)}</small></span><span>${esc(word.viMeaning)}</span></summary>
-      <div class="lex-word-body"><small>${[word.ipa,word.cefr,progress].filter(Boolean).map(esc).join(' · ')}</small>
+      <div class="lex-word-body"><small>${[word.ipa,word.cefr,word.editorial==='nho-topic'?(word.tier==='core'?'Thiết yếu':'Mở rộng'):'',progress].filter(Boolean).map(esc).join(' · ')}</small>
       ${(authoredSentences[word.id]||word.examples).map(example=>`<p><span lang="en">${esc(example.en)}</span><br>${esc(example.vi)}</p>`).join('')}
       ${[word.collocations,word.wordFamily].filter(list=>list.length).map(list=>`<p lang="en">${esc(list.join(' · '))}</p>`).join('')}
       ${word.note?`<p>${esc(word.note)}</p>`:''}
@@ -74,7 +74,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       <div>${lesson?`<span class="tag">${lesson.level}</span>`:''}<h2>${title}</h2><p>${progress.known}/${progress.total} từ đã thuộc</p>
       ${meter(progress.percent,'Tiến độ nhóm từ')}${words.length?vocabActions(mode,key):'<p>Chưa có từ trong nhóm này.</p>'}
       ${mode==='lesson'?`<a href="${root}/levels/${lesson?.level||'A1'}">← Các bài cùng cấp</a>`:''}</div></section>
-      ${words.length?wordsTable(words,index):''}${mode==='priority'?settings(catalog):''}`;
+      ${lesson?.application?`<section class="panel"><h3>Vận dụng từ của bài</h3><p>${esc(lesson.application[0])}</p><details><summary>Tự đối chiếu</summary><p>${esc(lesson.application[1])}</p></details></section>`:''}${words.length?wordsTable(words,index):''}${mode==='priority'?settings(catalog):''}`;
   }
   function levelLibrary(catalog,key,index){
     const levels=CEFR.map(level=>{
@@ -92,6 +92,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       <p>${level.lessons.length} bài · ${level.progress.known}/${level.progress.total} từ đã thuộc</p>${meter(level.percent,'Tiến độ '+level.id)}
       <div class="actions">${next?`<a class="english-start lex-primary" href="${root}/lesson/${next.lesson.id}">Học tiếp →</a>`:''}
       <a class="english-start" href="${root}/all/${level.id}">Toàn bộ từ ${level.id}</a>${level.id==='A1'?'<a class="english-start" href="#roadmap/reading-a1">Bài đọc A1</a>':''}</div></div></section>
+      ${catalog.packs.filter(pack=>pack.level===level.id&&!level.lessons.some(lesson=>lesson.id===pack.id)).map(pack=>`<p><a href="${root}/pack/${pack.id}">${esc(pack.title)} · ${pack.words.length} từ</a></p>`).join('')}
       <ol class="lex-lesson-list" aria-label="Bài học CEFR">${groups.map((group,i)=>{
         const {lesson,progress}=group;
         return `<li class="deck lex-lesson ${group===next?'learn-recommended':''}"><span class="lex-number" aria-hidden="true">${i+1}</span>
@@ -148,6 +149,7 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
           target?.scrollIntoView({block:'start'});
         });
       }
+      if(lesson.level==='A1')return heading(esc(lesson.title),'A1 · Lý thuyết')+`<section class="panel">${work.grammar({grammar:lesson})}</section>`;
       const status=schedule(lesson);
       const part=lesson.parts.find(item=>item.id===selectedPart);
       const unitLinks=(lesson.unitIds||[]).map(unit=>`<a href="#roadmap/${unit}">Unit ${Number(unit.slice(-2))}</a>`).join(' · ');
@@ -176,11 +178,13 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const next=[...selectedRows].filter(due).sort((a,b)=>b.wrong-a.wrong||a.due-b.due)[0]||selectedRows.find(row=>!done(row));
     const choices=levels.map(level=>{
       const list=dataByLevel.get(level),count=list.filter(done).length;
+      if(level==='A1')return {id:level,title:level,href:grammarRoot+'/level-a1',summary:list.length+' bài lý thuyết',percent:null};
       return {id:level,title:level==='C1'?'C1 mở rộng':level,href:grammarRoot+'/level-'+level.toLowerCase(),
         summary:count+'/'+list.length+' bài hoàn thành',percent:Math.round(count*100/list.length)};
     });
     const choice=choices.find(row=>row.id===selected);
     const path=learningPath(selectedRows.map(row=>{
+      if(row.item.level==='A1')return {focus:false,body:`<h3>${esc(row.item.title)}</h3><a class="english-start" href="${grammarRoot}/${row.item.id}">Đọc lý thuyết →</a>`};
       const percent=Math.round(row.best*100),status=due(row)?'Đến hạn ôn':done(row)?'Đã hoàn thành':row.attempts?'Đang học':'Chưa học';
       return {focus:row===next,body:`${row===next?companionPath(state()):''}<span class="learn-symbol">${icon('grammar')}</span>
         <small class="learn-status" data-due="${due(row)}" data-done="${done(row)}">${status}</small>
@@ -189,8 +193,8 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     }),{label:'Hành trình ngữ pháp'});
     return heading('Lộ trình ngữ pháp','Học theo thứ tự gợi ý hoặc chọn bài bạn cần.')+englishTabs('grammar')+
       levelView({choices,active:selected,esc,content:`<section class="panel learn-banner"><div><p class="kicker">Ngữ pháp</p><h2>${choice.title}</h2>
-      <p>${choice.summary} · ${selectedRows.filter(due).length} bài đến hạn</p>${meter(choice.percent,'Tiến độ trình độ')}
-      ${next?`<p><a class="english-start" href="${grammarRoot}/${next.item.id}">${due(next)?'Ôn bài đến hạn':'Tiếp tục học'} →</a></p>`:''}</div></section>${path}`});
+      <p>${choice.summary}${selected==='A1'?'':' · '+selectedRows.filter(due).length+' bài đến hạn'}</p>${choice.percent===null?'':meter(choice.percent,'Tiến độ trình độ')}
+      ${next&&selected!=='A1'?`<p><a class="english-start" href="${grammarRoot}/${next.item.id}">${due(next)?'Ôn bài đến hạn':'Tiếp tục học'} →</a></p>`:''}</div></section>${path}`});
   }
   function stats(){
     const catalog=data();
