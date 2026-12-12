@@ -18,7 +18,7 @@ export function createResourceLibrary({read,missing,top,esc,tabs}){
         <h3>Test Vocab ${unit.number}</h3><ul>${unit.items.map(row=>card(row,row.kind==='pdf'?'Mở đề gốc':'Mở bộ thẻ')).join('')}</ul>
       </article>`).join('')}</div>
     </section><section class="panel toeic-library">
-      <h2>Bài nghe và bài tập về nhà</h2>
+      <h2>Bài nghe và bài tập về nhà</h2><p><a href="#exercise-import">Nhập bài tập từ tệp của bạn →</a></p>
       <div class="toeic-library-grid">${homework.map(unit=>`<details class="deck">
         <summary><strong>Buổi ${unit.number}</strong> <small>${unit.audio.length} tệp nghe</small></summary>
         <ul>${unit.documents.map(row=>card(row,row.title.includes('Script')?'Đáp án và transcript':row.kind==='folder'?'Mở thư mục gốc':'Đề bài')).join('')}</ul>

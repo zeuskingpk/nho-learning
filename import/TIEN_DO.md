@@ -115,6 +115,10 @@ Các bản sao nội dung, bài chấm tự động và tệp nghe lưu trực t
 | [Buổi 14 - Khóa F - Homework - Đề bài.pdf](https://drive.google.com/file/d/1jZToTHgOrIxmrT-Eiw_H3mWOfkeJ47mX/view) | PDF | 6 trang, số câu chưa đối chiếu | Xong liên kết · Đọc được bản PDF, chờ quyền tái phát hành nội dung |
 | [Homework buổi 14](https://drive.google.com/drive/folders/1ApbrP601QrcA2N0AKAXIGqdOQqd60OUx) | FOLDER | 9 tệp | Xong liên kết |
 
+## Đợt 3 · Luyện nghe với bản người học có
+
+Bài tập đã nhập có thể gắn tệp âm thanh gốc và transcript TXT hoặc PDF bằng khoảng câu. Audio phát ngay trong lượt làm bài. Transcript mở sau khi nộp. Tệp đính kèm được lưu riêng trên thiết bị. Các bản PDF và audio của khóa học vẫn chưa được nhập thành bài tập và chưa xác nhận ánh xạ tới từng câu.
+
 ## Đối chiếu
 
 | Mục | Nguồn đã kiểm kê | Có đường dẫn trong Nhớ | Sao chép vào dữ liệu bài học |
