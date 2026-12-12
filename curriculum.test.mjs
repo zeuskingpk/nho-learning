@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {migrateCurriculumUnit, curriculumCards, wordSelection, importCurriculumWords, grammarSchedule, clozeCards, placementResult, publishedWords} from './dist/curriculum-model.js';
+import {migrateCurriculumUnit, curriculumCards, wordSelection, importCurriculumWords, grammarSchedule, clozeCards, placementResult, publishedWords, topicWords, cefrLessons} from './dist/curriculum-model.js';
 import {createLearningSession} from './dist/learning-queue.js';
 
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
@@ -15,9 +15,7 @@ test('v2 single-store unit resolution preserves question word IDs; v1 remains re
   const unit=migrateCurriculumUnit(json('./dist/data/english/a1/unit-02.json'),curriculum);
   assert.ok(unit.vocabulary.some(word=>word.id==='family'));
   assert.equal(curriculum.words['family-noun'].unitWordId,'family');
-  assert.equal(publishedWords(curriculum).length,20);
-  assert.equal(wordSelection(curriculum,{priority:'topic',topic:'identity'}).length,20);
-  assert.equal(wordSelection(curriculum,{priority:'level',level:'B2'}).length,0);
+  assert.equal(curriculum.packs[0].words.length,20);
 });
 
 test('catalog reuses a reversed POS-matched old card across selections without changing its schedule',()=>{
@@ -30,12 +28,28 @@ test('catalog reuses a reversed POS-matched old card across selections without c
   assert.equal(state.cards[0].due,777);
   const words=wordSelection(curriculum,{level:'A1'});
   const ids=importCurriculumWords(state,words,fresh);
-  assert.equal(ids.length,20);
+  assert.equal(ids.length,words.length);
   assert.deepEqual(importCurriculumWords(state,words,fresh),ids);
   assert.equal(curriculumCards(state).get('family').length,1);
   const session=createLearningSession(state,{id:'cross-deck',now:1000,cardIds:[ids[0],ids[1]],daily:{remaining:1,introduced:new Set()}});
   assert.equal(session.words.length,1);
   assert.equal(session.words[0].cardId,ids[0]);
+});
+
+test('CEFR membership is independent of topical grouping and shared words reuse one card',()=>{
+  const core=publishedWords(curriculum),topics=topicWords(curriculum),state=baseline();
+  assert.equal(new Set(core.map(word=>word.id)).size,core.length);
+  assert.deepEqual([...new Set(cefrLessons(curriculum).map(lesson=>lesson.level))],['A1','A2','B1','B2','C1','C2']);
+  for(const id of ['a-article','an-article','the-article']){
+    assert.ok(core.some(word=>word.id===id&&word.cefr==='A1'));
+    assert.ok(!topics.some(word=>word.id===id));
+  }
+  assert.ok(topics.some(word=>word.id==='dessert-noun'));
+  assert.ok(!core.some(word=>word.id==='dessert-noun'));
+  const [fromCEFR]=importCurriculumWords(state,core.filter(word=>word.id==='cash-noun'),fresh);
+  const [fromTopic]=importCurriculumWords(state,topics.filter(word=>word.id==='cash-noun'),fresh);
+  assert.equal(fromCEFR,fromTopic);
+  assert.equal(state.cards.length,1);
 });
 
 test('grammar cloze is idempotent and spaced attempts retain failures',()=>{

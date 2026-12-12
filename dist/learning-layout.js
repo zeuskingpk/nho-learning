@@ -19,16 +19,16 @@ export const segments=(items,current,label)=>`<nav class="learn-segments" aria-l
   `<a href="${href}" ${id===current?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
 export const englishTabs=current=>segments(categories,current,'Danh mục tiếng Anh');
 
-export function levelView({choices,active,content,esc}){
+export function levelView({choices,active,content,esc,label='Trình độ'}){
   const selected=choices.find(row=>row.id===active);
   return `<div class="learn-columns">
-    <nav class="panel learn-levels" aria-label="Trình độ"><h2>Trình độ</h2>${choices.map(row=>{
+    <nav class="panel learn-levels" aria-label="${esc(label)}"><h2>${esc(label)}</h2>${choices.map(row=>{
       const title=esc(row.title);
       return `<a href="${row.href}" ${row.id===active?'aria-current="page"':''}>
         <strong>${title}</strong><small>${esc(row.summary)}</small>${row.percent==null?'':meter(row.percent,title)}</a>`;
     }).join('')}</nav>
-    <div class="learn-content"><button class="learn-level-open" type="button" data-level-open>Trình độ · ${esc(selected.title)} <span aria-hidden="true">⌄</span></button>
-      <dialog class="learn-level-sheet"><form method="dialog"><button aria-label="Đóng">×</button></form><h2>Chọn trình độ</h2>
+    <div class="learn-content"><button class="learn-level-open" type="button" data-level-open>${esc(label)} · ${esc(selected.title)} <span aria-hidden="true">⌄</span></button>
+      <dialog class="learn-level-sheet"><form method="dialog"><button aria-label="Đóng">×</button></form><h2>${label==='Trình độ'?'Chọn trình độ':'Chọn '+esc(label.toLowerCase())}</h2>
       ${choices.map(row=>`<a href="${row.href}" data-level-link ${row.id===active?'aria-current="page"':''}>${esc(row.title)} <small>${esc(row.summary)}</small></a>`).join('')}</dialog>
       ${content}</div></div>`;
 }
@@ -63,6 +63,16 @@ export function installLearningLayout(){
     });
   });
   document.addEventListener('click',event=>{
+    const jump=event.target.closest('[data-layout-jump]');
+    if(jump){
+      const destination=document.getElementById(jump.dataset.layoutJump);
+      if(destination){
+        destination.tabIndex=-1;
+        destination.focus({preventScroll:true});
+        destination.scrollIntoView({block:'start'});
+      }
+      return;
+    }
     const trigger=event.target.closest('[data-level-open]');
     if(trigger)trigger.nextElementSibling.showModal();
     const link=event.target.closest('[data-level-link]');

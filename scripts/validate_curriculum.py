@@ -52,12 +52,13 @@ def checks(root, profiles, grammar_csv):
         check(id == word['id'] and id == re.sub(r'[^a-z0-9]+','-', '-'.join(key)).strip('-') and id not in word_ids, f'{id}: invalid or duplicate word ID')
         word_ids.add(id)
         legacy=word.get('legacy',False)
+        editorial=word.get('editorial') in {'nho-core','nho-topic'}
         rank_ok=word['cefr'] in LEVELS and isinstance(word['freqRank'],int) and word['freqRank']>0
-        check(word['tier'] in {'core','extended'} and (rank_ok or (legacy and word['cefr'] is None and word['freqRank'] is None)), f'{id}: invalid tier, level or rank')
+        check(word['tier'] in {'core','extended'} and (rank_ok or (legacy and word['cefr'] is None and word['freqRank'] is None) or (editorial and (word['cefr'] in LEVELS or word.get('editorial')=='nho-topic' and word['cefr'] is None and bool(word['topics'])) and word['freqRank'] is None)), f'{id}: invalid tier, level or rank')
         check(word['reviewed'] is False or word['reviewed'] is True, f'{id}: reviewed must be boolean')
-        check(bool(word['ipa'].strip() and word['viMeaning'].strip()), f'{id}: empty IPA or meaning')
-        check((legacy or bool(word['topics'])) and set(word['topics']) <= topic_ids, f'{id}: unknown or missing topic')
-        if profiles and (not legacy or rank_ok):
+        check(bool((editorial or word['ipa'].strip()) and word['viMeaning'].strip()), f'{id}: empty IPA or meaning')
+        check((legacy or editorial or bool(word['topics'])) and set(word['topics']) <= topic_ids, f'{id}: unknown or missing topic')
+        if profiles and not editorial and (not legacy or rank_ok):
             check(ranking.get(key) == (word['cefr'], word['freqRank']), f'{id}: source POS, level or row order mismatch')
         check(1 <= len(word['examples']) <= 2, f'{id}: expected one or two examples')
         for example in word['examples']:
@@ -65,7 +66,7 @@ def checks(root, profiles, grammar_csv):
             pattern=tokens(word['headword'])
             check(legacy or any(line[i:i+len(pattern)]==pattern for i in range(len(line))),f'{id}: English example is missing its headword')
             check(bool(example['vi'].strip()),f'{id}: empty example translation')
-            if legacy or not profiles or word['cefr'] not in LEVELS:
+            if legacy or editorial or not profiles or word['cefr'] not in LEVELS:
                 continue
             for token in line:
                 variant=INFLECTIONS.get(token,token)
@@ -105,6 +106,16 @@ def checks(root, profiles, grammar_csv):
         pack_ids.add(pack['id'])
         check(len(pack['words'])==len(set(pack['words'])) and set(pack['words'])<=word_ids,f'{pack["id"]}: repeated or missing word')
         check(all(catalog['words'][id]['cefr']==pack['level'] for id in pack['words'] if id in word_ids),f'{pack["id"]}: level mismatch')
+    curriculum_ids=set()
+    scheduled=set()
+    for lesson in catalog.get('cefrLessons',[]):
+        ids=lesson['words']
+        check(lesson['id'] not in curriculum_ids and lesson['level'] in LEVELS,f'{lesson["id"]}: invalid CEFR lesson')
+        curriculum_ids.add(lesson['id'])
+        check(0<len(ids)<=15 and len(ids)==len(set(ids)) and set(ids)<=word_ids,f'{lesson["id"]}: invalid word batch')
+        check(not scheduled.intersection(ids),f'{lesson["id"]}: duplicate curriculum assignment')
+        check(all(catalog['words'][id]['cefr']==lesson['level'] for id in ids if id in word_ids),f'{lesson["id"]}: CEFR mismatch')
+        scheduled.update(ids)
     placement=catalog['placement']
     results=Counter((item['level'],item['real']) for item in placement)
     check(len({item['word'] for item in placement})==40 and all(results[level,real]==5 for level in LEVELS[:4] for real in (True,False)),'Placement must have 40 distinct, balanced items')

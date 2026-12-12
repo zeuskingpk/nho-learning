@@ -70,15 +70,22 @@ export function unitLexicalEntries(unit,words,catalog){
       cefr:'',topics:[unit.topic],collocations:[],note:''};
   });
 }
-export const publishedWords=catalog=>[...new Set(catalog.packs.flatMap(pack=>pack.words))].map(id=>catalog.words[id]);
+export const cefrLessons=catalog=>catalog.cefrLessons||catalog.packs;
+export const publishedWords=catalog=>[...new Set(cefrLessons(catalog).flatMap(lesson=>lesson.words))]
+  .map(id=>catalog.words[id]).filter(Boolean);
+export const topicWords=catalog=>Object.values(catalog.words).filter(word=>word.topics.length);
+export function cefrLessonWords(catalog,key){
+  const lesson=cefrLessons(catalog).find(lesson=>lesson.id===key);
+  return lesson?.words.map(id=>catalog.words[id]).filter(Boolean)||[];
+}
 export function wordSelection(catalog,{level='',topic='',priority='mixed'}={}){
-  const all=publishedWords(catalog);
+  const all=priority==='level'?publishedWords(catalog):[...new Set([...publishedWords(catalog),...topicWords(catalog)])];
   const eligible=all.filter(word=>priority==='level'?(!level||word.cefr===level):
     priority==='topic'?(!topic||word.topics.includes(topic)):
       (!level&&!topic)||word.cefr===level||word.topics.includes(topic));
   return eligible.sort((a,b)=>Number(a.tier!=='core')-Number(b.tier!=='core')||
     (priority==='mixed'?((Number(b.cefr===level)+Number(b.topics.includes(topic)))-(Number(a.cefr===level)+Number(a.topics.includes(topic)))):0)||
-    a.freqRank-b.freqRank);
+    (a.freqRank??Number.MAX_SAFE_INTEGER)-(b.freqRank??Number.MAX_SAFE_INTEGER));
 }
 export function wordProgress(entries,index){
   const total=entries.length,known=entries.filter(word=>proficiency(findCurriculumCard(index,word)||{}).score>=85).length;

@@ -1188,6 +1188,4060 @@
       "legacy": true,
       "unitWordId": "start",
       "unitPos": "động từ"
+    },
+    "a-article": {
+      "id": "a-article",
+      "headword": "a",
+      "pos": "article",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "một (mạo từ trước âm phụ âm)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I have a pen.",
+          "vi": "Tôi có một cây bút."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Dùng trước âm phụ âm, chẳng hạn a university. Xét âm đầu khi đọc.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "an-article": {
+      "id": "an-article",
+      "headword": "an",
+      "pos": "article",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "một (mạo từ trước âm nguyên âm)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She has an apple.",
+          "vi": "Cô ấy có một quả táo."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Dùng trước âm nguyên âm, như an hour vì h là âm câm.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "the-article": {
+      "id": "the-article",
+      "headword": "the",
+      "pos": "article",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "mạo từ chỉ người hoặc vật đã xác định",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Close the door, please.",
+          "vi": "Làm ơn đóng cửa lại."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "this-determiner": {
+      "id": "this-determiner",
+      "headword": "this",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "này (một người hoặc vật ở gần)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "This book is mine.",
+          "vi": "Quyển sách này là của tôi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "that-determiner": {
+      "id": "that-determiner",
+      "headword": "that",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "kia (một người hoặc vật ở xa)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "That bag is blue.",
+          "vi": "Chiếc túi kia màu xanh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "these-determiner": {
+      "id": "these-determiner",
+      "headword": "these",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "những … này",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "These shoes are new.",
+          "vi": "Những đôi giày này còn mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "those-determiner": {
+      "id": "those-determiner",
+      "headword": "those",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "những … kia",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Those houses are small.",
+          "vi": "Những ngôi nhà kia nhỏ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "my-determiner": {
+      "id": "my-determiner",
+      "headword": "my",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "của tôi (đặt trước danh từ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "My name is Lan.",
+          "vi": "Tôi tên Lan."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "your-determiner": {
+      "id": "your-determiner",
+      "headword": "your",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "của bạn (đặt trước danh từ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Write your name here.",
+          "vi": "Viết tên bạn vào đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "some-determiner": {
+      "id": "some-determiner",
+      "headword": "some",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "một ít, một vài",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need some water.",
+          "vi": "Chúng ta cần một ít nước."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "any-determiner": {
+      "id": "any-determiner",
+      "headword": "any",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "một ít hoặc cái nào trong câu hỏi và phủ định",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Do you have any milk?",
+          "vi": "Bạn có chút sữa nào không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "what-pronoun": {
+      "id": "what-pronoun",
+      "headword": "what",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "cái gì, điều gì",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "What is your name?",
+          "vi": "Bạn tên gì?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "who-pronoun": {
+      "id": "who-pronoun",
+      "headword": "who",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "ai",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Who is at the door?",
+          "vi": "Ai đang ở cửa?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "where-adverb": {
+      "id": "where-adverb",
+      "headword": "where",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "ở đâu",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Where is the bus stop?",
+          "vi": "Trạm xe buýt ở đâu?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "when-adverb": {
+      "id": "when-adverb",
+      "headword": "when",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "khi nào",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "When does the shop open?",
+          "vi": "Cửa hàng mở cửa khi nào?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "why-adverb": {
+      "id": "why-adverb",
+      "headword": "why",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tại sao",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Why are you here?",
+          "vi": "Vì sao bạn ở đây?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "how-adverb": {
+      "id": "how-adverb",
+      "headword": "how",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "như thế nào, bằng cách nào",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "How do I get there?",
+          "vi": "Tôi đến đó bằng cách nào?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "which-determiner": {
+      "id": "which-determiner",
+      "headword": "which",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nào (chọn trong một nhóm)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Which bus goes to town?",
+          "vi": "Xe buýt nào đi vào thị trấn?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "and-conjunction": {
+      "id": "and-conjunction",
+      "headword": "and",
+      "pos": "conjunction",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "và",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I want tea and bread.",
+          "vi": "Tôi muốn trà và bánh mì."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "or-conjunction": {
+      "id": "or-conjunction",
+      "headword": "or",
+      "pos": "conjunction",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "hoặc, hay",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Is it Monday or Tuesday?",
+          "vi": "Hôm nay là thứ Hai hay thứ Ba?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "but-conjunction": {
+      "id": "but-conjunction",
+      "headword": "but",
+      "pos": "conjunction",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nhưng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It is small but clean.",
+          "vi": "Nó nhỏ nhưng sạch."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "because-conjunction": {
+      "id": "because-conjunction",
+      "headword": "because",
+      "pos": "conjunction",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "bởi vì",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I walk because the bus is late.",
+          "vi": "Tôi đi bộ vì xe buýt đến muộn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "in-preposition": {
+      "id": "in-preposition",
+      "headword": "in",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trong, ở trong",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The keys are in the bag.",
+          "vi": "Chìa khóa ở trong túi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "on-preposition": {
+      "id": "on-preposition",
+      "headword": "on",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trên một bề mặt",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The book is on the desk.",
+          "vi": "Quyển sách nằm trên bàn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "at-preposition": {
+      "id": "at-preposition",
+      "headword": "at",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "vào lúc (trước một giờ cụ thể)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The shop opens at nine.",
+          "vi": "Cửa hàng mở lúc chín giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "to-preposition": {
+      "id": "to-preposition",
+      "headword": "to",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đến (một nơi)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I walk to school.",
+          "vi": "Tôi đi bộ đến trường."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "with-preposition": {
+      "id": "with-preposition",
+      "headword": "with",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "cùng với",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I live with my sister.",
+          "vi": "Tôi sống cùng chị gái."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "under-preposition": {
+      "id": "under-preposition",
+      "headword": "under",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "ở bên dưới",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The cat is under the table.",
+          "vi": "Con mèo ở dưới bàn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "near-preposition": {
+      "id": "near-preposition",
+      "headword": "near",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "ở gần",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The bank is near the school.",
+          "vi": "Ngân hàng ở gần trường."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "before-preposition": {
+      "id": "before-preposition",
+      "headword": "before",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trước (một mốc thời gian)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Come before seven.",
+          "vi": "Hãy đến trước bảy giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "after-preposition": {
+      "id": "after-preposition",
+      "headword": "after",
+      "pos": "preposition",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "sau (một mốc hoặc sự kiện)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We play after class.",
+          "vi": "Chúng tôi chơi sau giờ học."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "now-adverb": {
+      "id": "now-adverb",
+      "headword": "now",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "bây giờ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I am ready now.",
+          "vi": "Bây giờ tôi đã sẵn sàng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "today-adverb": {
+      "id": "today-adverb",
+      "headword": "today",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "time"
+      ],
+      "viMeaning": "hôm nay",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The shop is open today.",
+          "vi": "Hôm nay cửa hàng mở cửa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "be-verb": {
+      "id": "be-verb",
+      "headword": "be",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "là, ở hoặc trong một trạng thái",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I want to be a teacher.",
+          "vi": "Tôi muốn trở thành giáo viên."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "have-verb": {
+      "id": "have-verb",
+      "headword": "have",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "có, sở hữu",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We have two cats.",
+          "vi": "Chúng tôi có hai con mèo."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "do-verb": {
+      "id": "do-verb",
+      "headword": "do",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "làm, thực hiện",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I do my homework at home.",
+          "vi": "Tôi làm bài tập ở nhà."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "go-verb": {
+      "id": "go-verb",
+      "headword": "go",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I go to school by bus.",
+          "vi": "Tôi đi học bằng xe buýt."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "come-verb": {
+      "id": "come-verb",
+      "headword": "come",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đến",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Please come here.",
+          "vi": "Hãy đến đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "want-verb": {
+      "id": "want-verb",
+      "headword": "want",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "muốn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Do you want some tea?",
+          "vi": "Bạn có muốn uống trà không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "need-verb": {
+      "id": "need-verb",
+      "headword": "need",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "cần",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need a new chair.",
+          "vi": "Chúng ta cần một chiếc ghế mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "like-verb": {
+      "id": "like-verb",
+      "headword": "like",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "thích",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I like this song.",
+          "vi": "Tôi thích bài hát này."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "read-verb": {
+      "id": "read-verb",
+      "headword": "read",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "school"
+      ],
+      "viMeaning": "đọc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I read a book after lunch.",
+          "vi": "Tôi đọc sách sau bữa trưa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "write-verb": {
+      "id": "write-verb",
+      "headword": "write",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "school"
+      ],
+      "viMeaning": "viết",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Write your name here.",
+          "vi": "Viết tên bạn vào đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "look-verb": {
+      "id": "look-verb",
+      "headword": "look",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nhìn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Look at the clock.",
+          "vi": "Hãy nhìn đồng hồ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "take-verb": {
+      "id": "take-verb",
+      "headword": "take",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "đi bằng (một phương tiện công cộng)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I take the bus to work.",
+          "vi": "Tôi đi làm bằng xe buýt."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "open-adjective": {
+      "id": "open-adjective",
+      "headword": "open",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "city"
+      ],
+      "viMeaning": "đang mở cửa",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The library is open on Monday.",
+          "vi": "Thư viện mở cửa vào thứ Hai."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "closed-adjective": {
+      "id": "closed-adjective",
+      "headword": "closed",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "city"
+      ],
+      "viMeaning": "đóng cửa",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The café is closed today.",
+          "vi": "Hôm nay quán cà phê đóng cửa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "free-adjective": {
+      "id": "free-adjective",
+      "headword": "free",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "money"
+      ],
+      "viMeaning": "miễn phí",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The art class is free.",
+          "vi": "Lớp vẽ miễn phí."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "ticket-noun": {
+      "id": "ticket-noun",
+      "headword": "ticket",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "vé",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Where can I buy a ticket?",
+          "vi": "Tôi có thể mua vé ở đâu?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "price-noun": {
+      "id": "price-noun",
+      "headword": "price",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "giá tiền",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "What is the price of this bag?",
+          "vi": "Chiếc túi này giá bao nhiêu?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "time-noun": {
+      "id": "time-noun",
+      "headword": "time",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "time"
+      ],
+      "viMeaning": "thời gian, giờ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "What time is lunch?",
+          "vi": "Mấy giờ ăn trưa?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "room-noun": {
+      "id": "room-noun",
+      "headword": "room",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home",
+        "school"
+      ],
+      "viMeaning": "phòng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Our class is in room six.",
+          "vi": "Lớp chúng tôi ở phòng số sáu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "station-noun": {
+      "id": "station-noun",
+      "headword": "station",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "nhà ga",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The station is near my house.",
+          "vi": "Nhà ga ở gần nhà tôi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "bus-stop-noun": {
+      "id": "bus-stop-noun",
+      "headword": "bus stop",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "trạm xe buýt",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Wait at the bus stop.",
+          "vi": "Hãy đợi ở trạm xe buýt."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Ưu tiên ở A1 để đọc bài trong Nhớ.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "first-name-noun": {
+      "id": "first-name-noun",
+      "headword": "first name",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "identity"
+      ],
+      "viMeaning": "tên riêng hoặc tên gọi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Write your first name here.",
+          "vi": "Viết tên riêng của bạn vào đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Ưu tiên ở A1 để đọc bài trong Nhớ.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "library-card-noun": {
+      "id": "library-card-noun",
+      "headword": "library card",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "school"
+      ],
+      "viMeaning": "thẻ thư viện",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Show your library card, please.",
+          "vi": "Vui lòng đưa thẻ thư viện của bạn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Ưu tiên ở A1 để đọc bài trong Nhớ.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "desk-noun": {
+      "id": "desk-noun",
+      "headword": "desk",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home",
+        "school"
+      ],
+      "viMeaning": "bàn học, bàn làm việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The books are on my desk.",
+          "vi": "Sách ở trên bàn của tôi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "kitchen-noun": {
+      "id": "kitchen-noun",
+      "headword": "kitchen",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home"
+      ],
+      "viMeaning": "nhà bếp",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The kitchen is small.",
+          "vi": "Nhà bếp nhỏ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "jacket-noun": {
+      "id": "jacket-noun",
+      "headword": "jacket",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "áo khoác",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I like the blue jacket.",
+          "vi": "Tôi thích chiếc áo khoác xanh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "cash-noun": {
+      "id": "cash-noun",
+      "headword": "cash",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "money",
+        "shopping"
+      ],
+      "viMeaning": "tiền mặt",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Do you have any cash?",
+          "vi": "Bạn có chút tiền mặt nào không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Ưu tiên ở A1 để đọc bài trong Nhớ.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "menu-noun": {
+      "id": "menu-noun",
+      "headword": "menu",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "thực đơn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I see the menu?",
+          "vi": "Tôi xem thực đơn được không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "Ưu tiên ở A1 để đọc bài trong Nhớ.",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "soup-noun": {
+      "id": "soup-noun",
+      "headword": "soup",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "món súp",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The soup is hot.",
+          "vi": "Món súp còn nóng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "job-noun": {
+      "id": "job-noun",
+      "headword": "job",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "jobs",
+        "career"
+      ],
+      "viMeaning": "công việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She has a new job.",
+          "vi": "Cô ấy có công việc mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "draw-verb": {
+      "id": "draw-verb",
+      "headword": "draw",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "arts",
+        "hobbies"
+      ],
+      "viMeaning": "vẽ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can you draw a cat?",
+          "vi": "Bạn có thể vẽ một con mèo không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "left-adverb": {
+      "id": "left-adverb",
+      "headword": "left",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "city"
+      ],
+      "viMeaning": "về phía bên trái",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Turn left at the bank.",
+          "vi": "Rẽ trái ở ngân hàng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "right-adverb": {
+      "id": "right-adverb",
+      "headword": "right",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "city"
+      ],
+      "viMeaning": "về phía bên phải",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Turn right after the café.",
+          "vi": "Rẽ phải sau khi qua quán cà phê."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "i-pronoun": {
+      "id": "i-pronoun",
+      "headword": "I",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tôi (làm chủ ngữ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I am twelve.",
+          "vi": "Tôi mười hai tuổi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "you-pronoun": {
+      "id": "you-pronoun",
+      "headword": "you",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "bạn hoặc các bạn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Are you ready?",
+          "vi": "Bạn đã sẵn sàng chưa?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "he-pronoun": {
+      "id": "he-pronoun",
+      "headword": "he",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "anh ấy (làm chủ ngữ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "He is my brother.",
+          "vi": "Anh ấy là anh trai tôi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "she-pronoun": {
+      "id": "she-pronoun",
+      "headword": "she",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "cô ấy (làm chủ ngữ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She is a student.",
+          "vi": "Cô ấy là học sinh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "we-pronoun": {
+      "id": "we-pronoun",
+      "headword": "we",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "chúng tôi, chúng ta",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We are in class.",
+          "vi": "Chúng tôi đang ở trong lớp."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "they-pronoun": {
+      "id": "they-pronoun",
+      "headword": "they",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "họ, chúng (làm chủ ngữ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "They are at school.",
+          "vi": "Họ đang ở trường."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "it-pronoun": {
+      "id": "it-pronoun",
+      "headword": "it",
+      "pos": "pronoun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nó, vật đã được nhắc tới",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It is on the table.",
+          "vi": "Nó ở trên bàn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "many-determiner": {
+      "id": "many-determiner",
+      "headword": "many",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nhiều (với danh từ đếm được số nhiều)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "How many bags do you have?",
+          "vi": "Bạn có bao nhiêu cái túi?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "much-determiner": {
+      "id": "much-determiner",
+      "headword": "much",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "nhiều (với danh từ không đếm được)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "How much water do we need?",
+          "vi": "Chúng ta cần bao nhiêu nước?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "all-determiner": {
+      "id": "all-determiner",
+      "headword": "all",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tất cả",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "All the shops are open.",
+          "vi": "Tất cả cửa hàng đều mở."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "can-modal-verb": {
+      "id": "can-modal-verb",
+      "headword": "can",
+      "pos": "modal verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "có thể, có khả năng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I can swim.",
+          "vi": "Tôi biết bơi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "bedroom-noun": {
+      "id": "bedroom-noun",
+      "headword": "bedroom",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home"
+      ],
+      "viMeaning": "phòng ngủ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "My bedroom is small.",
+          "vi": "Phòng ngủ của tôi nhỏ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "garden-noun": {
+      "id": "garden-noun",
+      "headword": "garden",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home"
+      ],
+      "viMeaning": "khu vườn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The dog is in the garden.",
+          "vi": "Con chó ở trong vườn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "bread-noun": {
+      "id": "bread-noun",
+      "headword": "bread",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "bánh mì",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We have bread for lunch.",
+          "vi": "Chúng tôi ăn bánh mì vào bữa trưa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "water-noun": {
+      "id": "water-noun",
+      "headword": "water",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "nước",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I have some water?",
+          "vi": "Cho tôi xin ít nước được không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "shoes-noun": {
+      "id": "shoes-noun",
+      "headword": "shoes",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "giày",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "These shoes are black.",
+          "vi": "Đôi giày này màu đen."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "worker-noun": {
+      "id": "worker-noun",
+      "headword": "worker",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "jobs",
+        "career"
+      ],
+      "viMeaning": "người lao động, nhân viên",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She is a café worker.",
+          "vi": "Cô ấy làm ở quán cà phê."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "already-adverb": {
+      "id": "already-adverb",
+      "headword": "already",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đã … rồi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I have already paid.",
+          "vi": "Tôi đã trả tiền rồi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "yet-adverb": {
+      "id": "yet-adverb",
+      "headword": "yet",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "chưa (trong câu hỏi, câu phủ định)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Have you finished yet?",
+          "vi": "Bạn đã làm xong chưa?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "still-adverb": {
+      "id": "still-adverb",
+      "headword": "still",
+      "pos": "adverb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "vẫn, vẫn còn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I still live here.",
+          "vi": "Tôi vẫn sống ở đây."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "ago-adverb": {
+      "id": "ago-adverb",
+      "headword": "ago",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trước đây (sau một khoảng thời gian)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I moved here two years ago.",
+          "vi": "Tôi chuyển đến đây hai năm trước."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "enough-determiner": {
+      "id": "enough-determiner",
+      "headword": "enough",
+      "pos": "determiner",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đủ (đứng trước danh từ)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We have enough time.",
+          "vi": "Chúng ta có đủ thời gian."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "decide-verb": {
+      "id": "decide-verb",
+      "headword": "decide",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "quyết định",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need to decide today.",
+          "vi": "Chúng ta cần quyết định hôm nay."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "invite-verb": {
+      "id": "invite-verb",
+      "headword": "invite",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "events"
+      ],
+      "viMeaning": "mời ai đến hoặc tham dự",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I want to invite you to dinner.",
+          "vi": "Tôi muốn mời bạn ăn tối."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "arrive-verb": {
+      "id": "arrive-verb",
+      "headword": "arrive",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "đến nơi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "What time does the train arrive?",
+          "vi": "Tàu đến lúc mấy giờ?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "borrow-verb": {
+      "id": "borrow-verb",
+      "headword": "borrow",
+      "pos": "verb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "school"
+      ],
+      "viMeaning": "mượn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I borrow your pen?",
+          "vi": "Tôi mượn bút bạn được không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "return-verb": {
+      "id": "return-verb",
+      "headword": "return",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "school"
+      ],
+      "viMeaning": "trả lại (vật)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Please return the book tomorrow.",
+          "vi": "Vui lòng trả lại sách vào ngày mai."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "appointment-noun": {
+      "id": "appointment-noun",
+      "headword": "appointment",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "body"
+      ],
+      "viMeaning": "cuộc hẹn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I have a doctor's appointment.",
+          "vi": "Tôi có hẹn với bác sĩ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "journey-noun": {
+      "id": "journey-noun",
+      "headword": "journey",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "chuyến đi, hành trình",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The journey takes two hours.",
+          "vi": "Chuyến đi mất hai giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "although-conjunction": {
+      "id": "although-conjunction",
+      "headword": "although",
+      "pos": "conjunction",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "mặc dù",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Although it was late, we stayed.",
+          "vi": "Dù đã muộn, chúng tôi vẫn ở lại."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "unless-conjunction": {
+      "id": "unless-conjunction",
+      "headword": "unless",
+      "pos": "conjunction",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trừ khi, nếu không",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I won't go unless you come too.",
+          "vi": "Tôi sẽ không đi trừ khi bạn cũng đi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "instead-adverb": {
+      "id": "instead-adverb",
+      "headword": "instead",
+      "pos": "adverb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "thay vào đó",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We took the train instead.",
+          "vi": "Thay vào đó chúng tôi đi tàu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "suggest-verb": {
+      "id": "suggest-verb",
+      "headword": "suggest",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đề xuất, gợi ý",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can you suggest a better plan?",
+          "vi": "Bạn có thể gợi ý một kế hoạch tốt hơn không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "compare-verb": {
+      "id": "compare-verb",
+      "headword": "compare",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "so sánh",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Let's compare the two prices.",
+          "vi": "Hãy so sánh hai mức giá."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "avoid-verb": {
+      "id": "avoid-verb",
+      "headword": "avoid",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tránh",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Try to avoid driving at night.",
+          "vi": "Cố tránh lái xe vào ban đêm."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "improve-verb": {
+      "id": "improve-verb",
+      "headword": "improve",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "education"
+      ],
+      "viMeaning": "cải thiện",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I want to improve my English.",
+          "vi": "Tôi muốn cải thiện tiếng Anh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "experience-noun": {
+      "id": "experience-noun",
+      "headword": "experience",
+      "pos": "noun",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "kinh nghiệm đã tích lũy",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She has experience in sales.",
+          "vi": "Cô ấy có kinh nghiệm bán hàng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "opportunity-noun": {
+      "id": "opportunity-noun",
+      "headword": "opportunity",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "cơ hội",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "This is an opportunity to learn.",
+          "vi": "Đây là một cơ hội để học hỏi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "however-adverb": {
+      "id": "however-adverb",
+      "headword": "however",
+      "pos": "adverb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "tuy nhiên",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The ticket is cheap. However, the journey takes longer.",
+          "vi": "Vé rẻ. Tuy nhiên, chuyến đi lâu hơn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "whereas-conjunction": {
+      "id": "whereas-conjunction",
+      "headword": "whereas",
+      "pos": "conjunction",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "trong khi (dùng để đối lập hai ý)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Costs fell, whereas demand increased.",
+          "vi": "Chi phí giảm, trong khi nhu cầu tăng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "despite-preposition": {
+      "id": "despite-preposition",
+      "headword": "despite",
+      "pos": "preposition",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "mặc dù, bất chấp",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Despite the rain, the event went ahead.",
+          "vi": "Dù trời mưa, sự kiện vẫn diễn ra."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "reliable-adjective": {
+      "id": "reliable-adjective",
+      "headword": "reliable",
+      "pos": "adjective",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đáng tin cậy",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need reliable information.",
+          "vi": "Chúng ta cần thông tin đáng tin cậy."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "assess-verb": {
+      "id": "assess-verb",
+      "headword": "assess",
+      "pos": "verb",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "đánh giá",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need to assess the risks.",
+          "vi": "Chúng ta cần đánh giá các rủi ro."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "maintain-verb": {
+      "id": "maintain-verb",
+      "headword": "maintain",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "duy trì",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It is hard to maintain the same speed.",
+          "vi": "Thật khó duy trì cùng một tốc độ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "evidence-noun": {
+      "id": "evidence-noun",
+      "headword": "evidence",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "science"
+      ],
+      "viMeaning": "bằng chứng, căn cứ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The report provides clear evidence.",
+          "vi": "Báo cáo đưa ra bằng chứng rõ ràng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "impact-noun": {
+      "id": "impact-noun",
+      "headword": "impact",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "society"
+      ],
+      "viMeaning": "tác động",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The new policy had a major impact.",
+          "vi": "Chính sách mới có tác động lớn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "approach-noun": {
+      "id": "approach-noun",
+      "headword": "approach",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "cách tiếp cận",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need a different approach.",
+          "vi": "Chúng ta cần một cách tiếp cận khác."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "assumption-noun": {
+      "id": "assumption-noun",
+      "headword": "assumption",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "giả định",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Our decision was based on an assumption.",
+          "vi": "Quyết định của chúng tôi dựa trên một giả định."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "implication-noun": {
+      "id": "implication-noun",
+      "headword": "implication",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "science"
+      ],
+      "viMeaning": "hệ quả, điều kéo theo",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "This change has an important implication for future studies.",
+          "vi": "Thay đổi này kéo theo hệ quả quan trọng cho nghiên cứu sau này."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "coherent-adjective": {
+      "id": "coherent-adjective",
+      "headword": "coherent",
+      "pos": "adjective",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "education"
+      ],
+      "viMeaning": "mạch lạc và nhất quán",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The report presents a coherent argument.",
+          "vi": "Báo cáo trình bày một lập luận mạch lạc."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "ostensibly-adverb": {
+      "id": "ostensibly-adverb",
+      "headword": "ostensibly",
+      "pos": "adverb",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "có vẻ hoặc được nói là như vậy",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The meeting was ostensibly about the budget.",
+          "vi": "Cuộc họp bề ngoài được nói là bàn về ngân sách."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "bill-noun": {
+      "id": "bill-noun",
+      "headword": "bill",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "hóa đơn ở nhà hàng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Could we have the bill, please?",
+          "vi": "Cho chúng tôi xin hóa đơn được không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "starter-noun": {
+      "id": "starter-noun",
+      "headword": "starter",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "món khai vị",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I ordered soup as a starter.",
+          "vi": "Tôi gọi súp làm món khai vị."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "main-course-noun": {
+      "id": "main-course-noun",
+      "headword": "main course",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "món chính",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "What is the main course today?",
+          "vi": "Hôm nay món chính là gì?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "dessert-noun": {
+      "id": "dessert-noun",
+      "headword": "dessert",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "món tráng miệng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We shared a dessert.",
+          "vi": "Chúng tôi ăn chung một món tráng miệng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "portion-noun": {
+      "id": "portion-noun",
+      "headword": "portion",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "khẩu phần",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "This portion is enough for two.",
+          "vi": "Khẩu phần này đủ cho hai người."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "takeaway-noun": {
+      "id": "takeaway-noun",
+      "headword": "takeaway",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "food"
+      ],
+      "viMeaning": "đồ ăn mua mang đi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Let's get a takeaway.",
+          "vi": "Mình mua đồ ăn mang đi nhé."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "platform-noun": {
+      "id": "platform-noun",
+      "headword": "platform",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "sân ga",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The train leaves from platform two.",
+          "vi": "Tàu khởi hành từ sân ga số hai."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "fare-noun": {
+      "id": "fare-noun",
+      "headword": "fare",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "giá cước đi lại",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The bus fare is two pounds.",
+          "vi": "Giá vé xe buýt là hai bảng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "timetable-noun": {
+      "id": "timetable-noun",
+      "headword": "timetable",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "lịch chạy của phương tiện",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Check the timetable before you leave.",
+          "vi": "Hãy tra lịch xe chạy trước khi đi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "single-ticket-noun": {
+      "id": "single-ticket-noun",
+      "headword": "single ticket",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "vé một chiều",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I need a single ticket to York.",
+          "vi": "Tôi cần vé một chiều đi York."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "return-ticket-noun": {
+      "id": "return-ticket-noun",
+      "headword": "return ticket",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "vé khứ hồi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "A return ticket is cheaper.",
+          "vi": "Vé khứ hồi rẻ hơn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "change-trains-phrase": {
+      "id": "change-trains-phrase",
+      "headword": "change trains",
+      "pos": "phrase",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "transport"
+      ],
+      "viMeaning": "đổi sang chuyến tàu khác",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We change trains at Leeds.",
+          "vi": "Chúng tôi đổi tàu ở Leeds."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "shift-noun": {
+      "id": "shift-noun",
+      "headword": "shift",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "ca làm việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "My shift finishes at six.",
+          "vi": "Ca làm của tôi kết thúc lúc sáu giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "colleague-noun": {
+      "id": "colleague-noun",
+      "headword": "colleague",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "đồng nghiệp",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "A colleague helped me with the report.",
+          "vi": "Một đồng nghiệp giúp tôi làm báo cáo."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "vacancy-noun": {
+      "id": "vacancy-noun",
+      "headword": "vacancy",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "vị trí đang tuyển",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "There is a vacancy in our team.",
+          "vi": "Nhóm chúng tôi đang tuyển một vị trí."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "job-interview-noun": {
+      "id": "job-interview-noun",
+      "headword": "job interview",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "buổi phỏng vấn xin việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I have a job interview tomorrow.",
+          "vi": "Mai tôi có buổi phỏng vấn xin việc."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "workload-noun": {
+      "id": "workload-noun",
+      "headword": "workload",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "khối lượng công việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need to reduce the workload.",
+          "vi": "Chúng ta cần giảm khối lượng công việc."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "handover-noun": {
+      "id": "handover-noun",
+      "headword": "handover",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "việc bàn giao công việc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We have a handover at nine.",
+          "vi": "Chúng tôi bàn giao công việc lúc chín giờ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "receipt-noun": {
+      "id": "receipt-noun",
+      "headword": "receipt",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "biên lai mua hàng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Keep the receipt in case you need it.",
+          "vi": "Hãy giữ biên lai phòng khi cần."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "refund-noun": {
+      "id": "refund-noun",
+      "headword": "refund",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "tiền hoàn lại",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I get a refund?",
+          "vi": "Tôi có thể được hoàn tiền không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "discount-noun": {
+      "id": "discount-noun",
+      "headword": "discount",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "mức giảm giá",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "There is a discount on these shoes.",
+          "vi": "Đôi giày này được giảm giá."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "fitting-room-noun": {
+      "id": "fitting-room-noun",
+      "headword": "fitting room",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "phòng thử đồ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Where is the fitting room?",
+          "vi": "Phòng thử đồ ở đâu?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "out-of-stock-phrase": {
+      "id": "out-of-stock-phrase",
+      "headword": "out of stock",
+      "pos": "phrase",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "hết hàng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "This size is out of stock.",
+          "vi": "Cỡ này đã hết hàng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "checkout-noun": {
+      "id": "checkout-noun",
+      "headword": "checkout",
+      "pos": "noun",
+      "cefr": null,
+      "tier": "extended",
+      "freqRank": null,
+      "topics": [
+        "shopping"
+      ],
+      "viMeaning": "quầy thanh toán",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Pay at the checkout.",
+          "vi": "Hãy thanh toán ở quầy."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-topic"
+    },
+    "every-determiner": {
+      "id": "every-determiner",
+      "headword": "every",
+      "pos": "determiner",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "mỗi, mọi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I read every day.",
+          "vi": "Tôi đọc hằng ngày."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "always-adverb": {
+      "id": "always-adverb",
+      "headword": "always",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "luôn luôn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "He always walks to school.",
+          "vi": "Anh ấy luôn đi bộ đến trường."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "never-adverb": {
+      "id": "never-adverb",
+      "headword": "never",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "không bao giờ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I never drink coffee.",
+          "vi": "Tôi không bao giờ uống cà phê."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "tomorrow-adverb": {
+      "id": "tomorrow-adverb",
+      "headword": "tomorrow",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "vào ngày mai",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "See you tomorrow.",
+          "vi": "Hẹn gặp bạn ngày mai."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "yesterday-adverb": {
+      "id": "yesterday-adverb",
+      "headword": "yesterday",
+      "pos": "adverb",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "vào hôm qua",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I was at home yesterday.",
+          "vi": "Hôm qua tôi ở nhà."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "prepare-verb": {
+      "id": "prepare-verb",
+      "headword": "prepare",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "chuẩn bị",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We need to prepare for the trip.",
+          "vi": "Chúng tôi cần chuẩn bị cho chuyến đi."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "offer-verb": {
+      "id": "offer-verb",
+      "headword": "offer",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đề nghị, chủ động đưa ra",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I offer you some tea?",
+          "vi": "Tôi mời bạn chút trà nhé?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "accept-verb": {
+      "id": "accept-verb",
+      "headword": "accept",
+      "pos": "verb",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "chấp nhận, nhận lời",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I will accept the invitation.",
+          "vi": "Tôi sẽ nhận lời mời."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "confirm-verb": {
+      "id": "confirm-verb",
+      "headword": "confirm",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "xác nhận",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Please confirm your booking by Friday.",
+          "vi": "Vui lòng xác nhận đặt chỗ trước thứ Sáu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "require-verb": {
+      "id": "require-verb",
+      "headword": "require",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "yêu cầu, cần",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Some jobs require a driving licence.",
+          "vi": "Một số công việc yêu cầu bằng lái."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "respond-verb": {
+      "id": "respond-verb",
+      "headword": "respond",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "phản hồi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We aim to respond within two days.",
+          "vi": "Chúng tôi cố gắng phản hồi trong hai ngày."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "propose-verb": {
+      "id": "propose-verb",
+      "headword": "propose",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đề xuất",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The team will propose a new plan.",
+          "vi": "Nhóm sẽ đề xuất kế hoạch mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "adapt-verb": {
+      "id": "adapt-verb",
+      "headword": "adapt",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "thích nghi",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It takes time to adapt to a new schedule.",
+          "vi": "Cần thời gian để thích nghi với lịch mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "clarify-verb": {
+      "id": "clarify-verb",
+      "headword": "clarify",
+      "pos": "verb",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "làm rõ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Could you clarify your reasoning?",
+          "vi": "Bạn có thể làm rõ cách lập luận của mình không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "relevant-adjective": {
+      "id": "relevant-adjective",
+      "headword": "relevant",
+      "pos": "adjective",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "có liên quan",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Bring only the relevant documents.",
+          "vi": "Chỉ mang những tài liệu liên quan."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "perspective-noun": {
+      "id": "perspective-noun",
+      "headword": "perspective",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "góc nhìn, quan điểm",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Try to see the problem from her perspective.",
+          "vi": "Hãy thử nhìn vấn đề từ góc nhìn của cô ấy."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "outcome-noun": {
+      "id": "outcome-noun",
+      "headword": "outcome",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "kết quả cuối cùng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The outcome depends on the quality of the data.",
+          "vi": "Kết quả phụ thuộc chất lượng dữ liệu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "concur-verb": {
+      "id": "concur-verb",
+      "headword": "concur",
+      "pos": "verb",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "đồng tình (trang trọng)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I concur with the committee's assessment.",
+          "vi": "Tôi đồng tình với đánh giá của ủy ban."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "plausible-adjective": {
+      "id": "plausible-adjective",
+      "headword": "plausible",
+      "pos": "adjective",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "có vẻ hợp lý, đáng tin",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "That is a plausible explanation for the delay.",
+          "vi": "Đó là một cách giải thích hợp lý cho sự chậm trễ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "complexity-noun": {
+      "id": "complexity-noun",
+      "headword": "complexity",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "độ phức tạp",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The report acknowledges the complexity of the issue.",
+          "vi": "Báo cáo thừa nhận độ phức tạp của vấn đề."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "reluctantly-adverb": {
+      "id": "reluctantly-adverb",
+      "headword": "reluctantly",
+      "pos": "adverb",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "một cách miễn cưỡng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She reluctantly accepted the compromise.",
+          "vi": "Cô ấy miễn cưỡng chấp nhận thỏa hiệp."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "unravel-verb": {
+      "id": "unravel-verb",
+      "headword": "unravel",
+      "pos": "verb",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "lần ra, làm sáng tỏ (điều phức tạp)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It took years to unravel the mystery.",
+          "vi": "Phải mất nhiều năm mới làm sáng tỏ bí ẩn đó."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "concurrence-noun": {
+      "id": "concurrence-noun",
+      "headword": "concurrence",
+      "pos": "noun",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "sự đồng thuận (trang trọng)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The decision was made with the concurrence of all members.",
+          "vi": "Quyết định được đưa ra với sự đồng thuận của mọi thành viên."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "indignant-adjective": {
+      "id": "indignant-adjective",
+      "headword": "indignant",
+      "pos": "adjective",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "phẫn nộ vì thấy bất công",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Residents were indignant at the sudden closure.",
+          "vi": "Cư dân phẫn nộ trước việc đóng cửa đột ngột."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "exude-verb": {
+      "id": "exude-verb",
+      "headword": "exude",
+      "pos": "verb",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "toát ra (một phẩm chất hay cảm xúc)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Despite the pressure, she seemed to exude confidence.",
+          "vi": "Dù chịu áp lực, cô ấy vẫn có vẻ toát ra sự tự tin."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "belligerent-adjective": {
+      "id": "belligerent-adjective",
+      "headword": "belligerent",
+      "pos": "adjective",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "hung hăng, thích gây hấn",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The negotiator remained calm despite the belligerent remarks.",
+          "vi": "Nhà đàm phán vẫn bình tĩnh trước những lời gây hấn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "avid-adjective": {
+      "id": "avid-adjective",
+      "headword": "avid",
+      "pos": "adjective",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "hobbies"
+      ],
+      "viMeaning": "rất say mê",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "She has been an avid reader since childhood.",
+          "vi": "Cô ấy đã rất mê đọc sách từ nhỏ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "timid-adjective": {
+      "id": "timid-adjective",
+      "headword": "timid",
+      "pos": "adjective",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "feelings"
+      ],
+      "viMeaning": "rụt rè, thiếu tự tin",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "He gave a timid reply.",
+          "vi": "Anh ấy trả lời một cách rụt rè."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "organizational-adjective": {
+      "id": "organizational-adjective",
+      "headword": "organizational",
+      "pos": "adjective",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "thuộc về tổ chức",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The review identified organizational problems.",
+          "vi": "Đợt rà soát chỉ ra các vấn đề về tổ chức."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "marvel-verb": {
+      "id": "marvel-verb",
+      "headword": "marvel",
+      "pos": "verb",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "kinh ngạc và thán phục",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I still marvel at how quickly they adapted.",
+          "vi": "Tôi vẫn thán phục vì họ thích nghi nhanh đến thế."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "exterior-noun": {
+      "id": "exterior-noun",
+      "headword": "exterior",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "home"
+      ],
+      "viMeaning": "mặt ngoài của một vật hoặc công trình",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The exterior of the building needs repairs.",
+          "vi": "Mặt ngoài tòa nhà cần sửa chữa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "envisage-verb": {
+      "id": "envisage-verb",
+      "headword": "envisage",
+      "pos": "verb",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [],
+      "viMeaning": "hình dung, dự kiến một khả năng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We envisage a gradual transition to the new system.",
+          "vi": "Chúng tôi dự kiến chuyển dần sang hệ thống mới."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "teem-verb": {
+      "id": "teem-verb",
+      "headword": "teem",
+      "pos": "verb",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "environment"
+      ],
+      "viMeaning": "đông đúc, đầy ắp (thường đi với with)",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The shallow waters teem with life.",
+          "vi": "Vùng nước nông đầy ắp sinh vật."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "eccentricity-noun": {
+      "id": "eccentricity-noun",
+      "headword": "eccentricity",
+      "pos": "noun",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "feelings"
+      ],
+      "viMeaning": "sự lập dị, một nét khác thường",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "His eccentricity made him memorable.",
+          "vi": "Sự lập dị khiến ông ấy khó bị lãng quên."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "unpromising-adjective": {
+      "id": "unpromising-adjective",
+      "headword": "unpromising",
+      "pos": "adjective",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career"
+      ],
+      "viMeaning": "không có vẻ triển vọng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The project got off to an unpromising start.",
+          "vi": "Dự án khởi đầu có vẻ không mấy triển vọng."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "quirk-noun": {
+      "id": "quirk-noun",
+      "headword": "quirk",
+      "pos": "noun",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "media"
+      ],
+      "viMeaning": "nét khác thường, đặc điểm lạ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It is a quirk of the old software.",
+          "vi": "Đó là một đặc điểm lạ của phần mềm cũ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
     }
   },
   "unitGrammar": {
@@ -2657,6 +6711,312 @@
       "word": "casstete",
       "level": "A2",
       "real": false
+    }
+  ],
+  "cefrLessons": [
+    {
+      "id": "a1-articles",
+      "level": "A1",
+      "title": "Mạo từ, từ chỉ định và sở hữu",
+      "words": [
+        "a-article",
+        "an-article",
+        "the-article",
+        "this-determiner",
+        "that-determiner",
+        "these-determiner",
+        "those-determiner",
+        "my-determiner",
+        "your-determiner",
+        "some-determiner",
+        "any-determiner"
+      ]
+    },
+    {
+      "id": "a1-questions",
+      "level": "A1",
+      "title": "Đọc câu hỏi và từ nối",
+      "words": [
+        "what-pronoun",
+        "who-pronoun",
+        "where-adverb",
+        "when-adverb",
+        "why-adverb",
+        "how-adverb",
+        "which-determiner",
+        "and-conjunction",
+        "or-conjunction",
+        "but-conjunction",
+        "because-conjunction"
+      ]
+    },
+    {
+      "id": "a1-position",
+      "level": "A1",
+      "title": "Vị trí và thời gian trong câu",
+      "words": [
+        "in-preposition",
+        "on-preposition",
+        "at-preposition",
+        "to-preposition",
+        "from-preposition",
+        "with-preposition",
+        "under-preposition",
+        "near-preposition",
+        "before-preposition",
+        "after-preposition",
+        "now-adverb",
+        "today-adverb"
+      ]
+    },
+    {
+      "id": "a1-actions",
+      "level": "A1",
+      "title": "Động từ gặp hằng ngày",
+      "words": [
+        "be-verb",
+        "have-verb",
+        "do-verb",
+        "go-verb",
+        "come-verb",
+        "want-verb",
+        "need-verb",
+        "like-verb",
+        "read-verb",
+        "write-verb",
+        "look-verb",
+        "take-verb"
+      ]
+    },
+    {
+      "id": "a1-signs",
+      "level": "A1",
+      "title": "Từ thường gặp trên biển báo và lịch",
+      "words": [
+        "open-adjective",
+        "closed-adjective",
+        "free-adjective",
+        "ticket-noun",
+        "price-noun",
+        "time-noun",
+        "morning-noun",
+        "lunch-noun",
+        "start-verb",
+        "room-noun",
+        "station-noun",
+        "bus-stop-noun"
+      ]
+    },
+    {
+      "id": "a1-people",
+      "level": "A1",
+      "title": "Người và thông tin cá nhân",
+      "words": [
+        "name-noun",
+        "student-noun",
+        "teacher-noun",
+        "family-noun",
+        "friend-noun",
+        "child-noun",
+        "mother-noun",
+        "father-noun",
+        "brother-noun",
+        "sister-noun",
+        "address-noun",
+        "age-noun"
+      ]
+    },
+    {
+      "id": "a1-family-more",
+      "level": "A1",
+      "title": "Thành viên gia đình",
+      "words": [
+        "aunt-noun",
+        "baby-noun",
+        "boy-noun",
+        "daughter-noun",
+        "girl-noun",
+        "grandfather-noun",
+        "grandmother-noun",
+        "husband-noun",
+        "man-noun",
+        "son-noun",
+        "wife-noun"
+      ]
+    },
+    {
+      "id": "a1-reading",
+      "level": "A1",
+      "title": "Từ giúp đọc các bài A1",
+      "words": [
+        "first-name-noun",
+        "library-card-noun",
+        "desk-noun",
+        "kitchen-noun",
+        "jacket-noun",
+        "cash-noun",
+        "menu-noun",
+        "soup-noun",
+        "job-noun",
+        "draw-verb",
+        "left-adverb",
+        "right-adverb"
+      ]
+    },
+    {
+      "id": "a1-small-words",
+      "level": "A1",
+      "title": "Đại từ và từ chỉ số lượng",
+      "words": [
+        "i-pronoun",
+        "you-pronoun",
+        "he-pronoun",
+        "she-pronoun",
+        "we-pronoun",
+        "they-pronoun",
+        "it-pronoun",
+        "many-determiner",
+        "much-determiner",
+        "all-determiner",
+        "can-modal-verb"
+      ]
+    },
+    {
+      "id": "a1-daily",
+      "level": "A1",
+      "title": "Đồ vật, con người và nơi chốn quen thuộc",
+      "words": [
+        "school-noun",
+        "library-noun",
+        "home-noun",
+        "city-noun",
+        "clock-noun",
+        "bedroom-noun",
+        "garden-noun",
+        "bread-noun",
+        "water-noun",
+        "shoes-noun",
+        "worker-noun"
+      ]
+    },
+    {
+      "id": "a1-sequence",
+      "level": "A1",
+      "title": "Từ chỉ thời điểm và việc đi lại",
+      "words": [
+        "already-adverb",
+        "yet-adverb",
+        "ago-adverb",
+        "arrive-verb",
+        "borrow-verb",
+        "every-determiner",
+        "always-adverb",
+        "never-adverb",
+        "tomorrow-adverb",
+        "yesterday-adverb"
+      ]
+    },
+    {
+      "id": "a2-core",
+      "level": "A2",
+      "title": "Tường thuật và sắp xếp việc hằng ngày",
+      "words": [
+        "still-adverb",
+        "enough-determiner",
+        "decide-verb",
+        "invite-verb",
+        "return-verb",
+        "appointment-noun",
+        "journey-noun",
+        "prepare-verb",
+        "offer-verb",
+        "accept-verb"
+      ]
+    },
+    {
+      "id": "a2-explain",
+      "level": "A2",
+      "title": "Giải thích, đối chiếu và đánh giá",
+      "words": [
+        "although-conjunction",
+        "instead-adverb",
+        "suggest-verb",
+        "compare-verb",
+        "avoid-verb",
+        "improve-verb",
+        "opportunity-noun",
+        "however-adverb",
+        "evidence-noun",
+        "impact-noun"
+      ]
+    },
+    {
+      "id": "b1-core",
+      "level": "B1",
+      "title": "Giải thích, so sánh và trình bày ý kiến",
+      "words": [
+        "unless-conjunction",
+        "experience-noun",
+        "despite-preposition",
+        "reliable-adjective",
+        "maintain-verb",
+        "confirm-verb",
+        "require-verb",
+        "respond-verb",
+        "propose-verb",
+        "adapt-verb"
+      ]
+    },
+    {
+      "id": "b2-core",
+      "level": "B2",
+      "title": "Đọc lập luận, báo cáo và văn bản công việc",
+      "words": [
+        "whereas-conjunction",
+        "assess-verb",
+        "approach-noun",
+        "assumption-noun",
+        "implication-noun",
+        "coherent-adjective",
+        "clarify-verb",
+        "relevant-adjective",
+        "perspective-noun",
+        "outcome-noun"
+      ]
+    },
+    {
+      "id": "c1-core",
+      "level": "C1",
+      "title": "Sắc thái lập luận và văn phong học thuật",
+      "words": [
+        "concur-verb",
+        "plausible-adjective",
+        "complexity-noun",
+        "reluctantly-adverb",
+        "avid-adjective",
+        "timid-adjective",
+        "organizational-adjective",
+        "marvel-verb",
+        "exterior-noun",
+        "envisage-verb"
+      ]
+    },
+    {
+      "id": "c2-core",
+      "level": "C2",
+      "title": "Từ nâng cao dùng để đọc và tranh luận chính xác",
+      "words": [
+        "ostensibly-adverb",
+        "unravel-verb",
+        "concurrence-noun",
+        "indignant-adjective",
+        "exude-verb",
+        "belligerent-adjective",
+        "teem-verb",
+        "eccentricity-noun",
+        "unpromising-adjective",
+        "quirk-noun"
+      ]
     }
   ]
 }

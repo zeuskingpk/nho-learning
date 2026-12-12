@@ -17,10 +17,10 @@ test('existing decks join CEFR topics without changing cards, reviews or identit
   const groups=organizeEnglish(state,catalog,250);
   assert.equal(groups.get('identity').rows.filter(row=>row.card?.id==='family').length,1);
   assert.equal(groups.get('identity').rows.find(row=>row.card?.id==='family').mastery,90);
-  assert.equal(groups.get('career').rows[0].level,'');
-  assert.equal(groups.get('transport').rows[0].level,'A2');
+  assert.equal(groups.get('career').rows.find(row=>row.card?.id==='worker').level,'');
+  assert.equal(groups.get('transport').rows.find(row=>row.card?.id==='travel').level,'A2');
   assert.equal(groups.get('other').rows[0].card.id,'unknown');
   assert.equal(groups.get('grammar-notes').rows[0].card.id,'cloze');
-  assert.equal([...groups.values()].flatMap(group=>group.rows).filter(row=>row.card).length,5);
+  assert.equal(new Set([...groups.values()].flatMap(group=>group.rows).flatMap(row=>row.card?[row.card.id]:[])).size,5);
   assert.deepEqual(state,before);
 });

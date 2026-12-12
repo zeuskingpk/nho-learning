@@ -1,6 +1,6 @@
 import {subjectFolder} from './folders.js';
 import {englishReviewRows} from './english-review-model.js';
-import {CEFR,curriculumCards,findCurriculumCard,publishedWords} from './curriculum-model.js';
+import {CEFR,curriculumCards,findCurriculumCard,publishedWords,topicWords} from './curriculum-model.js';
 
 export const extraTopics=[
   {id:'grammar-notes',name:'Ngữ pháp & cấu trúc'},
@@ -84,7 +84,7 @@ export function organizeEnglish(state,catalog,now=Date.now()){
   const index=curriculumCards(state);
   const represented=new Map();
   const claimed=new Set();
-  for(const word of publishedWords(catalog)){
+  for(const word of new Set([...publishedWords(catalog),...topicWords(catalog)])){
     const card=findCurriculumCard(index,word);
     if(card){represented.set(card.id,word);claimed.add(card.id);}
     for(const topic of word.topics)groups.get(topic)?.rows.push({entry:word,card,level:word.cefr,mastery:mastery.get(card?.id)||0});
@@ -109,6 +109,7 @@ export function organizeEnglish(state,catalog,now=Date.now()){
     const deck=byDeck.get(card.deckId);
     if(!deck)continue;
     const info=deckInfo.get(deck.id);
+    if(deck.id==='cefr-vocabulary'&&represented.get(card.id)?.topics.length===0)continue;
     const word=vocabulary.get(card.id);
     const matching=(knownByWord.get(tokens(word?.word))||[]).filter(entry=>findCurriculumCard(index,entry)?.id===card.id);
     const tags=tokens(card.tags);
@@ -126,6 +127,7 @@ export function organizeEnglish(state,catalog,now=Date.now()){
     groups.get(topic).rows.push({card,word,deck,level:CEFR.includes(level)?level:'',mastery:mastery.get(card.id)??card.proficiency?.score??0});
   }
   for(const deck of decks){
+    if(deck.id==='cefr-vocabulary'&&!sourceGroups.has(deck.id))continue;
     const info=deckInfo.get(deck.id);
     for(const topic of sourceGroups.get(deck.id)||[info.topic||(info.toeic?'toeic':'other')])groups.get(topic).decks.push(deck);
   }
