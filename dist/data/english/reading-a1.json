@@ -75,7 +75,12 @@
           "evidence": [
             "s1",
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s1",
+            "s8.8"
+          ],
+          "explanationVi": "Tiêu đề nói về thẻ mới. Lan xác nhận đã nhận thẻ thư viện ở câu cuối."
         },
         {
           "id": "a1-doc-01-02",
@@ -90,7 +95,11 @@
           "answer": 1,
           "evidence": [
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s3"
+          ],
+          "explanationVi": "Mục Family name ghi Pham, còn Lan là tên gọi."
         },
         {
           "id": "a1-doc-01-03",
@@ -105,7 +114,11 @@
           "answer": 2,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.7"
+          ],
+          "explanationVi": "Lan nói bố đang ở thư viện cùng hai anh em."
         },
         {
           "id": "a1-doc-01-04",
@@ -120,7 +133,11 @@
           "answer": 1,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.6"
+          ],
+          "explanationVi": "Lan nói Minh không có thẻ thư viện."
         },
         {
           "id": "a1-doc-01-05",
@@ -133,7 +150,9 @@
             "Đúng"
           ],
           "answer": 1,
-          "evidence": []
+          "evidence": [],
+          "evidenceLines": [],
+          "explanationVi": "Bài nói bố đang ở thư viện với hai anh em, nhưng không nêu tuổi của bố."
         },
         {
           "id": "a1-doc-01-06",
@@ -147,7 +166,11 @@
           ],
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.4"
+          ],
+          "explanationVi": "Lan nói gia đình mình sống ở Hà Nội."
         },
         {
           "id": "a1-doc-01-07",
@@ -162,7 +185,11 @@
           ],
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.5"
+          ],
+          "explanationVi": "Lan giới thiệu em trai Minh mười hai tuổi."
         },
         {
           "id": "a1-doc-01-08",
@@ -174,7 +201,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6"
+          ],
+          "explanationVi": "Mục số thẻ ghi 042, gồm cả số 0 ở đầu."
         }
       ]
     },
@@ -238,7 +269,11 @@
           "answer": 2,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.1"
+          ],
+          "explanationVi": "Mô tả căn hộ nêu một phòng ngủ và một bếp."
         },
         {
           "id": "a1-doc-02-02",
@@ -253,7 +288,11 @@
           "answer": 0,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.2"
+          ],
+          "explanationVi": "Cụm by the window cho biết bàn ở cạnh cửa sổ."
         },
         {
           "id": "a1-doc-02-03",
@@ -268,7 +307,11 @@
           "answer": 1,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.4"
+          ],
+          "explanationVi": "Mô tả căn hộ nói trạm xe buýt ở ngay phía trước."
         },
         {
           "id": "a1-doc-02-04",
@@ -283,7 +326,11 @@
           "answer": 2,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.2"
+          ],
+          "explanationVi": "Mô tả nhà ở Park Street nói có một bàn trong vườn."
         },
         {
           "id": "a1-doc-02-05",
@@ -296,13 +343,15 @@
             "Sai"
           ],
           "answer": 1,
-          "evidence": []
+          "evidence": [],
+          "evidenceLines": [],
+          "explanationVi": "Mô tả căn hộ có phòng ngủ, bếp, bàn và vị trí trạm xe buýt, nhưng không đề cập TV."
         },
         {
           "id": "a1-doc-02-06",
           "sourceNumber": 6,
           "prompt": "How much is the rent for the house per month? (Số và ký hiệu £.)",
-          "explanationVi": "Dòng “Rent” của nhà B ghi £650 a month.",
+          "explanationVi": "Dòng Rent của nhà B ghi £650 mỗi tháng.",
           "kind": "short",
           "answers": [
             "£650",
@@ -311,6 +360,9 @@
           ],
           "evidence": [
             "s4"
+          ],
+          "evidenceLines": [
+            "s4.4"
           ]
         },
         {
@@ -324,13 +376,17 @@
           ],
           "evidence": [
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s3"
+          ],
+          "explanationVi": "Tiêu đề mục B ghi nhà nằm trên Park Street."
         },
         {
           "id": "a1-doc-02-08",
           "sourceNumber": 8,
           "prompt": "Which place is better for Anna? (A hoặc B.)",
-          "explanationVi": "Nhà B có vườn và giá £650 nằm trong mức £700 của Anna.",
+          "explanationVi": "Nhà B có vườn và tiền thuê £650 nằm trong mức £700 của Anna.",
           "kind": "short",
           "answers": [
             "B"
@@ -338,6 +394,12 @@
           "evidence": [
             "s4",
             "s6"
+          ],
+          "evidenceLines": [
+            "s4.1",
+            "s4.4",
+            "s6.1",
+            "s6.3"
           ]
         }
       ]
@@ -402,7 +464,11 @@
           "answer": 2,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.2"
+          ],
+          "explanationVi": "Dòng White shirts cho biết áo sơ mi màu trắng."
         },
         {
           "id": "a1-doc-03-02",
@@ -417,7 +483,11 @@
           "answer": 1,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.3"
+          ],
+          "explanationVi": "Dòng Black hats ghi giá £5."
         },
         {
           "id": "a1-doc-03-03",
@@ -432,7 +502,11 @@
           "answer": 1,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.2"
+          ],
+          "explanationVi": "Sau khi nghe còn cỡ S, Kim nói chiếc áo dành cho chị/em gái mình."
         },
         {
           "id": "a1-doc-03-04",
@@ -447,7 +521,11 @@
           "answer": 0,
           "evidence": [
             "s5"
-          ]
+          ],
+          "evidenceLines": [
+            "s5"
+          ],
+          "explanationVi": "Nhân viên nói hôm nay chỉ còn cỡ S."
         },
         {
           "id": "a1-doc-03-05",
@@ -462,7 +540,11 @@
           "answer": 2,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.5"
+          ],
+          "explanationVi": "Kim nói sẽ thanh toán bằng thẻ."
         },
         {
           "id": "a1-doc-03-06",
@@ -475,13 +557,17 @@
           ],
           "evidence": [
             "s5"
-          ]
+          ],
+          "evidenceLines": [
+            "s5"
+          ],
+          "explanationVi": "Cụm just size S today cho biết cỡ S là lựa chọn duy nhất hôm nay."
         },
         {
           "id": "a1-doc-03-07",
           "sourceNumber": 7,
           "prompt": "Kim takes one jacket and one hat. How much are they together? (Dùng £.)",
-          "explanationVi": "Áo khoác £20 và mũ £5.",
+          "explanationVi": "Một áo khoác £20 cộng một mũ £5 bằng £25.",
           "kind": "short",
           "answers": [
             "£25",
@@ -490,6 +576,10 @@
           ],
           "evidence": [
             "s2"
+          ],
+          "evidenceLines": [
+            "s2.1",
+            "s2.3"
           ]
         },
         {
@@ -502,7 +592,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.4"
+          ],
+          "explanationVi": "Kim gọi thêm một chiếc mũ đen."
         }
       ]
     },
@@ -578,7 +672,11 @@
           "answer": 0,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4"
+          ],
+          "explanationVi": "Dòng thứ Tư ghi môn Music."
         },
         {
           "id": "a1-doc-04-02",
@@ -594,7 +692,12 @@
           "evidence": [
             "s2",
             "s5"
-          ]
+          ],
+          "evidenceLines": [
+            "s2",
+            "s5"
+          ],
+          "explanationVi": "Cả hai buổi English trong lịch đều ghi Room 2."
         },
         {
           "id": "a1-doc-04-03",
@@ -609,7 +712,11 @@
           "answer": 1,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.4"
+          ],
+          "explanationVi": "Mia nói thứ Năm ăn trưa ở trường với Linh."
         },
         {
           "id": "a1-doc-04-04",
@@ -625,7 +732,12 @@
           "evidence": [
             "s3",
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s3",
+            "s6"
+          ],
+          "explanationVi": "Art thứ Ba bắt đầu 09:30, còn thứ Sáu bắt đầu 10:30."
         },
         {
           "id": "a1-doc-04-05",
@@ -638,7 +750,9 @@
             "Đúng"
           ],
           "answer": 1,
-          "evidence": []
+          "evidence": [],
+          "evidenceLines": [],
+          "explanationVi": "Mia nói đi học bằng xe buýt và có nêu giờ đến, nhưng không nêu màu xe."
         },
         {
           "id": "a1-doc-04-06",
@@ -653,7 +767,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6"
+          ],
+          "explanationVi": "Dòng thứ Sáu ghi Art lúc 10:30."
         },
         {
           "id": "a1-doc-04-07",
@@ -665,13 +783,17 @@
           ],
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.3"
+          ],
+          "explanationVi": "Mia nói sách tiếng Anh để trong chiếc túi màu xanh."
         },
         {
           "id": "a1-doc-04-08",
           "sourceNumber": 8,
           "prompt": "How many minutes are there between Mia’s bus arrival and Art on Friday? (Chữ hoặc số.)",
-          "explanationVi": "Xe đến 10:15 và lớp bắt đầu 10:30.",
+          "explanationVi": "Xe đến 10:15, còn lớp Art bắt đầu 10:30. Hai mốc cách nhau 15 phút.",
           "kind": "short",
           "answers": [
             "15",
@@ -682,6 +804,10 @@
           "evidence": [
             "s6",
             "s8"
+          ],
+          "evidenceLines": [
+            "s6",
+            "s8.2"
           ]
         }
       ]
@@ -747,7 +873,12 @@
           "evidence": [
             "s2",
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s2",
+            "s4"
+          ],
+          "explanationVi": "Cả hai chuyến Bus 4 đều đến City Centre."
         },
         {
           "id": "a1-doc-05-02",
@@ -762,7 +893,11 @@
           "answer": 0,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.3"
+          ],
+          "explanationVi": "Dan bảo Leo đi Bus 7 từ Oak Street."
         },
         {
           "id": "a1-doc-05-03",
@@ -777,7 +912,11 @@
           "answer": 2,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.5"
+          ],
+          "explanationVi": "Dan dặn ra cửa chính rồi rẽ phải."
         },
         {
           "id": "a1-doc-05-04",
@@ -792,7 +931,11 @@
           "answer": 0,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.6"
+          ],
+          "explanationVi": "Dan nói quán cà phê nằm cạnh ngân hàng."
         },
         {
           "id": "a1-doc-05-05",
@@ -807,7 +950,12 @@
           "answer": 0,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.6",
+            "s6.7"
+          ],
+          "explanationVi": "Dan đợi ở quán cà phê bên ngoài nhà ga."
         },
         {
           "id": "a1-doc-05-06",
@@ -820,7 +968,11 @@
           ],
           "evidence": [
             "s1"
-          ]
+          ],
+          "evidenceLines": [
+            "s1"
+          ],
+          "explanationVi": "Tiêu đề xác định đây là trạm trên Oak Street."
         },
         {
           "id": "a1-doc-05-07",
@@ -837,13 +989,17 @@
           ],
           "evidence": [
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s3"
+          ],
+          "explanationVi": "Dòng Bus 7 đến ga tàu ghi 09:20."
         },
         {
           "id": "a1-doc-05-08",
           "sourceNumber": 8,
           "prompt": "It is 09:10. How many minutes until Bus 7? (Chữ hoặc số.)",
-          "explanationVi": "09:20 trừ 09:10 là 10 phút.",
+          "explanationVi": "Bây giờ là 09:10, chuyến Bus 7 khởi hành lúc 09:20. Còn 10 phút.",
           "kind": "short",
           "answers": [
             "10",
@@ -854,6 +1010,10 @@
           "evidence": [
             "s3",
             "s6"
+          ],
+          "evidenceLines": [
+            "s3",
+            "s6.2"
           ]
         }
       ]
@@ -930,7 +1090,11 @@
           "answer": 2,
           "evidence": [
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s3"
+          ],
+          "explanationVi": "Thực đơn có sandwich phô mai."
         },
         {
           "id": "a1-doc-06-02",
@@ -945,7 +1109,11 @@
           "answer": 1,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.4"
+          ],
+          "explanationVi": "Bài nói Ben muốn súp và nước."
         },
         {
           "id": "a1-doc-06-03",
@@ -960,7 +1128,11 @@
           "answer": 2,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2"
+          ],
+          "explanationVi": "Thực đơn ghi súp cà chua giá £4."
         },
         {
           "id": "a1-doc-06-04",
@@ -975,7 +1147,11 @@
           "answer": 0,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.1"
+          ],
+          "explanationVi": "Anna có £8 và không mang thẻ ngân hàng."
         },
         {
           "id": "a1-doc-06-05",
@@ -990,7 +1166,11 @@
           "answer": 1,
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.6"
+          ],
+          "explanationVi": "Quán cho ngồi ở vườn từ 12 giờ đến 2 giờ, nên 1 giờ nằm trong khung đó."
         },
         {
           "id": "a1-doc-06-06",
@@ -1002,7 +1182,11 @@
           ],
           "evidence": [
             "s8"
-          ]
+          ],
+          "evidenceLines": [
+            "s8.3"
+          ],
+          "explanationVi": "Bài nói Anna không thích trà."
         },
         {
           "id": "a1-doc-06-07",
@@ -1017,13 +1201,19 @@
           "evidence": [
             "s2",
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s2",
+            "s6",
+            "s8.4"
+          ],
+          "explanationVi": "Súp giá £4 và nước giá £1, tổng cộng £5."
         },
         {
           "id": "a1-doc-06-08",
           "sourceNumber": 8,
           "prompt": "Anna chooses apple juice with her sandwich. How much money does she have left? (Dùng £.)",
-          "explanationVi": "Sandwich £5 và nước táo £2. Anna còn £1.",
+          "explanationVi": "Anna có £8. Sandwich giá £5 và nước táo giá £2, nên còn £1.",
           "kind": "short",
           "answers": [
             "£1",
@@ -1035,6 +1225,11 @@
             "s3",
             "s4",
             "s8"
+          ],
+          "evidenceLines": [
+            "s3",
+            "s4",
+            "s8.1"
           ]
         }
       ]
@@ -1100,7 +1295,12 @@
           "evidence": [
             "s1",
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s1",
+            "s2.1"
+          ],
+          "explanationVi": "Mục A là vị trí phụ bán hàng ở cửa hàng Hill Street."
         },
         {
           "id": "a1-doc-07-02",
@@ -1115,7 +1315,11 @@
           "answer": 2,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.3"
+          ],
+          "explanationVi": "Mô tả việc ở quán yêu cầu pha trà và mang đồ uống ra bàn."
         },
         {
           "id": "a1-doc-07-03",
@@ -1131,7 +1335,12 @@
           "evidence": [
             "s2",
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.4",
+            "s4.4"
+          ],
+          "explanationVi": "Cả hai việc đều ghi cần nói được tiếng Anh."
         },
         {
           "id": "a1-doc-07-04",
@@ -1146,7 +1355,11 @@
           "answer": 0,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.5"
+          ],
+          "explanationVi": "Mục A ghi £9 mỗi giờ. Mức £10 thuộc việc B."
         },
         {
           "id": "a1-doc-07-05",
@@ -1161,7 +1374,12 @@
           "answer": 1,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.2",
+            "s6.3"
+          ],
+          "explanationVi": "Mai có lớp vào sáng thứ Bảy và chỉ rảnh sau bữa trưa."
         },
         {
           "id": "a1-doc-07-06",
@@ -1178,13 +1396,17 @@
           ],
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.2"
+          ],
+          "explanationVi": "Ca ở quán bắt đầu lúc 2 giờ chiều."
         },
         {
           "id": "a1-doc-07-07",
           "sourceNumber": 7,
           "prompt": "Which job fits Mai’s Saturday, A or B?",
-          "explanationVi": "Mai học buổi sáng. Việc ở quán bắt đầu vào buổi chiều.",
+          "explanationVi": "Việc B bắt đầu lúc 2 giờ chiều, sau khi lớp buổi sáng của Mai kết thúc.",
           "kind": "short",
           "answers": [
             "B"
@@ -1192,6 +1414,11 @@
           "evidence": [
             "s4",
             "s6"
+          ],
+          "evidenceLines": [
+            "s4.2",
+            "s6.2",
+            "s6.3"
           ]
         },
         {
@@ -1207,7 +1434,11 @@
           ],
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.2"
+          ],
+          "explanationVi": "Ca làm từ 2 giờ đến 6 giờ chiều, dài 4 giờ."
         }
       ]
     },
@@ -1271,7 +1502,11 @@
           "answer": 2,
           "evidence": [
             "s1"
-          ]
+          ],
+          "evidenceLines": [
+            "s1"
+          ],
+          "explanationVi": "Thông báo của thư viện giới thiệu một buổi sáng vẽ tranh."
         },
         {
           "id": "a1-doc-08-02",
@@ -1286,7 +1521,11 @@
           "answer": 0,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.2"
+          ],
+          "explanationVi": "Thông báo yêu cầu mang một cây bút chì."
         },
         {
           "id": "a1-doc-08-03",
@@ -1301,7 +1540,11 @@
           "answer": 1,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.1"
+          ],
+          "explanationVi": "Cụm Free for everyone nghĩa là mọi người tham gia miễn phí."
         },
         {
           "id": "a1-doc-08-04",
@@ -1316,7 +1559,11 @@
           "answer": 0,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.5"
+          ],
+          "explanationVi": "Thông báo cho phép mang nước."
         },
         {
           "id": "a1-doc-08-05",
@@ -1331,7 +1578,11 @@
           "answer": 1,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.3"
+          ],
+          "explanationVi": "Xe đến lúc mười giờ rưỡi."
         },
         {
           "id": "a1-doc-08-06",
@@ -1344,7 +1595,11 @@
           ],
           "evidence": [
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s3"
+          ],
+          "explanationVi": "Thông báo ghi Phòng 3, tầng một."
         },
         {
           "id": "a1-doc-08-07",
@@ -1357,7 +1612,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.5"
+          ],
+          "explanationVi": "Leo nhắn cho Mina và nói một trong hai cây bút dành cho bạn ấy."
         },
         {
           "id": "a1-doc-08-08",
@@ -1374,7 +1633,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.3"
+          ],
+          "explanationVi": "Half past ten nghĩa là 10 giờ 30."
         }
       ]
     },
@@ -1438,7 +1701,11 @@
           "answer": 1,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.3"
+          ],
+          "explanationVi": "May dặn Ben gọi cho ông Chen trước mười giờ."
         },
         {
           "id": "a1-doc-09-02",
@@ -1453,7 +1720,11 @@
           "answer": 0,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.5"
+          ],
+          "explanationVi": "May nói số điện thoại ở trên thẻ vàng đặt trên bàn Ben."
         },
         {
           "id": "a1-doc-09-03",
@@ -1468,7 +1739,12 @@
           "answer": 1,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s5",
+            "s6.4"
+          ],
+          "explanationVi": "Trong tin nhắn lúc 09:12, May nói đang nói chuyện với khách."
         },
         {
           "id": "a1-doc-09-04",
@@ -1484,7 +1760,12 @@
           "evidence": [
             "s4",
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.3",
+            "s6.2"
+          ],
+          "explanationVi": "Phòng 2 chỉ là nơi Ben hỏi lại. May dặn đến Phòng 4 hôm nay."
         },
         {
           "id": "a1-doc-09-05",
@@ -1499,7 +1780,11 @@
           "answer": 0,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.2"
+          ],
+          "explanationVi": "Ben nói mình thường gặp quản lý lúc 10:30 vào thứ Ba."
         },
         {
           "id": "a1-doc-09-06",
@@ -1512,7 +1797,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.2"
+          ],
+          "explanationVi": "May dặn Ben đến Phòng 4 lúc 11 giờ."
         },
         {
           "id": "a1-doc-09-07",
@@ -1524,7 +1813,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.3"
+          ],
+          "explanationVi": "May dặn mang tập hồ sơ màu xanh."
         },
         {
           "id": "a1-doc-09-08",
@@ -1543,7 +1836,11 @@
           ],
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.2"
+          ],
+          "explanationVi": "Tin nhắn mới nhất ghi cuộc họp hôm nay lúc 11 giờ."
         }
       ]
     },
@@ -1607,7 +1904,11 @@
           "answer": 2,
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.1"
+          ],
+          "explanationVi": "Dòng chức danh của Mai ghi Sales assistant."
         },
         {
           "id": "a1-doc-10-02",
@@ -1623,7 +1924,12 @@
           "evidence": [
             "s1",
             "s3"
-          ]
+          ],
+          "evidenceLines": [
+            "s1",
+            "s3"
+          ],
+          "explanationVi": "Hai mục liên hệ đều ghi Green Desk Company."
         },
         {
           "id": "a1-doc-10-03",
@@ -1638,7 +1944,11 @@
           "answer": 2,
           "evidence": [
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s6.1"
+          ],
+          "explanationVi": "Kim nói đơn hàng của mình có hai chiếc ghế."
         },
         {
           "id": "a1-doc-10-04",
@@ -1653,7 +1963,11 @@
           "answer": 2,
           "evidence": [
             "s4"
-          ]
+          ],
+          "evidenceLines": [
+            "s4.3"
+          ],
+          "explanationVi": "Lịch làm của Dan từ thứ Ba đến thứ Bảy, có cả thứ Bảy."
         },
         {
           "id": "a1-doc-10-05",
@@ -1666,13 +1980,15 @@
             "Đúng"
           ],
           "answer": 1,
-          "evidence": []
+          "evidence": [],
+          "evidenceLines": [],
+          "explanationVi": "Đoạn văn nói chị/em gái Kim muốn một chiếc bàn mới, nhưng không nêu màu bàn."
         },
         {
           "id": "a1-doc-10-06",
           "sourceNumber": 6,
           "prompt": "Who can tell Kim when her chairs are coming? (Tên.)",
-          "explanationVi": "Dan phụ trách thời gian giao hàng.",
+          "explanationVi": "Kim cần biết ngày giờ nhận ghế, và Dan phụ trách thông tin ngày giờ giao hàng.",
           "kind": "short",
           "answers": [
             "Dan",
@@ -1681,6 +1997,10 @@
           "evidence": [
             "s4",
             "s6"
+          ],
+          "evidenceLines": [
+            "s4.2",
+            "s6.3"
           ]
         },
         {
@@ -1695,7 +2015,13 @@
           "evidence": [
             "s2",
             "s6"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.2",
+            "s2.3",
+            "s6.4"
+          ],
+          "explanationVi": "Mai phụ trách đơn mới và làm việc thứ Hai. Chị/em gái Kim muốn đặt bàn mới và có thể gọi vào thứ Hai."
         },
         {
           "id": "a1-doc-10-08",
@@ -1712,7 +2038,11 @@
           ],
           "evidence": [
             "s2"
-          ]
+          ],
+          "evidenceLines": [
+            "s2.3"
+          ],
+          "explanationVi": "Giờ làm ở văn phòng kết thúc lúc 4 giờ chiều."
         }
       ]
     }

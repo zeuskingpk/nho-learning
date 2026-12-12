@@ -9,7 +9,7 @@ import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
 const titles = {review:'Ôn tập từ vựng',selected:'Ôn từ trong kho CEFR',listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
-export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>'',toeicMistakes=()=>'',grammarMistakes=()=>''}) {
+export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>'',toeicMistakes=()=>'',grammarMistakes=()=>'',readingMistakes=()=>''}) {
   let session = null, playing = false, opening = false;
   let cachedState, cachedRows, cachedById, cachedAt = 0;
   const day = time => new Date(time).toLocaleDateString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
@@ -78,7 +78,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
             <label>Ghi chú ôn lại<textarea name="note" maxlength="1000" rows="2" placeholder="Ví dụ: phân biệt cách viết và nghĩa…">${esc(row.word.reviewNote || '')}</textarea></label>
             <button type="submit">Lưu ghi chú</button>
           </form>
-        </article>`).join('')}</section>` : '<section class="panel"><h2>Từ vựng</h2><p>Chưa có từ sai cần ôn.</p></section>')+toeicMistakes()+grammarMistakes();
+        </article>`).join('')}</section>` : '<section class="panel"><h2>Từ vựng</h2><p>Chưa có từ sai cần ôn.</p></section>')+toeicMistakes()+grammarMistakes()+readingMistakes();
   }
   function liveRow(id) { rows(); return cachedById.get(id); }
   function cardStatus(id) {

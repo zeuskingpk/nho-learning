@@ -45,6 +45,7 @@ export function validateRoadmapAttempts(state){
     if(row.grammarPractice!==undefined&&(row.grammarPractice!==true||!row.grammarPart||row.correct!==0))
       throw Error('Lượt tự đối chiếu ngữ pháp không hợp lệ.');
     if(row.grammarComplete!==undefined&&(row.grammarComplete!==true||!row.grammarPart))throw Error('Trạng thái hoàn thành ngữ pháp không hợp lệ.');
+    if(row.readingComplete!==undefined&&(row.readingComplete!==true||row.section!=='reading'))throw Error('Trạng thái hoàn thành đọc hiểu không hợp lệ.');
     ids.add(row.id);
   }
 }
@@ -56,7 +57,7 @@ export function roadmapProgress(rows=[],unitId){
     const key=row.unitId+'/'+row.section;
     const task=row.taskId||row.grammarPart;
     const award=task?key+'/'+task:key;
-    if(pass(row)&&!row.grammarPart)awards.add(award);
+    if((pass(row)||row.readingComplete)&&!row.grammarPart)awards.add(award);
     if(task){
       if(!tasks.has(key))tasks.set(key,{count:0,entries:new Map(),grammarComplete:new Set()});
       const group=tasks.get(key);
@@ -69,7 +70,7 @@ export function roadmapProgress(rows=[],unitId){
     }
     const previous=best.get(key);
     if(!previous||row.correct/row.total>previous.correct/previous.total)best.set(key,row);
-    if(pass(row))cleared.add(key);
+    if(pass(row)||row.readingComplete)cleared.add(key);
   }
   for(const [key,group] of tasks){
     if(cleared.has(key))continue;

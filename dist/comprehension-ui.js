@@ -10,7 +10,7 @@ const stamp=time=>new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'
 const lineText=line=>typeof line==='string'?line:line.text;
 const speechText=lesson=>lesson.transcript.map(line=>typeof line==='string'?line:`${line.speaker}. ${line.text}`).join(' ');
 
-export function createComprehension({getState,change,render,esc,top,toast,isBusy,setBusy,makeCard,toeicCards=()=>'',audioFactory=createLearningAudio}){
+export function createComprehension({getState,change,render,esc,top,toast,isBusy,setBusy,makeCard,toeicCards=()=>'',readingView,audioFactory=createLearningAudio}){
   let active=null, playing=false, opening=false;
   const draftKey=id=>'nho-comprehension-draft:'+id;
   function readDraft(lesson){
@@ -101,7 +101,10 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
   function view(mode,id){
     if(mode==='library')return index('read');
     if(Object.hasOwn(titles,mode))return index(mode);
-    if(mode==='lesson'&&comprehensionById.has(id))return practice(comprehensionById.get(id));
+    if(mode==='lesson'&&comprehensionById.has(id)){
+      const lesson=comprehensionById.get(id);
+      return lesson.kind==='read'&&readingView?readingView(lesson):practice(lesson);
+    }
     if(mode==='result'){
       const attempt=getState().comprehensionAttempts?.find(attempt=>attempt.id===id);
       const lesson=attempt&&comprehensionById.get(attempt.lessonId);

@@ -4,6 +4,9 @@ import {createToeicPractice} from './toeic-practice.js';
 import {grammarBanks} from './grammar-turns.js';
 import {createCurriculum} from './curriculum-ui.js';
 import {migrateCurriculumUnit,importCurriculumWords,unitLexicalEntries} from './curriculum-model.js';
+import {createReadingPractice} from './reading-practice-ui.js';
+import {readingSource} from './reading-practice-model.js';
+import {comprehensionById} from './comprehension-model.js';
 import {createUnitWork} from './unit-work-ui.js';
 import {createSpeechPractice} from './speech-practice-ui.js';
 import {sections,skills,questionsFor,roadmapProgress,suggestWords,importRoadmapWords,unitRoute} from './roadmap-model.js';
@@ -28,7 +31,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if((grammarBanks.includes(file)&&(hash.startsWith('#stats')||/^#english\/(?:review\/mistakes|mistakes|retry-grammar)$/.test(hash)))||(file==='toeic-practice.json'&&(/^#exercises(?:\/|$)|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)|^#english\/(?:review\/mistakes|mistakes|retry-exercises)$/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if((grammarBanks.includes(file)&&(hash.startsWith('#stats')||/^#english\/(?:review\/mistakes|mistakes|retry-grammar)$/.test(hash)))||(file==='toeic-practice.json'&&(/^#exercises(?:\/|$)|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)|^#english\/(?:review\/mistakes|mistakes|retry-exercises)$/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||(/^#english\/(?:review\/mistakes|mistakes|retry-reading)$/.test(hash)&&/^(?:reading-a1|index|curriculum)\.json$|\/unit-/.test(file))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
@@ -43,6 +46,8 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     }finally{setBusy(false);}
   }
   const speech=createSpeechPractice({esc,toast,rows,wordActions,save:saveAttempt});
+  const readingPractice=createReadingPractice({state,top,esc,change,render,toast,isBusy,setBusy,
+    addWord:(source,word)=>addWords(source.unit,[word],false),unitWords:wordActions});
   const work=createUnitWork({esc,toast,rows,wordActions,save:saveAttempt,addWords});
   const curriculum=createCurriculum({state,read,missing,change,render,top,esc,toast,freshCard,isBusy,setBusy,learn,review,work,rows});
   const index=()=>read('index.json').data;
@@ -144,12 +149,45 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       ${suggestions.length?`<h3>Từ cần ôn thêm</h3><p>Từ đã trả lời sai · ${suggestions.map(word=>esc(word.word)).join(', ')}</p>
         <button type="button" data-roadmap-words="suggested" data-unit="${unit.id}">Thêm các từ được gợi ý</button>`:''}</section>`;
   }
+  const classicReading=lesson=>readingSource({id:lesson.id,task:lesson,classic:lesson,
+    back:'#comprehension/library',level:lesson.level});
+  const documentReading=task=>readingSource({id:task.id,task,back:readingRoute,level:'A1'});
+  function unitReading(unit,originalA1=false){
+    const id=unit.id+(originalA1?'-reading-text':''),back=unitRoute(unit.id);
+    return readingSource({id,task:unit.reading[0],back,level:unit.level,vocabulary:unit.vocabulary,unit});
+  }
+  function readingById(id){
+    const classic=comprehensionById.get(id);
+    if(classic?.kind==='read')return {source:classicReading(classic)};
+    if(/^a1-doc-/.test(id)){
+      const file='reading-a1.json',data=read(file).data;
+      if(!data)return {file};
+      const task=data.tasks.find(task=>task.id===id);
+      return task?{source:documentReading(task)}:{};
+    }
+    const unitId=id.replace(/-reading-text$/,'');
+    if(!read('index.json').data)return {file:'index.json'};
+    const descriptor=units().find(row=>row.id===unitId&&row.file);
+    if(!descriptor)return {};
+    if(!read(descriptor.file).data)return {file:descriptor.file};
+    const unit=activeUnit(unitId);
+    return unit?{source:unitReading(unit,id!==unitId)}:{file:'curriculum.json'};
+  }
+  function readingMistakes(review=false){
+    const entries=readingPractice.pending(),sources=new Map();
+    for(const id of new Set(entries.map(row=>row.sourceId))){
+      const {source,file}=readingById(id);
+      if(file)return missing(file);
+      if(source)sources.set(id,source);
+    }
+    const visible=entries.filter(row=>sources.get(row.sourceId)?.items.some(q=>q.item.id===row.itemId));
+    return review?readingPractice.review(visible,sources):readingPractice.mistakePanel(visible,sources);
+  }
   function readingLibrary(id){
     const data=read('reading-a1.json').data;
     if(!data)return top('Đọc hiểu A1','',back)+missing('reading-a1.json');
     const task=data.tasks.find(item=>item.id===id);
-    if(task)return top(esc(task.title),esc(task.topic),`<a href="${readingRoute}">← Các bài đọc A1</a>`)+
-      work.view({id:task.id,reading:[task],vocabulary:[]},'reading','',location.hash);
+    if(task)return readingPractice.view(documentReading(task));
     const attempts=rows();
     return top('Đọc hiểu','Bài đọc và câu hỏi theo chủ đề.')+englishTabs('reading')+
       `<section class="panel learn-library" data-learn-library><div class="learn-library-head"><div><span class="tag">A1</span>
@@ -209,19 +247,19 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       `<li><a href="#roadmap/grammar-path/${id}">${esc(read('curriculum.json').data?.grammar.find(item=>item.id===id)?.title||id)}</a></li>`).join('')}</ul></section>`:''}`+wordActions(unit);
     if(!offered.includes(key)&&!(extraListening&&key==='listening'))return top(sections[key],key==='listening'?'Bài nghe đoạn dài sẽ mở khi có tệp âm thanh.':'Chủ đề dự kiến',`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`);
     if(key==='listening'||key==='speaking')return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+speech.view(unit,key,taskId);
-    if(key==='reading'&&unit.level==='A1'){
-      if(taskId==='unit-text')return top(esc(unit.reading[0].title),esc(unit.title.vi),`<a href="${unitRoute(id,'reading')}">← Đọc trong unit</a>`)+work.view({...unit,id:id+'-reading-text',sourceUnitId:id},'reading','',location.hash);
+    if(key==='reading'){
+      if(unit.level!=='A1'||taskId==='unit-text')return readingPractice.view(unitReading(unit,unit.level==='A1'));
       const reading=read('reading-a1.json').data;
       if(!reading)return top('Đọc hiểu A1','',back)+missing('reading-a1.json');
       const index={'a1-unit-01':0,'a1-unit-02':1,'a1-unit-03':3};
       const task=reading.tasks[index[id]];
       if(!task)return readingLibrary();
-      return top(esc(task.title),esc(task.topic),`<a href="${readingRoute}">← Các bài đọc A1</a>`)+
-        `<p><a href="${unitRoute(id,'reading')}/unit-text">Bài đọc cùng chủ đề · ${esc(unit.reading[0].title)}</a></p>`+work.view({...unit,reading:[task]},'reading','',location.hash);
+      return readingPractice.view(documentReading(task))+
+        `<p><a href="${unitRoute(id,'reading')}/unit-text">Bài đọc cùng chủ đề · ${esc(unit.reading[0].title)}</a></p>`;
     }
     if(key==='grammar'&&unit.curriculumGrammarRefs?.length)return top('Ngữ pháp',esc(unit.title.vi),`<a href="${unitRoute(id)}">← Về unit</a>`)+
       '<section class="panel"><h2>Bài ngữ pháp của unit</h2>'+unit.curriculumGrammarRefs.map(lesson=>`<p><a href="#roadmap/grammar-path/${lesson}">${esc(read('curriculum.json').data?.grammar.find(item=>item.id===lesson)?.title||lesson)}</a></p>`).join('')+'</section>'+(unit.version===1&&unit.grammar.theory?work.view(unit,key,taskId):'');
-    if(['reading','writing','grammar','quiz'].includes(key))return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+work.view(unit,key,taskId);
+    if(['writing','grammar','quiz'].includes(key))return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+work.view(unit,key,taskId);
     const token=id+'/'+key;
     liveSection={id,key,unit,questions:questionsFor(unit,key)};
     const practice=()=>questionsForm(liveSection.questions);
@@ -298,5 +336,5 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       }
     }finally{setBusy(false);}
   });
-  return {view,recent,grammarMistakes:curriculum.grammarMistakes,toeic,stats:()=>stats()+curriculum.stats()};
+  return {view,recent,readingMistakes,classicReading:lesson=>readingPractice.view(classicReading(lesson)),grammarMistakes:curriculum.grammarMistakes,toeic,stats:()=>stats()+curriculum.stats()};
 }

@@ -60,7 +60,7 @@ export function reconcileCompanion(state) {
   for (const attempt of state.exerciseAttempts || []) {
     if (attempt.status === 'submitted' && Object.keys(attempt.answers || {}).length) addStudyDay(attempt.finishedAt);
   }
-  for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts','grammarTurns']) {
+  for (const key of ['grammarAttempts','comprehensionAttempts','productionAttempts','roadmapAttempts','grammarTurns','readingTurns']) {
     for (const attempt of state[key]||[]) addStudyDay(attempt.time);
   }
   for(const attempt of state.toeicAttempts||[])if(attempt.time>0)addStudyDay(attempt.time);
