@@ -1,5 +1,6 @@
 import {companionPath} from './companion.js';
 import {englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
+import {createResourceLibrary} from './resource-library.js';
 import {createCurriculum} from './curriculum-ui.js';
 import {migrateCurriculumUnit,importCurriculumWords,unitLexicalEntries} from './curriculum-model.js';
 import {createUnitWork} from './unit-work-ui.js';
@@ -176,8 +177,10 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const [prompt,answer]=extension;
     return page+`<section class="panel"><details><summary>Vận dụng · ${sections[key]}</summary><p>${esc(prompt)}</p><details><summary>Gợi ý tự đối chiếu</summary><p>${esc(answer)}</p></details></details></section>`;
   }
+  const library=createResourceLibrary({read,missing,top,esc,tabs:englishTabs});
   function activityView(id,key,taskId){
     liveSection=null;
+    if(id==='library')return library();
     if(id==='skills')return skillsLibrary();
     if(id==='reading-a1')return readingLibrary(key);
     if(id==='lexicon')return curriculum.vocabulary(key,taskId);

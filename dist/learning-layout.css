@@ -301,3 +301,10 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
 .vocab-level-totals { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0; }
 .vocab-level-totals > div { background: var(--raised); border-radius: 10px; padding: 7px 12px; }
 .vocab-level-totals dd { margin: 2px 0 0; font-weight: 700; }
+
+.toeic-library-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 12px; }
+.toeic-library ul { list-style: none; padding: 0; margin-block: 8px; }
+.toeic-library li { display:flex; flex-wrap:wrap; align-items:center; gap: 4px 12px; border-block-end:1px solid var(--line); }
+.toeic-library a { display: inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+.toeic-library small { color:var(--muted); }
+.toeic-library summary { cursor:pointer; padding-block:10px; }

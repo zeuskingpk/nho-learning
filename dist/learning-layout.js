@@ -13,7 +13,7 @@ export const icon=name=>`<svg class="learn-icon" viewBox="0 0 24 24" aria-hidden
 export const meter=(value,label)=>`<progress class="learn-meter" max="100" value="${value}" aria-label="${label}"></progress>`;
 const categories=[
   ['route','#roadmap','Lộ trình tổng hợp'],['words','#roadmap/lexicon','Từ vựng'],
-  ['grammar','#roadmap/grammar-path','Ngữ pháp'],['reading','#roadmap/reading-a1','Đọc hiểu'],['skills','#roadmap/skills','Luyện kỹ năng']
+  ['grammar','#roadmap/grammar-path','Ngữ pháp'],['reading','#roadmap/reading-a1','Đọc hiểu'],['skills','#roadmap/skills','Luyện kỹ năng'],['library','#roadmap/library','Thư viện']
 ];
 export const segments=(items,current,label)=>`<nav class="learn-segments" aria-label="${label}">${items.map(([id,href,title])=>
   `<a href="${href}" ${id===current?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
