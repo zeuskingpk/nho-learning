@@ -1,3 +1,4 @@
+import {withToeicVocabulary} from './toeic-f-vocabulary.js';
 import {authoredSentences} from './sentence-examples.js';
 import {roadmapProgress} from './roadmap-model.js';
 import {companionPath} from './companion.js';
@@ -16,7 +17,13 @@ export const curriculumCredits=`<section class="panel"><h2>Nguồn dữ liệu &
 
 export function createCurriculum({state,read,missing,change,render,top,esc,toast,freshCard,isBusy,setBusy,learn,review,work,rows}){
   const topics=createEnglishTopics({state,esc});
-  const data=()=>read('curriculum.json').data;
+  let original,supplementary,combined;
+  const data=()=>{
+    const base=read('curriculum.json').data;
+    const extra=base&&read('toeic-f-vocabulary.json').data;
+    if(base!==original||extra!==supplementary){original=base;supplementary=extra;combined=withToeicVocabulary(base,extra);}
+    return combined;
+  };
   const audio=createLearningAudio({notify:toast});
   const back='<a href="#roadmap">← Lộ trình tiếng Anh</a>';
   window.addEventListener('hashchange',()=>{if(!location.hash.startsWith(root))audio.stop();});

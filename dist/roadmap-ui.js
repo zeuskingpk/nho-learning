@@ -82,7 +82,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         ${meter(score(unit),'Tiến độ unit')}<p class="sub">${done}/${activities.length} hoạt động đạt · ${score(unit)}%</p>
         <a class="english-start" href="${unitRoute(unit.id)}">${complete(unit)?'Ôn lại':score(unit)?'Học tiếp':'Bắt đầu'} →</a>`};
     }),{label:'Hành trình học theo unit',list:layout==='list'});
-    return top('Lộ trình tiếng Anh','Chọn unit và hoạt động phù hợp với bạn.')+englishTabs('route')+levelView({choices,active:level.id,esc,
+    return top('Lộ trình tiếng Anh','Chọn unit và hoạt động phù hợp với bạn.')+englishTabs('route')+`<section class="panel"><a class="vocab-entry" href="#toeic-f">TOEIC 650+ <span>Bài tập, nghe và tài liệu →</span></a></section>`+levelView({choices,active:level.id,esc,
       content:`<section class="panel learn-banner"><div><p class="kicker">Unit theo chủ đề</p><h2>${esc(level.label)}</h2><p>${esc(level.goal)}</p><p><a href="#roadmap/placement">Tự kiểm tra điểm bắt đầu · 6 câu</a></p>
       ${meter(choices.find(row=>row.id===level.id).percent,'Tiến độ trình độ')}
       <p class="sub">${units.filter(complete).length}/${units.length} unit đạt</p>
