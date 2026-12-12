@@ -5242,6 +5242,800 @@
       "note": "",
       "reviewed": true,
       "editorial": "nho-core"
+    },
+    "raincoat-noun": {
+      "id": "raincoat-noun",
+      "headword": "raincoat",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "weather",
+        "lifestyle"
+      ],
+      "viMeaning": "áo mưa",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "My raincoat is on the chair.",
+          "vi": "Áo mưa của tôi ở trên ghế."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "sunny-adjective": {
+      "id": "sunny-adjective",
+      "headword": "sunny",
+      "pos": "adjective",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "weather"
+      ],
+      "viMeaning": "có nắng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "It is sunny, so we can eat outside.",
+          "vi": "Trời có nắng nên chúng ta có thể ăn ở ngoài."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "knee-noun": {
+      "id": "knee-noun",
+      "headword": "knee",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "body"
+      ],
+      "viMeaning": "đầu gối",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "My knee hurts when I run.",
+          "vi": "Đầu gối của tôi đau khi tôi chạy."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "finger-noun": {
+      "id": "finger-noun",
+      "headword": "finger",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "body",
+        "arts"
+      ],
+      "viMeaning": "ngón tay",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Put your finger on the blue circle.",
+          "vi": "Đặt ngón tay lên vòng tròn xanh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "walk-noun": {
+      "id": "walk-noun",
+      "headword": "walk",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "lifestyle",
+        "hobbies"
+      ],
+      "viMeaning": "cuộc đi bộ",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We take a short walk after dinner.",
+          "vi": "Chúng tôi đi bộ một lát sau bữa tối."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "picnic-noun": {
+      "id": "picnic-noun",
+      "headword": "picnic",
+      "pos": "noun",
+      "cefr": "A1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "events",
+        "hobbies"
+      ],
+      "viMeaning": "buổi dã ngoại",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Our class picnic is on Sunday.",
+          "vi": "Lớp chúng tôi đi dã ngoại vào Chủ nhật."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "shower-noun": {
+      "id": "shower-noun",
+      "headword": "shower",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "weather"
+      ],
+      "viMeaning": "cơn mưa rào",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "A short shower interrupted our picnic.",
+          "vi": "Một cơn mưa rào ngắn làm gián đoạn buổi dã ngoại."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "charger-noun": {
+      "id": "charger-noun",
+      "headword": "charger",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "phone"
+      ],
+      "viMeaning": "bộ sạc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Can I borrow your charger before the trip?",
+          "vi": "Tôi mượn bộ sạc của bạn trước chuyến đi được không?"
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "voicemail-noun": {
+      "id": "voicemail-noun",
+      "headword": "voicemail",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "phone",
+        "jobs"
+      ],
+      "viMeaning": "thư thoại",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Leave a voicemail if the office is closed.",
+          "vi": "Hãy để lại lời nhắn thoại nếu văn phòng đóng cửa."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "screen-noun": {
+      "id": "screen-noun",
+      "headword": "screen",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "phone"
+      ],
+      "viMeaning": "màn hình",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Tap the map on your screen.",
+          "vi": "Chạm vào bản đồ trên màn hình."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "weekday-noun": {
+      "id": "weekday-noun",
+      "headword": "weekday",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "time",
+        "lifestyle"
+      ],
+      "viMeaning": "ngày trong tuần từ thứ Hai đến thứ Sáu",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The pool opens earlier on weekdays.",
+          "vi": "Hồ bơi mở sớm hơn vào các ngày từ thứ Hai đến thứ Sáu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "proud-adjective": {
+      "id": "proud-adjective",
+      "headword": "proud",
+      "pos": "adjective",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "feelings"
+      ],
+      "viMeaning": "tự hào",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "I'm proud of the picture I painted.",
+          "vi": "Tôi tự hào về bức tranh mình vẽ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "ticket-office-noun": {
+      "id": "ticket-office-noun",
+      "headword": "ticket office",
+      "pos": "noun",
+      "cefr": "A2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "events",
+        "arts"
+      ],
+      "viMeaning": "phòng vé",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The ticket office opens an hour before the play.",
+          "vi": "Phòng vé mở một giờ trước vở kịch."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "budget-noun": {
+      "id": "budget-noun",
+      "headword": "budget",
+      "pos": "noun",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "money",
+        "business"
+      ],
+      "viMeaning": "ngân sách",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Our budget covers the room but not the food.",
+          "vi": "Ngân sách đủ trả tiền phòng nhưng chưa tính thức ăn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "password-noun": {
+      "id": "password-noun",
+      "headword": "password",
+      "pos": "noun",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "security",
+        "phone"
+      ],
+      "viMeaning": "mật khẩu",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Use a different password for your school account.",
+          "vi": "Hãy dùng mật khẩu riêng cho tài khoản trường."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "permission-noun": {
+      "id": "permission-noun",
+      "headword": "permission",
+      "pos": "noun",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "security",
+        "society"
+      ],
+      "viMeaning": "sự cho phép",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The club needs your permission to publish the photo.",
+          "vi": "Câu lạc bộ cần bạn cho phép mới được đăng ảnh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "recycle-verb": {
+      "id": "recycle-verb",
+      "headword": "recycle",
+      "pos": "verb",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "environment",
+        "lifestyle"
+      ],
+      "viMeaning": "tái chế",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "We recycle glass at the collection point.",
+          "vi": "Chúng tôi tái chế thủy tinh tại điểm thu gom."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "broadcast-noun": {
+      "id": "broadcast-noun",
+      "headword": "broadcast",
+      "pos": "noun",
+      "cefr": "B1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "media",
+        "events"
+      ],
+      "viMeaning": "chương trình phát sóng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The evening broadcast included a local interview.",
+          "vi": "Chương trình phát sóng buổi tối có một cuộc phỏng vấn tại địa phương."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "habitat-noun": {
+      "id": "habitat-noun",
+      "headword": "habitat",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "environment",
+        "science"
+      ],
+      "viMeaning": "môi trường sống tự nhiên",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The wetland provides a habitat for several rare birds.",
+          "vi": "Vùng đất ngập nước là môi trường sống của nhiều loài chim quý hiếm."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "tuition-noun": {
+      "id": "tuition-noun",
+      "headword": "tuition",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "education",
+        "money"
+      ],
+      "viMeaning": "học phí hoặc sự giảng dạy tùy ngữ cảnh",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The grant covers tuition but not accommodation.",
+          "vi": "Khoản tài trợ chi trả học phí nhưng không chi trả chỗ ở."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "coverage-noun": {
+      "id": "coverage-noun",
+      "headword": "coverage",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "media",
+        "global"
+      ],
+      "viMeaning": "việc đưa tin",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Local coverage focused on the families who had moved.",
+          "vi": "Truyền thông địa phương tập trung đưa tin về các gia đình đã di chuyển."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "trade-route-noun": {
+      "id": "trade-route-noun",
+      "headword": "trade route",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "global",
+        "business"
+      ],
+      "viMeaning": "tuyến thương mại",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The port grew beside a busy trade route.",
+          "vi": "Cảng phát triển cạnh một tuyến thương mại nhộn nhịp."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "consent-noun": {
+      "id": "consent-noun",
+      "headword": "consent",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "security",
+        "society"
+      ],
+      "viMeaning": "sự đồng thuận",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The researchers sought consent before recording the interviews.",
+          "vi": "Nhóm nghiên cứu xin phép trước khi ghi âm phỏng vấn."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "portrait-noun": {
+      "id": "portrait-noun",
+      "headword": "portrait",
+      "pos": "noun",
+      "cefr": "B2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "arts",
+        "identity"
+      ],
+      "viMeaning": "chân dung",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The portrait shows the musician away from the stage.",
+          "vi": "Bức chân dung thể hiện người nhạc công khi rời sân khấu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "displacement-noun": {
+      "id": "displacement-noun",
+      "headword": "displacement",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "global",
+        "environment"
+      ],
+      "viMeaning": "sự di dời khỏi nơi sinh sống",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The report distinguishes seasonal migration from displacement after floods.",
+          "vi": "Báo cáo phân biệt di cư theo mùa với việc buộc phải di dời sau lũ."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "procurement-noun": {
+      "id": "procurement-noun",
+      "headword": "procurement",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "business",
+        "society"
+      ],
+      "viMeaning": "việc mua sắm hàng hóa hoặc dịch vụ của tổ chức",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The council published its procurement criteria before inviting bids.",
+          "vi": "Hội đồng công bố tiêu chí mua sắm trước khi mời thầu."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "attribution-noun": {
+      "id": "attribution-noun",
+      "headword": "attribution",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "media",
+        "arts"
+      ],
+      "viMeaning": "việc xác định tác giả hoặc nguồn gốc",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "A newly discovered sketch cast doubt on the painting's attribution.",
+          "vi": "Bản phác thảo mới được tìm thấy làm dấy lên nghi vấn về tác giả của bức tranh."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "disclosure-noun": {
+      "id": "disclosure-noun",
+      "headword": "disclosure",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "security",
+        "business"
+      ],
+      "viMeaning": "việc công bố thông tin",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The contract requires disclosure of any financial interest.",
+          "vi": "Hợp đồng yêu cầu công bố mọi quyền lợi tài chính liên quan."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "provenance-noun": {
+      "id": "provenance-noun",
+      "headword": "provenance",
+      "pos": "noun",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "arts",
+        "security"
+      ],
+      "viMeaning": "lịch sử nguồn gốc và quyền sở hữu",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "A receipt from 1890 fills a gap in the violin's provenance.",
+          "vi": "Một biên lai năm 1890 bổ sung phần còn thiếu trong lịch sử sở hữu cây vĩ cầm."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "commensurate-adjective": {
+      "id": "commensurate-adjective",
+      "headword": "commensurate",
+      "pos": "adjective",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "career",
+        "business"
+      ],
+      "viMeaning": "tương xứng",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "The committee asked whether the fee was commensurate with the work involved.",
+          "vi": "Ủy ban đặt câu hỏi liệu mức phí có tương xứng với lượng công việc hay không."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "corroborate-verb": {
+      "id": "corroborate-verb",
+      "headword": "corroborate",
+      "pos": "verb",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "science",
+        "media"
+      ],
+      "viMeaning": "củng cố bằng chứng độc lập",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Two independent records corroborate the witness's account of the date.",
+          "vi": "Hai hồ sơ độc lập củng cố lời nhân chứng về ngày xảy ra sự việc."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
+    },
+    "disparity-noun": {
+      "id": "disparity-noun",
+      "headword": "disparity",
+      "pos": "noun",
+      "cefr": "C2",
+      "tier": "core",
+      "freqRank": null,
+      "topics": [
+        "global",
+        "education"
+      ],
+      "viMeaning": "sự chênh lệch đáng kể",
+      "ipa": "",
+      "examples": [
+        {
+          "en": "Average scores concealed a widening disparity between districts.",
+          "vi": "Điểm trung bình che khuất chênh lệch ngày càng lớn giữa các quận."
+        }
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "note": "",
+      "reviewed": true,
+      "editorial": "nho-core"
     }
   },
   "unitGrammar": {
@@ -7016,6 +7810,80 @@
         "eccentricity-noun",
         "unpromising-adjective",
         "quirk-noun"
+      ]
+    },
+    {
+      "id": "a1-applied",
+      "level": "A1",
+      "title": "Vật dụng, cơ thể và hoạt động ngoài trời",
+      "words": [
+        "raincoat-noun",
+        "sunny-adjective",
+        "knee-noun",
+        "finger-noun",
+        "walk-noun",
+        "picnic-noun"
+      ]
+    },
+    {
+      "id": "a2-applied",
+      "level": "A2",
+      "title": "Điện thoại, thời tiết và lịch hẹn",
+      "words": [
+        "shower-noun",
+        "charger-noun",
+        "voicemail-noun",
+        "screen-noun",
+        "weekday-noun",
+        "proud-adjective",
+        "ticket-office-noun"
+      ]
+    },
+    {
+      "id": "b1-applied",
+      "level": "B1",
+      "title": "Thông tin, ngân sách và đời sống chung",
+      "words": [
+        "budget-noun",
+        "password-noun",
+        "permission-noun",
+        "recycle-verb",
+        "broadcast-noun"
+      ]
+    },
+    {
+      "id": "b2-applied",
+      "level": "B2",
+      "title": "Môi trường, truyền thông và giao thương",
+      "words": [
+        "habitat-noun",
+        "tuition-noun",
+        "coverage-noun",
+        "trade-route-noun",
+        "consent-noun",
+        "portrait-noun"
+      ]
+    },
+    {
+      "id": "c1-applied",
+      "level": "C1",
+      "title": "Nguồn tin, quản trị và di cư",
+      "words": [
+        "displacement-noun",
+        "procurement-noun",
+        "attribution-noun",
+        "disclosure-noun"
+      ]
+    },
+    {
+      "id": "c2-applied",
+      "level": "C2",
+      "title": "Đọc bằng chứng và đánh giá mức độ",
+      "words": [
+        "provenance-noun",
+        "commensurate-adjective",
+        "corroborate-verb",
+        "disparity-noun"
       ]
     }
   ]

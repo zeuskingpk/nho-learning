@@ -51,7 +51,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
     const lessons=comprehensionLessons.filter(lesson=>lesson.kind===kind);
     const cards=lessons.map(lesson=>{
       const latest=history.find(attempt=>attempt.lessonId===lesson.id);
-      const info=kind==='listen'?(lesson.transcript.length>1?'Hội thoại':'Câu ngắn'):`${lesson.paragraphs.length} đoạn`;
+      const info=kind==='listen'?(lesson.transcript.some(line=>line.speaker)?'Hội thoại':'Bài nghe'):`${lesson.paragraphs.length} đoạn`;
       return `<a class="deck" href="#comprehension/lesson/${lesson.id}"><span class="tag">${lesson.level} · ${info}</span><h3>${esc(lesson.title)}</h3><p>${lesson.questions.length} câu hỏi${latest?` · Lần gần nhất ${latest.score}/${latest.total}`:''}</p></a>`;
     }).join('');
     return top(titles[kind],kind==='listen'?'Nghe rồi trả lời câu hỏi. Transcript mở sau khi nộp.':'Đọc, trả lời câu hỏi và tóm tắt bằng lời của bạn.','<a href="#english">← Tiếng Anh</a>')+
@@ -71,7 +71,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
     if(active?.lesson!==lesson)active={lesson,draft:readDraft(lesson),id:crypto.randomUUID()};
     const {draft}=active;
     const isListen=lesson.kind==='listen', count=lesson.paragraphs?.join(' ').split(/\s+/).length||0;
-    return top(esc(lesson.title),`${lesson.level} · ${isListen?(lesson.transcript.length>1?'Hội thoại':'Câu ngắn'):`Khoảng ${Math.max(1,Math.ceil(count/110))} phút đọc`}`,`<a href="#comprehension/${lesson.kind}">← ${titles[lesson.kind]}</a>`)+
+    return top(esc(lesson.title),`${lesson.level} · ${isListen?(lesson.transcript.some(line=>line.speaker)?'Hội thoại':'Bài nghe'):`Khoảng ${Math.max(1,Math.ceil(count/110))} phút đọc`}`,`<a href="#comprehension/${lesson.kind==='read'?'library':lesson.kind}">← ${titles[lesson.kind]}</a>`)+
       (isListen?`<section class="panel comprehension-panel"><h2>Âm thanh</h2><div id="comprehension-player" data-lesson="${lesson.id}">${playerControls(draft)}</div><p class="sub">Giọng đọc tiếng Anh của thiết bị. Lời thoại hiện sau khi nộp bài.</p></section>`:readingText(lesson,draft,true))+
       `<form id="comprehension-answer" class="panel comprehension-panel">
         <h2>Câu hỏi</h2>${lesson.questions.map((question,i)=>`<fieldset><legend>${i+1}. ${esc(question.prompt)}</legend>
@@ -83,7 +83,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
       </form>`;
   }
   function results(attempt,lesson){
-    return top(esc(lesson.title),`${attempt.score}/${attempt.total} câu đúng · ${stamp(attempt.time)}`,`<a href="#comprehension/${lesson.kind}">← ${titles[lesson.kind]}</a>`)+
+    return top(esc(lesson.title),`${attempt.score}/${attempt.total} câu đúng · ${stamp(attempt.time)}`,`<a href="#comprehension/${lesson.kind==='read'?'library':lesson.kind}">← ${titles[lesson.kind]}</a>`)+
       `<section class="panel comprehension-panel"><h2>Kết quả</h2>${lesson.kind==='listen'?`<p>${attempt.listens} lượt phát · ${Math.max(0,attempt.listens-1)} lượt nghe lại</p>`:''}
       ${lesson.questions.map((question,i)=>{
         const input=question.type==='choice'?question.options[attempt.answers[i]]:attempt.answers[i];
@@ -97,6 +97,7 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
       readingText(lesson,attempt,false)+`<section class="panel comprehension-panel"><h2>Tự soát phần tóm tắt</h2>${attempt.summary?`<p class="comprehension-preserve" lang="en">${esc(attempt.summary)}</p>`:'<p>Bạn chưa viết phần tóm tắt.</p>'}<p>Kiểm tra xem bạn đã nêu ý chính, giữ chi tiết quan trọng và diễn đạt bằng lời riêng chưa.</p><details><summary>Xem bản tóm tắt tham khảo</summary><p lang="en">${esc(lesson.sample)}</p></details>${terms(lesson,true)}</section>`);
   }
   function view(mode,id){
+    if(mode==='library')return index('read');
     if(Object.hasOwn(titles,mode))return index(mode);
     if(mode==='lesson'&&comprehensionById.has(id))return practice(comprehensionById.get(id));
     if(mode==='result'){

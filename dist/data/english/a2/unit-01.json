@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "a2-unit-01",
+  "level": "A2",
+  "topic": "Mua vừa đủ",
+  "title": {
+    "en": "At the market",
+    "vi": "Mua vừa đủ"
+  },
+  "objectivesVi": [
+    "Hỏi giá nguyên hộp rồi chọn số lượng mình muốn.",
+    "Viết lời nhắn nhờ bạn mua trái cây, nêu số lượng và giới hạn chi tiêu."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "a bag of pears",
+      "pos": "cụm danh từ",
+      "ipa": "/ə bæɡ əv peəz/",
+      "meaningVi": "một túi lê",
+      "example": {
+        "en": "She bought a bag of pears for lunch.",
+        "vi": "Cô ấy mua một túi lê cho bữa trưa."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "a whole box",
+      "pos": "cụm danh từ",
+      "ipa": "/ə həʊl bɒks/",
+      "meaningVi": "nguyên một hộp",
+      "example": {
+        "en": "We shared a whole box of apples.",
+        "vi": "Chúng tôi chia nhau nguyên hộp táo."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “She bought a bag of pears for lunch.”, “a bag of pears” có nghĩa gì?",
+      "options": [
+        "một túi lê",
+        "nguyên một hộp",
+        "tổng số tiền"
+      ],
+      "answer": 0,
+      "explanationVi": "Cô ấy mua một túi lê cho bữa trưa.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “We shared a whole box of apples.”, “a whole box” có nghĩa gì?",
+      "options": [
+        "tổng số tiền",
+        "nguyên một hộp",
+        "một túi lê"
+      ],
+      "answer": 1,
+      "explanationVi": "Chúng tôi chia nhau nguyên hộp táo.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "a2-g07"
+  ],
+  "grammar": {
+    "title": "How much hỏi giá. How many hỏi số lượng.",
+    "explanationVi": "How much hỏi giá. How many hỏi số lượng.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "How ___ are the pears?",
+        "options": [
+          "many",
+          "often",
+          "much"
+        ],
+        "answer": 2,
+        "explanationVi": "How much hỏi giá. How many hỏi số lượng."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "How much hỏi giá. How many hỏi số lượng.",
+      "How much are the pears?"
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "The red apples are cheaper than the green ones today. Both cost less if you buy a whole box, but we can't sell half a box at that price.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Loại táo nào rẻ hơn?",
+          "options": [
+            "Cả hai bằng nhau",
+            "Táo đỏ",
+            "Táo xanh"
+          ],
+          "answer": 1,
+          "explanationVi": "Cheaper than so sánh giá của hai loại."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Có thể mua nửa hộp với giá ưu đãi theo hộp không?",
+          "options": [
+            "Không, phải mua nguyên hộp",
+            "Có, nếu mua táo xanh",
+            "Có, nếu đến hôm nay"
+          ],
+          "answer": 0,
+          "explanationVi": "Người bán nói không áp dụng giá cả hộp cho nửa hộp."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Mua vừa đủ",
+      "kind": "prompt",
+      "promptVi": "Hỏi giá nguyên hộp rồi chọn số lượng mình muốn.",
+      "modelEn": "How much is a whole box? I only need four apples. Can I buy four red ones, please?",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu đủ số lượng và đúng ngân sách."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Mua vừa đủ",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "A stall sells pears for two pounds a bag. A bag has six pears. I need eight pears, so the seller offers two extra pears for one pound. I pay three pounds in all."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Khách mua thêm vì sao?",
+          "options": [
+            "Cần tám quả",
+            "Muốn hai túi đầy",
+            "Chỉ có một bảng"
+          ],
+          "answer": 0,
+          "explanationVi": "Sáu quả trong túi chưa đủ tám quả.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Tổng giá tám quả lê là bao nhiêu?",
+          "options": [
+            "£6",
+            "£2",
+            "£3"
+          ],
+          "answer": 2,
+          "explanationVi": "Một túi giá £2, hai quả thêm giá £1.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Hỏi giá hai túi bằng how much.",
+          "modelEn": "How much are two bags?",
+          "explanationVi": "are đi với chủ ngữ số nhiều two bags."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Mua vừa đủ",
+      "promptVi": "Viết lời nhắn nhờ bạn mua trái cây, nêu số lượng và giới hạn chi tiêu.",
+      "hints": [
+        "How much is a whole box?"
+      ],
+      "modelEn": "Could you buy a bag of pears on your way home? We need six pears for lunch. Please spend no more than three pounds. Thanks!",
+      "minWords": 20,
+      "maxWords": 45,
+      "rubricVi": {
+        "structure": "Trình bày rõ đủ số lượng và đúng ngân sách.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "How much hỏi giá. How many hỏi số lượng.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Loại táo nào rẻ hơn?",
+      "options": [
+        "Cả hai bằng nhau",
+        "Táo đỏ",
+        "Táo xanh"
+      ],
+      "answer": 1,
+      "explanationVi": "Cheaper than so sánh giá của hai loại.",
+      "skill": "listening",
+      "audioEn": "The red apples are cheaper than the green ones today. Both cost less if you buy a whole box, but we can't sell half a box at that price."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "How ___ are the pears?",
+      "options": [
+        "many",
+        "often",
+        "much"
+      ],
+      "answer": 2,
+      "explanationVi": "How much hỏi giá. How many hỏi số lượng.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Khách mua thêm vì sao?",
+      "options": [
+        "Cần tám quả",
+        "Muốn hai túi đầy",
+        "Chỉ có một bảng"
+      ],
+      "answer": 0,
+      "explanationVi": "Sáu quả trong túi chưa đủ tám quả.",
+      "skill": "reading",
+      "passageEn": "A stall sells pears for two pounds a bag. A bag has six pears. I need eight pears, so the seller offers two extra pears for one pound. I pay three pounds in all."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “She bought a bag of pears for lunch.”, “a bag of pears” có nghĩa gì?",
+      "options": [
+        "một túi lê",
+        "nguyên một hộp",
+        "tổng số tiền"
+      ],
+      "answer": 0,
+      "explanationVi": "Cô ấy mua một túi lê cho bữa trưa.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

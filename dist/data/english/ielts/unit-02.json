@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "ielts-unit-02",
+  "level": "IELTS",
+  "topic": "Chọn bằng chứng dưới áp lực giờ",
+  "title": {
+    "en": "Timed practice",
+    "vi": "Chọn bằng chứng dưới áp lực giờ"
+  },
+  "objectivesVi": [
+    "Chuẩn bị 30 giây rồi nói trong một phút: giải thích điều có thể và chưa thể suy ra từ số tiền hoàn.",
+    "Đặt đồng hồ năm phút. Viết đoạn trả lời nhận định “Tám người đã bỏ học”. Dành phút cuối kiểm tra xem chứng cứ có đủ không."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "refundable deposit",
+      "pos": "cụm danh từ",
+      "ipa": "/rɪˈfʌndəbəl dɪˈpɒzɪt/",
+      "meaningVi": "tiền đặt cọc có thể hoàn",
+      "example": {
+        "en": "The course requires a refundable deposit.",
+        "vi": "Khóa học yêu cầu một khoản đặt cọc có thể hoàn lại."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "eligible for",
+      "pos": "cụm tính từ",
+      "ipa": "/ˈelɪdʒəbəl fə/",
+      "meaningVi": "đủ điều kiện nhận",
+      "example": {
+        "en": "Regular attendees are eligible for a refund.",
+        "vi": "Người tham dự đều đặn đủ điều kiện nhận tiền hoàn."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “The course requires a refundable deposit.”, “refundable deposit” có nghĩa gì?",
+      "options": [
+        "trả góp",
+        "tiền đặt cọc có thể hoàn",
+        "đủ điều kiện nhận"
+      ],
+      "answer": 1,
+      "explanationVi": "Khóa học yêu cầu một khoản đặt cọc có thể hoàn lại.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “Regular attendees are eligible for a refund.”, “eligible for” có nghĩa gì?",
+      "options": [
+        "tiền đặt cọc có thể hoàn",
+        "trả góp",
+        "đủ điều kiện nhận"
+      ],
+      "answer": 2,
+      "explanationVi": "Người tham dự đều đặn đủ điều kiện nhận tiền hoàn.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "b2-g05"
+  ],
+  "grammar": {
+    "title": "May have + phân từ diễn tả khả năng trong quá khứ.",
+    "explanationVi": "May have + phân từ diễn tả khả năng trong quá khứ.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "Some swimmers may ___ forgotten to apply.",
+        "options": [
+          "have",
+          "be",
+          "had"
+        ],
+        "answer": 0,
+        "explanationVi": "May have + phân từ diễn tả khả năng trong quá khứ."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "May have + phân từ diễn tả khả năng trong quá khứ.",
+      "Some swimmers may have forgotten to apply."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "You'll have three minutes to read the notes before the discussion. Use the final minute to pick a detail that challenges your first impression. You won't be asked to summarise every figure. What matters is whether your conclusion follows from the evidence you've selected.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Nên dành phút cuối để làm gì?",
+          "options": [
+            "Chép hết số liệu",
+            "Đọc to ghi chú",
+            "Tìm chi tiết thách thức nhận định ban đầu"
+          ],
+          "answer": 2,
+          "explanationVi": "The final minute to pick a detail xác định nhiệm vụ."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Người dự thảo luận có phải tóm tắt mọi con số không?",
+          "options": [
+            "Có, phải đọc hết số liệu",
+            "Không, cần chọn bằng chứng cho kết luận",
+            "Chỉ cần nói số lớn nhất"
+          ],
+          "answer": 1,
+          "explanationVi": "What matters is whether ... nêu tiêu chí đánh giá lập luận."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Chọn bằng chứng dưới áp lực giờ",
+      "kind": "prompt",
+      "promptVi": "Chuẩn bị 30 giây rồi nói trong một phút: giải thích điều có thể và chưa thể suy ra từ số tiền hoàn.",
+      "modelEn": "Twelve participants must have attended at least five sessions because they received refunds. There may have been others who qualified but never claimed the money. To estimate attendance accurately, I'd ask for the register rather than the payment record.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu kết luận và giới hạn chứng cứ."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Chọn bằng chứng dưới áp lực giờ",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "A six-week swimming course advertised free admission for local residents. A note below the timetable required participants to pay a refundable deposit. Anyone attending at least five sessions could claim it back. The report recorded twenty deposits but only twelve refunds. It did not record how many eligible swimmers actually requested a refund."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Có thể suy ra điều nào?",
+          "options": [
+            "Tám người bỏ học",
+            "Ít nhất mười hai người đủ điều kiện hoàn tiền",
+            "Chỉ mười hai người dự đủ"
+          ],
+          "answer": 1,
+          "explanationVi": "Người nhận hoàn tiền phải đủ điều kiện; người đủ điều kiện có thể chưa yêu cầu.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Một người dự năm buổi nhưng quên yêu cầu hoàn tiền thuộc nhóm nào?",
+          "options": [
+            "Đủ điều kiện nhưng chưa nhận tiền",
+            "Chưa đủ điều kiện",
+            "Đã bị loại khỏi khóa học"
+          ],
+          "answer": 0,
+          "explanationVi": "Ít nhất năm buổi là điều kiện; đủ điều kiện chưa đồng nghĩa đã nhận.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Nêu khả năng một số người đủ điều kiện đã không yêu cầu hoàn tiền.",
+          "modelEn": "Some eligible swimmers may not have claimed a refund.",
+          "explanationVi": "May not have claimed thể hiện suy đoán về quá khứ, không khẳng định chắc chắn."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Chọn bằng chứng dưới áp lực giờ",
+      "promptVi": "Đặt đồng hồ năm phút. Viết đoạn trả lời nhận định “Tám người đã bỏ học”. Dành phút cuối kiểm tra xem chứng cứ có đủ không.",
+      "hints": [
+        "Twelve refunds set a lower bound on the number eligible."
+      ],
+      "modelEn": "The payment record does not establish that eight swimmers dropped out. It shows that twenty people paid a deposit and twelve obtained a refund. A participant who attended five sessions but forgot to apply would appear among the remaining eight. The attendance register would distinguish that case from someone who stopped coming after the first week.",
+      "minWords": 44,
+      "maxWords": 101,
+      "rubricVi": {
+        "structure": "Trình bày rõ kết luận và giới hạn chứng cứ.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "May have + phân từ diễn tả khả năng trong quá khứ.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Nên dành phút cuối để làm gì?",
+      "options": [
+        "Chép hết số liệu",
+        "Đọc to ghi chú",
+        "Tìm chi tiết thách thức nhận định ban đầu"
+      ],
+      "answer": 2,
+      "explanationVi": "The final minute to pick a detail xác định nhiệm vụ.",
+      "skill": "listening",
+      "audioEn": "You'll have three minutes to read the notes before the discussion. Use the final minute to pick a detail that challenges your first impression. You won't be asked to summarise every figure. What matters is whether your conclusion follows from the evidence you've selected."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "Some swimmers may ___ forgotten to apply.",
+      "options": [
+        "have",
+        "be",
+        "had"
+      ],
+      "answer": 0,
+      "explanationVi": "May have + phân từ diễn tả khả năng trong quá khứ.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Có thể suy ra điều nào?",
+      "options": [
+        "Tám người bỏ học",
+        "Ít nhất mười hai người đủ điều kiện hoàn tiền",
+        "Chỉ mười hai người dự đủ"
+      ],
+      "answer": 1,
+      "explanationVi": "Người nhận hoàn tiền phải đủ điều kiện; người đủ điều kiện có thể chưa yêu cầu.",
+      "skill": "reading",
+      "passageEn": "A six-week swimming course advertised free admission for local residents. A note below the timetable required participants to pay a refundable deposit. Anyone attending at least five sessions could claim it back. The report recorded twenty deposits but only twelve refunds. It did not record how many eligible swimmers actually requested a refund."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “The course requires a refundable deposit.”, “refundable deposit” có nghĩa gì?",
+      "options": [
+        "trả góp",
+        "tiền đặt cọc có thể hoàn",
+        "đủ điều kiện nhận"
+      ],
+      "answer": 1,
+      "explanationVi": "Khóa học yêu cầu một khoản đặt cọc có thể hoàn lại.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

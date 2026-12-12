@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "b2-unit-01",
+  "level": "B2",
+  "topic": "Trình bày trước hội đồng",
+  "title": {
+    "en": "Ideas worth sharing",
+    "vi": "Trình bày trước hội đồng"
+  },
+  "objectivesVi": [
+    "Trình bày một đề xuất, ghi nhận chi phí rồi nêu điều kiện thử nghiệm.",
+    "Viết đề xuất giúp sinh viên dùng thêm tuần chuẩn bị mà vẫn tiếp cận được phòng tập."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "on condition that",
+      "pos": "liên từ",
+      "ipa": "/ɒn kənˈdɪʃən ðæt/",
+      "meaningVi": "với điều kiện là",
+      "example": {
+        "en": "We can borrow the hall on condition that we clean it.",
+        "vi": "Chúng ta được mượn hội trường với điều kiện phải dọn sạch."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "in advance",
+      "pos": "cụm trạng từ",
+      "ipa": "/ɪn ədˈvɑːns/",
+      "meaningVi": "trước thời điểm diễn ra",
+      "example": {
+        "en": "Please send the agenda in advance.",
+        "vi": "Vui lòng gửi trước chương trình họp."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “We can borrow the hall on condition that we clean it.”, “on condition that” có nghĩa gì?",
+      "options": [
+        "đến muộn",
+        "với điều kiện là",
+        "trước thời điểm diễn ra"
+      ],
+      "answer": 1,
+      "explanationVi": "Chúng ta được mượn hội trường với điều kiện phải dọn sạch.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “Please send the agenda in advance.”, “in advance” có nghĩa gì?",
+      "options": [
+        "với điều kiện là",
+        "đến muộn",
+        "trước thời điểm diễn ra"
+      ],
+      "answer": 2,
+      "explanationVi": "Vui lòng gửi trước chương trình họp.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "b1-g03"
+  ],
+  "grammar": {
+    "title": "Mệnh đề điều kiện về tương lai dùng hiện tại đơn.",
+    "explanationVi": "Mệnh đề điều kiện về tương lai dùng hiện tại đơn.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "The extension will help provided the studio ___ open.",
+        "options": [
+          "stays",
+          "would stay",
+          "staying"
+        ],
+        "answer": 0,
+        "explanationVi": "Mệnh đề điều kiện về tương lai dùng hiện tại đơn."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "Mệnh đề điều kiện về tương lai dùng hiện tại đơn.",
+      "The extension will help provided the studio stays open."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "Our team tried sending a short outline before each meeting. Discussions got shorter, although people spent longer preparing. I wouldn't claim we saved time overall. What changed was who had a chance to contribute: quieter colleagues began sending questions in advance.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Lợi ích nào có bằng chứng trực tiếp?",
+          "options": [
+            "Tổng thời gian giảm",
+            "Mọi người thích họp dài",
+            "Người ít phát biểu có thêm cơ hội tham gia"
+          ],
+          "answer": 2,
+          "explanationVi": "Người nói phân biệt tiết kiệm thời gian với cơ hội đóng góp."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Vì sao họp ngắn hơn chưa chắc tiết kiệm thời gian?",
+          "options": [
+            "Nhóm họp nhiều lần hơn",
+            "Phần chuẩn bị mất nhiều thời gian hơn",
+            "Thời gian nghỉ kéo dài"
+          ],
+          "answer": 1,
+          "explanationVi": "Cần tính cả thời gian chuẩn bị ngoài cuộc họp."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Trình bày trước hội đồng",
+      "kind": "prompt",
+      "promptVi": "Trình bày một đề xuất, ghi nhận chi phí rồi nêu điều kiện thử nghiệm.",
+      "modelEn": "I'd circulate an outline the day before each meeting. Preparation takes time, so I'd limit it to three questions. After a month, we could ask whose ideas reached the agenda.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu đề xuất và điều kiện thực hiện."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Trình bày trước hội đồng",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "A design tutor offered students an extra week for their final presentation on condition that they submitted an outline on time. Several welcomed the extra rehearsal time. Others pointed out that their studio bookings expired on the original date. An extension on paper would do little for them unless access was extended too."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Điều kiện nào quyết định ích lợi thực tế của đề xuất?",
+          "options": [
+            "Bỏ yêu cầu dàn ý",
+            "Có phòng tập trong tuần thêm",
+            "Điểm bài cũ cao"
+          ],
+          "answer": 1,
+          "explanationVi": "Hạn mới chỉ hữu ích khi còn tiếp cận được phòng tập.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Sinh viên phải làm gì để được thêm thời gian?",
+          "options": [
+            "Nộp dàn ý đúng hạn",
+            "Trả thêm tiền phòng",
+            "Đổi nhóm học"
+          ],
+          "answer": 0,
+          "explanationVi": "On condition that đặt điều kiện cho việc gia hạn.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Dùng provided that để nêu điều kiện cho việc dời hạn.",
+          "modelEn": "We could extend the deadline provided that everyone agreed.",
+          "explanationVi": "Sau provided that cần mệnh đề có chủ ngữ và động từ."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Trình bày trước hội đồng",
+      "promptVi": "Viết đề xuất giúp sinh viên dùng thêm tuần chuẩn bị mà vẫn tiếp cận được phòng tập.",
+      "hints": [
+        "An extension would help provided that the studio stayed open."
+      ],
+      "modelEn": "An extra week would be welcome, provided students could still use the studio. I suggest reserving two evening sessions during the extension and allocating short slots in advance. Students who already have a rehearsal space could release their bookings to others. After the presentations, the tutor could review actual attendance before renewing the arrangement.",
+      "minWords": 43,
+      "maxWords": 98,
+      "rubricVi": {
+        "structure": "Trình bày rõ đề xuất và điều kiện thực hiện.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "Mệnh đề điều kiện về tương lai dùng hiện tại đơn.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Lợi ích nào có bằng chứng trực tiếp?",
+      "options": [
+        "Tổng thời gian giảm",
+        "Mọi người thích họp dài",
+        "Người ít phát biểu có thêm cơ hội tham gia"
+      ],
+      "answer": 2,
+      "explanationVi": "Người nói phân biệt tiết kiệm thời gian với cơ hội đóng góp.",
+      "skill": "listening",
+      "audioEn": "Our team tried sending a short outline before each meeting. Discussions got shorter, although people spent longer preparing. I wouldn't claim we saved time overall. What changed was who had a chance to contribute: quieter colleagues began sending questions in advance."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "The extension will help provided the studio ___ open.",
+      "options": [
+        "stays",
+        "would stay",
+        "staying"
+      ],
+      "answer": 0,
+      "explanationVi": "Mệnh đề điều kiện về tương lai dùng hiện tại đơn.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Điều kiện nào quyết định ích lợi thực tế của đề xuất?",
+      "options": [
+        "Bỏ yêu cầu dàn ý",
+        "Có phòng tập trong tuần thêm",
+        "Điểm bài cũ cao"
+      ],
+      "answer": 1,
+      "explanationVi": "Hạn mới chỉ hữu ích khi còn tiếp cận được phòng tập.",
+      "skill": "reading",
+      "passageEn": "A design tutor offered students an extra week for their final presentation on condition that they submitted an outline on time. Several welcomed the extra rehearsal time. Others pointed out that their studio bookings expired on the original date. An extension on paper would do little for them unless access was extended too."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “We can borrow the hall on condition that we clean it.”, “on condition that” có nghĩa gì?",
+      "options": [
+        "đến muộn",
+        "với điều kiện là",
+        "trước thời điểm diễn ra"
+      ],
+      "answer": 1,
+      "explanationVi": "Chúng ta được mượn hội trường với điều kiện phải dọn sạch.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

@@ -3743,7 +3743,456 @@ export const authoredSentences={
       "vi": "Tháng này cô ấy có ba buổi học piano.",
       "form": "lessons"
     }
+  ],
+  "raincoat-noun": [
+    {
+      "en": "My raincoat is on the chair.",
+      "vi": "Áo mưa của tôi ở trên ghế."
+    },
+    {
+      "en": "Take a raincoat to the match.",
+      "vi": "Mang áo mưa đến trận đấu nhé."
+    },
+    {
+      "en": "Is this yellow raincoat yours?",
+      "vi": "Chiếc áo mưa màu vàng này là của bạn à?"
+    }
+  ],
+  "sunny-adjective": [
+    {
+      "en": "It is sunny, so we can eat outside.",
+      "vi": "Trời có nắng nên chúng ta có thể ăn ở ngoài."
+    },
+    {
+      "en": "The kitchen is sunny in the morning.",
+      "vi": "Buổi sáng căn bếp đầy nắng."
+    },
+    {
+      "en": "We sat in a sunny corner of the garden.",
+      "vi": "Chúng tôi ngồi ở góc vườn có nắng."
+    }
+  ],
+  "knee-noun": [
+    {
+      "en": "My knee hurts when I run.",
+      "vi": "Đầu gối của tôi đau khi tôi chạy."
+    },
+    {
+      "en": "Bend your knee slowly.",
+      "vi": "Hãy từ từ gập đầu gối."
+    },
+    {
+      "en": "There is a hole at the knee of my jeans.",
+      "vi": "Quần bò của tôi bị thủng ở đầu gối."
+    }
+  ],
+  "finger-noun": [
+    {
+      "en": "Put your finger on the blue circle.",
+      "vi": "Đặt ngón tay lên vòng tròn xanh."
+    },
+    {
+      "en": "I wear a ring on this finger.",
+      "vi": "Tôi đeo nhẫn ở ngón tay này."
+    },
+    {
+      "en": "She drew a heart in the sand with her finger.",
+      "vi": "Cô ấy dùng ngón tay vẽ một trái tim trên cát."
+    }
+  ],
+  "walk-noun": [
+    {
+      "en": "We take a short walk after dinner.",
+      "vi": "Chúng tôi đi bộ một lát sau bữa tối."
+    },
+    {
+      "en": "It's a ten-minute walk to the station.",
+      "vi": "Đi bộ đến ga mất mười phút."
+    },
+    {
+      "en": "Would you like to go for a walk?",
+      "vi": "Bạn có muốn đi dạo không?"
+    }
+  ],
+  "picnic-noun": [
+    {
+      "en": "Our class picnic is on Sunday.",
+      "vi": "Lớp chúng tôi đi dã ngoại vào Chủ nhật."
+    },
+    {
+      "en": "We packed bread and cheese for the picnic.",
+      "vi": "Chúng tôi chuẩn bị bánh mì và phô mai cho buổi dã ngoại."
+    },
+    {
+      "en": "The picnic ended when it started to rain.",
+      "vi": "Buổi dã ngoại kết thúc khi trời bắt đầu mưa."
+    }
+  ],
+  "shower-noun": [
+    {
+      "en": "A short shower interrupted our picnic.",
+      "vi": "Một cơn mưa rào ngắn làm gián đoạn buổi dã ngoại."
+    },
+    {
+      "en": "A sudden shower sent everyone indoors.",
+      "vi": "Cơn mưa rào bất chợt khiến mọi người chạy vào nhà."
+    },
+    {
+      "en": "We waited under a tree until the shower passed.",
+      "vi": "Chúng tôi đợi dưới gốc cây cho đến khi cơn mưa rào tạnh."
+    }
+  ],
+  "charger-noun": [
+    {
+      "en": "Can I borrow your charger before the trip?",
+      "vi": "Tôi mượn bộ sạc của bạn trước chuyến đi được không?"
+    },
+    {
+      "en": "I left my charger in the hotel.",
+      "vi": "Tôi để quên bộ sạc ở khách sạn."
+    },
+    {
+      "en": "This charger has two ports.",
+      "vi": "Bộ sạc này có hai cổng."
+    }
+  ],
+  "voicemail-noun": [
+    {
+      "en": "Leave a voicemail if the office is closed.",
+      "vi": "Hãy để lại lời nhắn thoại nếu văn phòng đóng cửa."
+    },
+    {
+      "en": "I found a voicemail from the dentist.",
+      "vi": "Tôi thấy lời nhắn thoại của nha sĩ."
+    },
+    {
+      "en": "Her voicemail said the train was late.",
+      "vi": "Lời nhắn thoại của cô ấy nói tàu đến muộn."
+    }
+  ],
+  "screen-noun": [
+    {
+      "en": "Tap the map on your screen.",
+      "vi": "Chạm vào bản đồ trên màn hình."
+    },
+    {
+      "en": "The screen is too bright at night.",
+      "vi": "Màn hình quá sáng vào ban đêm."
+    },
+    {
+      "en": "A crack runs across the screen.",
+      "vi": "Có một vết nứt ngang màn hình."
+    }
+  ],
+  "weekday-noun": [
+    {
+      "en": "The pool opens earlier on weekdays.",
+      "vi": "Hồ bơi mở sớm hơn vào các ngày từ thứ Hai đến thứ Sáu.",
+      "form": "weekdays"
+    },
+    {
+      "en": "Choose a weekday for your visit.",
+      "vi": "Hãy chọn một ngày từ thứ Hai đến thứ Sáu để đến thăm."
+    },
+    {
+      "en": "The café has a cheaper weekday menu.",
+      "vi": "Quán có thực đơn giá rẻ hơn vào những ngày trong tuần."
+    }
+  ],
+  "proud-adjective": [
+    {
+      "en": "I'm proud of the picture I painted.",
+      "vi": "Tôi tự hào về bức tranh mình vẽ."
+    },
+    {
+      "en": "Our coach was proud of the whole team.",
+      "vi": "Huấn luyện viên tự hào về cả đội."
+    },
+    {
+      "en": "Which drawing makes you feel most proud?",
+      "vi": "Bức vẽ nào khiến bạn tự hào nhất?"
+    }
+  ],
+  "ticket-office-noun": [
+    {
+      "en": "The ticket office opens an hour before the play.",
+      "vi": "Phòng vé mở một giờ trước vở kịch."
+    },
+    {
+      "en": "Ask at the ticket office about children's prices.",
+      "vi": "Hãy hỏi giá vé trẻ em tại phòng vé."
+    },
+    {
+      "en": "The queue reached the ticket office door.",
+      "vi": "Hàng người kéo dài đến cửa phòng vé."
+    }
+  ],
+  "budget-noun": [
+    {
+      "en": "Our budget covers the room but not the food.",
+      "vi": "Ngân sách đủ trả tiền phòng nhưng chưa tính thức ăn."
+    },
+    {
+      "en": "We drew up a budget before booking the hall.",
+      "vi": "Chúng tôi lập ngân sách trước khi đặt hội trường."
+    },
+    {
+      "en": "The repairs came in under budget.",
+      "vi": "Chi phí sửa chữa thấp hơn ngân sách dự kiến."
+    }
+  ],
+  "password-noun": [
+    {
+      "en": "Use a different password for your school account.",
+      "vi": "Hãy dùng mật khẩu riêng cho tài khoản trường."
+    },
+    {
+      "en": "My password contains no family names.",
+      "vi": "Mật khẩu của tôi không chứa tên người thân."
+    },
+    {
+      "en": "The form asks you to confirm your password.",
+      "vi": "Biểu mẫu yêu cầu xác nhận mật khẩu."
+    }
+  ],
+  "permission-noun": [
+    {
+      "en": "The club needs your permission to publish the photo.",
+      "vi": "Câu lạc bộ cần bạn cho phép mới được đăng ảnh."
+    },
+    {
+      "en": "Ask permission before taking a photograph.",
+      "vi": "Hãy xin phép trước khi chụp ảnh."
+    },
+    {
+      "en": "They gave us permission to use the hall.",
+      "vi": "Họ cho phép chúng tôi sử dụng hội trường."
+    }
+  ],
+  "recycle-verb": [
+    {
+      "en": "We recycle glass at the collection point.",
+      "vi": "Chúng tôi tái chế thủy tinh tại điểm thu gom."
+    },
+    {
+      "en": "Where can we recycle these jars?",
+      "vi": "Chúng ta có thể tái chế những lọ này ở đâu?"
+    },
+    {
+      "en": "The shop helps customers recycle old batteries.",
+      "vi": "Cửa hàng giúp khách tái chế pin cũ."
+    }
+  ],
+  "broadcast-noun": [
+    {
+      "en": "The evening broadcast included a local interview.",
+      "vi": "Chương trình phát sóng buổi tối có một cuộc phỏng vấn tại địa phương."
+    },
+    {
+      "en": "A live broadcast brought the match to the village.",
+      "vi": "Chương trình phát trực tiếp đưa trận đấu đến với dân làng."
+    },
+    {
+      "en": "We recorded the broadcast for our grandfather.",
+      "vi": "Chúng tôi ghi lại chương trình phát sóng cho ông."
+    }
+  ],
+  "habitat-noun": [
+    {
+      "en": "The wetland provides a habitat for several rare birds.",
+      "vi": "Vùng đất ngập nước là môi trường sống của nhiều loài chim quý hiếm."
+    },
+    {
+      "en": "The railway cuts through a fragile habitat.",
+      "vi": "Tuyến đường sắt cắt qua một môi trường sống dễ bị tổn thương."
+    },
+    {
+      "en": "Scientists mapped the bird's winter habitat.",
+      "vi": "Các nhà khoa học lập bản đồ môi trường sống mùa đông của loài chim."
+    }
+  ],
+  "tuition-noun": [
+    {
+      "en": "The grant covers tuition but not accommodation.",
+      "vi": "Khoản tài trợ chi trả học phí nhưng không chi trả chỗ ở."
+    },
+    {
+      "en": "She saved enough to pay the first term's tuition.",
+      "vi": "Cô ấy dành dụm đủ để trả học phí học kỳ đầu."
+    },
+    {
+      "en": "The grant includes tuition and a travel allowance.",
+      "vi": "Khoản tài trợ gồm học phí và phụ cấp đi lại."
+    }
+  ],
+  "coverage-noun": [
+    {
+      "en": "Local coverage focused on the families who had moved.",
+      "vi": "Truyền thông địa phương tập trung đưa tin về các gia đình đã di chuyển."
+    },
+    {
+      "en": "The editor expanded coverage of local arts.",
+      "vi": "Biên tập viên mở rộng việc đưa tin về nghệ thuật địa phương."
+    },
+    {
+      "en": "Few residents appeared in the initial coverage.",
+      "vi": "Ít người dân xuất hiện trong các bản tin đầu tiên."
+    }
+  ],
+  "trade-route-noun": [
+    {
+      "en": "The port grew beside a busy trade route.",
+      "vi": "Cảng phát triển cạnh một tuyến thương mại nhộn nhịp."
+    },
+    {
+      "en": "The map traces a trade route across the desert.",
+      "vi": "Bản đồ cho thấy một tuyến thương mại xuyên sa mạc."
+    },
+    {
+      "en": "A new canal shortened the trade route.",
+      "vi": "Một con kênh mới rút ngắn tuyến thương mại."
+    }
+  ],
+  "consent-noun": [
+    {
+      "en": "The researchers sought consent before recording the interviews.",
+      "vi": "Nhóm nghiên cứu xin phép trước khi ghi âm phỏng vấn."
+    },
+    {
+      "en": "Participants can withdraw their consent at any time.",
+      "vi": "Người tham gia có thể rút lại sự đồng thuận bất cứ lúc nào."
+    },
+    {
+      "en": "Silence alone does not establish consent.",
+      "vi": "Chỉ riêng sự im lặng chưa chứng minh sự đồng thuận."
+    }
+  ],
+  "portrait-noun": [
+    {
+      "en": "The portrait shows the musician away from the stage.",
+      "vi": "Bức chân dung thể hiện người nhạc công khi rời sân khấu."
+    },
+    {
+      "en": "She painted a portrait of her grandfather.",
+      "vi": "Cô ấy vẽ chân dung ông mình."
+    },
+    {
+      "en": "The portrait hangs above the piano.",
+      "vi": "Bức chân dung treo phía trên đàn dương cầm."
+    }
+  ],
+  "displacement-noun": [
+    {
+      "en": "The report distinguishes seasonal migration from displacement after floods.",
+      "vi": "Báo cáo phân biệt di cư theo mùa với việc buộc phải di dời sau lũ."
+    },
+    {
+      "en": "The diaries document displacement after the dam opened.",
+      "vi": "Nhật ký ghi lại việc người dân phải di dời sau khi đập đi vào hoạt động."
+    },
+    {
+      "en": "Displacement disrupted long-standing trade links.",
+      "vi": "Việc di dời làm gián đoạn các mối giao thương lâu đời."
+    }
+  ],
+  "procurement-noun": [
+    {
+      "en": "The council published its procurement criteria before inviting bids.",
+      "vi": "Hội đồng công bố tiêu chí mua sắm trước khi mời thầu."
+    },
+    {
+      "en": "An audit revealed delays in procurement.",
+      "vi": "Cuộc kiểm toán phát hiện chậm trễ trong quá trình mua sắm."
+    },
+    {
+      "en": "Local suppliers attended a workshop on school procurement.",
+      "vi": "Nhà cung cấp địa phương dự hội thảo về mua sắm cho trường học."
+    }
+  ],
+  "attribution-noun": [
+    {
+      "en": "A newly discovered sketch cast doubt on the painting's attribution.",
+      "vi": "Bản phác thảo mới được tìm thấy làm dấy lên nghi vấn về tác giả của bức tranh."
+    },
+    {
+      "en": "The catalogue lists the attribution as provisional.",
+      "vi": "Danh mục ghi nhận tác giả mới được xác định tạm thời."
+    },
+    {
+      "en": "Disagreement over attribution delayed the exhibition.",
+      "vi": "Bất đồng về việc xác định tác giả khiến triển lãm bị hoãn."
+    }
+  ],
+  "disclosure-noun": [
+    {
+      "en": "The contract requires disclosure of any financial interest.",
+      "vi": "Hợp đồng yêu cầu công bố mọi quyền lợi tài chính liên quan."
+    },
+    {
+      "en": "Full disclosure helped the board assess the bid.",
+      "vi": "Việc công bố đầy đủ giúp hội đồng đánh giá hồ sơ dự thầu."
+    },
+    {
+      "en": "The policy sets a deadline for disclosure.",
+      "vi": "Chính sách quy định thời hạn công bố thông tin."
+    }
+  ],
+  "provenance-noun": [
+    {
+      "en": "A receipt from 1890 fills a gap in the violin's provenance.",
+      "vi": "Một biên lai năm 1890 bổ sung phần còn thiếu trong lịch sử sở hữu cây vĩ cầm."
+    },
+    {
+      "en": "The museum checked the bowl's provenance before buying it.",
+      "vi": "Bảo tàng kiểm tra lịch sử sở hữu chiếc bát trước khi mua."
+    },
+    {
+      "en": "An unsigned note offers little evidence of provenance.",
+      "vi": "Mẩu giấy không ký tên cung cấp rất ít bằng chứng về nguồn gốc."
+    }
+  ],
+  "commensurate-adjective": [
+    {
+      "en": "The committee asked whether the fee was commensurate with the work involved.",
+      "vi": "Ủy ban đặt câu hỏi liệu mức phí có tương xứng với lượng công việc hay không."
+    },
+    {
+      "en": "The grant was hardly commensurate with the project's scale.",
+      "vi": "Khoản tài trợ khó có thể xem là tương xứng với quy mô dự án."
+    },
+    {
+      "en": "Responsibility should be commensurate with authority.",
+      "vi": "Trách nhiệm nên tương xứng với quyền hạn."
+    }
+  ],
+  "corroborate-verb": [
+    {
+      "en": "Two independent records corroborate the witness's account of the date.",
+      "vi": "Hai hồ sơ độc lập củng cố lời nhân chứng về ngày xảy ra sự việc."
+    },
+    {
+      "en": "Can the shipping logs corroborate her dates?",
+      "vi": "Nhật ký vận chuyển có thể xác nhận các mốc ngày cô ấy nêu không?"
+    },
+    {
+      "en": "The team sought photographs to corroborate the written record.",
+      "vi": "Nhóm tìm ảnh để đối chứng với ghi chép bằng văn bản."
+    }
+  ],
+  "disparity-noun": [
+    {
+      "en": "Average scores concealed a widening disparity between districts.",
+      "vi": "Điểm trung bình che khuất chênh lệch ngày càng lớn giữa các quận."
+    },
+    {
+      "en": "A single average can mask a stark disparity.",
+      "vi": "Một giá trị trung bình có thể che giấu chênh lệch rõ rệt."
+    },
+    {
+      "en": "The grants narrowed the disparity in library hours.",
+      "vi": "Các khoản tài trợ thu hẹp chênh lệch về số giờ thư viện mở cửa."
+    }
   ]
 };
 
-export const authoredTargets={"address-noun":["address","địa chỉ"],"age-noun":["age","tuổi"],"aunt-noun":["aunt","cô, dì, bác gái hoặc thím, mợ"],"baby-noun":["baby","em bé"],"boy-noun":["boy","bé trai"],"brother-noun":["brother","anh hoặc em trai"],"child-noun":["child","trẻ em, đứa trẻ"],"daughter-noun":["daughter","con gái"],"family-noun":["family","gia đình"],"father-noun":["father","bố, cha"],"friend-noun":["friend","bạn bè, người bạn"],"girl-noun":["girl","bé gái"],"grandfather-noun":["grandfather","ông nội hoặc ông ngoại"],"grandmother-noun":["grandmother","bà nội hoặc bà ngoại"],"husband-noun":["husband","chồng"],"man-noun":["man","đàn ông, người đàn ông"],"mother-noun":["mother","mẹ"],"sister-noun":["sister","chị hoặc em gái"],"son-noun":["son","con trai"],"wife-noun":["wife","vợ"],"hello-interjection":["hello","xin chào"],"name-noun":["name","tên"],"student-noun":["student","sinh viên"],"teacher-noun":["teacher","giáo viên"],"class-noun":["class","lớp học"],"classmate-noun":["classmate","bạn cùng lớp"],"new-adjective":["new","mới"],"ready-adjective":["ready","sẵn sàng"],"from-preposition":["from","đến từ"],"city-noun":["city","thành phố"],"school-noun":["school","trường học"],"welcome-interjection":["welcome","chào mừng"],"nice-to-meet-you-phrase":["nice to meet you","rất vui được gặp bạn"],"goodbye-interjection":["goodbye","tạm biệt"],"home-noun":["home","nhà"],"lesson-noun":["lesson","tiết học"],"library-noun":["library","thư viện"],"clock-noun":["clock","đồng hồ"],"lunch-noun":["lunch","bữa trưa"],"morning-noun":["morning","buổi sáng"],"start-verb":["start","bắt đầu"],"a-article":["a","một (mạo từ trước âm phụ âm)"],"an-article":["an","một (mạo từ trước âm nguyên âm)"],"the-article":["the","mạo từ chỉ người hoặc vật đã xác định"],"this-determiner":["this","này (một người hoặc vật ở gần)"],"that-determiner":["that","kia (một người hoặc vật ở xa)"],"these-determiner":["these","những … này"],"those-determiner":["those","những … kia"],"my-determiner":["my","của tôi (đặt trước danh từ)"],"your-determiner":["your","của bạn (đặt trước danh từ)"],"some-determiner":["some","một ít, một vài"],"any-determiner":["any","một ít hoặc cái nào trong câu hỏi và phủ định"],"what-pronoun":["what","cái gì, điều gì"],"who-pronoun":["who","ai"],"where-adverb":["where","ở đâu"],"when-adverb":["when","khi nào"],"why-adverb":["why","tại sao"],"how-adverb":["how","như thế nào, bằng cách nào"],"which-determiner":["which","nào (chọn trong một nhóm)"],"and-conjunction":["and","và"],"or-conjunction":["or","hoặc, hay"],"but-conjunction":["but","nhưng"],"because-conjunction":["because","bởi vì"],"in-preposition":["in","trong, ở trong"],"on-preposition":["on","trên một bề mặt"],"at-preposition":["at","vào lúc (trước một giờ cụ thể)"],"to-preposition":["to","đến (một nơi)"],"with-preposition":["with","cùng với"],"under-preposition":["under","ở bên dưới"],"near-preposition":["near","ở gần"],"before-preposition":["before","trước (một mốc thời gian)"],"after-preposition":["after","sau (một mốc hoặc sự kiện)"],"now-adverb":["now","bây giờ"],"today-adverb":["today","hôm nay"],"be-verb":["be","là, ở hoặc trong một trạng thái"],"have-verb":["have","có, sở hữu"],"do-verb":["do","làm, thực hiện"],"go-verb":["go","đi"],"come-verb":["come","đến"],"want-verb":["want","muốn"],"need-verb":["need","cần"],"like-verb":["like","thích"],"read-verb":["read","đọc"],"write-verb":["write","viết"],"look-verb":["look","nhìn"],"take-verb":["take","đi bằng (một phương tiện công cộng)"],"open-adjective":["open","đang mở cửa"],"closed-adjective":["closed","đóng cửa"],"free-adjective":["free","miễn phí"],"ticket-noun":["ticket","vé"],"price-noun":["price","giá tiền"],"time-noun":["time","thời gian, giờ"],"room-noun":["room","phòng"],"station-noun":["station","nhà ga"],"bus-stop-noun":["bus stop","trạm xe buýt"],"first-name-noun":["first name","tên riêng hoặc tên gọi"],"library-card-noun":["library card","thẻ thư viện"],"desk-noun":["desk","bàn học, bàn làm việc"],"kitchen-noun":["kitchen","nhà bếp"],"jacket-noun":["jacket","áo khoác"],"cash-noun":["cash","tiền mặt"],"menu-noun":["menu","thực đơn"],"soup-noun":["soup","món súp"],"job-noun":["job","công việc"],"draw-verb":["draw","vẽ"],"left-adverb":["left","về phía bên trái"],"right-adverb":["right","về phía bên phải"],"i-pronoun":["I","tôi (làm chủ ngữ)"],"you-pronoun":["you","bạn hoặc các bạn"],"he-pronoun":["he","anh ấy (làm chủ ngữ)"],"she-pronoun":["she","cô ấy (làm chủ ngữ)"],"we-pronoun":["we","chúng tôi, chúng ta"],"they-pronoun":["they","họ, chúng (làm chủ ngữ)"],"it-pronoun":["it","nó, vật đã được nhắc tới"],"many-determiner":["many","nhiều (với danh từ đếm được số nhiều)"],"much-determiner":["much","nhiều (với danh từ không đếm được)"],"all-determiner":["all","tất cả"],"can-modal-verb":["can","có thể, có khả năng"],"bedroom-noun":["bedroom","phòng ngủ"],"garden-noun":["garden","khu vườn"],"bread-noun":["bread","bánh mì"],"water-noun":["water","nước"],"shoes-noun":["shoes","giày"],"worker-noun":["worker","người lao động, nhân viên"],"already-adverb":["already","đã … rồi"],"yet-adverb":["yet","chưa (trong câu hỏi, câu phủ định)"],"still-adverb":["still","vẫn, vẫn còn"],"ago-adverb":["ago","trước đây (sau một khoảng thời gian)"],"enough-determiner":["enough","đủ (đứng trước danh từ)"],"decide-verb":["decide","quyết định"],"invite-verb":["invite","mời ai đến hoặc tham dự"],"arrive-verb":["arrive","đến nơi"],"borrow-verb":["borrow","mượn"],"return-verb":["return","trả lại (vật)"],"appointment-noun":["appointment","cuộc hẹn"],"journey-noun":["journey","chuyến đi, hành trình"],"although-conjunction":["although","mặc dù"],"unless-conjunction":["unless","trừ khi, nếu không"],"instead-adverb":["instead","thay vào đó"],"suggest-verb":["suggest","đề xuất, gợi ý"],"compare-verb":["compare","so sánh"],"avoid-verb":["avoid","tránh"],"improve-verb":["improve","cải thiện"],"experience-noun":["experience","kinh nghiệm đã tích lũy"],"opportunity-noun":["opportunity","cơ hội"],"however-adverb":["however","tuy nhiên"],"whereas-conjunction":["whereas","trong khi (dùng để đối lập hai ý)"],"despite-preposition":["despite","mặc dù, bất chấp"],"reliable-adjective":["reliable","đáng tin cậy"],"assess-verb":["assess","đánh giá"],"maintain-verb":["maintain","duy trì"],"evidence-noun":["evidence","bằng chứng, căn cứ"],"impact-noun":["impact","tác động"],"approach-noun":["approach","cách tiếp cận"],"assumption-noun":["assumption","giả định"],"implication-noun":["implication","hệ quả, điều kéo theo"],"coherent-adjective":["coherent","mạch lạc và nhất quán"],"ostensibly-adverb":["ostensibly","có vẻ hoặc được nói là như vậy"],"bill-noun":["bill","hóa đơn ở nhà hàng"],"starter-noun":["starter","món khai vị"],"main-course-noun":["main course","món chính"],"dessert-noun":["dessert","món tráng miệng"],"portion-noun":["portion","khẩu phần"],"takeaway-noun":["takeaway","đồ ăn mua mang đi"],"platform-noun":["platform","sân ga"],"fare-noun":["fare","giá cước đi lại"],"timetable-noun":["timetable","lịch chạy của phương tiện"],"single-ticket-noun":["single ticket","vé một chiều"],"return-ticket-noun":["return ticket","vé khứ hồi"],"change-trains-phrase":["change trains","đổi sang chuyến tàu khác"],"shift-noun":["shift","ca làm việc"],"colleague-noun":["colleague","đồng nghiệp"],"vacancy-noun":["vacancy","vị trí đang tuyển"],"job-interview-noun":["job interview","buổi phỏng vấn xin việc"],"workload-noun":["workload","khối lượng công việc"],"handover-noun":["handover","việc bàn giao công việc"],"receipt-noun":["receipt","biên lai mua hàng"],"refund-noun":["refund","tiền hoàn lại"],"discount-noun":["discount","mức giảm giá"],"fitting-room-noun":["fitting room","phòng thử đồ"],"out-of-stock-phrase":["out of stock","hết hàng"],"checkout-noun":["checkout","quầy thanh toán"],"every-determiner":["every","mỗi, mọi"],"always-adverb":["always","luôn luôn"],"never-adverb":["never","không bao giờ"],"tomorrow-adverb":["tomorrow","vào ngày mai"],"yesterday-adverb":["yesterday","vào hôm qua"],"prepare-verb":["prepare","chuẩn bị"],"offer-verb":["offer","đề nghị, chủ động đưa ra"],"accept-verb":["accept","chấp nhận, nhận lời"],"confirm-verb":["confirm","xác nhận"],"require-verb":["require","yêu cầu, cần"],"respond-verb":["respond","phản hồi"],"propose-verb":["propose","đề xuất"],"adapt-verb":["adapt","thích nghi"],"clarify-verb":["clarify","làm rõ"],"relevant-adjective":["relevant","có liên quan"],"perspective-noun":["perspective","góc nhìn, quan điểm"],"outcome-noun":["outcome","kết quả cuối cùng"],"concur-verb":["concur","đồng tình (trang trọng)"],"plausible-adjective":["plausible","có vẻ hợp lý, đáng tin"],"complexity-noun":["complexity","độ phức tạp"],"reluctantly-adverb":["reluctantly","một cách miễn cưỡng"],"unravel-verb":["unravel","lần ra, làm sáng tỏ (điều phức tạp)"],"concurrence-noun":["concurrence","sự đồng thuận (trang trọng)"],"indignant-adjective":["indignant","phẫn nộ vì thấy bất công"],"exude-verb":["exude","toát ra (một phẩm chất hay cảm xúc)"],"belligerent-adjective":["belligerent","hung hăng, thích gây hấn"],"avid-adjective":["avid","rất say mê"],"timid-adjective":["timid","rụt rè, thiếu tự tin"],"organizational-adjective":["organizational","thuộc về tổ chức"],"marvel-verb":["marvel","kinh ngạc và thán phục"],"exterior-noun":["exterior","mặt ngoài của một vật hoặc công trình"],"envisage-verb":["envisage","hình dung, dự kiến một khả năng"],"teem-verb":["teem","đông đúc, đầy ắp (thường đi với with)"],"eccentricity-noun":["eccentricity","sự lập dị, một nét khác thường"],"unpromising-adjective":["unpromising","không có vẻ triển vọng"],"quirk-noun":["quirk","nét khác thường, đặc điểm lạ"]};
+export const authoredTargets={"address-noun":["address","địa chỉ"],"age-noun":["age","tuổi"],"aunt-noun":["aunt","cô, dì, bác gái hoặc thím, mợ"],"baby-noun":["baby","em bé"],"boy-noun":["boy","bé trai"],"brother-noun":["brother","anh hoặc em trai"],"child-noun":["child","trẻ em, đứa trẻ"],"daughter-noun":["daughter","con gái"],"family-noun":["family","gia đình"],"father-noun":["father","bố, cha"],"friend-noun":["friend","bạn bè, người bạn"],"girl-noun":["girl","bé gái"],"grandfather-noun":["grandfather","ông nội hoặc ông ngoại"],"grandmother-noun":["grandmother","bà nội hoặc bà ngoại"],"husband-noun":["husband","chồng"],"man-noun":["man","đàn ông, người đàn ông"],"mother-noun":["mother","mẹ"],"sister-noun":["sister","chị hoặc em gái"],"son-noun":["son","con trai"],"wife-noun":["wife","vợ"],"hello-interjection":["hello","xin chào"],"name-noun":["name","tên"],"student-noun":["student","sinh viên"],"teacher-noun":["teacher","giáo viên"],"class-noun":["class","lớp học"],"classmate-noun":["classmate","bạn cùng lớp"],"new-adjective":["new","mới"],"ready-adjective":["ready","sẵn sàng"],"from-preposition":["from","đến từ"],"city-noun":["city","thành phố"],"school-noun":["school","trường học"],"welcome-interjection":["welcome","chào mừng"],"nice-to-meet-you-phrase":["nice to meet you","rất vui được gặp bạn"],"goodbye-interjection":["goodbye","tạm biệt"],"home-noun":["home","nhà"],"lesson-noun":["lesson","tiết học"],"library-noun":["library","thư viện"],"clock-noun":["clock","đồng hồ"],"lunch-noun":["lunch","bữa trưa"],"morning-noun":["morning","buổi sáng"],"start-verb":["start","bắt đầu"],"a-article":["a","một (mạo từ trước âm phụ âm)"],"an-article":["an","một (mạo từ trước âm nguyên âm)"],"the-article":["the","mạo từ chỉ người hoặc vật đã xác định"],"this-determiner":["this","này (một người hoặc vật ở gần)"],"that-determiner":["that","kia (một người hoặc vật ở xa)"],"these-determiner":["these","những … này"],"those-determiner":["those","những … kia"],"my-determiner":["my","của tôi (đặt trước danh từ)"],"your-determiner":["your","của bạn (đặt trước danh từ)"],"some-determiner":["some","một ít, một vài"],"any-determiner":["any","một ít hoặc cái nào trong câu hỏi và phủ định"],"what-pronoun":["what","cái gì, điều gì"],"who-pronoun":["who","ai"],"where-adverb":["where","ở đâu"],"when-adverb":["when","khi nào"],"why-adverb":["why","tại sao"],"how-adverb":["how","như thế nào, bằng cách nào"],"which-determiner":["which","nào (chọn trong một nhóm)"],"and-conjunction":["and","và"],"or-conjunction":["or","hoặc, hay"],"but-conjunction":["but","nhưng"],"because-conjunction":["because","bởi vì"],"in-preposition":["in","trong, ở trong"],"on-preposition":["on","trên một bề mặt"],"at-preposition":["at","vào lúc (trước một giờ cụ thể)"],"to-preposition":["to","đến (một nơi)"],"with-preposition":["with","cùng với"],"under-preposition":["under","ở bên dưới"],"near-preposition":["near","ở gần"],"before-preposition":["before","trước (một mốc thời gian)"],"after-preposition":["after","sau (một mốc hoặc sự kiện)"],"now-adverb":["now","bây giờ"],"today-adverb":["today","hôm nay"],"be-verb":["be","là, ở hoặc trong một trạng thái"],"have-verb":["have","có, sở hữu"],"do-verb":["do","làm, thực hiện"],"go-verb":["go","đi"],"come-verb":["come","đến"],"want-verb":["want","muốn"],"need-verb":["need","cần"],"like-verb":["like","thích"],"read-verb":["read","đọc"],"write-verb":["write","viết"],"look-verb":["look","nhìn"],"take-verb":["take","đi bằng (một phương tiện công cộng)"],"open-adjective":["open","đang mở cửa"],"closed-adjective":["closed","đóng cửa"],"free-adjective":["free","miễn phí"],"ticket-noun":["ticket","vé"],"price-noun":["price","giá tiền"],"time-noun":["time","thời gian, giờ"],"room-noun":["room","phòng"],"station-noun":["station","nhà ga"],"bus-stop-noun":["bus stop","trạm xe buýt"],"first-name-noun":["first name","tên riêng hoặc tên gọi"],"library-card-noun":["library card","thẻ thư viện"],"desk-noun":["desk","bàn học, bàn làm việc"],"kitchen-noun":["kitchen","nhà bếp"],"jacket-noun":["jacket","áo khoác"],"cash-noun":["cash","tiền mặt"],"menu-noun":["menu","thực đơn"],"soup-noun":["soup","món súp"],"job-noun":["job","công việc"],"draw-verb":["draw","vẽ"],"left-adverb":["left","về phía bên trái"],"right-adverb":["right","về phía bên phải"],"i-pronoun":["I","tôi (làm chủ ngữ)"],"you-pronoun":["you","bạn hoặc các bạn"],"he-pronoun":["he","anh ấy (làm chủ ngữ)"],"she-pronoun":["she","cô ấy (làm chủ ngữ)"],"we-pronoun":["we","chúng tôi, chúng ta"],"they-pronoun":["they","họ, chúng (làm chủ ngữ)"],"it-pronoun":["it","nó, vật đã được nhắc tới"],"many-determiner":["many","nhiều (với danh từ đếm được số nhiều)"],"much-determiner":["much","nhiều (với danh từ không đếm được)"],"all-determiner":["all","tất cả"],"can-modal-verb":["can","có thể, có khả năng"],"bedroom-noun":["bedroom","phòng ngủ"],"garden-noun":["garden","khu vườn"],"bread-noun":["bread","bánh mì"],"water-noun":["water","nước"],"shoes-noun":["shoes","giày"],"worker-noun":["worker","người lao động, nhân viên"],"already-adverb":["already","đã … rồi"],"yet-adverb":["yet","chưa (trong câu hỏi, câu phủ định)"],"still-adverb":["still","vẫn, vẫn còn"],"ago-adverb":["ago","trước đây (sau một khoảng thời gian)"],"enough-determiner":["enough","đủ (đứng trước danh từ)"],"decide-verb":["decide","quyết định"],"invite-verb":["invite","mời ai đến hoặc tham dự"],"arrive-verb":["arrive","đến nơi"],"borrow-verb":["borrow","mượn"],"return-verb":["return","trả lại (vật)"],"appointment-noun":["appointment","cuộc hẹn"],"journey-noun":["journey","chuyến đi, hành trình"],"although-conjunction":["although","mặc dù"],"unless-conjunction":["unless","trừ khi, nếu không"],"instead-adverb":["instead","thay vào đó"],"suggest-verb":["suggest","đề xuất, gợi ý"],"compare-verb":["compare","so sánh"],"avoid-verb":["avoid","tránh"],"improve-verb":["improve","cải thiện"],"experience-noun":["experience","kinh nghiệm đã tích lũy"],"opportunity-noun":["opportunity","cơ hội"],"however-adverb":["however","tuy nhiên"],"whereas-conjunction":["whereas","trong khi (dùng để đối lập hai ý)"],"despite-preposition":["despite","mặc dù, bất chấp"],"reliable-adjective":["reliable","đáng tin cậy"],"assess-verb":["assess","đánh giá"],"maintain-verb":["maintain","duy trì"],"evidence-noun":["evidence","bằng chứng, căn cứ"],"impact-noun":["impact","tác động"],"approach-noun":["approach","cách tiếp cận"],"assumption-noun":["assumption","giả định"],"implication-noun":["implication","hệ quả, điều kéo theo"],"coherent-adjective":["coherent","mạch lạc và nhất quán"],"ostensibly-adverb":["ostensibly","có vẻ hoặc được nói là như vậy"],"bill-noun":["bill","hóa đơn ở nhà hàng"],"starter-noun":["starter","món khai vị"],"main-course-noun":["main course","món chính"],"dessert-noun":["dessert","món tráng miệng"],"portion-noun":["portion","khẩu phần"],"takeaway-noun":["takeaway","đồ ăn mua mang đi"],"platform-noun":["platform","sân ga"],"fare-noun":["fare","giá cước đi lại"],"timetable-noun":["timetable","lịch chạy của phương tiện"],"single-ticket-noun":["single ticket","vé một chiều"],"return-ticket-noun":["return ticket","vé khứ hồi"],"change-trains-phrase":["change trains","đổi sang chuyến tàu khác"],"shift-noun":["shift","ca làm việc"],"colleague-noun":["colleague","đồng nghiệp"],"vacancy-noun":["vacancy","vị trí đang tuyển"],"job-interview-noun":["job interview","buổi phỏng vấn xin việc"],"workload-noun":["workload","khối lượng công việc"],"handover-noun":["handover","việc bàn giao công việc"],"receipt-noun":["receipt","biên lai mua hàng"],"refund-noun":["refund","tiền hoàn lại"],"discount-noun":["discount","mức giảm giá"],"fitting-room-noun":["fitting room","phòng thử đồ"],"out-of-stock-phrase":["out of stock","hết hàng"],"checkout-noun":["checkout","quầy thanh toán"],"every-determiner":["every","mỗi, mọi"],"always-adverb":["always","luôn luôn"],"never-adverb":["never","không bao giờ"],"tomorrow-adverb":["tomorrow","vào ngày mai"],"yesterday-adverb":["yesterday","vào hôm qua"],"prepare-verb":["prepare","chuẩn bị"],"offer-verb":["offer","đề nghị, chủ động đưa ra"],"accept-verb":["accept","chấp nhận, nhận lời"],"confirm-verb":["confirm","xác nhận"],"require-verb":["require","yêu cầu, cần"],"respond-verb":["respond","phản hồi"],"propose-verb":["propose","đề xuất"],"adapt-verb":["adapt","thích nghi"],"clarify-verb":["clarify","làm rõ"],"relevant-adjective":["relevant","có liên quan"],"perspective-noun":["perspective","góc nhìn, quan điểm"],"outcome-noun":["outcome","kết quả cuối cùng"],"concur-verb":["concur","đồng tình (trang trọng)"],"plausible-adjective":["plausible","có vẻ hợp lý, đáng tin"],"complexity-noun":["complexity","độ phức tạp"],"reluctantly-adverb":["reluctantly","một cách miễn cưỡng"],"unravel-verb":["unravel","lần ra, làm sáng tỏ (điều phức tạp)"],"concurrence-noun":["concurrence","sự đồng thuận (trang trọng)"],"indignant-adjective":["indignant","phẫn nộ vì thấy bất công"],"exude-verb":["exude","toát ra (một phẩm chất hay cảm xúc)"],"belligerent-adjective":["belligerent","hung hăng, thích gây hấn"],"avid-adjective":["avid","rất say mê"],"timid-adjective":["timid","rụt rè, thiếu tự tin"],"organizational-adjective":["organizational","thuộc về tổ chức"],"marvel-verb":["marvel","kinh ngạc và thán phục"],"exterior-noun":["exterior","mặt ngoài của một vật hoặc công trình"],"envisage-verb":["envisage","hình dung, dự kiến một khả năng"],"teem-verb":["teem","đông đúc, đầy ắp (thường đi với with)"],"eccentricity-noun":["eccentricity","sự lập dị, một nét khác thường"],"unpromising-adjective":["unpromising","không có vẻ triển vọng"],"quirk-noun":["quirk","nét khác thường, đặc điểm lạ"],"raincoat-noun":["raincoat","áo mưa"],"sunny-adjective":["sunny","có nắng"],"knee-noun":["knee","đầu gối"],"finger-noun":["finger","ngón tay"],"walk-noun":["walk","cuộc đi bộ"],"picnic-noun":["picnic","buổi dã ngoại"],"shower-noun":["shower","cơn mưa rào"],"charger-noun":["charger","bộ sạc"],"voicemail-noun":["voicemail","thư thoại"],"screen-noun":["screen","màn hình"],"weekday-noun":["weekday","ngày trong tuần từ thứ Hai đến thứ Sáu"],"proud-adjective":["proud","tự hào"],"ticket-office-noun":["ticket office","phòng vé"],"budget-noun":["budget","ngân sách"],"password-noun":["password","mật khẩu"],"permission-noun":["permission","sự cho phép"],"recycle-verb":["recycle","tái chế"],"broadcast-noun":["broadcast","chương trình phát sóng"],"habitat-noun":["habitat","môi trường sống tự nhiên"],"tuition-noun":["tuition","học phí hoặc sự giảng dạy tùy ngữ cảnh"],"coverage-noun":["coverage","việc đưa tin"],"trade-route-noun":["trade route","tuyến thương mại"],"consent-noun":["consent","sự đồng thuận"],"portrait-noun":["portrait","chân dung"],"displacement-noun":["displacement","sự di dời khỏi nơi sinh sống"],"procurement-noun":["procurement","việc mua sắm hàng hóa hoặc dịch vụ của tổ chức"],"attribution-noun":["attribution","việc xác định tác giả hoặc nguồn gốc"],"disclosure-noun":["disclosure","việc công bố thông tin"],"provenance-noun":["provenance","lịch sử nguồn gốc và quyền sở hữu"],"commensurate-adjective":["commensurate","tương xứng"],"corroborate-verb":["corroborate","củng cố bằng chứng độc lập"],"disparity-noun":["disparity","sự chênh lệch đáng kể"]};

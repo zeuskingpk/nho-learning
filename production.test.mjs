@@ -11,7 +11,7 @@ const [writing]=productionLessons;
 const speaking=productionLessons.find(lesson=>lesson.kind==='speak');
 const baseline={decks:[],cards:[],logs:[],settings:{}};
 test('production prompts all contain a sample, focus and self-review criteria',()=>{
-  assert.equal(new Set(productionLessons.map(x=>x.id)).size,11);
+  assert.equal(new Set(productionLessons.map(x=>x.id)).size,25);
   for(const lesson of productionLessons){
     for(const key of ['prompt','model','focus','title','mode'])assert.ok(lesson[key]?.trim(),lesson.id+' '+key);
     assert.ok(lesson.checklist.every(item=>item.trim()));

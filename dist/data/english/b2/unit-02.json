@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "b2-unit-02",
+  "level": "B2",
+  "topic": "Đọc chính sách công nghệ",
+  "title": {
+    "en": "Technology and society",
+    "vi": "Đọc chính sách công nghệ"
+  },
+  "objectivesVi": [
+    "Bảo vệ một phương án thanh toán phụ, thừa nhận chi phí và nêu cách đánh giá.",
+    "Viết phản hồi về đề xuất chỉ nhận thanh toán qua ứng dụng. Nêu nhóm chịu ảnh hưởng và giải pháp."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "running costs",
+      "pos": "cụm danh từ",
+      "ipa": "/ˈrʌnɪŋ kɒsts/",
+      "meaningVi": "chi phí vận hành",
+      "example": {
+        "en": "Electricity accounts for much of the kiosk's running costs.",
+        "vi": "Tiền điện chiếm phần lớn chi phí vận hành quầy."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "remove an obstacle",
+      "pos": "cụm động từ",
+      "ipa": "/rɪˈmuːv ən ˈɒbstəkəl/",
+      "meaningVi": "gỡ một trở ngại",
+      "example": {
+        "en": "A ramp would remove an obstacle for wheelchair users.",
+        "vi": "Đường dốc sẽ gỡ một trở ngại cho người dùng xe lăn."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “Electricity accounts for much of the kiosk's running costs.”, “running costs” có nghĩa gì?",
+      "options": [
+        "gỡ một trở ngại",
+        "trợ giá",
+        "chi phí vận hành"
+      ],
+      "answer": 2,
+      "explanationVi": "Tiền điện chiếm phần lớn chi phí vận hành quầy.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “A ramp would remove an obstacle for wheelchair users.”, “remove an obstacle” có nghĩa gì?",
+      "options": [
+        "gỡ một trở ngại",
+        "chi phí vận hành",
+        "trợ giá"
+      ],
+      "answer": 0,
+      "explanationVi": "Đường dốc sẽ gỡ một trở ngại cho người dùng xe lăn.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "b1-g09"
+  ],
+  "grammar": {
+    "title": "Despite là giới từ, theo sau được bằng danh động từ.",
+    "explanationVi": "Despite là giới từ, theo sau được bằng danh động từ.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "Despite ___ more languages, the app still excludes some users.",
+        "options": [
+          "supported",
+          "supporting",
+          "supports"
+        ],
+        "answer": 1,
+        "explanationVi": "Despite là giới từ, theo sau được bằng danh động từ."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "Despite là giới từ, theo sau được bằng danh động từ.",
+      "Despite supporting more languages, the app still excludes some users."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "The kiosk trial looked expensive per transaction in its first week. That figure included installation, though, and hardly anyone knew the kiosks were there. Rather than dropping them now, I'd separate running costs from setup costs and count transactions again after the signs go up.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Người nói muốn so sánh lại sau thay đổi nào?",
+          "options": [
+            "Lắp biển chỉ dẫn",
+            "Tăng giá gửi xe",
+            "Bỏ quầy"
+          ],
+          "answer": 0,
+          "explanationVi": "Biển mới làm quầy dễ tìm và có thể thay đổi số lượt dùng."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Khoản nào chỉ phát sinh khi lắp đặt ban đầu?",
+          "options": [
+            "Daily maintenance",
+            "Running costs",
+            "Setup costs"
+          ],
+          "answer": 2,
+          "explanationVi": "Setup costs cần tách khỏi chi phí vận hành thường xuyên."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Đọc chính sách công nghệ",
+      "kind": "prompt",
+      "promptVi": "Bảo vệ một phương án thanh toán phụ, thừa nhận chi phí và nêu cách đánh giá.",
+      "modelEn": "A cash kiosk would give drivers another way to pay. It does cost money to maintain, but judging it by the first week's figures would be premature. Let's review usage once the signs are in place.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu nhóm bị ảnh hưởng và giải pháp."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Đọc chính sách công nghệ",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "A council published its parking app in four languages. Downloads rose, yet complaints about payment continued. Interviews revealed that some drivers shared a phone with relatives who needed it during working hours. Translation had removed one obstacle without addressing access to a device at the moment of payment."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Vấn đề nào bản dịch chưa giải quyết?",
+          "options": [
+            "Phí phiên dịch",
+            "Kích thước chữ",
+            "Có thiết bị đúng lúc cần trả tiền"
+          ],
+          "answer": 2,
+          "explanationVi": "Điện thoại dùng chung có thể ở chỗ người thân.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Số lượt tải tăng có đủ chứng minh mọi tài xế trả được phí không?",
+          "options": [
+            "Có vì đã dịch bốn thứ tiếng",
+            "Chưa đủ vì một số người phải dùng chung máy",
+            "Có vì lượt tải chính là giao dịch"
+          ],
+          "answer": 1,
+          "explanationVi": "Tải ứng dụng và có thiết bị đúng lúc là hai việc khác nhau.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Nối việc có bản dịch với việc hội đồng vẫn nhận khiếu nại bằng despite.",
+          "modelEn": "Despite offering translations, the council received complaints.",
+          "explanationVi": "Offering sau despite là dạng -ing; chủ thể thực hiện là the council."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Đọc chính sách công nghệ",
+      "promptVi": "Viết phản hồi về đề xuất chỉ nhận thanh toán qua ứng dụng. Nêu nhóm chịu ảnh hưởng và giải pháp.",
+      "hints": [
+        "Translation removed one obstacle without solving the payment problem."
+      ],
+      "modelEn": "Offering the app in more languages helps people understand the instructions. It does little for a driver whose phone is at home with another family member. I would keep one cash kiosk near the entrance during the trial. Recording its daily use and maintenance costs would give the council a fairer basis for its final decision.",
+      "minWords": 44,
+      "maxWords": 101,
+      "rubricVi": {
+        "structure": "Trình bày rõ nhóm bị ảnh hưởng và giải pháp.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "Despite là giới từ, theo sau được bằng danh động từ.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Người nói muốn so sánh lại sau thay đổi nào?",
+      "options": [
+        "Lắp biển chỉ dẫn",
+        "Tăng giá gửi xe",
+        "Bỏ quầy"
+      ],
+      "answer": 0,
+      "explanationVi": "Biển mới làm quầy dễ tìm và có thể thay đổi số lượt dùng.",
+      "skill": "listening",
+      "audioEn": "The kiosk trial looked expensive per transaction in its first week. That figure included installation, though, and hardly anyone knew the kiosks were there. Rather than dropping them now, I'd separate running costs from setup costs and count transactions again after the signs go up."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "Despite ___ more languages, the app still excludes some users.",
+      "options": [
+        "supported",
+        "supporting",
+        "supports"
+      ],
+      "answer": 1,
+      "explanationVi": "Despite là giới từ, theo sau được bằng danh động từ.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Vấn đề nào bản dịch chưa giải quyết?",
+      "options": [
+        "Phí phiên dịch",
+        "Kích thước chữ",
+        "Có thiết bị đúng lúc cần trả tiền"
+      ],
+      "answer": 2,
+      "explanationVi": "Điện thoại dùng chung có thể ở chỗ người thân.",
+      "skill": "reading",
+      "passageEn": "A council published its parking app in four languages. Downloads rose, yet complaints about payment continued. Interviews revealed that some drivers shared a phone with relatives who needed it during working hours. Translation had removed one obstacle without addressing access to a device at the moment of payment."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “Electricity accounts for much of the kiosk's running costs.”, “running costs” có nghĩa gì?",
+      "options": [
+        "gỡ một trở ngại",
+        "trợ giá",
+        "chi phí vận hành"
+      ],
+      "answer": 2,
+      "explanationVi": "Tiền điện chiếm phần lớn chi phí vận hành quầy.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

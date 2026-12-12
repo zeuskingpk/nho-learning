@@ -1,6 +1,6 @@
 // Public study content only. Never put personal backups or progress here.
 export const publicCatalog = {
-  "version": 3,
+  "version": 4,
   "decks": [
     {
       "id": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
@@ -6664,6 +6664,195 @@ export const publicCatalog = {
       "back": "$\\displaystyle\\lim_{x\\to0}\\frac{(x^2-x^4/2)-(x^2-x^4/3)+o(x^4)}{x^4}=-\\frac16$.",
       "note": "Nguồn: Tong_hop_Taylor_Maclaurin_KMA.pdf · Ứng dụng giới hạn · trang 2",
       "tags": "Taylor–Maclaurin, Ứng dụng giới hạn"
+    },
+    {
+      "id": "materials-study-1",
+      "deckId": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
+      "front": "make time for",
+      "back": "dành thời gian cho việc gì",
+      "note": "I make time for a short walk after lunch. Hãy thay a short walk bằng thói quen của bạn.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-2",
+      "deckId": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
+      "front": "run out of",
+      "back": "dùng hết, không còn",
+      "note": "We've run out of milk. Phân biệt run out of milk với the milk has run out.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-3",
+      "deckId": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
+      "front": "take turns",
+      "back": "thay phiên nhau",
+      "note": "We take turns cooking dinner. Sau take turns có thể dùng động từ dạng -ing.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-4",
+      "deckId": "c8cbd3ea-68ed-4592-bf8b-44f37663c0ee",
+      "front": "keep in touch",
+      "back": "giữ liên lạc",
+      "note": "Let's keep in touch after the course. Dùng with trước người mình giữ liên lạc.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-5",
+      "deckId": "dc02ac3b-4643-4644-bd8c-ba9efe6d6ee3",
+      "front": "Một lập luận gồm những thành phần nào?",
+      "back": "Tiền đề đưa ra lý do, kết luận là điều người nói muốn người nghe chấp nhận.",
+      "note": "Trong “Đường còn ướt vì vừa mưa”, điều cần giải thích là đường còn ướt; lý do được nêu là vừa mưa.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-6",
+      "deckId": "dc02ac3b-4643-4644-bd8c-ba9efe6d6ee3",
+      "front": "Điều kiện cần khác điều kiện đủ ra sao?",
+      "back": "Nếu A là điều kiện cần cho B, thiếu A thì không có B. Nếu A đủ cho B, có A thì có B.",
+      "note": "Chia hết cho 4 đủ để số nguyên chia hết cho 2. Chiều ngược lại sai với số 6.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-7",
+      "deckId": "dc02ac3b-4643-4644-bd8c-ba9efe6d6ee3",
+      "front": "Phản ví dụ kiểm tra mệnh đề “mọi A đều là B” ra sao?",
+      "back": "Chỉ cần một trường hợp là A nhưng không phải B để bác bỏ mệnh đề phổ quát.",
+      "note": "Số 2 bác bỏ “mọi số nguyên tố đều lẻ”.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-8",
+      "deckId": "dc02ac3b-4643-4644-bd8c-ba9efe6d6ee3",
+      "front": "Một lập luận hợp lệ có bảo đảm kết luận đúng không?",
+      "back": "Tính hợp lệ bảo đảm rằng nếu mọi tiền đề đúng thì kết luận phải đúng. Tiền đề vẫn cần được kiểm tra.",
+      "note": "“Mọi chim đều biết bay; chim cánh cụt là chim” có dạng suy luận hợp lệ nhưng tiền đề đầu sai.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-9",
+      "deckId": "dc02ac3b-4643-4644-bd8c-ba9efe6d6ee3",
+      "front": "Nhận định mô tả khác nhận định chuẩn tắc thế nào?",
+      "back": "Mô tả nói điều đang xảy ra; chuẩn tắc nêu điều nên làm hoặc tiêu chuẩn đánh giá.",
+      "note": "“Thư viện đóng lúc sáu giờ” là mô tả. “Thư viện nên mở muộn hơn” cần lý do chuẩn tắc.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-10",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Trong Python, len([4, 4, 9]) trả về gì?",
+      "back": "3. len đếm số phần tử, kể cả giá trị lặp.",
+      "note": "Nếu muốn đếm số giá trị khác nhau trong ví dụ này, len(set([4, 4, 9])) trả về 2.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-11",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Vòng lặp for x in range(2, 5) lần lượt gán x bằng gì?",
+      "back": "2, 3 và 4. Cận đầu được lấy, cận cuối bị loại.",
+      "note": "Thử dự đoán range(5, 5): không có lần lặp nào.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-12",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Trong Python, vì sao nên dùng is None khi kiểm tra giá trị thiếu?",
+      "back": "None là một đối tượng duy nhất; phép is kiểm tra đúng đối tượng đó.",
+      "note": "if not x còn đúng khi x là 0 hoặc chuỗi rỗng, hai giá trị có thể hợp lệ.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-13",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Đường dẫn tương đối trong Linux được tính từ đâu?",
+      "back": "Từ thư mục làm việc hiện tại của tiến trình.",
+      "note": "Nếu đang ở /home/lan thì notes/day.txt trỏ tới /home/lan/notes/day.txt.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-14",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Trong SQL, WHERE và ORDER BY thực hiện hai việc gì?",
+      "back": "WHERE lọc các dòng thỏa điều kiện; ORDER BY sắp xếp các dòng kết quả.",
+      "note": "SELECT name FROM books WHERE year = 2025 ORDER BY name lấy tên sách năm 2025 theo thứ tự tên.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-15",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "COUNT(*) khác COUNT(email) ở điểm nào?",
+      "back": "COUNT(*) đếm mọi dòng. COUNT(email) chỉ đếm các dòng có email khác NULL.",
+      "note": "Trong ba dòng, nếu chỉ hai dòng có email thì hai kết quả lần lượt là 3 và 2.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-16",
+      "deckId": "6141fd82-2a18-45d4-952e-bceaade059d7",
+      "front": "Tìm kiếm nhị phân cần điều kiện gì ở dãy đầu vào?",
+      "back": "Dãy phải được sắp theo cùng thứ tự với phép so sánh đang dùng.",
+      "note": "Với [2, 5, 9, 14, 20], so sánh 14 với 9 cho phép bỏ nửa trái.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-17",
+      "deckId": "872982bc-cef8-4a1e-9759-706fe2851983",
+      "front": "Diện tích hình thang được tính thế nào?",
+      "back": "Lấy trung bình cộng hai đáy song song rồi nhân chiều cao vuông góc.",
+      "note": "Hai đáy 4 và 8 cm, chiều cao 3 cm cho diện tích 18 cm².",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-18",
+      "deckId": "872982bc-cef8-4a1e-9759-706fe2851983",
+      "front": "Tốc độ trung bình của cả hành trình tính thế nào?",
+      "back": "Chia tổng quãng đường cho tổng thời gian, dùng cùng hệ đơn vị.",
+      "note": "Đi 30 km trong 1 giờ rồi 30 km trong 2 giờ: tốc độ trung bình là 60/3 = 20 km/h.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-19",
+      "deckId": "872982bc-cef8-4a1e-9759-706fe2851983",
+      "front": "Tăng một đại lượng 10% rồi giảm 10% thì giá trị cuối bằng bao nhiêu phần trăm ban đầu?",
+      "back": "99%. Hai hệ số lần lượt là 1,1 và 0,9.",
+      "note": "Từ 100 lên 110 rồi xuống 99. Hai tỉ lệ tính trên hai giá trị gốc khác nhau.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-20",
+      "deckId": "872982bc-cef8-4a1e-9759-706fe2851983",
+      "front": "Khi nào có thể dùng công thức trung bình cộng có trọng số?",
+      "back": "Khi các giá trị đóng góp với trọng số khác nhau; chia tổng các tích cho tổng trọng số khác 0.",
+      "note": "Điểm 7 hệ số 1 và 9 hệ số 2 cho kết quả (7 + 18)/3 = 25/3.",
+      "tags": "",
+      "acceptedEnglish": ""
+    },
+    {
+      "id": "materials-study-21",
+      "deckId": "872982bc-cef8-4a1e-9759-706fe2851983",
+      "front": "Xác suất của biến cố đối tính thế nào?",
+      "back": "Lấy 1 trừ xác suất của biến cố ban đầu.",
+      "note": "Nếu xác suất trời mưa là 0,3 thì xác suất không mưa là 0,7.",
+      "tags": "",
+      "acceptedEnglish": ""
     }
   ],
   "legacyDecks": [

@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "a2-unit-02",
+  "level": "A2",
+  "topic": "Tìm đường khi cầu đóng",
+  "title": {
+    "en": "Getting around",
+    "vi": "Tìm đường khi cầu đóng"
+  },
+  "objectivesVi": [
+    "Hướng dẫn người đi bộ bằng hai mốc và xác nhận điểm đến.",
+    "Nhắn bạn chỗ đón xe Chủ nhật, giờ xe và khi nào nên đến."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "walk past",
+      "pos": "cụm động từ",
+      "ipa": "/wɔːk pɑːst/",
+      "meaningVi": "đi ngang qua",
+      "example": {
+        "en": "Walk past the library and look for a green sign.",
+        "vi": "Đi qua thư viện rồi tìm biển xanh."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "turn left",
+      "pos": "cụm động từ",
+      "ipa": "/tɜːn left/",
+      "meaningVi": "rẽ trái",
+      "example": {
+        "en": "Turn left before the traffic lights.",
+        "vi": "Rẽ trái trước đèn giao thông."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “Walk past the library and look for a green sign.”, “walk past” có nghĩa gì?",
+      "options": [
+        "đi thẳng",
+        "đi ngang qua",
+        "rẽ trái"
+      ],
+      "answer": 1,
+      "explanationVi": "Đi qua thư viện rồi tìm biển xanh.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “Turn left before the traffic lights.”, “turn left” có nghĩa gì?",
+      "options": [
+        "đi ngang qua",
+        "đi thẳng",
+        "rẽ trái"
+      ],
+      "answer": 2,
+      "explanationVi": "Rẽ trái trước đèn giao thông.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "a1-g06"
+  ],
+  "grammar": {
+    "title": "Past chỉ chuyển động vượt qua mốc.",
+    "explanationVi": "Past chỉ chuyển động vượt qua mốc.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "Walk ___ the bank without stopping.",
+        "options": [
+          "past",
+          "at",
+          "into"
+        ],
+        "answer": 0,
+        "explanationVi": "Past chỉ chuyển động vượt qua mốc."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "Past chỉ chuyển động vượt qua mốc.",
+      "Walk past the bank without stopping."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "The number six bus stops outside the library on weekdays. Today is Sunday, so wait beside the sports hall. The bus leaves at ten past two.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Hôm nay đợi xe ở đâu?",
+          "options": [
+            "Thư viện",
+            "Bưu điện",
+            "Nhà thi đấu"
+          ],
+          "answer": 2,
+          "explanationVi": "Sunday đổi điểm đón so với ngày thường."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Ten past two là mấy giờ?",
+          "options": [
+            "1:50",
+            "2:10",
+            "2:50"
+          ],
+          "answer": 1,
+          "explanationVi": "Past đếm số phút sau giờ được nêu."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Tìm đường khi cầu đóng",
+      "kind": "prompt",
+      "promptVi": "Hướng dẫn người đi bộ bằng hai mốc và xác nhận điểm đến.",
+      "modelEn": "Walk past the bank, then turn left at the bakery. Do you see the station sign? Follow that path.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu điểm hẹn và giờ."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Tìm đường khi cầu đóng",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "The bridge is closed on Saturday. Walk past the bank and turn left at the bakery. The path behind the bakery goes straight to the station. Allow ten extra minutes."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Mốc nào chỉ chỗ rẽ?",
+          "options": [
+            "Nhà ga",
+            "Tiệm bánh",
+            "Ngân hàng"
+          ],
+          "answer": 1,
+          "explanationVi": "Đi qua ngân hàng rồi mới rẽ ở tiệm bánh.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Cần dự trù bao nhiêu thời gian đi thêm?",
+          "options": [
+            "10 phút",
+            "2 phút",
+            "20 phút"
+          ],
+          "answer": 0,
+          "explanationVi": "Allow ten extra minutes nhắc dự trù mười phút.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Hướng dẫn đi qua ngân hàng rồi rẽ trái.",
+          "modelEn": "Walk past the bank and turn left.",
+          "explanationVi": "Câu mệnh lệnh dùng dạng nguyên thể walk và turn."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Tìm đường khi cầu đóng",
+      "promptVi": "Nhắn bạn chỗ đón xe Chủ nhật, giờ xe và khi nào nên đến.",
+      "hints": [
+        "Turn left just past the bakery."
+      ],
+      "modelEn": "Let's meet beside the sports hall on Sunday. The bus leaves at ten past two, so please come five minutes early. I'll wait near the door.",
+      "minWords": 20,
+      "maxWords": 47,
+      "rubricVi": {
+        "structure": "Trình bày rõ điểm hẹn và giờ.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "Past chỉ chuyển động vượt qua mốc.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Hôm nay đợi xe ở đâu?",
+      "options": [
+        "Thư viện",
+        "Bưu điện",
+        "Nhà thi đấu"
+      ],
+      "answer": 2,
+      "explanationVi": "Sunday đổi điểm đón so với ngày thường.",
+      "skill": "listening",
+      "audioEn": "The number six bus stops outside the library on weekdays. Today is Sunday, so wait beside the sports hall. The bus leaves at ten past two."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "Walk ___ the bank without stopping.",
+      "options": [
+        "past",
+        "at",
+        "into"
+      ],
+      "answer": 0,
+      "explanationVi": "Past chỉ chuyển động vượt qua mốc.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Mốc nào chỉ chỗ rẽ?",
+      "options": [
+        "Nhà ga",
+        "Tiệm bánh",
+        "Ngân hàng"
+      ],
+      "answer": 1,
+      "explanationVi": "Đi qua ngân hàng rồi mới rẽ ở tiệm bánh.",
+      "skill": "reading",
+      "passageEn": "The bridge is closed on Saturday. Walk past the bank and turn left at the bakery. The path behind the bakery goes straight to the station. Allow ten extra minutes."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “Walk past the library and look for a green sign.”, “walk past” có nghĩa gì?",
+      "options": [
+        "đi thẳng",
+        "đi ngang qua",
+        "rẽ trái"
+      ],
+      "answer": 1,
+      "explanationVi": "Đi qua thư viện rồi tìm biển xanh.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

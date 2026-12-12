@@ -14,7 +14,7 @@ const seed=()=>({version:1,settings:{newLimit:10,goal:20},decks:[{id:'d',name:'T
   logs:[{cardId:'c',time:now-1000,grade:2,isNew:false}]});
 
 test('each authored exercise has a usable key and explanation; listening and reading span levels',()=>{
-  assert.equal(new Set(comprehensionLessons.map(x=>x.id)).size,12);
+  assert.equal(new Set(comprehensionLessons.map(x=>x.id)).size,24);
   assert.ok(comprehensionLessons.some(x=>x.transcript?.some(line=>line.speaker)));
   assert.ok(comprehensionLessons.some(x=>x.kind==='read'&&x.level==='C1'));
   for(const lesson of comprehensionLessons){

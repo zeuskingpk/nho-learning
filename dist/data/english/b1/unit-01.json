@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "b1-unit-01",
+  "level": "B1",
+  "topic": "Kể lại một sự cố",
+  "title": {
+    "en": "A trip to remember",
+    "vi": "Kể lại một sự cố"
+  },
+  "objectivesVi": [
+    "Kể lại một chuyến đi bằng tình huống, sự cố và kết quả.",
+    "Viết nhật ký về một món đồ bỏ quên và điều bạn làm tiếp theo."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "board the ferry",
+      "pos": "cụm động từ",
+      "ipa": "/bɔːd ðə ˈferi/",
+      "meaningVi": "lên phà",
+      "example": {
+        "en": "We hurried to board the ferry.",
+        "vi": "Chúng tôi vội lên phà."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "turn back",
+      "pos": "cụm động từ",
+      "ipa": "/tɜːn bæk/",
+      "meaningVi": "quay lại",
+      "example": {
+        "en": "The path was flooded, so we had to turn back.",
+        "vi": "Lối đi ngập nên chúng tôi phải quay lại."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “We hurried to board the ferry.”, “board the ferry” có nghĩa gì?",
+      "options": [
+        "quay lại",
+        "lên sân khấu",
+        "lên phà"
+      ],
+      "answer": 2,
+      "explanationVi": "Chúng tôi vội lên phà.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “The path was flooded, so we had to turn back.”, “turn back” có nghĩa gì?",
+      "options": [
+        "quay lại",
+        "lên phà",
+        "lên sân khấu"
+      ],
+      "answer": 0,
+      "explanationVi": "Lối đi ngập nên chúng tôi phải quay lại.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "b1-g02"
+  ],
+  "grammar": {
+    "title": "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ.",
+    "explanationVi": "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "By the time we arrived, the boat ___ left.",
+        "options": [
+          "is",
+          "had",
+          "has"
+        ],
+        "answer": 1,
+        "explanationVi": "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ.",
+      "By the time we arrived, the boat had left."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "I left my camera in the guesthouse. By the time I realised, we were halfway up the hill. Instead of turning back, I borrowed a pencil and drew the view. That sketch is still on my wall.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Người kể giữ kỷ niệm bằng cách nào?",
+          "options": [
+            "Vẽ phong cảnh",
+            "Quay lại lấy máy",
+            "Mượn điện thoại"
+          ],
+          "answer": 0,
+          "explanationVi": "Instead of cho thấy lựa chọn thay thế việc quay lại."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Điều gì xảy ra trước khi người kể phát hiện mất máy ảnh?",
+          "options": [
+            "Cả nhóm quay về nhà khách",
+            "Người kể đã vẽ xong",
+            "Cả nhóm đã đi được nửa đường lên đồi"
+          ],
+          "answer": 2,
+          "explanationVi": "By the time đặt sự phát hiện sau quãng đi bộ."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Kể lại một sự cố",
+      "kind": "prompt",
+      "promptVi": "Kể lại một chuyến đi bằng tình huống, sự cố và kết quả.",
+      "modelEn": "We were waiting at the wrong pier when a shopkeeper saw our tickets. She pointed across the road, and we ran. We reached the ferry just in time.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu sự cố và kết quả."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Kể lại một sự cố",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "Our guide had warned us that the last ferry left at six. When my watch stopped, I thought we still had an hour. A shopkeeper noticed our tickets and drove us to the pier. We boarded just as the crew lifted the rope."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Chi tiết nào khiến người kể hiểu sai thời gian?",
+          "options": [
+            "Lịch tàu thay đổi",
+            "Hướng dẫn viên đến muộn",
+            "Đồng hồ dừng"
+          ],
+          "answer": 2,
+          "explanationVi": "Người kể tưởng còn một giờ sau khi đồng hồ dừng.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Chi tiết nào cho thấy họ lên phà sát giờ?",
+          "options": [
+            "Cửa hàng vừa mở",
+            "Thủy thủ đang nhấc dây neo",
+            "Họ còn một giờ"
+          ],
+          "answer": 1,
+          "explanationVi": "Just as nối hai sự việc gần như cùng lúc.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Viết một câu với had stopped và before để kể việc đồng hồ dừng trước khi tới bến.",
+          "modelEn": "My watch had stopped before we reached the pier.",
+          "explanationVi": "Had stopped đánh dấu sự việc xảy ra trước reached."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Kể lại một sự cố",
+      "promptVi": "Viết nhật ký về một món đồ bỏ quên và điều bạn làm tiếp theo.",
+      "hints": [
+        "We boarded just as the crew lifted the rope."
+      ],
+      "modelEn": "I discovered my notebook was missing after the bus had left. I was upset because it held all my sketches. Then the driver called the hostel. A passenger had found it under a seat. The next morning I collected it at the station and added a drawing of the bus.",
+      "minWords": 40,
+      "maxWords": 90,
+      "rubricVi": {
+        "structure": "Trình bày rõ sự cố và kết quả.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Người kể giữ kỷ niệm bằng cách nào?",
+      "options": [
+        "Vẽ phong cảnh",
+        "Quay lại lấy máy",
+        "Mượn điện thoại"
+      ],
+      "answer": 0,
+      "explanationVi": "Instead of cho thấy lựa chọn thay thế việc quay lại.",
+      "skill": "listening",
+      "audioEn": "I left my camera in the guesthouse. By the time I realised, we were halfway up the hill. Instead of turning back, I borrowed a pencil and drew the view. That sketch is still on my wall."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "By the time we arrived, the boat ___ left.",
+      "options": [
+        "is",
+        "had",
+        "has"
+      ],
+      "answer": 1,
+      "explanationVi": "Quá khứ hoàn thành chỉ sự việc xảy ra trước một mốc quá khứ.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Chi tiết nào khiến người kể hiểu sai thời gian?",
+      "options": [
+        "Lịch tàu thay đổi",
+        "Hướng dẫn viên đến muộn",
+        "Đồng hồ dừng"
+      ],
+      "answer": 2,
+      "explanationVi": "Người kể tưởng còn một giờ sau khi đồng hồ dừng.",
+      "skill": "reading",
+      "passageEn": "Our guide had warned us that the last ferry left at six. When my watch stopped, I thought we still had an hour. A shopkeeper noticed our tickets and drove us to the pier. We boarded just as the crew lifted the rope."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “We hurried to board the ferry.”, “board the ferry” có nghĩa gì?",
+      "options": [
+        "quay lại",
+        "lên sân khấu",
+        "lên phà"
+      ],
+      "answer": 2,
+      "explanationVi": "Chúng tôi vội lên phà.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

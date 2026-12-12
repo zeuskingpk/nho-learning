@@ -65,7 +65,7 @@ function randomSeed(){
   for(const [i,d] of sampleDecks.entries()){
     const id=`local-seed-${i}`;
     s.decks.push({...d,id,...(d.subject==='Triết học'?{name:'Học cách học',subject:'Kỹ năng'}:{})});
-    for(const [j,c] of publicCatalog.cards.filter(c=>c.deckId===d.id).entries())s.cards.push({...c,id:`local-card-${i}-${j}`,deckId:id,...clone(progress)});
+    for(const [j,c] of publicCatalog.cards.filter(c=>c.deckId===d.id&&!c.id.startsWith('materials-study-')).entries())s.cards.push({...c,id:`local-card-${i}-${j}`,deckId:id,...clone(progress)});
   }
   return s;
 }

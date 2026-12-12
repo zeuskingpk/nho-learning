@@ -59,7 +59,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
   function missing(file){return`<section class="panel"><p>${read(file).error?'Chưa tải được nội dung bài học.':'Đang tải nội dung…'}</p>
     ${read(file).error?`<button type="button" data-roadmap-retry="${esc(file)}">Tải lại</button>`:''}</section>`;}
   const progress=(value,label)=>`<progress max="100" value="${value}" aria-label="${esc(label)}"></progress>`;
-  const offeredSections=item=>(item.sections||Object.keys(sections)).filter(key=>key!=='listening');
+  const offeredSections=item=>item.sections||Object.keys(sections).filter(key=>key!=='listening');
   function roadmap(data,levelId,layout){
     const p=roadmapProgress(rows());
     const published=data.levels.filter(level=>level.units.some(unit=>unit.file));
@@ -92,9 +92,15 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       ${data.levels.filter(level=>level.units.some(unit=>!unit.file)).map(level=>`<h3>${esc(level.label)}</h3><ul>${level.units.filter(unit=>!unit.file).map(unit=>`<li>${esc(unit.title.vi)}</li>`).join('')}</ul>`).join('')}</details>`:''}`});
   }
   function skillsLibrary(){
-    return top('Luyện kỹ năng','Luyện nói với audio mẫu và ghi âm. Luyện viết với bản nháp và tiêu chí tự đánh giá.')+englishTabs('skills')+
-      `<div class="learn-activity-grid">${[['speaking','speak','Luyện nói','Nghe mẫu, ghi âm và nghe lại'],['writing','write','Luyện viết','Viết theo đề và tự đối chiếu']].map(([symbol,route,title,description])=>
-      `<a class="deck learn-tile" href="#production/${route}">${icon(symbol)}<h2>${title}</h2><p>${description}</p><span>Mở bài luyện →</span></a>`).join('')}</div>
+    const activities=[
+      ['speaking','#production/speak','Luyện nói','Nghe mẫu, ghi âm và nghe lại'],
+      ['writing','#production/write','Luyện viết','Viết theo đề và tự đối chiếu'],
+      ['listening','#comprehension/listen','Nghe hiểu','Nghe bằng giọng đọc tiếng Anh của thiết bị'],
+      ['reading','#comprehension/library','Đọc hiểu A1–C2','Đọc văn bản, tìm bằng chứng và viết tóm tắt']
+    ];
+    return top('Luyện kỹ năng','Chọn bài để luyện nghe, nói, đọc hoặc viết.')+englishTabs('skills')+
+      `<div class="learn-activity-grid">${activities.map(([symbol,route,title,description])=>
+      `<a class="deck learn-tile" href="${route}">${icon(symbol)}<h2>${title}</h2><p>${description}</p><span>Mở bài luyện →</span></a>`).join('')}</div>
       <p><a href="#english">Kế hoạch và tiến độ tiếng Anh →</a></p>`;
   }
   function recent(){
@@ -176,17 +182,18 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     if(!item.file)return top(esc(item.title.vi),'Chủ đề dự kiến',back);
     const unit=activeUnit(id);
     if(!unit)return top(esc(item.title.vi),'',back)+missing(read(item.file).data?.version===2?'curriculum.json':item.file);
-    const p=roadmapProgress(rows(),id),offered=(item.sections||Object.keys(sections)).filter(section=>section!=='listening'),next=p.next(id,offered);
+    const p=roadmapProgress(rows(),id),offered=offeredSections(item),next=p.next(id,offered);
+    const extraListening=!offered.includes('listening')&&unit.listening?.length>0;
     if(!Object.hasOwn(sections,key))return top(esc(unit.title.vi),'Unit '+Number(id.split('-').at(-1))+' · '+esc(unit.level)+' · '+esc(unit.title.en),back)+
       `<section class="panel roadmap-panel"><div class="learn-unit-overview">${icon('roadmap')}<div><h2>Tiến độ unit</h2>
         ${meter(p.unit(id,offered),'Tiến độ unit')}<strong>${p.unit(id,offered)}%</strong><p class="sub">Hoàn thành mỗi phần khi đạt từ 70%.</p></div></div>
-        <details><summary>Mục tiêu học tập</summary><ul>${unit.objectivesVi.map(line=>`<li>${esc(line)}</li>`).join('')}</ul></details></section>
-        <section class="learn-activity-grid" aria-label="Hoạt động của unit">${Object.entries(sections).filter(([section])=>section!=='listening').map(([section,label])=>offered.includes(section)?`<a class="deck learn-tile ${next===section?'learn-recommended':''}" href="${unitRoute(id,section)}">
+        <details><summary>Mục tiêu học tập</summary><ul>${unit.objectivesVi.map(line=>`<li>${esc(line)}</li>`).join('')}</ul></details>${extraListening?`<p><a href="${unitRoute(id,'listening')}">Nghe bổ sung bằng giọng đọc của thiết bị →</a></p>`:''}</section>
+        <section class="learn-activity-grid" aria-label="Hoạt động của unit">${Object.entries(sections).filter(([section])=>section!=='listening'||offered.includes(section)).map(([section,label])=>offered.includes(section)?`<a class="deck learn-tile ${next===section?'learn-recommended':''}" href="${unitRoute(id,section)}">
           ${icon(section)}<h3>${label}</h3>${meter(p.points(section),label)}
           <small>${next===section?'Nên học tiếp · ':''}${p.points(section)}%</small><span>${!p.next(id,[section])?'Ôn lại':p.points(section)?'Tiếp tục':'Bắt đầu'} →</span></a>`:
           `<div class="deck speech-practice-planned"><strong>${label}</strong><span>Chủ đề dự kiến</span></div>`).join('')}</section>${unit.curriculumGrammarRefs?.length?`<section class="panel"><h2>Ngữ pháp đi cùng unit</h2><ul>${unit.curriculumGrammarRefs.map(id=>
-      `<li><a href="#roadmap/grammar-path/${id}">${esc(read('curriculum.json').data.grammar.find(item=>item.id===id)?.title||id)}</a></li>`).join('')}</ul></section>`:''}`+wordActions(unit);
-    if(!offered.includes(key))return top(sections[key],key==='listening'?'Bài nghe đoạn dài sẽ mở khi có tệp âm thanh.':'Chủ đề dự kiến',`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`);
+      `<li><a href="#roadmap/grammar-path/${id}">${esc(read('curriculum.json').data?.grammar.find(item=>item.id===id)?.title||id)}</a></li>`).join('')}</ul></section>`:''}`+wordActions(unit);
+    if(!offered.includes(key)&&!(extraListening&&key==='listening'))return top(sections[key],key==='listening'?'Bài nghe đoạn dài sẽ mở khi có tệp âm thanh.':'Chủ đề dự kiến',`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`);
     if(key==='listening'||key==='speaking')return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+speech.view(unit,key,taskId);
     if(key==='reading'&&unit.level==='A1'){
       const reading=read('reading-a1.json').data;
@@ -198,7 +205,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         work.view({...unit,reading:[task]},'reading','',location.hash);
     }
     if(key==='grammar'&&unit.curriculumGrammarRefs?.length)return top('Ngữ pháp',esc(unit.title.vi),`<a href="${unitRoute(id)}">← Về unit</a>`)+
-      '<section class="panel"><h2>Bài ngữ pháp của unit</h2>'+unit.curriculumGrammarRefs.map(lesson=>`<p><a href="#roadmap/grammar-path/${lesson}">${esc(read('curriculum.json').data.grammar.find(item=>item.id===lesson)?.title||lesson)}</a></p>`).join('')+'</section>';
+      '<section class="panel"><h2>Bài ngữ pháp của unit</h2>'+unit.curriculumGrammarRefs.map(lesson=>`<p><a href="#roadmap/grammar-path/${lesson}">${esc(read('curriculum.json').data?.grammar.find(item=>item.id===lesson)?.title||lesson)}</a></p>`).join('')+'</section>'+(unit.version===1&&unit.grammar.theory?work.view(unit,key,taskId):'');
     if(['reading','writing','grammar','quiz'].includes(key))return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+work.view(unit,key,taskId);
     const token=id+'/'+key;
     liveSection={id,key,unit,questions:questionsFor(unit,key)};

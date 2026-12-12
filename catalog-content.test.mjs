@@ -43,7 +43,7 @@ test('every imported mathematical expression renders with the shipped KaTeX',()=
 
 test('catalog v1 upgrade retains custom cards, deleted cards and existing study history',()=>{
   const current=newCatalogState();
-  const isNew=c=>c.id.startsWith('toeic-')||c.id.startsWith('kma-a1-ch3-')||c.id.startsWith('kma-a1-ch2-taylor-');
+  const isNew=c=>c.id.startsWith('materials-study-')||c.id.startsWith('toeic-')||c.id.startsWith('kma-a1-ch3-')||c.id.startsWith('kma-a1-ch2-taylor-');
   const old={...current,cards:current.cards.filter(c=>!isNew(c)),decks:current.decks.filter(d=>!d.id.startsWith('toeic-')&&d.id!=='kma-a1-ch3-integrals')};
   assert.equal(old.cards.length,60);
   old.publicCatalog={version:1,cards:old.cards.map(c=>c.id),decks:old.decks.map(d=>d.id)};
@@ -56,6 +56,6 @@ test('catalog v1 upgrade retains custom cards, deleted cards and existing study 
   for(const c of old.cards)assert.deepEqual(next.cards.find(n=>n.id===c.id),c);
   assert.equal(next.cards.find(c=>c.id===removed.id),undefined);
   assert.deepEqual(next.logs,old.logs);
-  assert.equal(next.cards.length,old.cards.length+675);
+  assert.equal(next.cards.length,old.cards.length+696);
   assert.deepEqual(applyCatalog(next),next);validate(next);
 });

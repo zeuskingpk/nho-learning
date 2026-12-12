@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "b1-unit-02",
+  "level": "B1",
+  "topic": "Quyết định khi đọc tin mạng",
+  "title": {
+    "en": "Going online",
+    "vi": "Quyết định khi đọc tin mạng"
+  },
+  "objectivesVi": [
+    "Giải thích cách xác minh tin và sửa lời nhắn trước đó.",
+    "Viết lời đính chính cho bài đăng nhầm địa điểm. Giữ thông tin đủ rõ để người đọc tự kiểm tra."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "caption",
+      "pos": "danh từ",
+      "ipa": "/ˈkæpʃən/",
+      "meaningVi": "chú thích ảnh",
+      "example": {
+        "en": "The caption gives the date of the photo.",
+        "vi": "Chú thích ghi ngày chụp ảnh."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "original post",
+      "pos": "cụm danh từ",
+      "ipa": "/əˈrɪdʒənəl pəʊst/",
+      "meaningVi": "bài đăng ban đầu",
+      "example": {
+        "en": "The original post included a map.",
+        "vi": "Bài đăng ban đầu có kèm bản đồ."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “The caption gives the date of the photo.”, “caption” có nghĩa gì?",
+      "options": [
+        "chú thích ảnh",
+        "bài đăng ban đầu",
+        "ghi âm"
+      ],
+      "answer": 0,
+      "explanationVi": "Chú thích ghi ngày chụp ảnh.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “The original post included a map.”, “original post” có nghĩa gì?",
+      "options": [
+        "ghi âm",
+        "bài đăng ban đầu",
+        "chú thích ảnh"
+      ],
+      "answer": 1,
+      "explanationVi": "Bài đăng ban đầu có kèm bản đồ.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "b1-g06"
+  ],
+  "grammar": {
+    "title": "That thay cho danh từ chỉ vật làm tân ngữ của shared.",
+    "explanationVi": "That thay cho danh từ chỉ vật làm tân ngữ của shared.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "The notice ___ I shared was out of date.",
+        "options": [
+          "who",
+          "where",
+          "that"
+        ],
+        "answer": 2,
+        "explanationVi": "That thay cho danh từ chỉ vật làm tân ngữ của shared."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "That thay cho danh từ chỉ vật làm tân ngữ của shared.",
+      "The notice that I shared was out of date."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "Before sharing the notice, I rang the library. The staff said the building was open; only the upstairs room was closed. I've added their reply underneath my original post so readers can see what changed.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Tại sao người nói thêm phản hồi bên dưới bài cũ?",
+          "options": [
+            "Để thông báo đóng cả tòa nhà",
+            "Để độc giả theo dõi phần đính chính",
+            "Để xóa mọi dấu vết"
+          ],
+          "answer": 1,
+          "explanationVi": "So readers can see what changed nêu mục đích."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Phần nào của thư viện vẫn có thể sử dụng?",
+          "options": [
+            "Khu vực ngoài phòng trên lầu",
+            "Riêng phòng trên lầu",
+            "Không phần nào"
+          ],
+          "answer": 0,
+          "explanationVi": "Only giới hạn phạm vi đóng cửa còn một phòng."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "Quyết định khi đọc tin mạng",
+      "kind": "prompt",
+      "promptVi": "Giải thích cách xác minh tin và sửa lời nhắn trước đó.",
+      "modelEn": "I said the library was closed because I misunderstood the notice. I called the desk this morning. You can still borrow books downstairs.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu thông tin sai và nguồn kiểm chứng."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "Quyết định khi đọc tin mạng",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "A photo of a flooded street appeared in our town group on Friday. The caption said it showed the station that morning. I recognised the old cinema in the background. It closed three years ago, so I checked the photographer's page. The picture came from another town."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Dấu hiệu nào dẫn người kể đi kiểm tra?",
+          "options": [
+            "Rạp chiếu phim cũ",
+            "Ngày đăng là thứ Sáu",
+            "Ảnh thiếu chú thích"
+          ],
+          "answer": 0,
+          "explanationVi": "Người kể nhận ra chi tiết hậu cảnh mâu thuẫn với chú thích.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Bức ảnh thực sự chụp ở đâu?",
+          "options": [
+            "Chưa từng được đăng",
+            "Đúng nhà ga của người kể",
+            "Thị trấn khác"
+          ],
+          "answer": 2,
+          "explanationVi": "Trang của nhiếp ảnh gia xác nhận địa điểm khác.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "Dùng that để mô tả bức ảnh mình đã chia sẻ.",
+          "modelEn": "The photo that I shared came from another town.",
+          "explanationVi": "Mệnh đề that I shared bổ nghĩa cho photo."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "Quyết định khi đọc tin mạng",
+      "promptVi": "Viết lời đính chính cho bài đăng nhầm địa điểm. Giữ thông tin đủ rõ để người đọc tự kiểm tra.",
+      "hints": [
+        "Only the upstairs room was closed."
+      ],
+      "modelEn": "Yesterday I shared a photo that I thought showed our station. I checked the photographer's page this morning and found the same photo under a different town name. I've added the original caption below. Please use the town website for today's travel news.",
+      "minWords": 34,
+      "maxWords": 78,
+      "rubricVi": {
+        "structure": "Trình bày rõ thông tin sai và nguồn kiểm chứng.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "That thay cho danh từ chỉ vật làm tân ngữ của shared.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Tại sao người nói thêm phản hồi bên dưới bài cũ?",
+      "options": [
+        "Để thông báo đóng cả tòa nhà",
+        "Để độc giả theo dõi phần đính chính",
+        "Để xóa mọi dấu vết"
+      ],
+      "answer": 1,
+      "explanationVi": "So readers can see what changed nêu mục đích.",
+      "skill": "listening",
+      "audioEn": "Before sharing the notice, I rang the library. The staff said the building was open; only the upstairs room was closed. I've added their reply underneath my original post so readers can see what changed."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "The notice ___ I shared was out of date.",
+      "options": [
+        "who",
+        "where",
+        "that"
+      ],
+      "answer": 2,
+      "explanationVi": "That thay cho danh từ chỉ vật làm tân ngữ của shared.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Dấu hiệu nào dẫn người kể đi kiểm tra?",
+      "options": [
+        "Rạp chiếu phim cũ",
+        "Ngày đăng là thứ Sáu",
+        "Ảnh thiếu chú thích"
+      ],
+      "answer": 0,
+      "explanationVi": "Người kể nhận ra chi tiết hậu cảnh mâu thuẫn với chú thích.",
+      "skill": "reading",
+      "passageEn": "A photo of a flooded street appeared in our town group on Friday. The caption said it showed the station that morning. I recognised the old cinema in the background. It closed three years ago, so I checked the photographer's page. The picture came from another town."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “The caption gives the date of the photo.”, “caption” có nghĩa gì?",
+      "options": [
+        "chú thích ảnh",
+        "bài đăng ban đầu",
+        "ghi âm"
+      ],
+      "answer": 0,
+      "explanationVi": "Chú thích ghi ngày chụp ảnh.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}

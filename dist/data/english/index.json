@@ -42,14 +42,34 @@
           "title": {
             "en": "At the market",
             "vi": "Mua sắm và giá cả"
-          }
+          },
+          "file": "a2/unit-01.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         },
         {
           "id": "a2-unit-02",
           "title": {
             "en": "Getting around",
             "vi": "Chỉ đường và di chuyển"
-          }
+          },
+          "file": "a2/unit-02.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         }
       ]
     },
@@ -63,14 +83,34 @@
           "title": {
             "en": "A trip to remember",
             "vi": "Du lịch và trải nghiệm"
-          }
+          },
+          "file": "b1/unit-01.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         },
         {
           "id": "b1-unit-02",
           "title": {
             "en": "Going online",
             "vi": "Công nghệ hằng ngày"
-          }
+          },
+          "file": "b1/unit-02.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         }
       ]
     },
@@ -84,14 +124,34 @@
           "title": {
             "en": "Ideas worth sharing",
             "vi": "Thảo luận về học tập và công việc"
-          }
+          },
+          "file": "b2/unit-01.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         },
         {
           "id": "b2-unit-02",
           "title": {
             "en": "Technology and society",
             "vi": "Công nghệ và xã hội"
-          }
+          },
+          "file": "b2/unit-02.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         }
       ]
     },
@@ -105,14 +165,34 @@
           "title": {
             "en": "Practice by task",
             "vi": "Luyện từng dạng đề"
-          }
+          },
+          "file": "ielts/unit-01.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         },
         {
           "id": "ielts-unit-02",
           "title": {
             "en": "Timed practice",
             "vi": "Luyện có giới hạn thời gian"
-          }
+          },
+          "file": "ielts/unit-02.json",
+          "sections": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "speaking",
+            "reading",
+            "writing",
+            "quiz"
+          ]
         }
       ]
     }

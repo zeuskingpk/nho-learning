@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "ielts-unit-01",
+  "level": "IELTS",
+  "topic": "So sánh số liệu",
+  "title": {
+    "en": "Practice by task",
+    "vi": "So sánh số liệu"
+  },
+  "objectivesVi": [
+    "So sánh hai xu hướng rồi nói rõ một giới hạn của dữ liệu.",
+    "Viết đoạn tổng quan về thay đổi giữa hai tháng. Dùng con số minh họa và tránh suy luận ngoài dữ liệu."
+  ],
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "word": "attendance figures",
+      "pos": "cụm danh từ",
+      "ipa": "/əˈtendəns ˈfɪɡəz/",
+      "meaningVi": "số liệu tham dự",
+      "example": {
+        "en": "The attendance figures include repeat visits.",
+        "vi": "Số liệu tham dự bao gồm cả các lượt quay lại."
+      }
+    },
+    {
+      "id": "term-2",
+      "word": "by contrast",
+      "pos": "cụm nối",
+      "ipa": "/baɪ ˈkɒntrɑːst/",
+      "meaningVi": "trái lại",
+      "example": {
+        "en": "By contrast, the evening session drew a larger crowd.",
+        "vi": "Ngược lại, buổi tối thu hút đông người hơn."
+      }
+    }
+  ],
+  "vocabularyQuestions": [
+    {
+      "id": "meaning-0",
+      "kind": "choice",
+      "prompt": "Trong câu “The attendance figures include repeat visits.”, “attendance figures” có nghĩa gì?",
+      "options": [
+        "số liệu tham dự",
+        "trái lại",
+        "số ghế trống"
+      ],
+      "answer": 0,
+      "explanationVi": "Số liệu tham dự bao gồm cả các lượt quay lại.",
+      "wordId": "term-1"
+    },
+    {
+      "id": "meaning-1",
+      "kind": "choice",
+      "prompt": "Trong câu “By contrast, the evening session drew a larger crowd.”, “by contrast” có nghĩa gì?",
+      "options": [
+        "số ghế trống",
+        "trái lại",
+        "số liệu tham dự"
+      ],
+      "answer": 1,
+      "explanationVi": "Ngược lại, buổi tối thu hút đông người hơn.",
+      "wordId": "term-2"
+    }
+  ],
+  "curriculumGrammarRefs": [
+    "a2-g04"
+  ],
+  "grammar": {
+    "title": "Twice as many + danh từ đếm được + as tạo so sánh bội số.",
+    "explanationVi": "Twice as many + danh từ đếm được + as tạo so sánh bội số.",
+    "questions": [
+      {
+        "id": "grammar-choice",
+        "kind": "choice",
+        "prompt": "North recorded twice ___ many visits as South.",
+        "options": [
+          "more",
+          "than",
+          "as"
+        ],
+        "answer": 2,
+        "explanationVi": "Twice as many + danh từ đếm được + as tạo so sánh bội số."
+      }
+    ],
+    "theorySource": "Cấu trúc trong tình huống của unit",
+    "theory": [
+      "Twice as many + danh từ đếm được + as tạo so sánh bội số.",
+      "North recorded twice as many visits as South."
+    ]
+  },
+  "listening": [
+    {
+      "id": "listen-brief",
+      "title": "Nghe và chọn thông tin",
+      "kind": "choice",
+      "transcriptEn": "Applicants can book either a morning or an afternoon interview. Morning candidates must bring their portfolio to room seven. Afternoon candidates should email theirs by noon because the projector will be in another building. The interview itself is still in room seven.",
+      "questions": [
+        {
+          "id": "listen-detail",
+          "kind": "choice",
+          "prompt": "Ứng viên buổi chiều cần làm gì trước buổi phỏng vấn?",
+          "options": [
+            "Mang máy chiếu",
+            "Gửi hồ sơ qua email trước hoặc lúc 12 giờ",
+            "Đến tòa nhà khác"
+          ],
+          "answer": 1,
+          "explanationVi": "By noon là hạn gửi, thay đổi thiết bị không đổi phòng."
+        },
+        {
+          "id": "listen-followup",
+          "kind": "choice",
+          "prompt": "Buổi chiều phỏng vấn ở đâu?",
+          "options": [
+            "Phòng 7",
+            "Tòa nhà có máy chiếu",
+            "Qua email"
+          ],
+          "answer": 0,
+          "explanationVi": "Only the portfolio is sent electronically; cuộc phỏng vấn vẫn ở phòng 7."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "speak-response",
+      "title": "So sánh số liệu",
+      "kind": "prompt",
+      "promptVi": "So sánh hai xu hướng rồi nói rõ một giới hạn của dữ liệu.",
+      "modelEn": "Visits at North fell by twenty while those at South rose by the same number. The branches ended up level in May. These figures measure visits, so they cannot tell us whether the audience became more diverse.",
+      "explanationVi": "Tự nghe lại và kiểm tra bài nói đã nêu xu hướng và đơn vị đo."
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-passage",
+      "title": "So sánh số liệu",
+      "paragraphs": [
+        [
+          {
+            "id": "p1",
+            "text": "Two branches recorded monthly workshop attendance. In April, North had 80 visits and South had 40. In May, both had 60. Staff recorded visits rather than individual visitors, so one person attending twice counted twice. Equal totals in May therefore tell us little about the number of people reached."
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "id": "read-detail",
+          "kind": "choice",
+          "prompt": "Kết luận nào phù hợp với số liệu tháng Năm?",
+          "options": [
+            "Hai nơi có cùng số lượt dự",
+            "Hai nơi có cùng số người",
+            "Cả hai đều tăng"
+          ],
+          "answer": 0,
+          "explanationVi": "Đơn vị đo là lượt dự, không phải người riêng biệt.",
+          "evidence": [
+            "p1"
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "kind": "choice",
+          "prompt": "Tổng lượt dự của hai chi nhánh thay đổi thế nào?",
+          "options": [
+            "Giảm 20",
+            "Tăng 20",
+            "Giữ ở mức 120"
+          ],
+          "answer": 2,
+          "explanationVi": "Tháng Tư là 80 + 40, tháng Năm là 60 + 60.",
+          "evidence": [
+            "p1"
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-sentence",
+      "title": "Hoàn thiện câu",
+      "questions": [
+        {
+          "id": "write-transfer",
+          "kind": "model",
+          "prompt": "So sánh chiều ngược lại bằng half as many ... as.",
+          "modelEn": "South recorded half as many visits as North in April.",
+          "explanationVi": "Dùng visits ở số nhiều vì đang so sánh số lượt."
+        }
+      ]
+    },
+    {
+      "id": "write-response",
+      "title": "So sánh số liệu",
+      "promptVi": "Viết đoạn tổng quan về thay đổi giữa hai tháng. Dùng con số minh họa và tránh suy luận ngoài dữ liệu.",
+      "hints": [
+        "The branches converged in May, although their starting points differed."
+      ],
+      "modelEn": "North recorded twice as many visits as South in April, at eighty and forty respectively. The gap had disappeared by May, when each branch recorded sixty visits. The two branches thus moved in opposite directions while their combined attendance remained stable. Since the figures count visits, they do not show how many different people attended.",
+      "minWords": 44,
+      "maxWords": 99,
+      "rubricVi": {
+        "structure": "Trình bày rõ xu hướng và đơn vị đo.",
+        "linking": "Người đọc theo được quan hệ giữa các ý.",
+        "grammar": "Twice as many + danh từ đếm được + as tạo so sánh bội số.",
+        "vocabulary": "Chọn từ đúng với tình huống của đề."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "review-listen",
+      "kind": "choice",
+      "prompt": "Nghe lại bài của unit. Ứng viên buổi chiều cần làm gì trước buổi phỏng vấn?",
+      "options": [
+        "Mang máy chiếu",
+        "Gửi hồ sơ qua email trước hoặc lúc 12 giờ",
+        "Đến tòa nhà khác"
+      ],
+      "answer": 1,
+      "explanationVi": "By noon là hạn gửi, thay đổi thiết bị không đổi phòng.",
+      "skill": "listening",
+      "audioEn": "Applicants can book either a morning or an afternoon interview. Morning candidates must bring their portfolio to room seven. Afternoon candidates should email theirs by noon because the projector will be in another building. The interview itself is still in room seven."
+    },
+    {
+      "id": "review-grammar",
+      "kind": "choice",
+      "prompt": "North recorded twice ___ many visits as South.",
+      "options": [
+        "more",
+        "than",
+        "as"
+      ],
+      "answer": 2,
+      "explanationVi": "Twice as many + danh từ đếm được + as tạo so sánh bội số.",
+      "skill": "grammar"
+    },
+    {
+      "id": "review-read",
+      "kind": "choice",
+      "prompt": "Theo bài đọc của unit: Kết luận nào phù hợp với số liệu tháng Năm?",
+      "options": [
+        "Hai nơi có cùng số lượt dự",
+        "Hai nơi có cùng số người",
+        "Cả hai đều tăng"
+      ],
+      "answer": 0,
+      "explanationVi": "Đơn vị đo là lượt dự, không phải người riêng biệt.",
+      "skill": "reading",
+      "passageEn": "Two branches recorded monthly workshop attendance. In April, North had 80 visits and South had 40. In May, both had 60. Staff recorded visits rather than individual visitors, so one person attending twice counted twice. Equal totals in May therefore tell us little about the number of people reached."
+    },
+    {
+      "id": "review-word",
+      "kind": "choice",
+      "prompt": "Trong câu “The attendance figures include repeat visits.”, “attendance figures” có nghĩa gì?",
+      "options": [
+        "số liệu tham dự",
+        "trái lại",
+        "số ghế trống"
+      ],
+      "answer": 0,
+      "explanationVi": "Số liệu tham dự bao gồm cả các lượt quay lại.",
+      "wordId": "term-1",
+      "skill": "vocabulary"
+    }
+  ]
+}
