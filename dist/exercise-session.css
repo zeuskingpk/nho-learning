@@ -153,3 +153,27 @@ button.match-tile:disabled { opacity: 1; }
   button.match-right { padding-inline: 19px 9px; }
   .toeic-lesson-header { margin-block-end: 12px; }
 }
+
+
+/* Grammar drills share the single-question card with TOEIC. */
+#grammar-turn, .grammar-turn-done, .grammar-theory-point { scroll-margin-block-start: 90px; }
+.grammar-turn-result { margin-block-start: 14px; }
+.grammar-turn-result .grammar-feedback { margin: 0; overflow-wrap: anywhere; }
+.grammar-turn-result .grammar-feedback dl { row-gap: 5px; }
+.grammar-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.grammar-tiles button, .grammar-self-check button, [data-grammar-undo] { min-height: 44px; }
+.grammar-ordered {
+  min-height: 50px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: var(--control-radius);
+}
+.grammar-part-picker { margin-block: 12px; }
+.grammar-part-picker summary { padding: 10px 0; cursor: pointer; }
+.grammar-errors ul { padding-inline-start: 20px; }
+@media (max-width: 767px) {
+  #grammar-turn, .grammar-turn-done, .grammar-theory-point { scroll-margin-block-start: 12px; }
+  .grammar-self-check button { flex: 1 1 auto; }
+}

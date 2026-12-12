@@ -1,6 +1,7 @@
 import {normalizeAnswer} from './vocabulary-grading.js';
 import {createLearningAudio} from './learning-audio.js';
-import {countWords,grammarComparison,itemResult,pendingQuiz,quizBreakdown,rubric,skillNames} from './unit-work-model.js';
+import {countWords,itemResult,pendingQuiz,quizBreakdown,rubric,skillNames} from './unit-work-model.js';
+import {grammarFeedback} from './grammar-feedback.js';
 import {unitRoute} from './roadmap-model.js';
 
 const names={model:'Viết và tự đối chiếu',choice:'Chọn đáp án',tfng:'Đúng / Sai / Không được đề cập',fill:'Điền từ',
@@ -107,29 +108,6 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
       <summary>${date.format(row.time)} · ${countWords(row.writingText)} từ</summary>
       <p class="unit-written" lang="en">${esc(row.writingText)}</p><p>Tiêu chí đã chọn · ${(row.writingRubric||[]).map(key=>rubric[key]).join(', ')||'Chưa chọn'}</p></details>`).join(''):'<p>Chưa có đoạn viết đã nộp.</p>'}</section>`;
   }
-  function highlight(text,matches,tag){
-    let end=0,output='';
-    for(const match of matches){
-      const start=match.index;
-      output+=esc(text.slice(end,start))+`<${tag}>${esc(match[0])}</${tag}>`;
-      end=start+match[0].length;
-    }
-    return output+esc(text.slice(end));
-  }
-  function grammarFeedback({item,correct,answer,submitted},unit){
-    const {section,reason}=item.feedback;
-    const topic=unit.grammar.expandedTheory.sections[section];
-    const comparison=correct===false&&submitted?grammarComparison(submitted,item.answers||[answer]):null;
-    const heading=correct===null?'Đối chiếu':correct?'✓ Đúng':'✕ Cần sửa';
-    return `<article class="roadmap-feedback grammar-feedback ${correct===null?'':correct?'correct':'incorrect'}">
-      <h3>${heading} · Câu ${item.sourceNumber}</h3><p>${esc(item.prompt)}</p>
-      <dl><dt>Bạn trả lời</dt><dd class="unit-written" lang="${submitted?'en':'vi'}">${comparison?highlight(submitted,comparison.removed,'del'):esc(submitted||'Chưa trả lời')}</dd>
-      <dt>${correct===null?'Bài mẫu':comparison?'Đáp án gần nhất':'Đáp án'}</dt><dd lang="en">${comparison?highlight(comparison.answer,comparison.added,'ins'):esc(answer)}</dd></dl>
-      ${comparison?.changes?'<p class="sub">Gạch bỏ phần cần sửa hoặc bỏ. Gạch dưới phần cần thêm hoặc thay.</p>':''}
-      ${comparison&&!comparison.changes?'<p class="sub">Kiểm tra chữ hoa, dấu câu và khoảng trắng theo đáp án.</p>':''}
-      <p><strong>${correct===null?'Điểm cần tự soát':'Vì sao'}</strong> · ${esc(reason)}</p>
-      <a href="#roadmap/grammar-path/${unit.id}/theory-${section+1}">Xem lý thuyết · ${esc(topic.title)} →</a></article>`;
-  }
   function scorePanel(session){
     const {result,section,unit,retry}=session;
     const evidence=[...new Set(result.items.filter(({item})=>item.evidence).flatMap(({item})=>item.evidence))];
@@ -142,7 +120,7 @@ export function createUnitWork({esc,toast,rows,save,addWords,wordActions}){
         ${retry?`<p>Cần ôn · ${pendingQuiz(rows(),unit.id).size} câu</p>`:quizLinks(unit)}`:''}
       ${result.items.map(entry=>{
         const {item,correct,answer,self,submitted}=entry;
-        if(section==='grammar'&&item.feedback&&unit.grammar.expandedTheory)return grammarFeedback(entry,unit);
+        if(section==='grammar'&&item.feedback&&unit.grammar.expandedTheory)return grammarFeedback(entry,unit,esc);
         return item.kind==='model'?`<div class="roadmap-feedback">
         <strong>Câu ${item.sourceNumber} · ${esc(item.prompt)}</strong>
         <p>Bài của bạn</p><p class="unit-written" lang="en">${esc(submitted)}</p><p>Bài mẫu</p><p lang="en">${esc(answer)}</p></div>`:`<div class="roadmap-feedback ${correct?'correct':'incorrect'}">

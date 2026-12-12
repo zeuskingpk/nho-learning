@@ -44,6 +44,7 @@ export function validateRoadmapAttempts(state){
       !['p1','p2','p3','p4','p5'].includes(row.grammarPart)))throw Error('Phần luyện ngữ pháp không hợp lệ.');
     if(row.grammarPractice!==undefined&&(row.grammarPractice!==true||!row.grammarPart||row.correct!==0))
       throw Error('Lượt tự đối chiếu ngữ pháp không hợp lệ.');
+    if(row.grammarComplete!==undefined&&(row.grammarComplete!==true||!row.grammarPart))throw Error('Trạng thái hoàn thành ngữ pháp không hợp lệ.');
     ids.add(row.id);
   }
 }
@@ -57,8 +58,9 @@ export function roadmapProgress(rows=[],unitId){
     const award=task?key+'/'+task:key;
     if(pass(row)&&!row.grammarPart)awards.add(award);
     if(task){
-      if(!tasks.has(key))tasks.set(key,{count:0,entries:new Map()});
+      if(!tasks.has(key))tasks.set(key,{count:0,entries:new Map(),grammarComplete:new Set()});
       const group=tasks.get(key);
+      if(row.grammarComplete)group.grammarComplete.add(task);
       group.count=Math.max(group.count,row.grammarPart?5:row.taskCount);
       const previous=group.entries.get(task);
       if(!previous||Number(!!row.grammarPractice)>Number(!!previous.grammarPractice)||
@@ -76,7 +78,7 @@ export function roadmapProgress(rows=[],unitId){
     const score=attempts.filter(row=>!row.grammarPractice).reduce((sum,row)=>sum+row.correct/row.total,0);
     const gradedCount=group.count-attempts.filter(row=>row.grammarPractice).length;
     best.set(key,{section:attempts[0].section,correct:score,total:gradedCount});
-    if(attempts[0].section==='grammar'&&attempts.length===group.count&&gradedCount>0&&score/gradedCount>=.7){
+    if(attempts[0].section==='grammar'&&(group.grammarComplete.size===group.count||attempts.length===group.count&&gradedCount>0&&score/gradedCount>=.7)){
       cleared.add(key);awards.add(key);
     }else if(completed>=group.count)cleared.add(key);
   }

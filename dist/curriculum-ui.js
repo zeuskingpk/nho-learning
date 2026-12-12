@@ -1,11 +1,12 @@
 import {authoredSentences} from './sentence-examples.js';
+import {createGrammarPractice} from './grammar-practice.js';
+import {grammarBanks,grammarRoot} from './grammar-turns.js';
 import {roadmapProgress} from './roadmap-model.js';
 import {compactLink,englishTabs,icon,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
 import {CEFR,cefrLessons,cefrLessonWords,priorities,curriculumCards,findCurriculumCard,wordSelection,wordProgress,importCurriculumWords,grammarSchedule,clozeCards,publishedWords} from './curriculum-model.js';
 import {createEnglishTopics} from './english-topic-ui.js';
 import {createLearningAudio} from './learning-audio.js';
 const root='#roadmap/lexicon';
-const grammarRoot='#roadmap/grammar-path';
 const date=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
 export const curriculumCredits=`<section class="panel"><h2>Nguồn dữ liệu &amp; ghi công</h2>
   <p>Các bài từ cốt lõi do Nhớ biên soạn theo mục tiêu học từng cấp. Các nhóm chủ đề được chọn theo ngữ cảnh sử dụng.</p>
@@ -15,6 +16,19 @@ export const curriculumCredits=`<section class="panel"><h2>Nguồn dữ liệu &
 
 export function createCurriculum({state,read,missing,change,render,top,esc,toast,freshCard,isBusy,setBusy,learn,review,work,rows}){
   const topics=createEnglishTopics({state,esc});
+  const grammarPractice=createGrammarPractice({state,render,top,esc,toast,change,isBusy,setBusy});
+  function grammarMistakes(review=false){
+    const entries=grammarPractice.pending();
+    const lessons=new Map();
+    if(entries.length){
+      const banks=grammarBanks.filter((file,index)=>index===0||entries.some(({lessonId})=>
+        index===1?lessonId.startsWith('a1-'):index===3?lessonId.startsWith('c2-'):/^(?:a2|b1|b2|c1)-/.test(lessonId)));
+      const unavailable=banks.find(file=>!read(file).data);
+      if(unavailable)return missing(unavailable);
+      for(const file of banks)for(const lesson of Object.values(read(file).data.lessons))lessons.set(lesson.id,lesson);
+    }
+    return review?grammarPractice.review(entries,lessons):grammarPractice.mistakePanel(entries,lessons);
+  }
   const data=()=>read('curriculum.json').data;
   const audio=createLearningAudio({notify:toast});
   const back='<a href="#roadmap">← Lộ trình tiếng Anh</a>';
@@ -158,24 +172,35 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       }
       const status=schedule(lesson);
       const part=lesson.parts.find(item=>item.id===selectedPart);
+      if(part||selectedPart==='practice')return grammarPractice.view(lesson,part?.id||'practice');
       const unitLinks=(lesson.unitIds||[]).map(unit=>`<a href="#roadmap/${unit}">Unit ${Number(unit.slice(-2))}</a>`).join(' · ');
+      const backToQuestion=grammarPractice.theoryReturnFor(lesson.id);
+      const count=lesson.parts.reduce((total,entry)=>total+entry.questions.length,0);
       return heading(esc(lesson.title),esc([lesson.level,lesson.titleEn].filter(Boolean).join(' · ')))+`<section class="panel">
         <p>${status.due?'Ôn tiếp · '+date.format(status.due)+' · Điểm cả bài '+Math.round(status.best*100)+'%':'Quan sát ví dụ, rồi làm bài để mở lịch ôn.'}</p>
         ${unitLinks?`<p>Ứng dụng trong ${unitLinks}</p>`:''}
-        <h2>50 câu luyện tập</h2>
-        ${lesson.exerciseSource?`<p class="sub">Đề và đáp án theo ${esc(lesson.exerciseSource)}.</p>`:''}
-        <div class="roadmap-grid">${lesson.parts.map((item,i)=>`<a class="deck" href="${grammarRoot}/${lesson.id}/${item.id}" ${item.id===part?.id?'aria-current="page"':''}>
-          <strong>${i+1}. ${item.title}</strong><small>${status.practice.has(item.id)?'Đã luyện tự đối chiếu':status.parts.has(item.id)?Math.round(status.parts.get(item.id)*100)+'% điểm cao nhất':item.questions[0].kind==='model'?'10 câu tự đối chiếu':'10 câu'}</small></a>`).join('')}</div>
+        <a class="english-start" href="${backToQuestion||grammarRoot+'/'+lesson.id+'/practice'}">${backToQuestion?'Quay lại câu vừa làm':'Luyện cả bài · '+count+' câu'} →</a>
+        <details class="grammar-part-picker"><summary>Luyện theo từng phần</summary>
+          <div class="roadmap-grid">${lesson.parts.map((item,i)=>`<a class="deck" href="${grammarRoot}/${lesson.id}/${item.id}">
+            <strong>${i+1}. ${esc(item.title)}</strong><small>${status.practice.has(item.id)?'Đã luyện tự đối chiếu':status.parts.has(item.id)?Math.round(status.parts.get(item.id)*100)+'% điểm cao nhất':item.questions[0].kind==='model'?'10 câu tự đối chiếu':'10 câu'}${status.finished.has(item.id)?' · Đã hoàn thành':''}</small></a>`).join('')}</div>
+        </details>
         ${lesson.cloze.length?`<button type="button" data-cefr="cloze" data-key="${lesson.id}">Tạo ${lesson.cloze.length} thẻ điền chỗ trống</button>`:''}
-      </section>`+
-        (part?work.view({id:lesson.id,grammar:{...lesson,questions:part.questions},grammarPart:part.id,grammarParts:lesson.parts},'grammar','',location.hash):
-          `<section class="panel">${work.grammar({grammar:lesson})}<a class="english-start" href="${grammarRoot}/${lesson.id}/p1">Bắt đầu bài 1 →</a></section>`);
+      </section><section class="panel">${work.grammar({grammar:lesson})}</section>`;
     }
     saveLayoutChoice('grammar-level',activeLevel);
     const now=Date.now(), progress=roadmapProgress(rows());
     const done=row=>!progress.next(row.item.id,['grammar']);
     const due=row=>row.due>0&&row.due<=now;
     const current=lessons.filter(item=>item.level===activeLevel).map(item=>({item,...schedule(item)}));
+    const completedRuns=new Set(rows().filter(row=>row.grammarComplete).map(row=>row.id.slice(0,-3)));
+    const attemptedScopes=new Set();
+    const ongoing=(state().grammarTurns||[]).filter(row=>row.mode==='lesson'&&row.lessonId.startsWith(activeLevel.toLowerCase()+'-'))
+      .sort((a,b)=>b.time-a.time||b.id.localeCompare(a.id)).find(row=>{
+        const scope=row.lessonId+'/'+row.scope;
+        if(attemptedScopes.has(scope))return false;
+        attemptedScopes.add(scope);
+        return !completedRuns.has(row.run)&&current.some(({item})=>item.id===row.lessonId);
+      });
     const choices=CEFR.map(level=>{
       const list=level===activeLevel?current:lessons.filter(item=>item.level===level).map(item=>({item}));
       const hasExtra=list.some(row=>row.item.theme);
@@ -199,10 +224,10 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
     const review=current.filter(due).sort((a,b)=>b.wrong-a.wrong||a.due-b.due)[0];
     const continuing=current.find(row=>row.attempts&&!done(row));
     const nextPart=continuing?.item.parts.find(part=>!continuing.parts.has(part.id)&&!continuing.practice.has(part.id));
-    const resume=review?grammarRoot+'/'+review.item.id:continuing?grammarRoot+'/'+continuing.item.id+(nextPart?'/'+nextPart.id:''):'';
+    const resume=ongoing?grammarRoot+'/'+ongoing.lessonId+'/'+ongoing.scope:review?grammarRoot+'/'+review.item.id:continuing?grammarRoot+'/'+continuing.item.id+(nextPart?'/'+nextPart.id:''):'';
     return heading('Lộ trình ngữ pháp',activeLevel)+englishTabs('grammar')+levelView({choices,active:activeLevel,esc,
       content:`<section class="panel grammar-a1-summary"><div><h2>Ngữ pháp ${activeLevel}</h2><p class="sub">${choice.summary} · 50 câu mỗi bài</p></div>
-      ${resume?`<a class="english-start" href="${resume}">${review?'Ôn bài đến hạn':'Học tiếp bài đang làm'} →</a>`:''}</section>
+      ${resume?`<a class="english-start" href="${resume}">${!ongoing&&review?'Ôn bài đến hạn':'Học tiếp bài đang làm'} →</a>`:''}</section>
       ${[...groups].map(([name,list])=>list[0].item.theme?`<section class="panel grammar-a1-group"><h2 class="subsection-title">${icon('grammar')}${esc(name)}</h2><div class="compact-grid">${listHtml(list)}</div></section>`:
         `<details class="panel compact-group" ${activeLevel==='A1'?'':'open'}><summary>${icon('backup')}<span>${esc(name)}</span><small>${list.filter(done).length}/${list.length} hoàn thành</small></summary><div class="compact-group-body compact-grid">${listHtml(list)}</div></details>`).join('')}`});
   }
@@ -268,5 +293,5 @@ export function createCurriculum({state,read,missing,change,render,top,esc,toast
       }
     }finally{setBusy(false);}
   });
-  return {vocabulary,grammar,stats};
+  return {vocabulary,grammar,grammarMistakes,stats};
 }

@@ -1,7 +1,7 @@
 import {matchingOptions,matchingRounds} from './toeic-matching.js';
 import {normalizeAnswer} from './vocabulary-grading.js';
 
-const order=(a,b)=>a.time-b.time||a.id.localeCompare(b.id);
+import {practiceMistakes,practiceProgress} from './practice-sequence.js';
 export const toeicQuestionId=(key,number)=>key+'/'+number;
 const eventQuestion=attempt=>toeicQuestionId(attempt.key,Object.keys(attempt.answers)[0]);
 
@@ -30,34 +30,6 @@ export function toeicCorrectLabel(question){
   return question.kind==='write'?question.practiceAnswers?.join(' / ')||question.answer:question.options[question.answer];
 }
 
-export function getToeicLesson(runRows,questions){
-  const first=new Map(),latest=new Map();
-  const byId=new Map(questions.map(question=>[question.id,question]));
-  for(const attempt of [...runRows].sort(order)){
-    const id=eventQuestion(attempt);
-    if(!byId.has(id))continue;
-    if(!first.has(id))first.set(id,attempt.practice.correct);
-    latest.delete(id);
-    latest.set(id,attempt.practice.correct);
-  }
-  const remaining=questions.filter(question=>!first.has(question.id));
-  const retry=[...latest].filter(([,correct])=>correct===false).map(([id])=>byId.get(id));
-  const seen=questions.length-remaining.length;
-  return {
-    current:remaining[0]||retry[0],
-    phase:remaining.length?'first':retry.length?'retry':'done',
-    seen,remaining:retry.length,
-    firstCorrect:[...first.values()].filter(value=>value===true).length,
-    graded:[...first.values()].filter(value=>value!==null).length
-  };
-}
-
-export function pendingToeicMistakes(rows){
-  const errors=new Map();
-  for(const attempt of rows.filter(row=>row.practice).sort(order)){
-    const {correct,mode}=attempt.practice,id=eventQuestion(attempt);
-    if(correct===false)errors.set(id,attempt);
-    else if(correct===true&&mode==='mistakes')errors.delete(id);
-  }
-  return errors;
-}
+const practiceEvent=row=>({...row,questionId:eventQuestion(row),...row.practice});
+export const getToeicLesson=(rows,questions)=>practiceProgress(rows.map(practiceEvent),questions);
+export const pendingToeicMistakes=rows=>practiceMistakes(rows.filter(row=>row.practice).map(practiceEvent));

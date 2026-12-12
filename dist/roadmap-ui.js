@@ -1,6 +1,7 @@
 import {companionPath} from './companion.js';
 import {compactLink,englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
 import {createToeicPractice} from './toeic-practice.js';
+import {grammarBanks} from './grammar-turns.js';
 import {createCurriculum} from './curriculum-ui.js';
 import {migrateCurriculumUnit,importCurriculumWords,unitLexicalEntries} from './curriculum-model.js';
 import {createUnitWork} from './unit-work-ui.js';
@@ -27,7 +28,7 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         entry.data=data;
       }).catch(()=>{entry.error=true;}).finally(()=>{
         const hash=location.hash;
-        if(((file==='grammar-a1-focus.json'||file==='grammar-a2-c1-focus.json'||file==='grammar-c2-focus.json')&&hash.startsWith('#stats'))||(file==='toeic-practice.json'&&(/^#exercises(?:\/|$)|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)|^#english\/(?:review\/mistakes|mistakes|retry-exercises)$/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
+        if((grammarBanks.includes(file)&&(hash.startsWith('#stats')||/^#english\/(?:review\/mistakes|mistakes|retry-grammar)$/.test(hash)))||(file==='toeic-practice.json'&&(/^#exercises(?:\/|$)|^#exercise\/test-|^#comprehension\/(?:listen$|toeic\/)|^#english\/(?:review\/mistakes|mistakes|retry-exercises)$/.test(hash)))||(file==='reading-a1.json'&&hash==='#comprehension/read')||(file==='curriculum.json'&&(hash.startsWith('#stats')||hash==='#folder/'+encodeURIComponent('Tiếng Anh')))||hash.startsWith('#roadmap')||hash.startsWith('#grammar')||(file==='index.json'&&['','#home','#stats','#stats/7','#stats/90'].includes(hash)))render();
       });
     }
     return catalog.get(file);
@@ -297,5 +298,5 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       }
     }finally{setBusy(false);}
   });
-  return {view,recent,toeic,stats:()=>stats()+curriculum.stats()};
+  return {view,recent,grammarMistakes:curriculum.grammarMistakes,toeic,stats:()=>stats()+curriculum.stats()};
 }
