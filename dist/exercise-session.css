@@ -1,96 +1,106 @@
-/* English exercise menus and sessions */
-.exercise-track-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 14px;
-}
-.exercise-track-grid .compact-link {
-  min-height: 96px;
-  border-radius: var(--card-radius);
-  padding: 15px 18px;
-}
-.exercise-track-grid .compact-link-text strong { font-size: 1.18rem; }
-.exercise-track-grid .compact-link-text small { font-size: .87rem; }
-.exercise-track-tabs {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 6px;
-  margin-block-end: 16px;
-}
-.exercise-track-tabs a { min-height: 44px; justify-content: center; }
-#app:has(.exercise-session) > :is(.page-top,.exercise-track-tabs) {
-  max-width: 1040px;
-  margin-inline: auto;
-}
-.exercise-status {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(200px,.6fr);
-  align-items: center;
-  gap: 14px 28px;
-  padding-block-end: 14px;
-  border-block-end: 1px solid var(--line);
-}
-.exercise-status :is(h2,p) { margin: 0; }
-.exercise-meter { display: grid; gap: 5px; color: var(--muted); font-size: .85rem; }
-.exercise-meter .learn-meter { background: var(--tinted); }
 .panel.exercise-session {
-  max-width: 1040px;
+  max-width: 890px;
   margin-inline: auto;
-  padding: clamp(14px, 3vw, 32px);
-  scroll-margin-block-start: 88px;
+  padding: clamp(16px, 3.4vw, 36px);
 }
-.exercise-page { margin-block: 16px 20px; }
-.exercise-session .toeic-item { padding: 12px clamp(10px,2.5vw,22px) 16px; }
-.exercise-session .toeic-item legend { width: auto; max-width: 100%; }
-.exercise-session .toeic-item input[type="text"] { min-height: 48px; font-size: 1rem; }
-.exercise-steps { display: flex; flex-wrap: wrap; gap: 6px; }
-.exercise-steps a {
-  display: inline-grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
+#app:has(.exercise-session) > .page-top, .toeic-previous {
+  max-width: 890px;
+  margin-inline: auto;
+}
+.toeic-test-library .compact-group summary { min-height: 54px; }
+.toeic-test-library .compact-link {
+  padding: 14px 16px;
+  min-height: 79px;
+  border-radius: 15px;
+}
+.toeic-test-library .compact-link-text strong { font-size: 1.05rem; }
+.toeic-test-library .compact-link-text small { font-size: .87rem; }
+.english-study-choice .english-start { display: flex; justify-content: center; margin: 0; }
+.english-study-choice .deck-icon .learn-icon { width: 19px; height: 19px; }
+.toeic-lesson-header { display: grid; gap: 6px; margin-block-end: 16px; }
+.toeic-lesson-header :is(p,h2) { margin: 0; }
+.toeic-lesson-header .learn-meter { background: var(--tinted); margin-block-end: 8px; }
+.toeic-lesson-prompt {
+  background: var(--raised);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  text-decoration: none;
+  border-radius: var(--card-radius);
+  padding: clamp(16px, 3vw, 30px);
+  margin-block-end: 18px;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 3.6vw, 1.85rem);
+  font-weight: 730;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
 }
-.exercise-steps a[aria-current="page"] { background: var(--tinted); border-color: var(--control-line); font-weight: 800; }
-.exercise-continue {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+.toeic-lesson-image { display: block; width: auto; max-width: 100%; max-height: 280px; margin-block-end: 14px; }
+.toeic-lesson-field { display: grid; gap: 8px; font-weight: 700; }
+.toeic-lesson-field input {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  font-size: 1.125rem;
+  margin: 0;
+}
+.toeic-lesson-options { display: grid; gap: 10px; }
+button.toeic-lesson-option {
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr);
   align-items: center;
-  gap: 10px;
-  margin-block-start: 10px;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 0;
+  min-height: 57px;
+  text-align: start;
+  border: 1px solid var(--control-line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-.exercise-continue a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--control-radius);
-  min-height: 46px;
-  padding: 8px 14px;
-  text-decoration: none;
-  font-weight: 750;
+.toeic-lesson-option > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--raised);
+  border-radius: 9px;
 }
-.exercise-continue .exercise-next {
-  background: var(--accent);
-  color: var(--on-accent);
-  border: 1px solid var(--accent);
+button.toeic-lesson-option:disabled { opacity: 1; }
+button.toeic-lesson-option.correct { color: var(--success); border-color: var(--success); background: var(--success-paper); }
+button.toeic-lesson-option.incorrect { color: var(--danger); border-color: var(--danger); background: var(--danger-paper); }
+.toeic-lesson-feedback {
+  margin-block-start: 14px;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--control-line);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
 }
-.exercise-continue .exercise-next:hover { background: var(--accent-hover); }
-.exercise-continue button { min-height: 46px; }
+.toeic-lesson-feedback p { margin: 5px 0 0; }
+.toeic-lesson-feedback.correct { background: var(--success-paper); color: var(--success); border-inline-start-color: var(--success); }
+.toeic-lesson-feedback.incorrect { background: var(--danger-paper); color: var(--danger); border-inline-start-color: var(--danger); }
+button.toeic-lesson-action { margin: 16px 0 0; min-height: 50px; width: 100%; }
+.toeic-result h2 { margin-block-start: 0; }
+.toeic-result strong { font-size: 1.5rem; }
+.toeic-previous { padding-block-start: 8px; }
+.toeic-errors ul { padding-inline-start: 20px; }
+.exercise-continue { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-/* Tap-to-pair board */
 .match-board {
   display: grid;
-  grid-template-columns: minmax(0,1fr) clamp(18px,6vw,72px) minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr) clamp(20px,6vw,72px) minmax(0,1fr);
   position: relative;
   isolation: isolate;
   row-gap: 8px;
 }
-.match-label { font-size: .82rem; font-weight: 780; color: var(--muted); text-align: center; }
+.match-label { font-size: .88rem; font-weight: 780; color: var(--muted); text-align: center; }
 .match-left { grid-column: 1; }
 .match-right { grid-column: 3; }
+.match-single .match-left.match-tile { grid-row: 2 / span var(--meaning-count); align-self: center; }
 .match-lines {
   position: absolute;
   inset: 0;
@@ -102,17 +112,17 @@
 button.match-tile {
   margin: 0;
   width: 100%;
-  min-height: 54px;
+  min-height: 51px;
   min-width: 0;
   position: relative;
   display: grid;
   place-items: center;
-  padding: 10px 28px;
+  padding: 9px 23px;
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.32;
   text-align: center;
-  font-size: clamp(.9rem,2.7vw,1.08rem);
+  font-size: clamp(.88rem, 2.7vw, 1.06rem);
   font-weight: 720;
   border-radius: 13px;
   border: 1px solid var(--control-line);
@@ -121,48 +131,25 @@ button.match-tile {
   touch-action: manipulation;
 }
 button.match-tile[data-pair] { background: var(--tinted); border-color: var(--accent); }
-button.match-tile[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--raised);
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
+button.match-tile[aria-pressed="true"] { background: var(--raised); box-shadow: inset 0 0 0 2px var(--accent); }
 button.match-tile[data-pair]::after {
-  content: attr(data-pair);
+  content: '';
   position: absolute;
   top: 50%;
-  right: 4px;
+  right: 6px;
   transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  font-size: .72rem;
-  font-weight: 800;
-  width: 19px;
-  height: 19px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  color: var(--on-accent);
   background: var(--accent);
 }
-button.match-right[data-pair]::after { left: 4px; right: auto; }
+button.match-right[data-pair]::after { left: 6px; right: auto; }
 button.match-tile:disabled { opacity: 1; }
-.match-instructions { margin-block: 0 12px; }
-.match-status { margin-block: 9px 0; min-height: 1.5em; color: var(--muted); font-size: .85rem; }
+.match-instructions { margin-block: 0 10px; }
+.match-status { margin-block: 6px 0; color: var(--muted); font-size: .85rem; }
 .match-status:empty { display: none; }
-.match-review { display: grid; gap: 8px; list-style: none; padding: 0; margin-block: 16px 0; }
-.match-review li {
-  display: grid;
-  gap: 2px;
-  padding: 10px 14px;
-  background: var(--raised);
-  border-radius: 11px;
-}
-.match-review small { color: var(--muted); }
-
-@media (max-width: 620px) {
-  .exercise-track-grid { grid-template-columns: minmax(0,1fr); }
-  .exercise-track-grid .compact-link { min-height: 78px; }
-  .exercise-status { grid-template-columns: minmax(0,1fr); gap: 8px; }
-  .exercise-session .exercise-page { margin-block: 12px 16px; }
-  .exercise-continue .exercise-next, .exercise-continue button { flex: 1 1 auto; }
-  button.match-left { padding-inline: 9px 26px; }
-  button.match-right { padding-inline: 26px 9px; }
+@media (max-width: 520px) {
+  button.match-left { padding-inline: 9px 19px; }
+  button.match-right { padding-inline: 19px 9px; }
+  .toeic-lesson-header { margin-block-end: 12px; }
 }

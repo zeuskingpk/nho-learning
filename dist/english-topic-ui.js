@@ -5,7 +5,12 @@ const root='#roadmap/lexicon';
 const pageSize=24;
 const topicKey=(id,level='all')=>id+'~'+(level||'unrated');
 const link=(id,level,page=1)=>root+'/topic/'+topicKey(id,level)+(page>1?'~'+page:'');
-export const englishLibraryLink='<a class="vocab-entry" href="#roadmap/lexicon">Từ vựng tiếng Anh <span>Chủ đề và lộ trình CEFR →</span></a>';
+export const englishLibraryLink=`<article class="deck study-choice english-study-choice">
+  <div class="deck-icon">${icon('vocabulary')}</div><h3>Từ vựng tiếng Anh</h3>
+  <p>Học từ theo chủ đề và trình độ CEFR từ A1 đến C2.</p>
+  <a class="english-start" href="#roadmap/lexicon">Vào học →</a>
+  <a class="sub" href="#english/review/mistakes">Lỗi sai hôm nay</a>
+</article>`;
 
 export function createEnglishTopics({state,esc}){
   let cache;

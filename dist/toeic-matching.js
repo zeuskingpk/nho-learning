@@ -34,26 +34,17 @@ export function connectMatch(answers,numbers,left,right){
   return updated;
 }
 
-export function matchingBoard(questions,answers,done,esc){
-  const options=matchingOptions(questions,answers);
-  const tiles=(left,right)=>{
-    const button=(side,key,text)=>key===undefined?'':`<button type="button" data-match-${side}="${esc(key)}"${done?' disabled':' aria-pressed="false"'} class="match-tile match-${side}"><span>${esc(text)}</span></button>`;
-    return button('left',left?.number,left?.prompt)+button('right',right?.[0],right?.[1]);
-  };
-  return `<div class="match-activity">
-    ${done?'':'<p class="sub match-instructions">Chạm một ô từ, rồi chạm ô nghĩa. Chạm lại hai ô đã ghép để bỏ nối.</p>'}
-    <div class="match-board" aria-label="Nối từ tiếng Anh với nghĩa tiếng Việt">
+export function matchingBoard(question,done,esc){
+  const {choices,number,prompt}=question;
+  const button=(side,key,value)=>`<button type="button" data-match-${side}="${esc(key)}"${done?' disabled':' aria-pressed="false"'} class="match-tile match-${side}"><span>${esc(value)}</span></button>`;
+  return `<div class="match-activity match-single">
+    ${done?'':'<p class="sub match-instructions">Chạm từ tiếng Anh và nghĩa tương ứng để kiểm tra.</p>'}
+    <div class="match-board" aria-label="Nối từ tiếng Anh với nghĩa tiếng Việt" style="--meaning-count:${choices.length}">
       <span class="match-left match-label">Tiếng Anh</span><span class="match-right match-label">Nghĩa tiếng Việt</span>
       <svg class="match-lines" width="100%" height="100%" aria-hidden="true"></svg>
-      ${Array.from({length:Math.max(questions.length,options.length)},(_,i)=>tiles(questions[i],options[i])).join('')}
+      ${button('left',number,prompt)}${choices.map(([key,text])=>button('right',key,text)).join('')}
     </div><p class="match-status" role="status"></p>
-    ${done?`<ul class="match-review">${questions.map(({number,prompt,options,answer})=>{
-      const entered=answers[number];
-      const known=Object.hasOwn(options,answer);
-      const status=!entered?'Bỏ trống':!known?'Chưa có đáp án':entered===answer?'✓ Đúng':'✗ Sai';
-      return `<li><strong>${esc(prompt)}</strong><span>${status}${entered?` · ${esc(options[entered]||entered)}`:''}</span>
-        ${known&&entered!==answer?`<small>Đáp án · ${esc(options[answer])}</small>`:''}</li>`;
-    }).join('')}</ul>`:''}</div>`;
+  </div>`;
 }
 
 export function mountMatchingBoard(board,answers,onPair){

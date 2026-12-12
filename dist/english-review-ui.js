@@ -9,7 +9,7 @@ import {cardSignature,sameCardSignature} from './learning-session-store.js';
 
 const titles = {review:'Ôn tập từ vựng',selected:'Ôn từ trong kho CEFR',listen:'Nghe rồi điền từ', mixed:'Ôn tổng hợp', retry:'Ôn lại từ sai', due:'Ôn từ đến hạn', plan:'Kế hoạch hôm nay'};
 
-export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>''}) {
+export function createEnglishReview({getState, change, render, esc, top, toast, isBusy, setBusy, sound, grammarLink=()=>'',comprehensionLinks=()=>'',productionLinks=()=>'',toeicMistakes=()=>''}) {
   let session = null, playing = false, opening = false;
   let cachedState, cachedRows, cachedById, cachedAt = 0;
   const day = time => new Date(time).toLocaleDateString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
@@ -70,7 +70,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
   function mistakes() {
     const pending = reviewCandidates(rows(), 'mistakes'), today = vnStudyDay(Date.now());
     const missedToday = pending.filter(row => vnStudyDay(row.pending.time) === today).length;
-    return top('Từ sai cuối ngày', `${missedToday} từ còn sai hôm nay · ${pending.length} từ cần làm lại`, '<a href="#english">← Luyện tiếng Anh</a>')+
+    return top('Lỗi sai hôm nay', `${missedToday} từ còn sai hôm nay · ${pending.length} từ cần làm lại`, '<a href="#english">← Luyện tiếng Anh</a>')+
       (pending.length ? `<section class="panel english-mistakes"><a class="english-start" href="#english/retry">↻ Làm lại các từ sai →</a><p class="sub">Từ gần đúng vẫn ở đây. Khi trả lời đúng, từ sẽ tự rời danh sách. Ghi chú vẫn lưu trên thẻ.</p>${pending.map(row => `
         <article><h3 lang="en">${esc(row.word.word)}</h3><p>${esc(row.word.meaning_vi)}</p>
           <small class="sub">Sai gần nhất · ${day(row.pending.time)} · ${esc(row.deck.name)}</small>
@@ -78,7 +78,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
             <label>Ghi chú ôn lại<textarea name="note" maxlength="1000" rows="2" placeholder="Ví dụ: phân biệt cách viết và nghĩa…">${esc(row.word.reviewNote || '')}</textarea></label>
             <button type="submit">Lưu ghi chú</button>
           </form>
-        </article>`).join('')}</section>` : '<section class="panel empty"><h2>Không còn từ sai cần ôn</h2><p>Các từ cần luyện lại sẽ xuất hiện ở đây.</p></section>');
+        </article>`).join('')}</section>` : '<section class="panel"><h2>Từ vựng</h2><p>Chưa có từ sai cần ôn.</p></section>')+toeicMistakes();
   }
   function liveRow(id) { rows(); return cachedById.get(id); }
   function cardStatus(id) {
@@ -135,7 +135,7 @@ export function createEnglishReview({getState, change, render, esc, top, toast, 
     const all=rows(),now=Date.now(),due=dueVocabulary(all,now).length,wrong=reviewCandidates(all,'mistakes').length;
     return top('Ôn tập từ vựng','Ôn từ đến hạn trước, rồi đến từ sai và từ đã học lâu chưa gặp.','<a href="#english">← Tiếng Anh</a>')+
       `<section class="panel"><div class="actions"><a class="english-start" href="#english/review/start">Bắt đầu ôn →</a></div>
-      <p>${due} từ đến hạn · ${wrong} từ cần sửa</p><a href="#english/review/mistakes">Xem từ sai và ghi chú</a></section>`;
+      <p>${due} từ đến hạn · ${wrong} từ cần sửa</p><a href="#english/review/mistakes">Lỗi sai hôm nay →</a></section>`;
   }
   function view(mode,deckId) {
     if(mode==='listen'||(mode==='review'&&!deckId))return reviewHome();

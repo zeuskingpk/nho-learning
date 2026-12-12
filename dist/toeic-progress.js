@@ -1,8 +1,15 @@
 const keyFormat=/^(?:test-(?:[1-9]|1\d|2[0-7])|homework-1[1-4])\/[0-9]$/;
 const validAnswers=answers=>answers&&typeof answers==='object'&&!Array.isArray(answers)&&
   Object.keys(answers).length<=100&&Object.entries(answers).every(([number,value])=>/^\d{1,3}$/.test(number)&&typeof value==='string'&&value.length<=500);
+const validPractice=row=>{
+  if(row.practice===undefined)return true;
+  const p=row.practice;
+  return p&&/^test-/.test(row.key)&&Object.keys(row.answers).length===1&&
+    typeof p.run==='string'&&/^[\w-]{1,100}$/.test(p.run)&&
+    ['lesson','mistakes'].includes(p.mode)&&(p.correct===null||typeof p.correct==='boolean');
+};
 const validAttempt=row=>row?.version===1&&typeof row.id==='string'&&/^[\w-]{1,100}$/.test(row.id)&&
-  keyFormat.test(row.key)&&Number.isSafeInteger(row.time)&&row.time>=0&&row.time<=8640000000000000&&validAnswers(row.answers);
+  keyFormat.test(row.key)&&Number.isSafeInteger(row.time)&&row.time>=0&&row.time<=8640000000000000&&validAnswers(row.answers)&&validPractice(row);
 
 export function validateToeicAttempts(state){
   if(state.toeicAttempts===undefined)return;
@@ -12,7 +19,7 @@ export function validateToeicAttempts(state){
 }
 
 export function latestToeicAttempt(rows,key){
-  return (rows||[]).reduce((latest,row)=>row.key===key&&(!latest||row.time>latest.time||row.time===latest.time&&row.id>latest.id)?row:latest,null);
+  return (rows||[]).reduce((latest,row)=>!row.practice&&row.key===key&&(!latest||row.time>latest.time||row.time===latest.time&&row.id>latest.id)?row:latest,null);
 }
 
 export async function legacyToeicAttempts(data,storage){
