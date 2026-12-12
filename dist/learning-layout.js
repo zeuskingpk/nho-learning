@@ -1,4 +1,25 @@
 const paths={
+  home:'M3 10 12 3l9 7v10H3zM9 20v-6h6v6',
+  english:'M3 18 8 6l5 12M5 14h6m4-2c2-2 5-1 5 2v4m0-4c-6-1-6 5 0 3',
+  cards:'M7 3h13v15H7zM4 6v15h13M10 8h7m-7 4h5',
+  stats:'M4 4v16h16M8 16v-4m4 4V7m4 9v-6',
+  settings:'M10 4h4l1 3 3 1 2 3-2 3-1 4-3 2-3-2-4-1-2-3 1-4 3-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  listening:'M4 13v-2a8 8 0 0 1 16 0v2M4 13h4v6H4zm12 0h4v6h-4z',
+  clock:'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  calendar:'M4 6h16v14H4zm4-3v6m8-6v6M4 11h16m-12 4h3m2 0h3',
+  plus:'M12 5v14M5 12h14',
+  play:'m8 5 12 7-12 7z',
+  sync:'M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5m5 6a8 8 0 0 1-14 4l-2-2m0 5v-5h5',
+  phone:'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 15h2',
+  backup:'M4 9h16v11H4zM3 4h18v5H3zm6 9h6',
+  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2m-2 5a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
+  folder:'M3 6h7l2 2h9v12H3z',
+  math:'M5 7h6m-3-3v6m7-3h5M5 17h6m4-2h5m-5 4h5',
+  code:'m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18',
+  leaf:'M20 4C9 4 4 8 5 15s16 7 15-11ZM4 21c4-5 7-8 12-12',
+  chevron:'m9 5 7 7-7 7',
+  search:'m16 16 4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+
   roadmap:'M3 17h4l4-10 4 10h6M4 17v3m15-3v3',
   vocabulary:'M4 5h6a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H4zm16 0h-6a2 2 0 0 0-2 2v13a3 3 0 0 1 3-3h5z',
   grammar:'M4 18 9 6l5 12m-8-4h6m5 3h3m-1.5-1.5v3',
@@ -10,13 +31,15 @@ const paths={
   topic:'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z',
 };
 export const icon=name=>`<svg class="learn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.topic}"/></svg>`;
+export const labeled=(symbol,label)=>`${icon(symbol)}<span>${label}</span>`;
+export const compactLink=(href,symbol,title,detail='')=>`<a class="compact-link" href="${href}"><span class="learn-symbol">${icon(symbol)}</span><span class="compact-link-text"><strong>${title}</strong>${detail?`<small>${detail}</small>`:''}</span>${icon('chevron')}</a>`;
 export const meter=(value,label)=>`<progress class="learn-meter" max="100" value="${value}" aria-label="${label}"></progress>`;
 const categories=[
-  ['route','#roadmap','Lộ trình tổng hợp'],['words','#roadmap/lexicon','Từ vựng'],
-  ['grammar','#roadmap/grammar-path','Ngữ pháp'],['reading','#roadmap/reading-a1','Đọc hiểu'],['skills','#roadmap/skills','Luyện kỹ năng'],['library','#roadmap/library','Thư viện']
+  ['route','#roadmap','Lộ trình','roadmap'],['words','#roadmap/lexicon','Từ vựng','vocabulary'],
+  ['grammar','#roadmap/grammar-path','Ngữ pháp','grammar'],['reading','#roadmap/reading-a1','Đọc','reading'],['skills','#roadmap/skills','Kỹ năng','listening']
 ];
-export const segments=(items,current,label)=>`<nav class="learn-segments" aria-label="${label}">${items.map(([id,href,title])=>
-  `<a href="${href}" ${id===current?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
+export const segments=(items,current,label)=>`<nav class="learn-segments" aria-label="${label}">${items.map(([id,href,title,symbol])=>
+  `<a href="${href}" ${id===current?'aria-current="page"':''}>${symbol?icon(symbol):''}<span>${title}</span></a>`).join('')}</nav>`;
 export const englishTabs=current=>segments(categories,current,'Danh mục tiếng Anh');
 
 export function levelView({choices,active,content,esc,label='Trình độ'}){
@@ -67,6 +90,7 @@ export function installLearningLayout(){
     if(jump){
       const destination=document.getElementById(jump.dataset.layoutJump);
       if(destination){
+        const group=destination.closest('details');if(group)group.open=true;
         destination.tabIndex=-1;
         destination.focus({preventScroll:true});
         destination.scrollIntoView({block:'start'});
@@ -91,6 +115,10 @@ export function installLearningLayout(){
       if(!item.hidden)visible++;
     }
     block.querySelector('[data-learn-empty]').hidden=visible!==0;
+    for(const group of block.querySelectorAll('[data-filter-group]')){
+      group.hidden=!!value&&!group.querySelector('[data-learn-match]:not([hidden])');
+      if(value&&!group.hidden)group.open=true;
+    }
     const results=block.querySelector('[data-learn-words]');
     if(results){
       results.hidden=!value;

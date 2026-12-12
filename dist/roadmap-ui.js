@@ -1,7 +1,6 @@
 import {companionPath} from './companion.js';
-import {englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
+import {compactLink,englishTabs,icon,learningPath,levelView,meter,readLayoutChoice,saveLayoutChoice,segments} from './learning-layout.js';
 import {createToeicPractice} from './toeic-practice.js';
-import {createResourceLibrary} from './resource-library.js';
 import {createCurriculum} from './curriculum-ui.js';
 import {migrateCurriculumUnit,importCurriculumWords,unitLexicalEntries} from './curriculum-model.js';
 import {createUnitWork} from './unit-work-ui.js';
@@ -10,8 +9,6 @@ import {sections,skills,questionsFor,roadmapProgress,suggestWords,importRoadmapW
 
 const source=new URL('./data/english/',import.meta.url);
 const readingRoute='#roadmap/reading-a1';
-const mainSkills=['speaking','reading','writing'];
-const estimate={vocabulary:5,grammar:5,listening:6,speaking:5,reading:5,writing:7,quiz:6};
 const DATE=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
 
 export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBusy,setBusy,learn,review}){
@@ -84,8 +81,8 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
         ${meter(score(unit),'Tiến độ unit')}<p class="sub">${done}/${activities.length} hoạt động đạt · ${score(unit)}%</p>
         <a class="english-start" href="${unitRoute(unit.id)}">${complete(unit)?'Ôn lại':score(unit)?'Học tiếp':'Bắt đầu'} →</a>`};
     }),{label:'Hành trình học theo unit',list:layout==='list'});
-    return top('Lộ trình tiếng Anh','Chọn unit và hoạt động phù hợp với bạn.')+englishTabs('route')+levelView({choices,active:level.id,esc,
-      content:`<section class="panel learn-banner"><div><p class="kicker">Unit theo chủ đề</p><h2>${esc(level.label)}</h2><p>${esc(level.goal)}</p><p><a href="#roadmap/placement">Tự kiểm tra điểm bắt đầu · 6 câu</a></p>
+    return top('Lộ trình tiếng Anh')+englishTabs('route')+levelView({choices,active:level.id,esc,
+      content:`<section class="panel learn-banner"><div><h2>${esc(level.label)}</h2>
       ${meter(choices.find(row=>row.id===level.id).percent,'Tiến độ trình độ')}
       <p class="sub">${units.filter(complete).length}/${units.length} unit đạt</p>
       ${next?`<a class="english-start" href="${unitRoute(next.id)}">Học tiếp · ${esc(next.title.vi)} →</a>`:''}</div></section>
@@ -97,13 +94,11 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     const activities=[
       ['speaking','#production/speak','Luyện nói','Nghe mẫu, ghi âm và nghe lại'],
       ['writing','#production/write','Luyện viết','Viết theo đề và tự đối chiếu'],
-      ['listening','#comprehension/listen','Luyện nghe','Bài TOEIC có audio gốc và bài nghe ngắn'],
+      ['listening','#comprehension/listen','Luyện nghe'],
       ['reading','#comprehension/library','Đọc hiểu A1–C2','Đọc văn bản, tìm bằng chứng và viết tóm tắt']
     ];
-    return top('Luyện kỹ năng','Chọn bài để luyện nghe, nói, đọc hoặc viết.')+englishTabs('skills')+
-      `<div class="learn-activity-grid">${activities.map(([symbol,route,title,description])=>
-      `<a class="deck learn-tile" href="${route}">${icon(symbol)}<h2>${title}</h2><p>${description}</p><span>Mở bài luyện →</span></a>`).join('')}</div>
-      <p><a href="#english">Kế hoạch và tiến độ tiếng Anh →</a></p>`;
+    return top('Luyện kỹ năng')+englishTabs('skills')+
+      `<section class="panel"><div class="compact-grid">${activities.map(([symbol,route,title])=>compactLink(route,symbol,title)).join('')}</div></section>`;
   }
   function recent(){
     const valid=new Set(available().map(unit=>unit.id));
@@ -179,11 +174,10 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     return page+`<section class="panel"><details><summary>Vận dụng · ${sections[key]}</summary><p>${esc(prompt)}</p><details><summary>Gợi ý tự đối chiếu</summary><p>${esc(answer)}</p></details></details></section>`;
   }
   const toeic=createToeicPractice({read,missing,top,esc,render,state,change,toast,isBusy,setBusy});
-  const library=createResourceLibrary({read,missing,top,esc,tabs:englishTabs});
   function activityView(id,key,taskId){
     liveSection=null;
     if(id==='toeic-practice')return key?toeic.view(key,taskId):toeic.cards('listen')+toeic.cards('exercise');
-    if(id==='library')return library();
+    if(id==='library')return top('Bài tập tiếng Anh')+`<div class="compact-grid">${compactLink('#exercises','quiz','Mini test TOEIC')}${compactLink('#comprehension/listen','listening','Luyện nghe')}</div>`;
     if(id==='skills')return skillsLibrary();
     if(id==='reading-a1')return readingLibrary(key);
     if(id==='lexicon')return curriculum.vocabulary(key,taskId);
@@ -233,16 +227,6 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
     return top(sections[key],esc(unit.title.vi),`<a class="folder-back" href="${unitRoute(id)}">← Về unit</a>`)+
       sectionContent(unit,key)+(results.has(token)?feedback(token):practice())+
       (key==='vocabulary'||results.has(token)?wordActions(unit):'');
-  }
-  function today(due){
-    const p=roadmapProgress(rows());
-    const suggestions=mainSkills.map(key=>{
-      const unit=available().find(unit=>(!unit.sections||unit.sections.includes(key))&&p.next(unit.id,[key]));
-      return unit?`<li><a href="${unitRoute(unit.id,key)}">${sections[key]} · ${esc(unit.title.vi)}</a><span>${estimate[key]} phút</span></li>`:'';
-    }).filter(Boolean);
-    return `<section class="panel roadmap-panel"><h2>Nhiệm vụ hôm nay</h2><p>Mục tiêu 15 phút</p>
-      <ul class="roadmap-tasks"><li><a href="#study">Ôn thẻ đến hạn</a><span>${due} thẻ</span></li>${suggestions.join('')}</ul>
-      <a href="#roadmap">Mở lộ trình tiếng Anh →</a></section>`;
   }
   function stats(){
     const entries=rows(),p=roadmapProgress(entries);
@@ -307,5 +291,5 @@ export function createRoadmap({state,change,render,top,esc,toast,freshCard,isBus
       }
     }finally{setBusy(false);}
   });
-  return {view,today,recent,toeic,stats:()=>stats()+curriculum.stats()};
+  return {view,recent,toeic,stats:()=>stats()+curriculum.stats()};
 }

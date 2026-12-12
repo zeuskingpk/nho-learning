@@ -1,3 +1,4 @@
+import {compactLink,icon,labeled} from './learning-layout.js';
 import {hasNative,inAndroid,nativeCall} from './native-host.js';
 import {latestToeicAttempt,legacyToeicAttempts} from './toeic-progress.js';
 
@@ -83,30 +84,39 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
     const data=dataReady();
     if(!data)return missing(file);
     const listening=kind==='listen';
-    const rows=listening?data.listening:data.tests;
-    return `<div class="grid toeic-library-grid">${rows.map((unit,i)=>`<a class="deck" href="${paths(unit)}">
-      <span class="tag">${listening?'TOEIC · Audio gốc':'TOEIC · Đề '+(i+1)}</span>
-      <h3>${esc(listening?unit.title:unit.topic)}</h3><p>${esc(listening?`${unit.topic} · ${unit.tracks.length} phần có câu hỏi`:`${unit.groups.reduce((n,g)=>n+g.questions.length,0)} câu · Nối từ, trắc nghiệm và điền từ`)}</p>
-      ${((unit.tracks||unit.groups).some((_,i)=>latestToeicAttempt(state()?.toeicAttempts,unit.id+'/'+i)))?'<small>Đã nộp bài</small>':''}
-    </a>`).join('')}</div>`;
+    const complete=(unit,groups)=>groups.every((_,i)=>latestToeicAttempt(state()?.toeicAttempts,unit.id+'/'+i));
+    if(listening)return `<div class="compact-grid">${data.listening.map(unit=>
+      compactLink(paths(unit),'listening',esc(unit.title),esc(unit.topic+' · '+unit.tracks.length+' phần'+(complete(unit,unit.tracks)?' · Đã xong':'')))).join('')}</div>`;
+    const sections=[['grammar','Từ vựng và cấu trúc',0,12],['reading','Mô tả tranh',12,16],['cards','Công việc và dịch vụ',16,25],['topic','Đi lại và thời tiết',25,27]];
+    return `<div class="toeic-test-library" data-learn-library><label class="compact-search">${icon('search')}<input data-learn-filter type="search" aria-label="Tìm đề tiếng Anh" placeholder="Tìm chủ đề hoặc số đề"></label>
+      ${sections.map(([symbol,title,from,end],index)=>`<details class="compact-group" data-filter-group ${index===0?'open':''}><summary>${labeled(symbol,title)}<small>${end-from} đề</small></summary>
+      <div class="compact-group-body compact-grid">${data.tests.slice(from,end).map((unit,i)=>{
+        const number=from+i+1,count=unit.groups.reduce((n,g)=>n+g.questions.length,0);
+        return `<div data-learn-match="${esc(unit.topic+' '+title+' đề '+number+' TOEIC')}">${compactLink(paths(unit),'quiz',esc(unit.topic),`Đề ${number} · ${count} câu${complete(unit,unit.groups)?' · Đã nộp':''}`)}</div>`;
+      }).join('')}</div></details>`).join('')}<p data-learn-empty hidden>Chưa tìm thấy đề phù hợp.</p></div>`;
   }
   const imageList=(paths,label)=>paths?.length?`<div class="toeic-figures">${paths.map((url,i)=>
     `<img src="${esc(url)}" alt="${esc(label)} ${i+1}" loading="lazy">`).join('')}</div>`:'';
-  function sheet(group,state){
+  const checkAnswer=(question,entered)=>{
+    const {options,answer,gradeText}=question;
+    if(Object.keys(options).length)return Object.hasOwn(options,answer)?entered===answer:null;
+    return gradeText&&answer?wordKey(entered)===wordKey(answer):null;
+  };
+  function sheet(group,state,prefix=''){
     let graded=0,correct=0;
     const matching=group.title==='Nối từ';
     const fields=group.questions.map(({number,label,prompt,options,answer,picture,gradeText})=>{
       const entered=state.answers[number]||'';
       const select=Object.keys(options).length>0;
-      const comparable=select?Object.hasOwn(options,answer):gradeText&&!!answer;
-      const matches=select?entered===answer:wordKey(entered)===wordKey(answer);
+      const matches=checkAnswer({options,answer,gradeText},entered);
+      const comparable=matches!==null;
       if(comparable){graded++;correct+=Number(matches);}
       const unavailable=state.done?'disabled':'';
-      const input=matching?`<select name="${number}" aria-label="Chọn nghĩa cho câu ${number}" ${unavailable}><option value="">Chọn nghĩa</option>${Object.entries(options).map(([letter,text])=>
+      const input=matching?`<select name="${prefix}${number}" aria-label="Chọn nghĩa cho câu ${number}" ${unavailable}><option value="">Chọn nghĩa</option>${Object.entries(options).map(([letter,text])=>
         `<option value="${esc(letter)}" ${entered===letter?'selected':''}>${esc(letter)}. ${esc(text)}</option>`).join('')}</select>`:
         select?`<div class="comprehension-choices">${Object.entries(options).map(([letter,text])=>
-          `<label class="comprehension-option"><input type="radio" name="${number}" value="${esc(letter)}" ${entered===letter?'checked':''} ${unavailable}><span>${esc(text===letter?letter:letter+'. '+text)}</span></label>`).join('')}</div>`:
-        `<label>${gradeText?'Điền phần còn thiếu':'Đáp án của bạn'}<input type="text" name="${number}" ${unavailable} lang="en" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(entered)}"></label>`;
+          `<label class="comprehension-option"><input type="radio" name="${prefix}${number}" value="${esc(letter)}" ${entered===letter?'checked':''} ${unavailable}><span>${esc(text===letter?letter:letter+'. '+text)}</span></label>`).join('')}</div>`:
+        `<label>${gradeText?'Điền phần còn thiếu':'Đáp án của bạn'}<input type="text" name="${prefix}${number}" ${unavailable} lang="en" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(entered)}"></label>`;
       return `<fieldset class="toeic-item"><legend>${esc(label||number)}. ${esc(prompt)}</legend>${picture?imageList([picture],'Hình minh họa câu '+number):''}${input}${state.done?`<p class="sub">${comparable?(matches?'✓ Đúng':`Đáp án: ${esc(answer)}${options[answer]&&options[answer]!==answer?' · '+esc(options[answer]):''}`):answer?`Đáp án mẫu: ${esc(answer)}`:'Tự so với đáp án gốc.'}</p>`:''}</fieldset>`;
     }).join('');
     return `${state.done&&graded?`<p role="status"><strong>${correct}/${graded} câu đúng</strong></p>`:''}${fields}`;
@@ -126,16 +136,60 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
     }
   });
   document.addEventListener('input',event=>{
-    const form=event.target.closest('#toeic-practice-form');
-    if(!form||!event.target.name)return;
-    const key=form.dataset.key,state=progress.get(key);
-    if(state&&!state.done)save(key,{...state,answers:{...state.answers,[event.target.name]:event.target.value}});
+    const field=event.target;
+    const form=field.closest('#toeic-practice-form,#toeic-mini-test');
+    if(!form||!field.name)return;
+    const key=field.closest('[data-key]')?.dataset.key;
+    const draft=progress.get(key);
+    if(!draft)return;
+    const number=field.name.split('-').at(-1);
+    save(key,{...draft,done:false,answers:{...resultFor(key,draft).answers,[number]:field.value}});
   });
+  async function submitMini(form,button){
+    const values=new FormData(form),parts=[...form.querySelectorAll('[data-key]')];
+    if(button?.value==='reset'){
+      for(const {dataset:{key}} of parts)save(key,{answers:{},done:false,retryFrom:latestToeicAttempt(state().toeicAttempts,key)?.id});
+    }else{
+      const time=Date.now();
+      const attempts=parts.map(({dataset:{key,part}})=>{
+        const prefix=part+'-';
+        const answers=Object.fromEntries([...values].filter(([name,value])=>name.startsWith(prefix)&&value.trim()).map(([name,value])=>[name.slice(prefix.length),value.slice(0,500)]));
+        return {version:1,id:crypto.randomUUID(),key,time,answers};
+      });
+      if(!attempts.some(row=>Object.keys(row.answers).length)){toast('Hãy trả lời ít nhất một câu trước khi nộp.');return;}
+      setBusy(true);
+      if(button)button.disabled=true;
+      let ok;
+      try{ok=await change(()=>{(state().toeicAttempts??=[]).push(...attempts);});}
+      finally{setBusy(false);if(button)button.disabled=false;}
+      if(!ok)return;
+      for(const {key} of attempts)save(key,{answers:{},done:false});
+    }
+    if(form.isConnected){render();document.querySelector('#toeic-mini-test')?.scrollIntoView({block:'start'});}
+  }
+  function miniTest(unit){
+    const sections=unit.groups.map((group,i)=>{
+      const key=unit.id+'/'+i;
+      return {group,key,active:resultFor(key,saved(key,group))};
+    });
+    const done=sections.every(({active})=>active.done);
+    const total=sections.reduce((count,{group})=>count+group.questions.length,0);
+    const checks=done?sections.flatMap(({group,active})=>group.questions.map(question=>checkAnswer(question,active.answers[question.number])).filter(value=>value!==null)):[];
+    return top(esc(unit.topic),`Mini test · ${total} câu`, '<a href="#exercises">← Bài tập</a>')+
+      `<form id="toeic-mini-test" class="toeic-mini-test"><h2 class="subsection-title">${labeled(done?'stats':'quiz',done?'Kết quả':'Làm mini test')}</h2>${done?`<p class="hint" role="status">${checks.filter(Boolean).length}/${checks.length} câu chấm tự động đúng${checks.length<total?' · Xem đáp án mẫu ở phần điền từ':''}</p>`:''}
+      ${sections.map(({group,key,active},i)=>`<details class="panel compact-group" id="mini-part-${i}" data-key="${esc(key)}" data-part="${i}" ${i===0?'open':''}>
+        <summary>${labeled(['cards','quiz','writing'][i],esc(group.title))}<small>${group.questions.length} câu</small></summary>
+        <div class="compact-group-body">${(group.warnings||[]).map(warning=>`<p class="hint">${esc(warning)}</p>`).join('')}${sheet(group,{...active,done},i+'-')}
+        ${!done&&i<sections.length-1?`<button type="button" data-layout-jump="mini-part-${i+1}">Phần tiếp theo →</button>`:''}</div></details>`).join('')}
+        <button class="primary" name="action" value="${done?'reset':'submit'}">${done?'Làm lại':'Nộp mini test'}</button></form>`;
+  }
   document.addEventListener('submit',async event=>{
-    if(event.target.id!=='toeic-practice-form')return;
+    if(!['toeic-practice-form','toeic-mini-test'].includes(event.target.id))return;
     event.preventDefault();
     if(isBusy())return;
-    const form=event.target,key=form.dataset.key;
+    const form=event.target;
+    if(form.id==='toeic-mini-test'){await submitMini(form,event.submitter);return;}
+    const key=form.dataset.key;
     if(event.submitter?.value==='reset'){
       save(key,{answers:{},done:false,retryFrom:latestToeicAttempt(state().toeicAttempts,key)?.id});
     }else{
@@ -162,6 +216,7 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
     if(!unit)return top('Luyện TOEIC','Chọn bài trong mục hiện có.')+
       '<p><a href="#comprehension/listen">Bài luyện nghe</a> · <a href="#exercises">Bài tập Tiếng Anh</a></p>';
     const listening=!!unit.tracks, groups=unit.tracks||unit.groups;
+    if(!listening&&!part)return miniTest(unit);
     const selected=/^[1-9]\d*$/.test(part||'')?Math.min(Number(part),groups.length)-1:0;
     const group=groups[selected],key=unit.id+'/'+selected,active=resultFor(key,saved(key,group));
     const title=listening?unit.title:`TOEIC · ${unit.topic}`;
@@ -174,7 +229,7 @@ export function createToeicPractice({read,missing,top,esc,render,state,change,to
       <audio preload="none" controls aria-label="Audio gốc ${esc(group.title)}" ${inAndroid()?`data-native-toeic-audio="${esc(mediaURL(group.audio))}"`:`src="${esc(group.audio)}"`}></audio>
       <p class="sub" ${inAndroid()?'':'hidden'}><span>Đang chuẩn bị audio gốc…</span> <button type="button" data-toeic-audio-retry hidden>Thử lại</button></p></section>`:'';
     const transcript=listening&&active.done?`<details class="panel comprehension-panel"><summary>Transcript · Xem lời thoại</summary>${(group.transcriptText||[]).map(line=>`<p>${esc(line)}</p>`).join('')}${imageList(group.transcriptPictures,'Transcript và đáp án gốc')}</details>`:'';
-    const source=active.done?`<p class="sub"><a href="${esc(mediaURL(listening?unit.keyPdf:unit.pdf))}" target="_blank" rel="noopener">Xem đáp án trong tài liệu gốc ↗</a></p>`:'';
+    const source=listening&&active.done?`<p class="sub"><a href="${esc(mediaURL(unit.keyPdf))}" target="_blank" rel="noopener">Xem đáp án trong tài liệu gốc ↗</a></p>`:'';
     const notes=(group.warnings||[]).map(warning=>`<p class="hint">${esc(warning)}</p>`).join('');
     const form=`<form id="toeic-practice-form" data-key="${esc(key)}" class="panel comprehension-panel"><h2 id="toeic-questions" tabindex="-1">${listening?'Bài tập nghe':esc(group.title)}</h2>
       ${listening&&group.questions.some(q=>q.gradeText)?'<p class="sub">Chỉ nhập phần còn thiếu. Nếu câu có nhiều chỗ trống, ngăn cách các cụm bằng dấu /.</p>':''}${notes}${sheet(group,active)}

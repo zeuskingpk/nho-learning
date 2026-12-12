@@ -1,3 +1,4 @@
+import {compactLink,labeled} from './learning-layout.js';
 import {comprehensionLessons} from './comprehension-catalog.js';
 import {buildComprehensionAttempt,comprehensionById,comprehensionHistory,validChoice} from './comprehension-model.js';
 import {createLearningAudio} from './learning-audio.js';
@@ -52,10 +53,10 @@ export function createComprehension({getState,change,render,esc,top,toast,isBusy
     const cards=lessons.map(lesson=>{
       const latest=history.find(attempt=>attempt.lessonId===lesson.id);
       const info=kind==='listen'?(lesson.transcript.some(line=>line.speaker)?'Hội thoại':'Bài nghe'):`${lesson.paragraphs.length} đoạn`;
-      return `<a class="deck" href="#comprehension/lesson/${lesson.id}"><span class="tag">${lesson.level} · ${info}</span><h3>${esc(lesson.title)}</h3><p>${lesson.questions.length} câu hỏi${latest?` · Lần gần nhất ${latest.score}/${latest.total}`:''}</p></a>`;
+      return compactLink('#comprehension/lesson/'+lesson.id,kind==='listen'?'listening':'reading',esc(lesson.title),`${lesson.level} · ${info} · ${lesson.questions.length} câu${latest?` · ${latest.score}/${latest.total} đúng`:''}`);
     }).join('');
     return top(titles[kind],kind==='listen'?'Nghe rồi trả lời câu hỏi. Transcript mở sau khi nộp.':'Đọc, trả lời câu hỏi và tóm tắt bằng lời của bạn.','<a href="#english">← Tiếng Anh</a>')+
-      `${kind==='listen'?`<section class="panel"><h2>Luyện nghe TOEIC</h2>${toeicCards()}</section><h2>Bài nghe ngắn</h2>`:''}<section class="grid">${cards}</section>${history.length?`<section class="panel comprehension-panel"><h2>Kết quả gần đây</h2><ul>
+      `${kind==='listen'?`<section class="panel"><h2 class="subsection-title">${labeled('listening','Luyện nghe TOEIC')}</h2>${toeicCards()}</section><h2>Bài nghe ngắn</h2>`:''}<section class="compact-grid">${cards}</section>${history.length?`<section class="panel comprehension-panel"><h2>Kết quả gần đây</h2><ul>
         ${history.slice(0,10).map(attempt=>`<li><a href="#comprehension/result/${esc(attempt.id)}">${esc(comprehensionById.get(attempt.lessonId).title)} · ${attempt.score}/${attempt.total}</a><small> · ${stamp(attempt.time)}</small></li>`).join('')}</ul></section>`:''}`;
   }
   function terms(lesson,allowSave){

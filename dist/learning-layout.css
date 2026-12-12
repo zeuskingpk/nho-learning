@@ -322,3 +322,70 @@ body.has-vocab-typing .site-footer { padding-bottom: calc(168px + env(safe-area-
 .toeic-player-heading h2 { margin:0; }
 .toeic-item .toeic-figures img { width:auto; max-height:240px; object-fit:contain; margin-block:4px 10px; }
 #toeic-questions { scroll-margin-block-start:92px; }
+
+/* Compact navigation and content lists */
+.page-top { min-height: 0; margin-block: 0 18px; gap: 12px; }
+.page-top::after { display: none; }
+.page-title { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.page-title .learn-symbol { flex: 0 0 43px; }
+.page-title h1 { margin: 0; }
+.page-title .sub { margin-block-start: 3px; }
+.app-bar nav .learn-icon { flex: none; width: 19px; height: 19px; color: inherit; }
+.learn-settings-link .learn-icon, .learn-segments .learn-icon, .study-quick-links .learn-icon { width: 17px; height: 17px; flex: none; }
+.learn-segments a, .learn-segments button, .study-quick-links button { display: inline-flex; align-items: center; gap: 6px; }
+.subsection-title { display: flex; align-items: center; gap: 9px; margin-block: 0 12px; }
+.subsection-title .learn-icon { width: 21px; height: 21px; flex: none; }
+.compact-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.compact-link { display: flex; align-items: center; gap: 10px; padding: 9px 11px; min-height: 57px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--surface); text-decoration: none; }
+.compact-link .learn-symbol { width: 34px; height: 34px; flex: 0 0 34px; }
+.compact-link .learn-icon { width: 19px; height: 19px; flex: none; }
+.compact-link > .learn-icon:last-child { margin-inline-start: auto; width: 15px; color: var(--muted); }
+.compact-link:hover { border-color: var(--control-line); background: var(--tinted); }
+.compact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compact-link-text { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 2px; line-height: 1.35; }
+.compact-link-text small, .compact-group summary small { color: var(--muted); font-size: .77rem; font-weight: 500; }
+.compact-group { border: 1px solid var(--line); border-radius: 13px; overflow: clip; background: var(--surface); }
+.compact-group[hidden], [data-learn-match][hidden] { display: none; }
+.compact-group > summary { list-style: none; min-height: 50px; cursor: pointer; display: flex; align-items: center; padding: 9px 14px; gap: 9px; color: var(--ink); font-weight: 700; }
+.compact-group > summary::-webkit-details-marker { display: none; }
+.compact-group > summary::after { content: ''; width: 8px; height: 8px; margin: 0 4px 4px auto; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); flex: none; }
+.compact-group[open] > summary::after { transform: rotate(225deg); margin-block: 5px 0; }
+.compact-group > summary > .learn-icon { flex: none; width: 20px; height: 20px; }
+.compact-group > summary small { margin-inline-start: auto; }
+.compact-group > summary:focus-visible { outline-offset: -4px; }
+.compact-group.panel { padding: 0; margin-block: 0 10px; }
+.compact-group-body { padding: 10px 14px 14px; border-block-start: 1px solid var(--line); }
+.compact-group-body :is(.settings-grid,.cloud-panel) { margin: 0; }
+.compact-form { display: grid; gap: 10px; max-width: 520px; }
+.compact-form :is(p,button) { margin: 0; }
+.compact-form button { justify-self: start; }
+.compact-search { display: flex; align-items: center; gap: 9px; margin-block-end: 12px; }
+.compact-search input { min-width: 0; width: 100%; }
+.toeic-test-library > .compact-group + .compact-group { margin-block-start: 8px; }
+.toeic-mini-test, .toeic-mini-test [data-part] { scroll-margin-block-start: 90px; }
+.home-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--tinted); }
+.home-start h2 { margin: 0 0 7px; }
+.home-counts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.home-counts span { display: flex; align-items: center; gap: 4px; font-size: .88rem; }
+.home-counts .learn-icon { width: 16px; height: 16px; }
+#deck-list { margin-block-start: 14px; }
+.settings-app .actions { margin-block: 0; }
+.settings-app :is(p,[role="status"]):empty { display: none; }
+@media (max-width: 767px) {
+  .page-top { margin-block-end: 14px; }
+  .page-title { gap: 9px; }
+  .page-title .learn-symbol { flex-basis: 34px; width: 34px; height: 34px; }
+  .page-title .learn-icon { width: 20px; height: 20px; }
+  .compact-grid { grid-template-columns: minmax(0,1fr); }
+  .home-start .primary { width: 100%; }
+  .learn-segments a { padding-inline: 9px; }
+  .toeic-mini-test, .toeic-mini-test [data-part] { scroll-margin-block-start: 12px; }
+}
+
+.primary .learn-icon { color: currentColor; width: 18px; height: 18px; vertical-align: middle; margin-inline-end: 6px; }
+.compact-group > summary:has(small)::after { margin-inline-start: 5px; }
+@media (min-width: 350px) and (max-width: 767px) {
+  .home-quick .compact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-quick .compact-link { gap: 7px; padding-inline: 7px; font-size: .82rem; }
+  .home-quick .compact-link > .learn-icon:last-child { display: none; }
+}
