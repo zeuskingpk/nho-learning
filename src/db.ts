@@ -1,3 +1,5 @@
+import {validateArchive,checkedReading,readingKey,type Reading} from './reading'
+import {progressFile,type ProgressFile} from './progressMerge'
 import {native,study} from './native'
 import Dexie,{liveQuery,type Table} from 'dexie'
 import {useEffect,useState} from 'react'
@@ -136,13 +138,47 @@ export async function snapshotAll(theme:string){
  })
  return snapshot
 }
+const prefix='nho:anna:v1:'
+const resume='nho:course:resume'
+type Extra={archive?:string,course?:Reading,progress:ProgressFile}
+export async function readBackup(value:unknown):Promise<{data:Backup,extra?:Extra}>{
+ if(!value||typeof value!=='object'||!('schema' in value)||value.schema!=='nho.backup.v2')return {data:checkBackup(value)}
+ const v=value as Record<string,unknown>
+ const data=checkBackup(v.data)
+ const progress=progressFile.parse(v.progress)
+ if(progress.events.length)throw Error('Sai vị trí lịch sử.')
+ const course=v.course==null?undefined:await checkedReading(v.course)
+ const archive=v.archive==null?undefined:await validateArchive(String(v.archive))
+ return {data,extra:{progress,course,archive}}
+}
 export async function exportAll(theme:string){
- const snapshot=await snapshotAll(theme),at=snapshot.at
- await download('nho-'+at.replace(/[:.]/g,'-')+'.json',JSON.stringify(snapshot,null,2))
+ if(await db.meta.get('timer'))throw Error('Hãy kết thúc phiên tập trung trước khi sao lưu đầy đủ.')
+ const data=await snapshotAll(theme),at=data.at
+ const course=await db.meta.get(readingKey)
+ const mark=localStorage.getItem(resume)
+ const quizzes=Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>[k.slice(prefix.length),JSON.parse(localStorage.getItem(k)!)]))
+ const progress=progressFile.parse({version:1,events:[],mark:mark?JSON.parse(mark):undefined,quizzes})
+ const archive=(await db.meta.get('study:archive'))?.value
+ const payload={schema:'nho.backup.v2',data,progress,archive,course:course?await checkedReading(JSON.parse(course.value)):null}
+ await download('nho-'+at.replace(/[:.]/g,'-')+'.json',JSON.stringify(payload))
  await db.meta.put({id:'last',value:at})
 }
-export async function restore(b:Backup){
+export async function restore(b:Backup,extra?:Extra){
+ const created:[string,string][]=[]
+ try{
  await db.transaction('rw',db.tables,async()=>{
+  const existing=await db.meta.get(readingKey)
+  const archive=await db.meta.get('study:archive')
+  const additions:[string,string][]=[]
+  if(extra){
+   // Full restore targets a fresh profile only. An older or active profile must never be replaced.
+   if(existing||await db.events.count()||await db.entries.count()||await db.decks.count()||
+      (await db.meta.toArray()).some(m=>!['last','since','study:archive'].includes(m.id))||
+      localStorage.getItem(resume)!==null||Object.keys(localStorage).some(k=>k.startsWith(prefix)))
+    throw Error('Máy này đã có dữ liệu. Chỉ khôi phục bản đầy đủ trên hồ sơ trống để tránh ghi đè.')
+   if(extra.progress.mark)additions.push([resume,JSON.stringify(extra.progress.mark)])
+   for(const [k,v] of Object.entries(extra.progress.quizzes))additions.push([prefix+k,JSON.stringify(v)])
+  }
   const {timer}=await preferences()
   if(timer)await db.events.bulkAdd(segments(timer,Date.now()))
   await db.decks.clear()
@@ -155,12 +191,26 @@ export async function restore(b:Backup){
     else if(JSON.stringify(old.test)!==JSON.stringify(e.test)||old.amount!==e.amount||old.subject!==e.subject||old.at!==e.at||old.action!==e.action||old.itemId!==e.itemId||JSON.stringify(old.study)!==JSON.stringify(e.study))throw Error('Lịch sử xung đột. Đã hủy khôi phục.')
   }
   await db.meta.clear()
+  if(archive)await db.meta.add(archive)
+  else if(extra?.archive)await db.meta.add({id:'study:archive',value:extra.archive})
+  if(existing)await db.meta.add(existing)
+  else if(extra?.course)await db.meta.add({id:readingKey,value:JSON.stringify(extra.course)})
  for(const s of b.slots??[])await db.meta.put({id:'slot:'+s.id,value:JSON.stringify(s)})
   for(const key of b.favorites??[])await db.meta.put({id:'favorite:'+key,value:'1'})
   if(b.plan)await db.meta.put({id:'plan',value:JSON.stringify(b.plan)})
   for(const l of b.limits??[])await db.meta.put({id:'limit:'+l.subject,value:String(l.value)})
   await db.meta.bulkPut([{id:'since',value:b.since??b.at},{id:'last',value:b.at}])
+  for(const [k,v] of additions){
+   if(localStorage.getItem(k)!==null)throw Error('Dữ liệu đã thay đổi trong lúc khôi phục.')
+   localStorage.setItem(k,v)
+   created.push([k,v])
+  }
  })
+ }catch(error){
+  // Compensate only for brand-new keys from this failed restore, never previous data.
+  for(const [k,v] of created)if(localStorage.getItem(k)===v)localStorage.removeItem(k)
+  throw error
+ }
 }
 export function due(state:Pick<Store,'decks'|'entries'|'since'|'last'>&Partial<Pick<Store,'events'|'plan'|'slots'>>){
  const date=state.last||state.since

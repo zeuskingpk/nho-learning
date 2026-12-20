@@ -2,20 +2,28 @@ import {useStudyBack} from './native'
 import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,Clock3,Flag,X,Grid2X2} from 'lucide-react'
 import {reasons,type TestAction} from './schema'
-import {Listening,Picture} from './Listening'
 import {Favorite} from './Favorite'
 import type {Store} from './db'
-import {command,letters,saveWord,score,fullExam,splitAt,audioKey,estimate,type Attempt,type Mistake} from './testsEngine'
+import {command,letters,saveWord,score,type Attempt,type Mistake} from './testsEngine'
 
 export function Reason({m}:{m:Mistake}){
  const [failed,fail]=useState(false)
- return <div className="why"><small>Vì sao bạn sai?</small><div className="chips">{reasons.map(r=>
+ return <div className="why"><small>Vì sao bạn sai?</small><div className="chips">{reasons.filter(r=>r!=='Nghe không kịp').map(r=>
   <button key={r} aria-pressed={m.reason===r} onClick={()=>command(m.attempt,{type:'reason',reason:r,index:m.index}).catch(()=>fail(true))}>{r}</button>
  )}</div>{failed&&<small role="alert">Không lưu được lý do.</small>}</div>
 }
 function time(ms:number){
  const s=Math.max(0,Math.ceil(ms/1000))
  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+}
+function updatedFeedback(q:Attempt['questions'][number],store:Store){
+ if(!/^path-(v|l|b)\d+-/.test(q.id))return
+ const entry=store.entries.find(e=>e.kind==='questions'&&e.data.id===q.id)
+ if(entry?.kind!=='questions')return
+ const latest=entry.data
+ if(latest.source!==q.source||latest.answer!==q.answer||latest.options[q.answer]!==q.options[q.answer]||
+    latest.explanation_vi===q.explanation_vi||latest.audio_file!==q.audio_file)return
+ return entry
 }
 export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistakes:Mistake[],exit:()=>void}){
  useStudyBack(exit)
@@ -33,18 +41,17 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  const exam=a.mode==='exam'
  const i=done?review:a.current
  const q=a.questions[i],chosen=a.choices[i]
- const split=!done&&fullExam(a)
- const listening=split&&now<splitAt(a)
- const allowed=(j:number)=>!split||(j<100)===listening
+ // Old attempts keep the original prompt, choices and score. Only refresh compatible explanations.
+ const revised=updatedFeedback(q,store)
+ const allowed=(j:number)=>j>=0&&j<a.questions.length
  const reading=q.part>=6&&q.context
- const choices=q.part<=4&&q.options.D==='—'?letters.slice(0,3):letters
- const scaled=estimate(a)
+ const choices=letters
  const show=done||!exam&&!!chosen
  const {answered,correct,total,percent}=score(a)
  const m=mistakes.find(x=>x.attempt===a.id&&x.index===i)
  const flags=a.flags.filter(Boolean).length
  const words=Array.from(new Set([q.stem,...Object.values(q.options),reading?reading.text:''].join(' ').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)??[]))
- const mode=exam?'Thi':a.mode==='repair'?'Sửa lỗi':'Luyện'
+ const mode=exam?'Thi':a.mode==='repair'?'Sửa lỗi':a.testId==='course:r48'?'Luyện · Hiện đáp án sau mỗi câu':'Luyện'
  function send(c:TestAction){
   warn('')
   return command(a.id,c).catch(()=>warn('Chưa lưu được thao tác. Vui lòng thử lại.'))
@@ -97,7 +104,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
   window.addEventListener('keydown',key)
   return ()=>window.removeEventListener('keydown',key)
  })
- const clock=done?a.finished-a.started:listening?splitAt(a)-now:exam?a.end-now:now-a.started
+ const clock=done?a.finished-a.started:exam?a.end-now:now-a.started
  async function word(w:string){
   try{
    const added=await saveWord(w,q,store.entries)
@@ -105,13 +112,11 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
   }catch{warn('Không lưu được thẻ.')}
  }
  return <section className={'paper'+(reading?' reading':'')}>
- {q.part<=4&&<Listening key={audioKey(q)+String(done)} a={a} i={i}/>} 
  <div className="paperbody" ref={content}>
  <div className="row paperhead"><strong>{a.title} · {mode}</strong><button onClick={exit}><X size={18}/>{done?'Về danh sách':'Lưu và thoát'}</button></div>
  {done&&<div className="result">
  <small>{exam&&a.finished>=a.end?'Hết giờ · Đã tự nộp':'Kết quả · '+a.title}</small>
  <h2>{correct}/{total} câu đúng · {percent}%</h2>
- {a.testId.startsWith('full')&&<p>Ước lượng {scaled.total}/990 · Nghe {scaled.listening} · Đọc {scaled.reading}</p>}
  <small>{answered-correct} sai · {total-answered} bỏ trống · {time(clock)} phút:giây</small>
  </div>}
  {error&&<p role="alert">{error}</p>}
@@ -121,7 +126,6 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <div className="row"><strong>Câu {i+1} / {total}</strong>
  {(!exam||done)&&<Favorite id={'questions:'+q.id}/>}
  {!done?<button className="bookmark" aria-pressed={a.flags[i]} onClick={()=>send({type:'flag',index:i,value:!a.flags[i]})}><Flag size={18}/>{a.flags[i]?'Đã đánh dấu':'Đánh dấu'}</button>:a.flags[i]&&<small>Đã đánh dấu</small>}</div>
- {q.id.startsWith('path-l')?<CoursePicture q={q}/>:q.part===1&&<Picture key={q.id} q={q}/>}
  <h2>{exam&&!done?q.stem:q.stem.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g).map((s,n)=>n%2?
   <button className="term" key={n} aria-label={'Lưu từ '+s} title="Thêm vào bộ Từ lạ trong đề" onClick={()=>word(s)}>{s}</button>:s)}</h2>
  {notice&&<small className="savedTerm" role="status">{notice}</small>}
@@ -130,8 +134,10 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
    onClick={()=>send({type:'pick',index:i,choice:l})}><b>{l}</b>{q.options[l]!==l&&<span>{q.options[l]}</span>}{show?l===q.answer?<Check size={18} aria-label="Đáp án đúng"/>:chosen===l?<X size={18} aria-label="Bạn chọn sai"/>:null:chosen===l&&<Check size={17}/>}</button>)}</div>
  {show&&<section ref={explanation} className="explain" role="status">
  <strong>{!chosen?'Chưa trả lời':chosen===q.answer?'Chính xác!':'Chưa đúng'} · Đáp án {q.answer}</strong>
- {q.part<=4&&q.context&&<details><summary>Lời thoại</summary><p style={{whiteSpace:'pre-wrap'}}>{q.context.text}</p></details>}
- <p>{q.explanation_vi}</p>{m&&<Reason m={m}/>}
+  {revised&&revised.kind==='questions'?<>
+ {revised.data.stem!==q.stem&&<small>Đề cũ được giữ nguyên điểm. Câu đã được làm rõ ở phiên bản mới.</small>}
+ <p>{revised.data.explanation_vi}</p>
+ </>:<p>{q.explanation_vi}</p>}{m&&<Reason m={m}/>}
  </section>}
  {(!exam||done)&&<details key={q.id}><summary>Từ lạ · Chạm từ để tạo thẻ</summary>
  <small>Nếu chưa có nghĩa trong kho, thẻ sẽ lưu ngữ cảnh và lời giải để bạn bổ sung sau.</small>
@@ -146,19 +152,13 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <button ref={gridToggle} className="gridToggle" aria-expanded={expanded} aria-controls="question-grid" aria-label={'Bảng câu hỏi · '+answered+'/'+total+' đã làm'} onClick={()=>expand(!expanded)}>
  <Grid2X2 size={18}/><span>{answered}/{total}<span className="wideLabel"> đã làm</span></span>
  </button>
- <span className="clock"><Clock3 size={17}/>{split&&(listening?'Nghe ':'Đọc ')}{time(clock)}</span>
+ <span className="clock"><Clock3 size={17}/>{time(clock)}</span>
  <button aria-label="Trước" disabled={i===0||!allowed(i-1)} onClick={()=>move(i-1)}><ArrowLeft size={18}/><span className="wideLabel">Trước</span></button>
  <button aria-label="Sau" disabled={i===total-1||!allowed(i+1)} onClick={()=>move(i+1)}><span className="wideLabel">Sau</span><ArrowRight size={18}/></button>
  {done?<button className="primary" onClick={exit}>Hoàn tất</button>:<button className="primary" onClick={()=>confirm.current?.showModal()}>Nộp bài</button>}
  </div></div>
- <dialog ref={confirm} aria-labelledby="submit-title"><h2 id="submit-title">Nộp bài?</h2>{listening&&<p>Nộp bây giờ sẽ kết thúc cả phần Đọc.</p>}<p>Bạn còn {total-answered} câu trống và {flags} câu đánh dấu. Sau khi nộp bạn sẽ không thể thay đổi đáp án.</p>
+ <dialog ref={confirm} aria-labelledby="submit-title"><h2 id="submit-title">Nộp bài?</h2><p>Bạn còn {total-answered} câu trống và {flags} câu đánh dấu. Sau khi nộp bạn sẽ không thể thay đổi đáp án.</p>
  <div className="launch"><button className="outline" onClick={()=>confirm.current?.close()}>Quay lại</button>
  <button className="primary" onClick={()=>{confirm.current?.close();send({type:'finish'})}}>Xác nhận nộp</button></div></dialog>
  </section>
-}
-
-function CoursePicture({q}:{q:Attempt['questions'][number]}){
- const pages:Record<string,number[]>={'1.1':[1],'1.2':[2],'1.4':[2],'1.5a':[3],'1.5b':[3],'1.5c':[3],'3.1':[1],'3.2':[1],'3.3':[2],'3.4':[2],'3.5':[2,3],'3.6':[3],'4.1':[1],'4.2':[2],'4.3':[2],'4.4':[3],'4.5':[3],'4.6':[4],'4.7':[4]}
- const file=q.audio_file?.slice(7,-4)??''
- return <>{pages[file]?.map(n=><img className="courseImage" key={n} src={'./course/f'+(10+q.part)+'-'+n+'.jpg'} alt={'Đề nghe '+file+' · trang '+n}/>)}</>
 }

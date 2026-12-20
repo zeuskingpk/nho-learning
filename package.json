@@ -6,6 +6,7 @@
   "scripts": {
     "android": "npm run build -- --mode android && cap sync android",
     "test": "vitest run",
+    "check:reading": "node scripts/check-reading.mjs",
     "schemas": "node docs/generate.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

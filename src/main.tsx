@@ -1,3 +1,4 @@
+import {ReadingPanel} from './ReadingPanel'
 import {AutoPanel,SyncState} from './AutoPanel'
 import {useAutoSync,syncNow} from './autoSync'
 import {Course,useCourse} from './Course'
@@ -9,7 +10,7 @@ import {useWidget} from './native'
 import {Toeic} from './Toeic'
 import {replay,command,expired,fullExam,splitAt} from './testsEngine'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, NavLink, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
+import { useNavigate, HashRouter, NavLink, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
 import { House, Route as RouteIcon, Layers, Headphones, LibraryBig, ChartNoAxesColumn, Settings, Sun, Moon, Monitor, CalendarDays, ArrowUpRight, Import, X, BookOpen, NotebookText, Files, ChevronRight } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
@@ -26,7 +27,7 @@ import {Favorites} from './Favorite'
 
 const pages = [
   { path:'/', title:'Hôm nay', icon:House, heading:'Bắt đầu cùng Nhớ', copy:'Thêm từ vựng, bộ thẻ hoặc đề TOEIC đầu tiên để bắt đầu học theo cách của bạn.' },
-  { path:'/lo-trinh', title:'Lộ trình', icon:RouteIcon, heading:'TOEIC từ đầu', copy:'Học từ mới và luyện câu theo từng bài.' },
+  { path:'/lo-trinh', title:'Lộ trình', icon:RouteIcon, heading:'TOEIC Reading', copy:'Học từ mới và luyện câu theo từng bài.' },
   { path:'/on-tap', title:'Ôn tập', icon:Layers, heading:'Chưa có thẻ để ôn', copy:'Khi bạn thêm từ vựng, ngữ pháp hoặc thẻ môn học, các thẻ cần ôn sẽ xuất hiện ở đây.' },
   { path:'/toeic', title:'Luyện TOEIC', icon:Headphones, heading:'Chưa có đề TOEIC', copy:'Thêm câu hỏi TOEIC để chuẩn bị cho buổi luyện tập đầu tiên.' },
   { path:'/bo-the', title:'Bộ thẻ', icon:LibraryBig, heading:'Chưa có bộ thẻ nào', copy:'Bắt đầu với một bộ thẻ cho môn bạn đang học, từ công thức toán đến đoạn mã.' },
@@ -80,13 +81,17 @@ function WaitForProgress({count,children}:{count:number,children:React.ReactNode
 function App(){
  useAutoSync()
   const {state:raw,failed,ready}=useLibrary()
-  const {store,units,failed:courseFailed}=useCourse(raw)
+  const navigate=useNavigate()
+  const {store,course,units,failed:courseFailed}=useCourse(raw)
   const [target,setTarget]=useState<string>()
   const [notice,tell]=useState('')
   const [session,bump]=useState(0)
   const daily=useDaily(store)
   useWidget(store,daily)
-  const tests=useMemo(()=>replay(store.events),[store.events])
+  const tests=useMemo(()=>{
+   const {attempts,mistakes}=replay(store.events)
+   return {attempts:attempts.filter(a=>a.questions.every(q=>q.part>=5)),mistakes:mistakes.filter(m=>m.question.part>=5)}
+  },[store.events])
   useEffect(()=>{
     const running=tests.attempts.filter(a=>a.end&&!a.finished)
     if(!running.length)return
@@ -112,7 +117,7 @@ function App(){
     bump(n=>n+1)
     tell('')
     setPanel(next)
-    dialog.current?.showModal()
+    dialog.current?.showModal();dialog.current?.scrollTo(0,0)
   }
   useEffect(()=>{
     document.title = page.title+' · Nhớ'
@@ -133,7 +138,7 @@ function App(){
     </aside>
     <main>
       <header>
-        <div><h1>{path==='/khoa-f'?'Khóa F':path==='/hoc-ngay'?'Học ngay':path==='/hoc-lieu'?'Học liệu':page.title}</h1><TodayDate/></div>
+        <div><h1>{path==='/khoa-f'?'Bài tập từ vựng':path==='/hoc-ngay'?'Học ngay':path==='/hoc-lieu'?'Học liệu':page.title}</h1><TodayDate/></div>
         <div className="actions">
           <div className="streak" title="Chuỗi ngày có hoạt động học" aria-label={daily.chain+' ngày học liên tiếp'}><Flame size={18}/>{daily.chain} <span>ngày</span></div>
           <Focus store={store} notify={tell}/>
@@ -149,9 +154,9 @@ function App(){
       <Favorites.Provider value={store.favorites}>
        {courseFailed&&<p role="alert">Chưa tải được khóa học. <button onClick={()=>location.reload()}>Tải lại</button></p>}
       <Routes>
-        <Route path="/lo-trinh" element={ready?<Course store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
-        <Route path="/khoa-f" element={<Anna/>}/>
-        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={ready?<WaitForProgress count={store.events.length}><Course key="direct" direct store={store} units={units} tests={tests}/></WaitForProgress>:failed?null:<p>Đang đọc tiến độ…</p>}/>
+        <Route path="/lo-trinh" element={ready?<Course store={store} units={units} tests={tests} settings={()=>open('settings')}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
+        <Route path="/khoa-f" element={<Anna course={course}/>}/>
+        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={ready?<WaitForProgress count={store.events.length}><Course key="direct" direct store={store} units={units} tests={tests} settings={()=>open('settings')}/></WaitForProgress>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/hoc-lieu" element={<Research/>}/>
         <Route path="/" element={<><SyncState open={()=>open('settings')}/><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
         <Route path="/toeic" element={<Toeic store={store} tests={tests} upload={()=>open('import')}/>}/>
@@ -167,6 +172,7 @@ function App(){
         <button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button>
       </div>
       {panel==='settings'?<>
+        <ReadingPanel key={'reading'+session} theme={theme} installed={!!course} close={()=>{dialog.current?.close();navigate('/lo-trinh')}}/>
         <AutoPanel key={"cloud"+session}/>
         <Exam key={'exam'+session+JSON.stringify(store.plan)} store={store} done={()=>{tell('Đã lưu mục tiêu TOEIC.');dialog.current?.close()}}/>
         <p>Thư viện riêng</p>

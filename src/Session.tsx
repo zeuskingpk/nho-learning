@@ -46,7 +46,7 @@ function prompt(t:Task,run:Run):Prompt{
  }
  return {title:v.meaning_vi,hint:'Gõ từ tiếng Anh',answer:v.word,explain}
 }
-export function Session({run,exit,course,onQueue,lesson}:{lesson?:string,onQueue?:(ids:string[])=>void,run:Run,exit:()=>void,course?:boolean}){
+export function Session({run,exit,course,onQueue,lesson,guide}:{guide?:React.ReactNode,lesson?:string,onQueue?:(ids:string[])=>void,run:Run,exit:()=>void,course?:boolean}){
  useStudyBack(exit)
  const [initial]=useState(()=>{const tasks=run.selected.map(u=>({...u,stage:run.learning&&u.e.kind==='items'?u.state?.level??0:-1,retry:false}))
   return run.ordered?{result:tasks,relaxed:0}:distanceOrder(tasks)
@@ -87,6 +87,7 @@ export function Session({run,exit,course,onQueue,lesson}:{lesson?:string,onQueue
  useLayoutEffect(()=>{if(!current)window.scrollTo(0,0)},[current])
  return <section className="session">
  {lesson&&<small>{lesson}</small>}
+ {guide&&current&&<details className="sessionGuide"><summary>Mẫu câu và cách dùng</summary>{guide}</details>}
  <div className="row"><strong>{run.learning?'Học mới':run.repair?'Ôn từ khó':'Ôn tập'} · {current?done+1:done}/{total}</strong>{current&&<button onClick={exit}><X size={18}/>Kết thúc</button>}</div>
  <progress aria-label="Tiến độ lượt học" value={done} max={total}/>
  {current&&current.stage>=0&&<Steps stage={current.stage}/>}

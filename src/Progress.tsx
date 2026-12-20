@@ -73,7 +73,7 @@ export function Progress({store,tests,daily,upload}:{store:Store,tests:Tests,dai
  const first=useMemo(()=>[store.since,...store.events.map(e=>e.at),store.timer?.started?new Date(store.timer.started).toISOString():undefined]
   .reduce<string>((d,s)=>s&&vietnamDate(new Date(s))<d?vietnamDate(new Date(s)):d,today),[store.since,store.events,store.timer,today])
  const results=useMemo(()=>history(tests.attempts,range),[tests,range])
- const parts=useMemo(()=>partStats(results),[results])
+ const parts=useMemo(()=>partStats(results).filter(p=>p.part>=5),[results])
  const pending=parts.filter(p=>!p.total&&!store.entries.some(e=>e.kind==='questions'&&e.data.part===p.part)&&p.part!==5)
  const partRow=(p:typeof parts[number])=><div key={p.part} className="partLine" data-part={p.part} data-empty={!p.total}>
  <strong>Part {p.part}</strong>

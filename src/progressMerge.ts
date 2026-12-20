@@ -2,7 +2,7 @@ import {z} from 'zod'
 import {eventModel} from './schema'
 const stamp=z.number().int().nonnegative()
 const quizKey=z.string().regex(/^(v\d+-[123]|[1-4]\.\d+[a-z]?)$/)
-const answer=z.object({values:z.array(z.string()),done:z.boolean(),at:stamp.default(0),times:z.array(stamp).default([])})
+const answer=z.object({grading:z.literal(2).optional(),values:z.array(z.string()),done:z.boolean(),at:stamp.default(0),times:z.array(stamp).default([])})
 const pointer=z.object({lesson:z.string().regex(/^(?:[blrv]\d+|final)$/),queue:z.array(z.string()).optional(),quiz:quizKey.optional(),at:stamp.default(0)})
 export const progressFile=z.object({version:z.literal(1),events:z.array(eventModel),mark:pointer.optional(),quizzes:z.record(quizKey,answer)})
 export type ProgressFile=z.infer<typeof progressFile>
@@ -26,7 +26,7 @@ export function mergeProgress(a:ProgressFile,b:ProgressFile):ProgressFile{
    return left===right?(value>y.values[i]?value:y.values[i]):left>right?value:y.values[i]
   })
   const latest=newest(x,y)
-  quizzes[id]={values,times,at:latest.at,done:latest.done&&values.every((v,i)=>v===latest.values[i])}
+  quizzes[id]={...(latest.grading?{grading:latest.grading}:{}),values,times,at:latest.at,done:latest.done&&values.every((v,i)=>v===latest.values[i])}
  }
  return progressFile.parse({version:1,events:[...events.values()].sort((x,y)=>x.id.localeCompare(y.id)),
  mark:a.mark&&b.mark?newest(a.mark,b.mark):a.mark??b.mark,

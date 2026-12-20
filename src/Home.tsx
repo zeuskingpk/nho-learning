@@ -92,7 +92,7 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  <div className="intro">
  {hasScore?<><button className="scorelink" onClick={settings}><Target size={18}/>Mục tiêu TOEIC</button>
  <div className="scores"><div>{plan.score??'—'}<small>Ước lượng</small></div><ArrowRight/><div>{plan.target??'—'}<small>Mục tiêu</small></div></div></>
- :<h2>{ongoing||available.length?'TOEIC từ đầu':hasTest?'Luyện TOEIC':'Bắt đầu cùng Nhớ'}</h2>}
+ :<h2>{ongoing||available.length?'TOEIC Reading':hasTest?'Luyện TOEIC':'Bắt đầu cùng Nhớ'}</h2>}
  <div className="studyLaunch">
  <Link className="primary" to="/hoc-ngay">Học ngay <ArrowRight size={21}/></Link>
  {ongoing&&<Link className="resumeTest" to={resumeLink(ongoing.id)}>Làm tiếp bài TOEIC</Link>}

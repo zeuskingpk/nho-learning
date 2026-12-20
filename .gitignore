@@ -28,7 +28,10 @@ backups/
 *.docx
 
 !src/research.json
-!public/study/*.json
+public/study/*.json
 
-!public/course/*.json
-!public/course/*.mp3
+public/course/
+!src/foundation.json
+Nho-Reading-CaNhan*.json
+Nho-Thu-vien*.json
+nho-*.json

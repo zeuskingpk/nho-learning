@@ -22,5 +22,20 @@ button.turnCard,button.turnCard:hover{display:block;width:100%;padding:0;border:
 .turnFace small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .turnBack{transform:rotateY(180deg);background:var(--side)}
 .turnBack b{font-size:22px}
-.courseImage{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){.turnInside{transition:none}}
+.lessonGuide blockquote>div+div{margin-top:12px}
+.lessonGuide small{display:block;margin-bottom:16px;line-height:1.55}
+.sessionGuide{margin:8px 0;background:var(--side);border-radius:12px;padding:0 14px;overflow-wrap:anywhere}
+.sessionGuide summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--accent)}
+.sessionGuide blockquote{margin:12px 0}
+.stageCounts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 18px;padding:0}
+.stageCounts li{background:var(--side);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.stageCounts span{font-size:13px;flex:1}
+.stageCounts progress{height:6px;margin:0}
+@media(max-width:650px){.stageCounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pathway summary progress{display:block;margin:10px 0 0;height:5px}
+.pathway details button small{display:block;margin-top:3px;font-weight:500}
+.pathway .readingPlan{display:block;padding:10px 14px;margin:4px 0 12px;border-radius:12px;background:var(--side);font-size:.87rem}
+.readingPanel{border-bottom:1px solid var(--line);padding-bottom:18px;overflow-wrap:anywhere}
+.readingPanel small{display:block}

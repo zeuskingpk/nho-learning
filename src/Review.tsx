@@ -4,6 +4,7 @@ import {BookOpen,Check,Clock3,Import,Play} from 'lucide-react'
 import {db,vietnamDate,type Store} from './db'
 import {key} from './import'
 import {progress,shuffled} from './practice'
+import {stages} from './courseProgress'
 import {Session,type Run,type Unit} from './Session'
 import './review.css'
 
@@ -115,5 +116,5 @@ export function Review({store,upload}:{store:Store,upload:()=>void}){
  </section>
 }
 export function Steps({stage}:{stage?:number}){
- return <div className="levels">{['Làm quen','Chọn nghĩa','Nghe và gõ','Tự nhớ từ'].map((s,i)=><div className={stage===i?'active':''} aria-current={stage===i?'step':undefined} key={i}><b>L{i}</b><small>{s}</small></div>)}</div>
+ return <div className="levels">{stages.map((s,i)=><div className={stage===i?'active':''} aria-current={stage===i?'step':undefined} key={i}><b>L{i}</b><small>{s}</small></div>)}</div>
 }

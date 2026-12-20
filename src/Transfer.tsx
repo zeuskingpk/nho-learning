@@ -1,8 +1,8 @@
 import {SyncPanel} from './SyncPanel'
 import {useMemo,useState} from 'react'
-import {type Backup,type Deck} from './schema'
-import {save,restore,exportAll,type Store} from './db'
-import {checkBackup,parseFile,preview,label} from './import'
+import {type Deck} from './schema'
+import {save,restore,readBackup,exportAll,type Store} from './db'
+import {parseFile,preview,label} from './import'
 import {Download,FileUp} from 'lucide-react'
 
 export function Importer({store,done,target}:{store:Store,done:(msg:string)=>void,target?:string}){
@@ -70,21 +70,21 @@ export function Importer({store,done,target}:{store:Store,done:(msg:string)=>voi
  </div>
 }
 export function BackupPanel({store,theme,finish}:{store:Store,theme:string,finish:(t:string)=>void}){
- const [pending,set]=useState<Backup>()
+ const [pending,set]=useState<Awaited<ReturnType<typeof readBackup>>>()
  const [note,tell]=useState('')
  async function read(file?:File){
   set(undefined);tell('')
   if(!file)return
-  try{set(checkBackup(JSON.parse(await file.text())))}catch(e){tell(e instanceof SyntaxError?'JSON sai cú pháp':(e as Error).message)}
+  try{set(await readBackup(JSON.parse(await file.text())))}catch(e){tell(e instanceof SyntaxError?'JSON sai cú pháp':(e as Error).message)}
  }
  return <div className="transfer backup">
  <h3>Sao lưu và khôi phục</h3>
  <small>{store.last?'Bản sao gần nhất · '+new Date(store.last).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa có bản sao lưu'}</small>
- <button className="outline" onClick={async()=>{try{await exportAll(theme);tell('Hãy kiểm tra tệp JSON trong thư mục tải xuống.')}catch{tell('Không thể xuất bản sao.')}}}><Download size={18}/>Xuất toàn bộ JSON</button>
+ <button className="outline" onClick={async()=>{try{await exportAll(theme);tell('Hãy kiểm tra tệp JSON trong thư mục tải xuống.')}catch(e){tell((e as Error).message)}}}><Download size={18}/>Xuất toàn bộ JSON · v2</button>
  <label className="file">Chọn bản sao để khôi phục<input type="file" accept=".json" onChange={e=>{read(e.target.files?.[0]);e.target.value=''}}/></label>
  {pending&&<>
-  <p>Bản sao gồm {pending.decks.length} bộ và {pending.entries.length} mục. Khôi phục sẽ thay kho, mục tiêu, hạn mức và giao diện. Phiên tập trung hiện tại sẽ dừng và được lưu. Lịch sử học được gộp theo ID. Hãy xuất bản sao trước nếu cần.</p>
-  <button className="primary" onClick={async()=>{try{await restore(pending);finish(pending.theme)}catch(e){tell((e as Error).message)}}}>Xác nhận khôi phục</button>
+  {pending.extra?<p>Bản đầy đủ gồm {pending.data.decks.length} bộ thẻ, {pending.data.events.length} sự kiện, {Object.keys(pending.extra.progress.quizzes).length} bài tập lưu riêng{pending.extra.course?' và gói Reading':''}. Chỉ khôi phục trên hồ sơ trống.</p>:<p>Bản sao gồm {pending.data.decks.length} bộ và {pending.data.entries.length} mục. Khôi phục sẽ thay kho, mục tiêu, hạn mức và giao diện. Phiên tập trung hiện tại sẽ dừng và được lưu. Lịch sử học được gộp theo ID. Hãy xuất bản sao trước nếu cần.</p>}
+  <button className="primary" onClick={async()=>{try{await restore(pending.data,pending.extra);finish(pending.data.theme)}catch(e){tell((e as Error).message)}}}>Xác nhận khôi phục</button>
  </>}
  <small role="status">{note}</small>
  {store.timer?<small>Dừng và lưu hẹn giờ để đồng bộ GitHub.</small>:<SyncPanel theme={theme} finish={()=>finish('sync')}/>} 

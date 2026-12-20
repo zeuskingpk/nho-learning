@@ -1,3 +1,4 @@
+import {readingKey,validateArchive,type Reading} from './reading'
 import {Flip} from './Flip'
 import {useEffect,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
@@ -12,6 +13,11 @@ const catalog=research.sheets.MASTER_CATALOG
 const local=import.meta.env.DEV
 const url=(file:string)=>import.meta.env.BASE_URL+file
 async function read<T,>(file:string):Promise<T>{
+ if(file.startsWith('study/')){
+  const row=await db.meta.get('study:archive')
+  if(!row)throw Error('Chưa có thư viện.')
+  return JSON.parse(row.value)[file.slice(6)]
+ }
  const response=await fetch(url(file))
  if(!response.ok)throw Error()
  return response.json()
@@ -29,6 +35,23 @@ function useFile<T,>(file:string){
 function Pending({failed}:{failed:boolean}){
  return failed?<p role="alert">Chưa mở được dữ liệu. Hãy kiểm tra kết nối và tải lại trang.</p>:<p>Đang mở…</p>
 }
+function LibraryImport(){
+ const [note,tell]=useState('')
+ async function load(file?:File){
+  if(!file)return
+  try{
+   if(file.size>6000000)throw Error()
+   const value=await file.text()
+   await validateArchive(value)
+   await db.meta.add({id:'study:archive',value})
+   location.reload()
+  }catch{tell('Kiểm tra dung lượng và chọn đúng tệp thư viện bổ sung gốc.')}
+ }
+ return <article><h2>Thư viện bổ sung</h2>
+ <p>Để dùng lại 8 bộ tài liệu tham khảo, chọn Nho-Thu-vien-bo-sung.json trên máy. Các thẻ đã lưu trước đây vẫn ở Bộ thẻ.</p>
+ <label className="file">Chọn thư viện bổ sung<input type="file" accept=".json" onChange={e=>load(e.target.files?.[0])}/></label>
+ <p role="status">{note}</p><Link to="/lo-trinh">Về lộ trình Reading</Link></article>
+}
 export function Study(){
  const [params]=useSearchParams()
  const {data,failed}=useFile<Course[]>('study/courses.json')
@@ -36,9 +59,8 @@ export function Study(){
  const selected=data?.find(c=>c[0]===id)
  return <section className="study">
  <div className="tools"><Link to={id?'/thu-vien':'/'}>← {id?'Chọn bài khác':'Hôm nay'}</Link></div>
- {!data?<Pending failed={failed}/>:selected?<Lesson key={id} course={selected}/>:local&&id==='ell'?<Ell/>:local&&id==='dict'?<Dictionary/>:local&&id==='books'?<Books/>:local&&id==='audio'?<AudioLesson/>:<>
+ {failed?<LibraryImport/>:!data?<Pending failed={false}/>:selected?<Lesson key={id} course={selected}/>:local&&id==='ell'?<Ell/>:local&&id==='dict'?<Dictionary/>:local&&id==='books'?<Books/>:local&&id==='audio'?<AudioLesson/>:<>
  <h2>Chọn nội dung học</h2>
- {(import.meta.env.DEV)&&<Link className="researchLink" to="/lo-trinh">Cô Nhung Anna · 27 bài từ vựng và nghe F11–F14 →</Link>}
  <p>Học thử từng thẻ hoặc lưu nhóm 10 thẻ vào Ôn tập. Các bộ có thể trùng từ.</p>
  <div className="courseList">
  {data.map(([key,title,,count])=><Link key={key} to={'?set='+key}>{title}<small>{count.toLocaleString('vi')} mục →</small></Link>)}
@@ -51,7 +73,15 @@ export function Study(){
 type AnnaWord=[number,string,string,string,string,string,string]
 function useAnnaWord(key:string){
  const [lookup,set]=useState<Record<string,AnnaWord>>({})
- useEffect(()=>{if(local)read<Record<string,AnnaWord>>('course/words.json').then(set).catch(()=>{})},[])
+ useEffect(()=>{
+  db.meta.get(readingKey).then(row=>{
+   if(!row)return
+   const b:Reading=JSON.parse(row.value)
+   const items:Record<string,AnnaWord>={}
+   for(const p of b.practice)for(const word of p.words)items[word[0].toLowerCase()]=[Number(p.id.slice(1)),...word]
+   set(items)
+  }).catch(()=>{})
+ },[])
  return Object.hasOwn(lookup,key.toLowerCase())?lookup[key.toLowerCase()]:undefined
 }
 function Lesson({course:[id,title,refs,count]}:{course:Course}){

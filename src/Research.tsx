@@ -48,7 +48,6 @@ export function Research(){
  const key=params.get('group')||''
  const group=Object.hasOwn(sheets,key)?key:'MASTER_CATALOG'
  return <section className="research">
- {(import.meta.env.DEV||import.meta.env.VITE_LOCAL_BOOKS==='yes')&&<Link className="researchLink" to="/lo-trinh">Cô Nhung Anna · 27 bài từ vựng và nghe F11–F14 →</Link>}
  <Link to="/"><ArrowLeft size={17}/>Kho học liệu</Link>
  <Link to="/thu-vien">Học ngay · Mở kho đã tải →</Link>
  <p>73 nguồn · Tổng hợp ngày 20/12/2026</p>

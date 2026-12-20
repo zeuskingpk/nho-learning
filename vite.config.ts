@@ -19,12 +19,12 @@ export default defineConfig(({mode})=>({
     registerType: 'autoUpdate',
     injectRegister: 'script',
     manifest: {
-      name: 'Nhớ', short_name: 'Nhớ', lang: 'vi', start_url: './', scope: './',
+      name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', short_name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', lang: 'vi', start_url: './', scope: './',
       display: 'standalone', theme_color: '#804325', background_color: '#fffaf3',
       icons: [192, 512].map(size => ({
         src: size + '.png', sizes: size + 'x' + size, type: 'image/png'
       }))
     },
-    workbox: { maximumFileSizeToCacheInBytes: 5000000, globPatterns: ['course/*.{json,jpg,mp3}','study/*.{json,md}','**/*.{html,js,css,svg,png,wav,woff2,webmanifest}'] }
+    workbox: { maximumFileSizeToCacheInBytes: 5000000, globPatterns: ['study/*.md','**/*.{html,js,css,svg,png,woff2,webmanifest}'] }
   })]
 }))
