@@ -94,13 +94,14 @@ async function read(){
 }
 export type Store=Awaited<ReturnType<typeof read>>
 export function useLibrary(){
+ const [ready,setReady]=useState(false)
  const [state,set]=useState<Store>({slots:[],plan:defaults,favorites:[],timer:undefined,decks:[],entries:[],events:[],limits:[],since:undefined,last:undefined})
  const [failed,fail]=useState(false)
  useEffect(()=>{
-  const sub=liveQuery(read).subscribe({next:set,error:()=>fail(true)})
+  const sub=liveQuery(read).subscribe({next:value=>{set(value);setReady(true)},error:()=>fail(true)})
   return ()=>sub.unsubscribe()
  },[])
- return {state,failed}
+ return {state,failed,ready}
 }
 export async function save(entries:Entry[],deck?:Deck){
  await db.transaction('rw',db.tables,async()=>{

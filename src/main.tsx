@@ -65,7 +65,7 @@ function Library({store,upload}:{store:Store,upload:()=>void}){
   </section>
 }
 function App(){
-  const {state:raw,failed}=useLibrary()
+  const {state:raw,failed,ready}=useLibrary()
   const {store,units,failed:courseFailed}=useCourse(raw)
   const [target,setTarget]=useState<string>()
   const [notice,tell]=useState('')
@@ -135,7 +135,7 @@ function App(){
       <Favorites.Provider value={store.favorites}>
        {courseFailed&&<p role="alert">Chưa tải được khóa học. <button onClick={()=>location.reload()}>Tải lại</button></p>}
       <Routes>
-        <Route path="/lo-trinh" element={<Course store={store} units={units} tests={tests}/>}/>
+        <Route path="/lo-trinh" element={ready?<Course store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/khoa-f" element={<Anna/>}/>
         <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={<Navigate replace to="/lo-trinh"/>}/>
         <Route path="/hoc-lieu" element={<Research/>}/>
