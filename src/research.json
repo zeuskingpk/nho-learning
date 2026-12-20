@@ -1,0 +1,3065 @@
+{
+ "sheets": {
+  "MASTER_CATALOG": [
+   [
+    "ID",
+    "Ưu tiên",
+    "Chủ đề",
+    "Nguồn",
+    "Trình độ",
+    "Định dạng",
+    "Cách dùng và giới hạn",
+    "URL gốc",
+    "Quyền sử dụng",
+    "Kiểm tra web",
+    "Truy cập",
+    "Điểm /10"
+   ],
+   [
+    "1.0",
+    "P0",
+    "Từ vựng",
+    "NGSL 1.2",
+    "A1–B2",
+    "D danh sách",
+    "2.809 từ phổ thông. Chọn bản basic statistics để giữ thứ hạng. Tần suất không xác định trình độ.",
+    "https://www.newgeneralservicelist.com/new-general-service-list",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "2.0",
+    "P0",
+    "TOEIC",
+    "TSL 1.2",
+    "A2–B2",
+    "D danh sách",
+    "1.250 từ bổ sung theo ngữ liệu luyện thi. Chỉ bản basic statistics có hạng. Không phải danh sách do ETS ban hành.",
+    "https://www.newgeneralservicelist.com/toeic-service-list",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "3.0",
+    "P0",
+    "Phân cấp",
+    "CEFR-J • Tono Lab",
+    "A1–B2",
+    "D CSV × 2",
+    "Tách bảng từ 1.5 và ngữ pháp 20180315. Một số mô tả còn tiếng Nhật. Không áp giấy phép Octanove cho hai bảng này.",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1",
+    "Tono Lab • nghiên cứu và thương mại có dẫn nguồn. Chưa xác nhận quyền phát hành lại tệp gốc",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "4.0",
+    "P0",
+    "Từ vựng",
+    "Oxford 3000 và 5000",
+    "A1–C1",
+    "Web tra cứu",
+    "Đối chiếu nhãn từ và từ loại. Lọc C1 khi giới hạn ở B2.",
+    "https://www.oxfordlearnersdictionaries.com/us/about/wordlists/oxford3000-5000.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "5.0",
+    "P0",
+    "Từ vựng",
+    "English Vocabulary Profile",
+    "A1–C2",
+    "Web tra cứu",
+    "Phân biệt cấp độ theo nghĩa và cụm từ. Kiểm tra nghĩa chuyên ngành riêng.",
+    "https://englishprofile.org/?menu=english-vocabulary-profile",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "6.0",
+    "P0",
+    "Anh–Việt",
+    "Cambridge Dictionary",
+    "A1–B2",
+    "Web từ điển",
+    "Đối chiếu bản dịch theo ví dụ. Không sao chép định nghĩa và audio.",
+    "https://dictionary.cambridge.org/dictionary/english-vietnamese/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "7.0",
+    "P0",
+    "Anh–Việt",
+    "Kaikki • viwiktionary",
+    "Đa cấp",
+    "D JSONL",
+    "Bản trích xuất từ Wiktionary tiếng Việt, cần lọc mục tiếng Anh và kiểm tra nghĩa trống. Ưu tiên đường dẫn thay thế bản deprecated.",
+    "https://kaikki.org/viwiktionary/rawdata.html",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "8.0",
+    "P0",
+    "Câu song ngữ",
+    "Tatoeba Exports",
+    "Đa cấp",
+    "D TSV nén",
+    "Dùng câu có ID và liên kết dịch trực tiếp. Đối chiếu tên người đóng góp, cấp phép từng audio.",
+    "https://tatoeba.org/en/downloads",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "9.0",
+    "P0",
+    "Câu song ngữ",
+    "ManyThings • vie-eng",
+    "Đa cấp",
+    "D ZIP TSV",
+    "Trang ghi 12.628 cặp. Cùng nguồn Tatoeba, không cộng dồn. Giữ cột ghi công.",
+    "https://www.manythings.org/anki/",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "10.0",
+    "P0",
+    "Phát âm",
+    "ipa-dict",
+    "Đa cấp",
+    "D văn bản",
+    "Tách en_US và en_UK. Dữ liệu chuyển tự tự động có thể sai, cần kiểm tra nguồn con.",
+    "https://github.com/open-dict-data/ipa-dict",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "11.0",
+    "P0",
+    "Phát âm",
+    "CMUdict",
+    "Đa cấp",
+    "D văn bản",
+    "Phiên âm Anh Mỹ ARPAbet có trọng âm, có biến thể. Không hiển thị như IPA.",
+    "https://github.com/cmusphinx/cmudict",
+    "CMU • giữ thông báo, điều kiện và miễn trừ. Xem LICENSE",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "12.0",
+    "P0",
+    "Ngữ pháp",
+    "British Council cơ bản",
+    "A1–A2",
+    "Web bài tập",
+    "Bài kiểm tra ngắn, giải thích rồi luyện lại. Hợp kiểm tra các lỗi câu đơn.",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "13.0",
+    "P0",
+    "Ngữ pháp",
+    "British Council trung cấp",
+    "B1–B2",
+    "Web bài tập",
+    "So sánh cách dùng cấu trúc trong ngữ cảnh. Không có nhãn TOEIC cho từng câu.",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "14.0",
+    "P0",
+    "TOEIC",
+    "ETS • Preparation",
+    "Mọi mức",
+    "Web tài liệu",
+    "Cổng chính thức tra sổ tay và mẫu đề đúng kỹ năng. Tách sản phẩm trả phí.",
+    "https://www.ets.org/toeic/test-takers/prepare.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "15.0",
+    "P0",
+    "TOEIC",
+    "ETS • Sample Test",
+    "Mọi mức",
+    "PDF đề mẫu",
+    "Chuẩn đối chiếu chỉ dẫn và bố cục. Không tính là bộ 200 câu tự do phân phối.",
+    "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "16.0",
+    "P0",
+    "TOEIC",
+    "IIG • hướng dẫn Việt Nam",
+    "Mọi mức",
+    "PDF hướng dẫn",
+    "Đối chiếu số câu và thao tác thi. Kiểm tra thông báo hiện hành trước kỳ thi.",
+    "https://iigvietnam.com/wp-content/uploads/2022/06/HD-du-thi-TOEIC-Online.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "17.0",
+    "P0",
+    "Đánh giá",
+    "ETS • CEFR L&R",
+    "A1–C1",
+    "PDF bảng điểm",
+    "Đối chiếu riêng nghe và đọc. Không kết luận về nói viết.",
+    "https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toeic-listening-reading-test.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "18.0",
+    "P0",
+    "Đánh giá",
+    "ETS • Examinee Handbook",
+    "Mọi mức",
+    "PDF hướng dẫn",
+    "Giải thích chuẩn hóa điểm từng mã đề. Không suy ra một bảng đổi số câu đúng cố định.",
+    "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "19.0",
+    "P1",
+    "Đánh giá",
+    "Council of Europe • CEFR 2018",
+    "Pre-A1–C2",
+    "PDF khung",
+    "Dùng mô tả việc người học làm được. Bản 2018 cần đối chiếu bản 2020.",
+    "https://rm.coe.int/cefr-companion-volume-withnewdescriptors-2018/1680787989",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "20.0",
+    "P1",
+    "Nghe",
+    "British Council Listening",
+    "A1–C1",
+    "Web audio",
+    "Chọn cấp độ, nghe tình huống và kiểm tra hiểu. Kiểm tra transcript ở từng bài.",
+    "https://learnenglish.britishcouncil.org/free-resources/listening",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "21.0",
+    "P1",
+    "Đọc",
+    "British Council Reading",
+    "A1–C1",
+    "Web bài tập",
+    "Phân biệt đọc tìm chi tiết và đọc hiểu mục đích qua văn bản theo cấp.",
+    "https://learnenglish.britishcouncil.org/free-resources/reading",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "22.0",
+    "P1",
+    "Nghe",
+    "ELLLO Beginners",
+    "A1",
+    "Web audio",
+    "Hội thoại ngắn và câu hỏi. Rà độ khó từng giọng.",
+    "https://elllo.org/english/levels/A1-beginners.htm",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "23.0",
+    "P1",
+    "Phát âm",
+    "TeachingEnglish • phonemic chart",
+    "A1–B2",
+    "Web âm mẫu",
+    "Đối chiếu ký hiệu âm đơn. Cần bổ sung trọng âm và ngữ điệu ở cấp câu.",
+    "https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers?page=0",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "24.0",
+    "P1",
+    "TOEIC",
+    "EnglishClub Part 5",
+    "A2–B2",
+    "Web bài tập",
+    "Luyện chọn từ trong câu. Đối chiếu độ khó với ETS.",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-5.php",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "25.0",
+    "P1",
+    "TOEIC",
+    "EnglishClub Part 6",
+    "B1–B2",
+    "Web bài tập",
+    "Luyện điền đoạn. Kiểm tra xem từng bộ có câu chèn cả câu hay không.",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-6.php",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "26.0",
+    "P1",
+    "TOEIC",
+    "IIG • thi thử",
+    "Mọi mức",
+    "Dịch vụ thi",
+    "Nguồn trong nước để kiểm tra giao diện và điều kiện thi thử. Xem phí và tài khoản trước khi dùng.",
+    "https://thithutoeiconline.iigvietnam.com/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Kiểm tra phí và đăng ký",
+    "7.0"
+   ],
+   [
+    "27.0",
+    "P1",
+    "Đánh giá",
+    "Cambridge English • đầu vào",
+    "Đa cấp",
+    "Web bài test",
+    "Sàng lọc bằng giao diện Việt. Kết quả tham khảo, không cấp chứng nhận.",
+    "https://www.cambridgeenglish.org/vn/test-your-english/general-english/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "28.0",
+    "P1",
+    "Ghi nhớ",
+    "Roediger & Karpicke 2006",
+    "Nghiên cứu",
+    "Tóm tắt",
+    "So sánh đọc lại và tự kiểm tra qua thời gian. Kết quả đo muộn khác đo ngay.",
+    "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Tóm tắt công khai • toàn văn chưa kiểm",
+    "6.0"
+   ],
+   [
+    "29.0",
+    "P1",
+    "Ghi nhớ",
+    "Cepeda và cộng sự 2006",
+    "Nghiên cứu",
+    "Tóm tắt",
+    "Tổng hợp hiệu ứng phân tán với trí nhớ ngôn ngữ. Khoảng ôn phụ thuộc hạn cần nhớ.",
+    "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Tóm tắt công khai • toàn văn chưa kiểm",
+    "6.0"
+   ],
+   [
+    "30.0",
+    "P1",
+    "Giải tích",
+    "MIT 18.01SC",
+    "Đại học",
+    "Khóa học",
+    "Giải tích một biến có bài tập và thi. Không đại diện đề cương KMA.",
+    "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/exam-solutions/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "31.0",
+    "P1",
+    "Từ vựng",
+    "British Council sơ cấp",
+    "A1–A2",
+    "Web bài tập",
+    "Chủ đề đời sống, luyện nhận diện nghĩa theo nhóm.",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "32.0",
+    "P1",
+    "Từ vựng",
+    "British Council trung cấp",
+    "B1–B2",
+    "Web bài tập",
+    "Đối chiếu cụm từ và sắc thái với EVP.",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/b1-b2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "33.0",
+    "P1",
+    "Từ vựng",
+    "Cambridge A2 Key",
+    "A2",
+    "PDF danh sách",
+    "Đối chiếu nội dung kỳ thi A2. Không đại diện toàn bộ CEFR.",
+    "https://www.cambridgeenglish.org/br/Images/506886-a2-key-2020-vocabulary-list.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "34.0",
+    "P1",
+    "Từ vựng",
+    "Cambridge B1 Preliminary",
+    "B1",
+    "PDF danh sách",
+    "Đối chiếu chủ đề B1, không dùng như corpus tần suất.",
+    "https://www.cambridgeenglish.org/br/Images/506887-b1-preliminary-vocabulary-list.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "35.0",
+    "P1",
+    "Từ vựng",
+    "Open English WordNet",
+    "B1+",
+    "D từ điển",
+    "Nhóm nghĩa đồng nghĩa và quan hệ bao hàm. Thiếu bản dịch Việt.",
+    "https://github.com/globalwordnet/english-wordnet",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "36.0",
+    "P1",
+    "Ngữ pháp",
+    "UD English EWT",
+    "Nghiên cứu",
+    "D CoNLL-U",
+    "Đối chiếu nhãn từ loại và phụ thuộc cú pháp. Quyền văn bản gốc tách biệt.",
+    "https://github.com/UniversalDependencies/UD_English-EWT",
+    "CC BY-SA 4.0 cho chú giải và quyền CSDL, tách văn bản",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "37.0",
+    "P1",
+    "Nghe",
+    "LibriSpeech • OpenSLR 12",
+    "B1+",
+    "D TAR.GZ",
+    "Giọng đọc sách có bản chép. dev-clean ghi 337M. Không mô phỏng hội thoại công sở.",
+    "https://www.openslr.org/12/",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "9.0"
+   ],
+   [
+    "38.0",
+    "P2",
+    "Phát âm",
+    "EnglishClub",
+    "Đa cấp",
+    "Web lý thuyết",
+    "Tra trọng âm, nối âm và ngữ điệu để bổ sung bảng IPA.",
+    "https://www.englishclub.com/pronunciation/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "39.0",
+    "P2",
+    "Ngữ pháp",
+    "Essential Grammar in Use",
+    "A1–B1",
+    "Sách",
+    "Chọn bản with Answers để tự kiểm. Kiểm tra mã truy cập theo ấn bản.",
+    "https://shop.cambridge.org/english/product/2700140114",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "40.0",
+    "P2",
+    "TOEIC",
+    "ETS • About L&R",
+    "Mọi mức",
+    "Web mô tả",
+    "Chuẩn phạm vi nghe và đọc trong công việc.",
+    "https://www.ets.org/toeic/about/listening-reading.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "41.0",
+    "P2",
+    "TOEIC",
+    "Exam English",
+    "Đa cấp",
+    "Web bài tập",
+    "Bài bổ sung. Kiểm tra số câu và phiên bản trước khi gọi là thi thử.",
+    "https://www.examenglish.com/TOEIC/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "42.0",
+    "P2",
+    "TOEIC",
+    "Complete Guide • ETS Global giới thiệu",
+    "A2+",
+    "Sách",
+    "Tổng quan chiến thuật. Việc ETS giới thiệu sách không xác nhận mọi câu là đề thi thật.",
+    "https://www.etsglobal.org/mt/en/preparation-tool/complete-guide-to-the-toeic-test",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "43.0",
+    "P2",
+    "TOEIC",
+    "Collins 750+",
+    "B1+",
+    "Sách",
+    "Phù hợp luyện hai kỹ năng sau nền tảng. Mốc điểm trên bìa không bảo đảm đầu ra.",
+    "https://collins.co.uk/products/9780008323868",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "44.0",
+    "P2",
+    "TOEIC",
+    "Hackers Start Reading",
+    "Sơ cấp",
+    "Sách",
+    "Nguồn bán lẻ xác nhận bản đọc. Cần xem trang mẫu trước khi đánh giá lời giải.",
+    "https://www.fahasa.com/hackers-toeic-start-reading-30-phut-tu-hoc-toeic-moi-ngay.html?fhs_campaign=PERSONALIZE_PRODUCT",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "45.0",
+    "P2",
+    "TOEIC",
+    "Economy RC1000 Vol.1",
+    "Ôn đề",
+    "Sách",
+    "Chỉ xác minh danh tính sách. Không mặc định khớp cấu trúc hiện hành.",
+    "https://www.fahasa.com/catalog/product/view/id/101672/s/economy-toeic-rc1000-volume-1/do-choi-luu-niem.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "5.0"
+   ],
+   [
+    "46.0",
+    "P1",
+    "Lập trình",
+    "Harvard CS50x",
+    "Nhập môn",
+    "Khóa học",
+    "C, bộ nhớ, thuật toán, Python, SQL. Phân biệt xem bài với nộp bài.",
+    "https://cs50.harvard.edu/x/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "47.0",
+    "P1",
+    "Lập trình",
+    "LearnCpp",
+    "Cơ bản+",
+    "Web bài học",
+    "Theo dõi vòng đời đối tượng, tham chiếu, lớp và container. Đối chiếu chuẩn C++ của lớp.",
+    "https://www.learncpp.com/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "48.0",
+    "P1",
+    "Giải thuật",
+    "VNOI Wiki",
+    "Cơ bản+",
+    "Web cộng đồng",
+    "Thuật ngữ Việt và kỹ thuật thi đấu. Kiểm tra độ phức tạp bằng giáo trình MIT.",
+    "https://wiki.vnoi.info/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "49.0",
+    "P1",
+    "Giải thuật",
+    "MIT 6.006",
+    "Đại học",
+    "Khóa học",
+    "Chứng minh đúng, phân tích thời gian và cấu trúc dữ liệu.",
+    "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "50.0",
+    "P1",
+    "Linux",
+    "The Linux Command Line",
+    "Nhập môn",
+    "PDF sách",
+    "Bản PDF miễn phí của Shotts. Phải kiểm điều khoản phiên bản trước khi dịch.",
+    "https://linuxcommand.org/tlcl.php",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "51.0",
+    "P1",
+    "CSDL",
+    "Watt & Eng • Database Design 2e",
+    "Đại học",
+    "Sách mở",
+    "ERD, phụ thuộc hàm, chuẩn hóa. Kiểm tra ngoại lệ từng hình.",
+    "https://opentextbc.ca/dbdesign01/",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "8.0"
+   ],
+   [
+    "52.0",
+    "P1",
+    "SQL",
+    "PostgreSQL Tutorial",
+    "Nhập môn",
+    "Web tài liệu",
+    "Đối chiếu truy vấn, JOIN, tổng hợp, giao dịch. Cú pháp theo PostgreSQL.",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "53.0",
+    "P2",
+    "Giải tích",
+    "OpenStax Calculus 1",
+    "Đại học",
+    "Web sách",
+    "Giới hạn, đạo hàm và tích phân. Xác nhận giấy phép theo lời nói đầu.",
+    "https://openstax.org/books/calculus-volume-1/pages/preface",
+    "CC BY-NC-SA 4.0 • phi thương mại, ghi công, cùng phép",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "54.0",
+    "P2",
+    "Giải tích",
+    "OpenStax Calculus 2",
+    "Đại học",
+    "PDF sách",
+    "Kỹ thuật tích phân và chuỗi. Kiểm tra giấy phép riêng bản PDF.",
+    "https://assets.openstax.org/oscms-prodcms/media/documents/calculus-volume-2_-_WEB.pdf",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "55.0",
+    "P2",
+    "Giải tích",
+    "OpenStax Calculus 3",
+    "Đại học",
+    "Web công thức",
+    "Đạo hàm riêng và hàm nhiều biến. Dùng kèm bài tập.",
+    "https://openstax.org/books/calculus-volume-3/pages/4-key-equations",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "56.0",
+    "P2",
+    "Giải tích",
+    "Paul’s Online Notes",
+    "Đại học",
+    "Web bài tập",
+    "Đối chiếu lời giải từng bước, phân biệt ví dụ và bài tự làm.",
+    "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "57.0",
+    "P2",
+    "Giải tích",
+    "LibreTexts • Improper Integration",
+    "Đại học",
+    "Web bài học",
+    "Phân loại cận vô hạn và hàm không bị chặn. Kiểm tra điều kiện so sánh.",
+    "https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/06%3A_Techniques_of_Integration/6.08%3A_Improper_Integration",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "58.0",
+    "P2",
+    "Đại số",
+    "MIT 18.06SC",
+    "Đại học",
+    "Đề cương",
+    "Dùng trình tự khử Gauss, không gian con và trị riêng để đối chiếu môn học.",
+    "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "59.0",
+    "P2",
+    "Toán rời rạc",
+    "MIT 6.042J",
+    "Đại học",
+    "PDF sách",
+    "Logic, quy nạp, đồ thị, đếm và xác suất rời rạc.",
+    "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "60.0",
+    "P2",
+    "Xác suất",
+    "MIT 6.041SC",
+    "Đại học",
+    "Khóa học",
+    "Biến ngẫu nhiên và điều kiện. Cần nguồn riêng cho thống kê suy luận.",
+    "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "61.0",
+    "P2",
+    "Cơ sở ngành",
+    "OpenStax • Operating Systems",
+    "Nhập môn",
+    "Web sách",
+    "Nhận diện vai trò hệ điều hành trước khi học tiến trình và bộ nhớ.",
+    "https://openstax.org/books/introduction-computer-science/pages/6-1-what-is-an-operating-system",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "62.0",
+    "P2",
+    "Lý luận",
+    "NXB CTQG • Triết học",
+    "Đại học",
+    "Sách",
+    "Bản không chuyên. Đối chiếu vật chất, ý thức, phép biện chứng và duy vật lịch sử.",
+    "https://www.nxbctqg.org.vn/giao-trinh-triet-hoc-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "63.0",
+    "P2",
+    "Lý luận",
+    "NXB CTQG • Kinh tế chính trị",
+    "Đại học",
+    "Sách",
+    "Tra đúng bản không chuyên khi đối chiếu hàng hóa, giá trị và thị trường.",
+    "https://www.nxbctqg.org.vn/giao-trinh-kinh-te-chinh-tri-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "64.0",
+    "P2",
+    "Lý luận",
+    "NXB CTQG • CNXH khoa học",
+    "Đại học",
+    "Sách",
+    "Tách khái niệm và điều kiện lịch sử khỏi diễn giải cá nhân.",
+    "https://www.nxbctqg.org.vn/giao-trinh-chu-nghia-xa-hoi-khoa-hoc-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "65.0",
+    "P2",
+    "Lý luận",
+    "NXB CTQG • Tư tưởng Hồ Chí Minh",
+    "Đại học",
+    "Sách",
+    "Đối chiếu tư tưởng theo chủ đề, kiểm tra nguyên văn ở tác phẩm gốc.",
+    "https://nxbctqg.org.vn/giao-trinh-tu-tuong-ho-chi-minh-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri--36.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "66.0",
+    "P2",
+    "Lý luận",
+    "NXB CTQG • Lịch sử Đảng",
+    "Đại học",
+    "Sách",
+    "Đối chiếu mốc, bối cảnh và văn kiện. Không dùng làm đề thi nội bộ.",
+    "https://nxbctqg.org.vn/giao-trinh-lich-su-dang-cong-san-viet-nam-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "67.0",
+    "P2",
+    "Pháp luật",
+    "ĐH Mở TP.HCM • Pháp luật đại cương",
+    "Đại học",
+    "Sách",
+    "Ấn bản 2020. Kiểm tra hiệu lực văn bản trước khi dùng tình huống.",
+    "https://thuquan.ou.edu.vn/doc-truc-tuyen/sach/Phap-luat-dai-cuong-%282020%29-MUIwQzRBMjY",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Sách thương mại • chưa kiểm giá",
+    "6.0"
+   ],
+   [
+    "68.0",
+    "P2",
+    "Ghi nhớ",
+    "Brunmair & Richter 2019",
+    "Nghiên cứu",
+    "Tóm tắt",
+    "Xen kẽ có tác dụng khác nhau theo vật liệu và độ tương tự.",
+    "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chỉ trích đoạn tìm kiếm",
+    "Tóm tắt công khai • toàn văn chưa kiểm",
+    "5.0"
+   ],
+   [
+    "69.0",
+    "P3",
+    "Ghi nhớ",
+    "SuperMemo • SM-2",
+    "Chuyên sâu",
+    "Web thuật toán",
+    "Mô tả quy tắc lặp. Không coi tham số mặc định là định luật trí nhớ.",
+    "https://super-memory.com/english/ol/sm2.htm",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "70.0",
+    "P3",
+    "Ghi nhớ",
+    "FSRS4Anki",
+    "Chuyên sâu",
+    "Kho mã",
+    "Tài liệu triển khai mô hình lập lịch. Phân biệt giấy phép mã và lịch sử học.",
+    "https://github.com/open-spaced-repetition/fsrs4anki",
+    "MIT cho mã • giữ thông báo và giấy phép",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "71.0",
+    "P3",
+    "Media",
+    "Wikimedia Commons • Reuse",
+    "Đa cấp",
+    "Web hướng dẫn",
+    "Kiểm tra hồ sơ từng ảnh, tác giả, giấy phép, quyền hình ảnh.",
+    "https://commons.wikimedia.org/wiki/Commons%3AREUSE",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "6.0"
+   ],
+   [
+    "72.0",
+    "P3",
+    "Media",
+    "Commons • phoneme",
+    "Đa cấp",
+    "OGG",
+    "Ví dụ hồ sơ âm Anh Mỹ. Không suy rộng sang tệp khác.",
+    "https://commons.wikimedia.org/wiki/File%3AEn-us-phoneme.ogg",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Mở được nội dung",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "7.0"
+   ],
+   [
+    "73.0",
+    "P3",
+    "Đọc",
+    "Standard Ebooks",
+    "B2+",
+    "Web quyền",
+    "Kiểm tra phạm vi công cộng theo nước và bản dịch. Không có phân cấp CEFR.",
+    "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Chỉ trích đoạn tìm kiếm",
+    "Có thông tin công khai • chưa thử đăng nhập/tải",
+    "5.0"
+   ]
+  ],
+  "PRIORITY_SOURCES": [
+   [
+    "ID",
+    "Ưu tiên",
+    "Nguồn",
+    "Cách dùng và giới hạn",
+    "URL gốc",
+    "Điểm /10"
+   ],
+   [
+    "1.0",
+    "P0",
+    "NGSL 1.2",
+    "2.809 từ phổ thông. Chọn bản basic statistics để giữ thứ hạng. Tần suất không xác định trình độ.",
+    "https://www.newgeneralservicelist.com/new-general-service-list",
+    "9.0"
+   ],
+   [
+    "2.0",
+    "P0",
+    "TSL 1.2",
+    "1.250 từ bổ sung theo ngữ liệu luyện thi. Chỉ bản basic statistics có hạng. Không phải danh sách do ETS ban hành.",
+    "https://www.newgeneralservicelist.com/toeic-service-list",
+    "9.0"
+   ],
+   [
+    "3.0",
+    "P0",
+    "CEFR-J • Tono Lab",
+    "Tách bảng từ 1.5 và ngữ pháp 20180315. Một số mô tả còn tiếng Nhật. Không áp giấy phép Octanove cho hai bảng này.",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1",
+    "9.0"
+   ],
+   [
+    "4.0",
+    "P0",
+    "Oxford 3000 và 5000",
+    "Đối chiếu nhãn từ và từ loại. Lọc C1 khi giới hạn ở B2.",
+    "https://www.oxfordlearnersdictionaries.com/us/about/wordlists/oxford3000-5000.html",
+    "6.0"
+   ],
+   [
+    "5.0",
+    "P0",
+    "English Vocabulary Profile",
+    "Phân biệt cấp độ theo nghĩa và cụm từ. Kiểm tra nghĩa chuyên ngành riêng.",
+    "https://englishprofile.org/?menu=english-vocabulary-profile",
+    "6.0"
+   ],
+   [
+    "6.0",
+    "P0",
+    "Cambridge Dictionary",
+    "Đối chiếu bản dịch theo ví dụ. Không sao chép định nghĩa và audio.",
+    "https://dictionary.cambridge.org/dictionary/english-vietnamese/",
+    "6.0"
+   ],
+   [
+    "7.0",
+    "P0",
+    "Kaikki • viwiktionary",
+    "Bản trích xuất từ Wiktionary tiếng Việt, cần lọc mục tiếng Anh và kiểm tra nghĩa trống. Ưu tiên đường dẫn thay thế bản deprecated.",
+    "https://kaikki.org/viwiktionary/rawdata.html",
+    "8.0"
+   ],
+   [
+    "8.0",
+    "P0",
+    "Tatoeba Exports",
+    "Dùng câu có ID và liên kết dịch trực tiếp. Đối chiếu tên người đóng góp, cấp phép từng audio.",
+    "https://tatoeba.org/en/downloads",
+    "9.0"
+   ],
+   [
+    "9.0",
+    "P0",
+    "ManyThings • vie-eng",
+    "Trang ghi 12.628 cặp. Cùng nguồn Tatoeba, không cộng dồn. Giữ cột ghi công.",
+    "https://www.manythings.org/anki/",
+    "9.0"
+   ],
+   [
+    "10.0",
+    "P0",
+    "ipa-dict",
+    "Tách en_US và en_UK. Dữ liệu chuyển tự tự động có thể sai, cần kiểm tra nguồn con.",
+    "https://github.com/open-dict-data/ipa-dict",
+    "8.0"
+   ],
+   [
+    "11.0",
+    "P0",
+    "CMUdict",
+    "Phiên âm Anh Mỹ ARPAbet có trọng âm, có biến thể. Không hiển thị như IPA.",
+    "https://github.com/cmusphinx/cmudict",
+    "9.0"
+   ],
+   [
+    "12.0",
+    "P0",
+    "British Council cơ bản",
+    "Bài kiểm tra ngắn, giải thích rồi luyện lại. Hợp kiểm tra các lỗi câu đơn.",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+    "7.0"
+   ],
+   [
+    "13.0",
+    "P0",
+    "British Council trung cấp",
+    "So sánh cách dùng cấu trúc trong ngữ cảnh. Không có nhãn TOEIC cho từng câu.",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+    "7.0"
+   ],
+   [
+    "14.0",
+    "P0",
+    "ETS • Preparation",
+    "Cổng chính thức tra sổ tay và mẫu đề đúng kỹ năng. Tách sản phẩm trả phí.",
+    "https://www.ets.org/toeic/test-takers/prepare.html",
+    "7.0"
+   ],
+   [
+    "15.0",
+    "P0",
+    "ETS • Sample Test",
+    "Chuẩn đối chiếu chỉ dẫn và bố cục. Không tính là bộ 200 câu tự do phân phối.",
+    "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+    "8.0"
+   ],
+   [
+    "16.0",
+    "P0",
+    "IIG • hướng dẫn Việt Nam",
+    "Đối chiếu số câu và thao tác thi. Kiểm tra thông báo hiện hành trước kỳ thi.",
+    "https://iigvietnam.com/wp-content/uploads/2022/06/HD-du-thi-TOEIC-Online.pdf",
+    "8.0"
+   ],
+   [
+    "17.0",
+    "P0",
+    "ETS • CEFR L&R",
+    "Đối chiếu riêng nghe và đọc. Không kết luận về nói viết.",
+    "https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toeic-listening-reading-test.pdf",
+    "8.0"
+   ],
+   [
+    "18.0",
+    "P0",
+    "ETS • Examinee Handbook",
+    "Giải thích chuẩn hóa điểm từng mã đề. Không suy ra một bảng đổi số câu đúng cố định.",
+    "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+    "8.0"
+   ],
+   [
+    "19.0",
+    "P1",
+    "Council of Europe • CEFR 2018",
+    "Dùng mô tả việc người học làm được. Bản 2018 cần đối chiếu bản 2020.",
+    "https://rm.coe.int/cefr-companion-volume-withnewdescriptors-2018/1680787989",
+    "8.0"
+   ],
+   [
+    "20.0",
+    "P1",
+    "British Council Listening",
+    "Chọn cấp độ, nghe tình huống và kiểm tra hiểu. Kiểm tra transcript ở từng bài.",
+    "https://learnenglish.britishcouncil.org/free-resources/listening",
+    "7.0"
+   ],
+   [
+    "21.0",
+    "P1",
+    "British Council Reading",
+    "Phân biệt đọc tìm chi tiết và đọc hiểu mục đích qua văn bản theo cấp.",
+    "https://learnenglish.britishcouncil.org/free-resources/reading",
+    "7.0"
+   ],
+   [
+    "22.0",
+    "P1",
+    "ELLLO Beginners",
+    "Hội thoại ngắn và câu hỏi. Rà độ khó từng giọng.",
+    "https://elllo.org/english/levels/A1-beginners.htm",
+    "7.0"
+   ],
+   [
+    "23.0",
+    "P1",
+    "TeachingEnglish • phonemic chart",
+    "Đối chiếu ký hiệu âm đơn. Cần bổ sung trọng âm và ngữ điệu ở cấp câu.",
+    "https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers?page=0",
+    "7.0"
+   ],
+   [
+    "24.0",
+    "P1",
+    "EnglishClub Part 5",
+    "Luyện chọn từ trong câu. Đối chiếu độ khó với ETS.",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-5.php",
+    "7.0"
+   ],
+   [
+    "25.0",
+    "P1",
+    "EnglishClub Part 6",
+    "Luyện điền đoạn. Kiểm tra xem từng bộ có câu chèn cả câu hay không.",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-6.php",
+    "7.0"
+   ],
+   [
+    "26.0",
+    "P1",
+    "IIG • thi thử",
+    "Nguồn trong nước để kiểm tra giao diện và điều kiện thi thử. Xem phí và tài khoản trước khi dùng.",
+    "https://thithutoeiconline.iigvietnam.com/",
+    "7.0"
+   ],
+   [
+    "27.0",
+    "P1",
+    "Cambridge English • đầu vào",
+    "Sàng lọc bằng giao diện Việt. Kết quả tham khảo, không cấp chứng nhận.",
+    "https://www.cambridgeenglish.org/vn/test-your-english/general-english/",
+    "7.0"
+   ],
+   [
+    "28.0",
+    "P1",
+    "Roediger & Karpicke 2006",
+    "So sánh đọc lại và tự kiểm tra qua thời gian. Kết quả đo muộn khác đo ngay.",
+    "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+    "6.0"
+   ],
+   [
+    "29.0",
+    "P1",
+    "Cepeda và cộng sự 2006",
+    "Tổng hợp hiệu ứng phân tán với trí nhớ ngôn ngữ. Khoảng ôn phụ thuộc hạn cần nhớ.",
+    "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+    "6.0"
+   ],
+   [
+    "30.0",
+    "P1",
+    "MIT 18.01SC",
+    "Giải tích một biến có bài tập và thi. Không đại diện đề cương KMA.",
+    "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/exam-solutions/",
+    "7.0"
+   ]
+  ],
+  "DOWNLOAD_LINKS": [
+   [
+    "ID",
+    "Nguồn",
+    "Định dạng",
+    "URL gốc",
+    "Kiểm tra web",
+    "Quyền sử dụng",
+    "Cách dùng và giới hạn"
+   ],
+   [
+    "1.0",
+    "NGSL 1.2",
+    "D danh sách",
+    "https://www.newgeneralservicelist.com/new-general-service-list",
+    "Mở được nội dung",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "2.809 từ phổ thông. Chọn bản basic statistics để giữ thứ hạng. Tần suất không xác định trình độ."
+   ],
+   [
+    "2.0",
+    "TSL 1.2",
+    "D danh sách",
+    "https://www.newgeneralservicelist.com/toeic-service-list",
+    "Mở được nội dung",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "1.250 từ bổ sung theo ngữ liệu luyện thi. Chỉ bản basic statistics có hạng. Không phải danh sách do ETS ban hành."
+   ],
+   [
+    "3.0",
+    "CEFR-J • Tono Lab",
+    "D CSV × 2",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1",
+    "Mở được nội dung",
+    "Tono Lab • nghiên cứu và thương mại có dẫn nguồn. Chưa xác nhận quyền phát hành lại tệp gốc",
+    "Tách bảng từ 1.5 và ngữ pháp 20180315. Một số mô tả còn tiếng Nhật. Không áp giấy phép Octanove cho hai bảng này."
+   ],
+   [
+    "7.0",
+    "Kaikki • viwiktionary",
+    "D JSONL",
+    "https://kaikki.org/viwiktionary/rawdata.html",
+    "Mở được nội dung",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Bản trích xuất từ Wiktionary tiếng Việt, cần lọc mục tiếng Anh và kiểm tra nghĩa trống. Ưu tiên đường dẫn thay thế bản deprecated."
+   ],
+   [
+    "8.0",
+    "Tatoeba Exports",
+    "D TSV nén",
+    "https://tatoeba.org/en/downloads",
+    "Mở được nội dung",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Dùng câu có ID và liên kết dịch trực tiếp. Đối chiếu tên người đóng góp, cấp phép từng audio."
+   ],
+   [
+    "9.0",
+    "ManyThings • vie-eng",
+    "D ZIP TSV",
+    "https://www.manythings.org/anki/",
+    "Mở được nội dung",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Trang ghi 12.628 cặp. Cùng nguồn Tatoeba, không cộng dồn. Giữ cột ghi công."
+   ],
+   [
+    "10.0",
+    "ipa-dict",
+    "D văn bản",
+    "https://github.com/open-dict-data/ipa-dict",
+    "Mở được nội dung",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Tách en_US và en_UK. Dữ liệu chuyển tự tự động có thể sai, cần kiểm tra nguồn con."
+   ],
+   [
+    "11.0",
+    "CMUdict",
+    "D văn bản",
+    "https://github.com/cmusphinx/cmudict",
+    "Mở được nội dung",
+    "CMU • giữ thông báo, điều kiện và miễn trừ. Xem LICENSE",
+    "Phiên âm Anh Mỹ ARPAbet có trọng âm, có biến thể. Không hiển thị như IPA."
+   ],
+   [
+    "15.0",
+    "ETS • Sample Test",
+    "PDF đề mẫu",
+    "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Chuẩn đối chiếu chỉ dẫn và bố cục. Không tính là bộ 200 câu tự do phân phối."
+   ],
+   [
+    "16.0",
+    "IIG • hướng dẫn Việt Nam",
+    "PDF hướng dẫn",
+    "https://iigvietnam.com/wp-content/uploads/2022/06/HD-du-thi-TOEIC-Online.pdf",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Đối chiếu số câu và thao tác thi. Kiểm tra thông báo hiện hành trước kỳ thi."
+   ],
+   [
+    "17.0",
+    "ETS • CEFR L&R",
+    "PDF bảng điểm",
+    "https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toeic-listening-reading-test.pdf",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Đối chiếu riêng nghe và đọc. Không kết luận về nói viết."
+   ],
+   [
+    "18.0",
+    "ETS • Examinee Handbook",
+    "PDF hướng dẫn",
+    "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Giải thích chuẩn hóa điểm từng mã đề. Không suy ra một bảng đổi số câu đúng cố định."
+   ],
+   [
+    "19.0",
+    "Council of Europe • CEFR 2018",
+    "PDF khung",
+    "https://rm.coe.int/cefr-companion-volume-withnewdescriptors-2018/1680787989",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Dùng mô tả việc người học làm được. Bản 2018 cần đối chiếu bản 2020."
+   ],
+   [
+    "33.0",
+    "Cambridge A2 Key",
+    "PDF danh sách",
+    "https://www.cambridgeenglish.org/br/Images/506886-a2-key-2020-vocabulary-list.pdf",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Đối chiếu nội dung kỳ thi A2. Không đại diện toàn bộ CEFR."
+   ],
+   [
+    "34.0",
+    "Cambridge B1 Preliminary",
+    "PDF danh sách",
+    "https://www.cambridgeenglish.org/br/Images/506887-b1-preliminary-vocabulary-list.pdf",
+    "Chỉ trích đoạn tìm kiếm",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Đối chiếu chủ đề B1, không dùng như corpus tần suất."
+   ],
+   [
+    "35.0",
+    "Open English WordNet",
+    "D từ điển",
+    "https://github.com/globalwordnet/english-wordnet",
+    "Mở được nội dung",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Nhóm nghĩa đồng nghĩa và quan hệ bao hàm. Thiếu bản dịch Việt."
+   ],
+   [
+    "36.0",
+    "UD English EWT",
+    "D CoNLL-U",
+    "https://github.com/UniversalDependencies/UD_English-EWT",
+    "Mở được nội dung",
+    "CC BY-SA 4.0 cho chú giải và quyền CSDL, tách văn bản",
+    "Đối chiếu nhãn từ loại và phụ thuộc cú pháp. Quyền văn bản gốc tách biệt."
+   ],
+   [
+    "37.0",
+    "LibriSpeech • OpenSLR 12",
+    "D TAR.GZ",
+    "https://www.openslr.org/12/",
+    "Mở được nội dung",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Giọng đọc sách có bản chép. dev-clean ghi 337M. Không mô phỏng hội thoại công sở."
+   ],
+   [
+    "50.0",
+    "The Linux Command Line",
+    "PDF sách",
+    "https://linuxcommand.org/tlcl.php",
+    "Mở được nội dung",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Bản PDF miễn phí của Shotts. Phải kiểm điều khoản phiên bản trước khi dịch."
+   ],
+   [
+    "54.0",
+    "OpenStax Calculus 2",
+    "PDF sách",
+    "https://assets.openstax.org/oscms-prodcms/media/documents/calculus-volume-2_-_WEB.pdf",
+    "Chỉ trích đoạn tìm kiếm",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Kỹ thuật tích phân và chuỗi. Kiểm tra giấy phép riêng bản PDF."
+   ],
+   [
+    "59.0",
+    "MIT 6.042J",
+    "PDF sách",
+    "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+    "Mở được nội dung",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "Logic, quy nạp, đồ thị, đếm và xác suất rời rạc."
+   ],
+   [
+    "72.0",
+    "Commons • phoneme",
+    "OGG",
+    "https://commons.wikimedia.org/wiki/File%3AEn-us-phoneme.ogg",
+    "Mở được nội dung",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Ví dụ hồ sơ âm Anh Mỹ. Không suy rộng sang tệp khác."
+   ]
+  ],
+  "LICENSES": [
+   [
+    "ID",
+    "Nguồn",
+    "Quyền sử dụng",
+    "URL gốc",
+    "Kiểm tra web"
+   ],
+   [
+    "1.0",
+    "NGSL 1.2",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "https://www.newgeneralservicelist.com/new-general-service-list",
+    "Mở được nội dung"
+   ],
+   [
+    "2.0",
+    "TSL 1.2",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "https://www.newgeneralservicelist.com/toeic-service-list",
+    "Mở được nội dung"
+   ],
+   [
+    "3.0",
+    "CEFR-J • Tono Lab",
+    "Tono Lab • nghiên cứu và thương mại có dẫn nguồn. Chưa xác nhận quyền phát hành lại tệp gốc",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1",
+    "Mở được nội dung"
+   ],
+   [
+    "4.0",
+    "Oxford 3000 và 5000",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.oxfordlearnersdictionaries.com/us/about/wordlists/oxford3000-5000.html",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "5.0",
+    "English Vocabulary Profile",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://englishprofile.org/?menu=english-vocabulary-profile",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "6.0",
+    "Cambridge Dictionary",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://dictionary.cambridge.org/dictionary/english-vietnamese/",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "7.0",
+    "Kaikki • viwiktionary",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://kaikki.org/viwiktionary/rawdata.html",
+    "Mở được nội dung"
+   ],
+   [
+    "8.0",
+    "Tatoeba Exports",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "https://tatoeba.org/en/downloads",
+    "Mở được nội dung"
+   ],
+   [
+    "9.0",
+    "ManyThings • vie-eng",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "https://www.manythings.org/anki/",
+    "Mở được nội dung"
+   ],
+   [
+    "10.0",
+    "ipa-dict",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://github.com/open-dict-data/ipa-dict",
+    "Mở được nội dung"
+   ],
+   [
+    "11.0",
+    "CMUdict",
+    "CMU • giữ thông báo, điều kiện và miễn trừ. Xem LICENSE",
+    "https://github.com/cmusphinx/cmudict",
+    "Mở được nội dung"
+   ],
+   [
+    "12.0",
+    "British Council cơ bản",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+    "Mở được nội dung"
+   ],
+   [
+    "13.0",
+    "British Council trung cấp",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+    "Mở được nội dung"
+   ],
+   [
+    "14.0",
+    "ETS • Preparation",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ets.org/toeic/test-takers/prepare.html",
+    "Mở được nội dung"
+   ],
+   [
+    "15.0",
+    "ETS • Sample Test",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+    "Mở được nội dung"
+   ],
+   [
+    "16.0",
+    "IIG • hướng dẫn Việt Nam",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://iigvietnam.com/wp-content/uploads/2022/06/HD-du-thi-TOEIC-Online.pdf",
+    "Mở được nội dung"
+   ],
+   [
+    "17.0",
+    "ETS • CEFR L&R",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toeic-listening-reading-test.pdf",
+    "Mở được nội dung"
+   ],
+   [
+    "18.0",
+    "ETS • Examinee Handbook",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+    "Mở được nội dung"
+   ],
+   [
+    "19.0",
+    "Council of Europe • CEFR 2018",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://rm.coe.int/cefr-companion-volume-withnewdescriptors-2018/1680787989",
+    "Mở được nội dung"
+   ],
+   [
+    "20.0",
+    "British Council Listening",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/listening",
+    "Mở được nội dung"
+   ],
+   [
+    "21.0",
+    "British Council Reading",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/reading",
+    "Mở được nội dung"
+   ],
+   [
+    "22.0",
+    "ELLLO Beginners",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://elllo.org/english/levels/A1-beginners.htm",
+    "Mở được nội dung"
+   ],
+   [
+    "23.0",
+    "TeachingEnglish • phonemic chart",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers?page=0",
+    "Mở được nội dung"
+   ],
+   [
+    "24.0",
+    "EnglishClub Part 5",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-5.php",
+    "Mở được nội dung"
+   ],
+   [
+    "25.0",
+    "EnglishClub Part 6",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-6.php",
+    "Mở được nội dung"
+   ],
+   [
+    "26.0",
+    "IIG • thi thử",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://thithutoeiconline.iigvietnam.com/",
+    "Mở được nội dung"
+   ],
+   [
+    "27.0",
+    "Cambridge English • đầu vào",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.cambridgeenglish.org/vn/test-your-english/general-english/",
+    "Mở được nội dung"
+   ],
+   [
+    "28.0",
+    "Roediger & Karpicke 2006",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "29.0",
+    "Cepeda và cộng sự 2006",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "30.0",
+    "MIT 18.01SC",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/exam-solutions/",
+    "Mở được nội dung"
+   ],
+   [
+    "31.0",
+    "British Council sơ cấp",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2",
+    "Mở được nội dung"
+   ],
+   [
+    "32.0",
+    "British Council trung cấp",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/b1-b2",
+    "Mở được nội dung"
+   ],
+   [
+    "33.0",
+    "Cambridge A2 Key",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.cambridgeenglish.org/br/Images/506886-a2-key-2020-vocabulary-list.pdf",
+    "Mở được nội dung"
+   ],
+   [
+    "34.0",
+    "Cambridge B1 Preliminary",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.cambridgeenglish.org/br/Images/506887-b1-preliminary-vocabulary-list.pdf",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "35.0",
+    "Open English WordNet",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "https://github.com/globalwordnet/english-wordnet",
+    "Mở được nội dung"
+   ],
+   [
+    "36.0",
+    "UD English EWT",
+    "CC BY-SA 4.0 cho chú giải và quyền CSDL, tách văn bản",
+    "https://github.com/UniversalDependencies/UD_English-EWT",
+    "Mở được nội dung"
+   ],
+   [
+    "37.0",
+    "LibriSpeech • OpenSLR 12",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "https://www.openslr.org/12/",
+    "Mở được nội dung"
+   ],
+   [
+    "38.0",
+    "EnglishClub",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.englishclub.com/pronunciation/",
+    "Mở được nội dung"
+   ],
+   [
+    "39.0",
+    "Essential Grammar in Use",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://shop.cambridge.org/english/product/2700140114",
+    "Mở được nội dung"
+   ],
+   [
+    "40.0",
+    "ETS • About L&R",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ets.org/toeic/about/listening-reading.html",
+    "Mở được nội dung"
+   ],
+   [
+    "41.0",
+    "Exam English",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.examenglish.com/TOEIC/",
+    "Mở được nội dung"
+   ],
+   [
+    "42.0",
+    "Complete Guide • ETS Global giới thiệu",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.etsglobal.org/mt/en/preparation-tool/complete-guide-to-the-toeic-test",
+    "Mở được nội dung"
+   ],
+   [
+    "43.0",
+    "Collins 750+",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://collins.co.uk/products/9780008323868",
+    "Mở được nội dung"
+   ],
+   [
+    "44.0",
+    "Hackers Start Reading",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.fahasa.com/hackers-toeic-start-reading-30-phut-tu-hoc-toeic-moi-ngay.html?fhs_campaign=PERSONALIZE_PRODUCT",
+    "Mở được nội dung"
+   ],
+   [
+    "45.0",
+    "Economy RC1000 Vol.1",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.fahasa.com/catalog/product/view/id/101672/s/economy-toeic-rc1000-volume-1/do-choi-luu-niem.html",
+    "Mở được nội dung"
+   ],
+   [
+    "46.0",
+    "Harvard CS50x",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://cs50.harvard.edu/x/",
+    "Mở được nội dung"
+   ],
+   [
+    "47.0",
+    "LearnCpp",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.learncpp.com/",
+    "Mở được nội dung"
+   ],
+   [
+    "48.0",
+    "VNOI Wiki",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://wiki.vnoi.info/",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "49.0",
+    "MIT 6.006",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+    "Mở được nội dung"
+   ],
+   [
+    "50.0",
+    "The Linux Command Line",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://linuxcommand.org/tlcl.php",
+    "Mở được nội dung"
+   ],
+   [
+    "51.0",
+    "Watt & Eng • Database Design 2e",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "https://opentextbc.ca/dbdesign01/",
+    "Mở được nội dung"
+   ],
+   [
+    "52.0",
+    "PostgreSQL Tutorial",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    "Mở được nội dung"
+   ],
+   [
+    "53.0",
+    "OpenStax Calculus 1",
+    "CC BY-NC-SA 4.0 • phi thương mại, ghi công, cùng phép",
+    "https://openstax.org/books/calculus-volume-1/pages/preface",
+    "Mở được nội dung"
+   ],
+   [
+    "54.0",
+    "OpenStax Calculus 2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://assets.openstax.org/oscms-prodcms/media/documents/calculus-volume-2_-_WEB.pdf",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "55.0",
+    "OpenStax Calculus 3",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://openstax.org/books/calculus-volume-3/pages/4-key-equations",
+    "Mở được nội dung"
+   ],
+   [
+    "56.0",
+    "Paul’s Online Notes",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx",
+    "Mở được nội dung"
+   ],
+   [
+    "57.0",
+    "LibreTexts • Improper Integration",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/06%3A_Techniques_of_Integration/6.08%3A_Improper_Integration",
+    "Mở được nội dung"
+   ],
+   [
+    "58.0",
+    "MIT 18.06SC",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/",
+    "Mở được nội dung"
+   ],
+   [
+    "59.0",
+    "MIT 6.042J",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+    "Mở được nội dung"
+   ],
+   [
+    "60.0",
+    "MIT 6.041SC",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/",
+    "Mở được nội dung"
+   ],
+   [
+    "61.0",
+    "OpenStax • Operating Systems",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://openstax.org/books/introduction-computer-science/pages/6-1-what-is-an-operating-system",
+    "Mở được nội dung"
+   ],
+   [
+    "62.0",
+    "NXB CTQG • Triết học",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.nxbctqg.org.vn/giao-trinh-triet-hoc-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung"
+   ],
+   [
+    "63.0",
+    "NXB CTQG • Kinh tế chính trị",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.nxbctqg.org.vn/giao-trinh-kinh-te-chinh-tri-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung"
+   ],
+   [
+    "64.0",
+    "NXB CTQG • CNXH khoa học",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://www.nxbctqg.org.vn/giao-trinh-chu-nghia-xa-hoi-khoa-hoc-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung"
+   ],
+   [
+    "65.0",
+    "NXB CTQG • Tư tưởng Hồ Chí Minh",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://nxbctqg.org.vn/giao-trinh-tu-tuong-ho-chi-minh-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri--36.html",
+    "Mở được nội dung"
+   ],
+   [
+    "66.0",
+    "NXB CTQG • Lịch sử Đảng",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://nxbctqg.org.vn/giao-trinh-lich-su-dang-cong-san-viet-nam-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung"
+   ],
+   [
+    "67.0",
+    "ĐH Mở TP.HCM • Pháp luật đại cương",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://thuquan.ou.edu.vn/doc-truc-tuyen/sach/Phap-luat-dai-cuong-%282020%29-MUIwQzRBMjY",
+    "Mở được nội dung"
+   ],
+   [
+    "68.0",
+    "Brunmair & Richter 2019",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+    "Chỉ trích đoạn tìm kiếm"
+   ],
+   [
+    "69.0",
+    "SuperMemo • SM-2",
+    "Chỉ tham khảo trong kho này • chưa xác minh quyền phân phối",
+    "https://super-memory.com/english/ol/sm2.htm",
+    "Mở được nội dung"
+   ],
+   [
+    "70.0",
+    "FSRS4Anki",
+    "MIT cho mã • giữ thông báo và giấy phép",
+    "https://github.com/open-spaced-repetition/fsrs4anki",
+    "Mở được nội dung"
+   ],
+   [
+    "71.0",
+    "Wikimedia Commons • Reuse",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://commons.wikimedia.org/wiki/Commons%3AREUSE",
+    "Mở được nội dung"
+   ],
+   [
+    "72.0",
+    "Commons • phoneme",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://commons.wikimedia.org/wiki/File%3AEn-us-phoneme.ogg",
+    "Mở được nội dung"
+   ],
+   [
+    "73.0",
+    "Standard Ebooks",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
+    "Chỉ trích đoạn tìm kiếm"
+   ]
+  ],
+  "OPEN_DATASETS": [
+   [
+    "ID",
+    "Nguồn",
+    "Định dạng",
+    "Quyền sử dụng",
+    "Cách dùng và giới hạn",
+    "URL gốc"
+   ],
+   [
+    "1.0",
+    "NGSL 1.2",
+    "D danh sách",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "2.809 từ phổ thông. Chọn bản basic statistics để giữ thứ hạng. Tần suất không xác định trình độ.",
+    "https://www.newgeneralservicelist.com/new-general-service-list"
+   ],
+   [
+    "2.0",
+    "TSL 1.2",
+    "D danh sách",
+    "CC BY-SA 4.0 • ghi công, nêu sửa đổi, chia sẻ bản phái sinh cùng phép",
+    "1.250 từ bổ sung theo ngữ liệu luyện thi. Chỉ bản basic statistics có hạng. Không phải danh sách do ETS ban hành.",
+    "https://www.newgeneralservicelist.com/toeic-service-list"
+   ],
+   [
+    "3.0",
+    "CEFR-J • Tono Lab",
+    "D CSV × 2",
+    "Tono Lab • nghiên cứu và thương mại có dẫn nguồn. Chưa xác nhận quyền phát hành lại tệp gốc",
+    "Tách bảng từ 1.5 và ngữ pháp 20180315. Một số mô tả còn tiếng Nhật. Không áp giấy phép Octanove cho hai bảng này.",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1"
+   ],
+   [
+    "7.0",
+    "Kaikki • viwiktionary",
+    "D JSONL",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Bản trích xuất từ Wiktionary tiếng Việt, cần lọc mục tiếng Anh và kiểm tra nghĩa trống. Ưu tiên đường dẫn thay thế bản deprecated.",
+    "https://kaikki.org/viwiktionary/rawdata.html"
+   ],
+   [
+    "8.0",
+    "Tatoeba Exports",
+    "D TSV nén",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Dùng câu có ID và liên kết dịch trực tiếp. Đối chiếu tên người đóng góp, cấp phép từng audio.",
+    "https://tatoeba.org/en/downloads"
+   ],
+   [
+    "9.0",
+    "ManyThings • vie-eng",
+    "D ZIP TSV",
+    "Câu CC BY 2.0 FR hoặc tập CC0 riêng. Audio theo từng dòng",
+    "Trang ghi 12.628 cặp. Cùng nguồn Tatoeba, không cộng dồn. Giữ cột ghi công.",
+    "https://www.manythings.org/anki/"
+   ],
+   [
+    "10.0",
+    "ipa-dict",
+    "D văn bản",
+    "Kiểm theo thành phần • chưa duyệt phát hành",
+    "Tách en_US và en_UK. Dữ liệu chuyển tự tự động có thể sai, cần kiểm tra nguồn con.",
+    "https://github.com/open-dict-data/ipa-dict"
+   ],
+   [
+    "11.0",
+    "CMUdict",
+    "D văn bản",
+    "CMU • giữ thông báo, điều kiện và miễn trừ. Xem LICENSE",
+    "Phiên âm Anh Mỹ ARPAbet có trọng âm, có biến thể. Không hiển thị như IPA.",
+    "https://github.com/cmusphinx/cmudict"
+   ],
+   [
+    "35.0",
+    "Open English WordNet",
+    "D từ điển",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Nhóm nghĩa đồng nghĩa và quan hệ bao hàm. Thiếu bản dịch Việt.",
+    "https://github.com/globalwordnet/english-wordnet"
+   ],
+   [
+    "36.0",
+    "UD English EWT",
+    "D CoNLL-U",
+    "CC BY-SA 4.0 cho chú giải và quyền CSDL, tách văn bản",
+    "Đối chiếu nhãn từ loại và phụ thuộc cú pháp. Quyền văn bản gốc tách biệt.",
+    "https://github.com/UniversalDependencies/UD_English-EWT"
+   ],
+   [
+    "37.0",
+    "LibriSpeech • OpenSLR 12",
+    "D TAR.GZ",
+    "CC BY 4.0 • ghi công, dẫn phép, nêu thay đổi và kiểm ngoại lệ",
+    "Giọng đọc sách có bản chép. dev-clean ghi 337M. Không mô phỏng hội thoại công sở.",
+    "https://www.openslr.org/12/"
+   ]
+  ],
+  "RESEARCH_REPORT": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Phạm vi",
+    "Ngày tổng hợp 20/12/2026. Có 73 URL riêng sau chọn lọc. Đã thử mở cả 73, trong đó 63 trả nội dung đủ để nhận diện, 10 được xếp thận trọng vào nhóm trích đoạn hoặc nội dung quá ngắn. Không tính mọi kết quả máy tìm kiếm trả về.",
+    "MASTER_CATALOG"
+   ],
+   [
+    "Đã thu thập",
+    "Một bảng tính chứa danh mục và bản tổng hợp. 11 đầu mục dữ liệu, trong đó CEFR-J có hai bảng, ManyThings là bản trích Tatoeba. Không cộng thành 12 bộ độc lập. Chưa tải được tệp nguồn nào, 0 byte nội dung gốc lưu cục bộ.",
+    "OPEN_DATASETS"
+   ],
+   [
+    "Quyền",
+    "8 mục có giấy phép mở cho ít nhất một thành phần xác định gồm 1, 2, 11, 35, 36, 37, 51, 70. Thêm 4 mục cho phép có giới hạn hoặc tùy tập con gồm 3, 8, 9, 53. Tổng 12 có căn cứ sử dụng ở phạm vi nêu, 6 cần xét riêng, 55 chỉ tham khảo theo phân loại thận trọng. Không tính mã MIT thành học liệu mở.",
+    "LICENSES"
+   ],
+   [
+    "Cách đọc",
+    "D là đầu mục dữ liệu. DOWNLOAD_LINKS gồm cả trang chọn phiên bản và PDF, không phải mọi URL đều tải trực tiếp. ETS ghi 2,64 MB cho sổ tay và 2,36 MB cho đề mẫu trên trang chuẩn bị thi. Đây là số do nguồn công bố.",
+    "14–15, 18"
+   ],
+   [
+    "Chọn nguồn",
+    "P0 là căn cứ nền, P1 bổ sung phần thiết yếu, P2 mở rộng, P3 chuyên sâu. 30 dòng đầu ưu tiên theo nhu cầu Nhớ. Điểm số phản ánh khả năng khai thác, không đo chính xác học thuật. Nguồn có điểm thấp vẫn có thể là chuẩn chính thức.",
+    "PRIORITY_SOURCES"
+   ],
+   [
+    "Chấm điểm",
+    "Nền 5 cho nguồn đã chọn, thêm 1 khi đọc được nội dung, 1 cho P0/P1, 1 cho định dạng có khả năng tải, 1 cho nhóm dữ liệu có căn cứ dùng lại. Trừ 1 với Economy vì rủi ro nhầm phiên bản. Không có điểm 10 khi chưa kiểm tệp. Nhận xét riêng về mức phù hợp, tính cập nhật và tự học nằm ở cột G.",
+    "MASTER_CATALOG"
+   ],
+   [
+    "Ghi công",
+    "Giữ tên tác giả, tên bản, URL, đường dẫn điều khoản, thay đổi, ngày lấy thực tế. NGSL ghi Browne, Culligan và Phillips. TSL ghi Browne và Culligan. CEFR-J ghi Yukio Tono, TUFS và phiên bản theo README. Với bản dịch câu, lưu người viết cả hai vế.",
+    "1–3, 8–9"
+   ],
+   [
+    "Loại trùng",
+    "Một từ nhiều nghĩa có thể ở nhiều cấp. Không nhập nhằng tần suất với trình độ. Cùng cặp ID Tatoeba chỉ tính một lần. Câu giống chữ có thể do nhiều tác giả, không bỏ thông tin ghi công. Không trộn giọng Anh và Mỹ thành một cách đọc duy nhất.",
+    "1–11"
+   ]
+  ],
+  "ENGLISH_KNOWLEDGE_MAP": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Pre-A1",
+    "Nhận diện chữ, số, giờ, ngày, tên riêng và chỉ dẫn ngắn. Tách khả năng nhận âm khỏi khả năng đọc chữ. Kiểm tra xem có thể làm theo chỉ dẫn một bước khi thiếu hình gợi ý không.",
+    "19, 20, 23"
+   ],
+   [
+    "A1",
+    "Gia đình, nhà ở, thức ăn, lớp học, sinh hoạt. Đại từ, be, have, a/an, danh từ số nhiều, sở hữu, there is/are, can, hiện tại đơn và tiếp diễn. Đích là hiểu thông báo rất ngắn và tìm giờ hoặc địa điểm.",
+    "3, 12, 20–23, 31"
+   ],
+   [
+    "A2",
+    "Mua sắm, phương tiện, sức khỏe, khách sạn, công việc. Quá khứ đơn và tiếp diễn, dự định, so sánh, lượng từ, trạng từ, giới từ thời gian, động từ khuyết thiếu và liên từ cơ bản. Đọc lịch, tin nhắn và thư xác nhận.",
+    "3, 12, 31, 33"
+   ],
+   [
+    "B1",
+    "Dịch vụ, tuyển dụng, trải nghiệm và thay đổi kế hoạch. Hiện tại hoàn thành so với quá khứ, bị động, mệnh đề quan hệ, điều kiện 1–2, lời gián tiếp, V-ing và nguyên mẫu. Nhận diện lý do và diễn đạt tương đương.",
+    "3, 13, 20–21, 32, 34"
+   ],
+   [
+    "B2",
+    "Báo cáo, tranh luận, thương lượng, văn bản nhiều nguồn. Sắc thái modal hoàn thành, điều kiện trái thực tế, liên kết, nhượng bộ và mệnh đề rút gọn. Tách ý tác giả khỏi dữ kiện. Các cấu trúc là gợi ý tổng hợp, CEFR không ấn định một giáo trình duy nhất.",
+    "3–5, 13, 19"
+   ],
+   [
+    "Từ và nghĩa",
+    "Dùng NGSL để xét độ phổ biến, CEFR-J để đề xuất cấp độ, EVP để kiểm nghĩa và Cambridge để đối chiếu tiếng Việt. Ví dụ book là danh từ chỉ sách hoặc động từ đặt chỗ. Không gán nhãn theo mặt chữ cho cả hai.",
+    "1, 3–7"
+   ],
+   [
+    "Câu song ngữ",
+    "Lọc câu thiếu ngữ cảnh, dịch vòng qua ngôn ngữ thứ ba và bản dịch lệch ngôi xưng. Với câu có đại từ tiếng Việt, xem lại quan hệ người nói trước khi dùng. Cặp trực tiếp vẫn cần kiểm nghĩa.",
+    "8–9"
+   ],
+   [
+    "Phát âm",
+    "Đối chiếu nguyên âm ngắn và dài, phụ âm cuối, cụm phụ âm, /θ/ và /ð/, trọng âm từ, dạng yếu và nối âm. Phân biệt đuôi số nhiều /s z ɪz/ và quá khứ /t d ɪd/. IPA không cung cấp quyền sử dụng bản ghi.",
+    "10–11, 23, 38"
+   ],
+   [
+    "Nghe và đọc",
+    "Tách nghe lấy ý, bắt chi tiết, chép chính tả và nghe lại với transcript. Khi đọc, đánh dấu chứng cứ, từ quy chiếu và quan hệ nguyên nhân. Một bài có transcript nhưng không có quyền tải chỉ dùng qua liên kết.",
+    "20–22, 37"
+   ],
+   [
+    "Đánh giá",
+    "So sánh bài đầu vào với bằng chứng ở từng kỹ năng. Một kết quả trắc nghiệm tổng quát không thay thế đánh giá nói, viết. Phân biệt nhận ra với tự nhớ, và nhớ ngay với nhớ sau trì hoãn.",
+    "17, 19, 27–29"
+   ]
+  ],
+  "TOEIC_KNOWLEDGE_MAP": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Cấu trúc",
+    "Listening 100 câu trong khoảng 45 phút. Reading 100 câu trong 75 phút. Số phần và thứ tự theo ETS và IIG. Bài mẫu không đủ để hiệu chuẩn điểm thi thử.",
+    "14–18, 40"
+   ],
+   [
+    "Part 1 • 6",
+    "Ảnh người, vật và không gian. Đối chiếu chủ thể, tư thế, vị trí, hành động đang diễn ra và trạng thái bị động. Bẫy thường gặp là vật có trong ảnh nhưng hành động sai.",
+    "15–16"
+   ],
+   [
+    "Part 2 • 25",
+    "Xác định yêu cầu giao tiếp, từ hỏi, lời đề nghị, câu phủ định và đáp gián tiếp. Loại đáp án chỉ lặp âm hoặc từ khóa mà không trả lời ý định.",
+    "15–16"
+   ],
+   [
+    "Part 3 • 39",
+    "13 hội thoại, mỗi đoạn 3 câu. Theo dõi vai trò, vấn đề, thay đổi và bước tiếp theo. Khi kèm bảng, ghép thông tin nghe được với đúng hàng hoặc mốc giờ.",
+    "15–16"
+   ],
+   [
+    "Part 4 • 30",
+    "10 bài nói, mỗi bài 3 câu. Nhận diện thông báo, tin nhắn thoại, hướng dẫn và quảng cáo. Phân biệt lý do gọi với việc người nghe được yêu cầu làm.",
+    "15–16"
+   ],
+   [
+    "Part 5 • 30",
+    "Xác định chỗ trống cần danh từ, động từ, tính từ hay trạng từ. Sau đó xét hòa hợp, thì, thể, đại từ, giới từ, liên từ và kết hợp từ. Lời giải tốt phải chỉ ra cả lý do loại phương án gần đúng.",
+    "12–13, 24"
+   ],
+   [
+    "Part 6 • 16",
+    "4 văn bản, mỗi văn bản 4 câu. Giải cục bộ bằng cú pháp, kiểm toàn đoạn bằng thời gian, quy chiếu và quan hệ logic. Với câu chèn, đọc cả hai phía để kiểm chủ thể và thông tin mới.",
+    "13, 15, 25"
+   ],
+   [
+    "Part 7 • 54",
+    "29 câu văn bản đơn và 25 câu nhiều văn bản. Email, chat, hóa đơn, lịch, quảng cáo. Tìm bằng chứng theo người gửi, ngày và mã hàng. So sánh lịch ban đầu với thông báo sửa đổi.",
+    "15–16"
+   ],
+   [
+    "Từ theo tình huống",
+    "Nhân sự gồm vacancy, applicant, payroll. Mua hàng gồm quotation, purchase order, invoice. Vận tải gồm shipment, delay, customs. Công tác gồm itinerary, reservation, reimbursement. Đây là ví dụ phân nhóm, chưa đối sánh từng từ với TSL.",
+    "1–2"
+   ],
+   [
+    "Cụm và nghĩa",
+    "Họp và văn phòng gồm reschedule a meeting, meet a deadline. Tài chính gồm outstanding balance, issue a refund. Bảo trì gồm scheduled maintenance. Phân biệt charge là phí, hành động tính phí hoặc trách nhiệm trong in charge of.",
+    "2, 5–6"
+   ],
+   [
+    "Thang điểm",
+    "Mỗi phần 5–495, tổng 10–990. Mốc tổng / nghe / đọc lần lượt A1 120/60/60, A2 225/110/115, B1 550/275/275, B2 785/400/385, C1 945/490/455. Mục tiêu 650 không bảo đảm cả hai kỹ năng đều đạt ngưỡng B1.",
+    "17–18"
+   ],
+   [
+    "Đề và sách",
+    "ETS làm chuẩn mẫu, IIG để xem thi thử trong nước. EnglishClub luyện riêng Part 5–6. Hackers Start Reading thiên về nhập môn, Collins 750+ hướng B1+, Economy cần xác nhận ấn bản. Không dùng số câu đúng nhân hệ số cố định vì ETS cân bằng độ khó theo đề.",
+    "14–18, 24–26, 41–45"
+   ]
+  ],
+  "UNIVERSITY_KNOWLEDGE_MAP": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Phạm vi A1",
+    "Lấy đề cương học phần của trường làm chuẩn cuối cùng. Nội dung dưới đây là bản đối chiếu liên trường. Tách chuỗi, hàm nhiều biến, đại số và xác suất khi đề cương không gộp chúng.",
+    "30, 53–60"
+   ],
+   [
+    "Giới hạn",
+    "Kiểm miền xác định, giới hạn một phía, vô cùng bé tương đương, liên tục. Chỉ dùng L’Hôpital khi có dạng phù hợp và thỏa giả thiết đạo hàm. Tránh thay tương đương riêng lẻ trong hiệu triệt tiêu.",
+    "30, 53, 56"
+   ],
+   [
+    "Đạo hàm",
+    "Quy tắc hàm hợp, hàm ẩn, vi phân, cực trị, Taylor và Maclaurin. Khi hai hạng đầu triệt tiêu phải khai triển tới số hạng khác 0 và kiểm bậc phần dư.",
+    "30, 53, 56"
+   ],
+   [
+    "Tích phân",
+    "Nhận dạng đổi biến, từng phần và phân thức hữu tỉ. Với tích phân suy rộng, tách tại từng điểm kỳ dị. Tích phân x mũ −p từ 1 đến vô cực hội tụ khi p lớn hơn 1, từ 0 đến 1 khi p nhỏ hơn 1.",
+    "53–54, 57"
+   ],
+   [
+    "Chuỗi và nhiều biến",
+    "Xét hội tụ tuyệt đối trước khi kết luận hội tụ có điều kiện. Với chuỗi lũy thừa xét riêng hai đầu mút. Hai đường cho giới hạn khác nhau đủ bác bỏ giới hạn hai biến, trùng nhau chưa đủ chứng minh.",
+    "54–55"
+   ],
+   [
+    "Đại số và xác suất",
+    "Khử Gauss để xét hạng và nghiệm trước khi dùng nghịch đảo. Phân biệt cơ sở, số chiều, ánh xạ và trị riêng. Với xác suất, xác định không gian mẫu, điều kiện và độc lập trước khi dùng Bayes.",
+    "58–60"
+   ],
+   [
+    "C và C++",
+    "Kiểu dữ liệu, nhánh, vòng lặp, hàm, mảng, chuỗi, con trỏ, tham chiếu, bộ nhớ và đệ quy. Sang C++ đối chiếu vector, map, set, stack, queue, comparator, quản lý tài nguyên và vòng đời.",
+    "46–49"
+   ],
+   [
+    "OOP và Python",
+    "Tách lớp, đối tượng, đóng gói, kế thừa, đa hình và kết hợp đối tượng. Đối chiếu sao chép với tham chiếu. Python tập trung list, dict, set, ngoại lệ và tệp. CS50x chỉ cung cấp nền, cần nguồn Python chuyên sâu riêng.",
+    "46–47"
+   ],
+   [
+    "DSA",
+    "Bất biến vòng lặp và độ phức tạp trước sắp xếp, tìm kiếm nhị phân, băm, cây, heap, BFS, DFS và quy hoạch động. Phân biệt đường đi ít cạnh với đường đi có trọng số nhỏ nhất.",
+    "48–49, 59"
+   ],
+   [
+    "Linux và hệ thống",
+    "Đường dẫn, quyền, luồng chuẩn, pipe, biến môi trường, tiến trình và shell. Đối chiếu vai trò hệ điều hành trong phân lịch, bộ nhớ và hệ tệp. Chưa đủ nguồn về mạng, kiến trúc và Git.",
+    "50, 61"
+   ],
+   [
+    "CSDL và SQL",
+    "Từ thực thể và lực lượng quan hệ đến khóa, phụ thuộc hàm, 1NF–BCNF. Phân biệt WHERE với HAVING, JOIN với UNION, NULL với 0. Tách DDL, DML, view, index và giao dịch.",
+    "51–52"
+   ],
+   [
+    "Lý luận chính trị",
+    "Đối chiếu định nghĩa, luận điểm, quan hệ giữa các khái niệm, điều kiện lịch sử và ví dụ. Với phép biện chứng, tách hai nguyên lý, ba quy luật và các cặp phạm trù. Chỉ tra bản không chuyên nếu đề cương quy định.",
+    "62–66"
+   ],
+   [
+    "Pháp luật",
+    "Tách lý thuyết về nhà nước, quy phạm, quan hệ pháp luật và trách nhiệm pháp lý khỏi quy định có thể thay đổi. Chưa xác minh văn bản hiện hành để giải tình huống pháp lý.",
+    "67"
+   ]
+  ],
+  "LEARNING_SCIENCE": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Tự truy hồi",
+    "Roediger và Karpicke so sánh đọc lại với tự kiểm tra trên văn bản. Đọc lại có thể thuận lợi khi kiểm tra ngay, tự truy hồi thể hiện lợi thế ở lần kiểm tra muộn. Đo riêng kết quả ngay sau học và sau một khoảng nghỉ.",
+    "28"
+   ],
+   [
+    "Ôn phân tán",
+    "Tổng quan định lượng của Cepeda và cộng sự cho thấy cần xét cả khoảng cách giữa các lần học lẫn thời điểm kiểm tra cuối. Không có căn cứ từ đây để quy định một chuỗi ngày ôn giống nhau cho mọi kỹ năng.",
+    "29"
+   ],
+   [
+    "Xen kẽ",
+    "Brunmair và Richter cho thấy hiệu quả phụ thuộc loại tài liệu. Hợp để kiểm tra khả năng phân biệt dạng toán gần nhau. Không suy ra rằng trộn ngẫu nhiên mọi từ mới luôn tốt hơn học theo chủ đề.",
+    "68"
+   ],
+   [
+    "SM-2",
+    "Quy tắc dựa trên chất lượng tự chấm, số lần nhớ thành công, độ dễ và khoảng lặp. Cần phân biệt nhớ đáp án nhờ vị trí phương án với tự tái tạo được đáp án. Đây là mô tả thuật toán, không phải thử nghiệm đối chứng.",
+    "69"
+   ],
+   [
+    "FSRS",
+    "Phân biệt độ khó, độ bền trí nhớ và khả năng nhớ tại thời điểm kiểm tra. Đánh giá bằng nhật ký có thời gian và kết quả thực tế. Không khẳng định vượt trội cho người dùng Nhớ khi chưa so sánh cùng điều kiện.",
+    "70"
+   ],
+   [
+    "Giới hạn suy luận",
+    "Điểm đúng trên thẻ quen đo trí nhớ với thẻ ấy. Muốn đánh giá chuyển giao cần câu chưa gặp, giọng mới hoặc dạng toán đổi dữ kiện. Tách trả lời trước gợi ý, sau gợi ý và sau xem lời giải.",
+    "28–29, 68–70"
+   ]
+  ],
+  "MISSING_RESOURCES": [
+   [
+    "Chủ điểm",
+    "Tổng hợp và lưu ý",
+    "ID nguồn / bảng"
+   ],
+   [
+    "Tệp gốc",
+    "Không tạo được ZIP hay tệp cục bộ. Các URL sau do trình duyệt web nhận diện từ liên kết tải, chưa đọc được tệp nhị phân hoặc CSV. Không kiểm số dòng, hàm băm hay dung lượng thực.",
+    "1, 2, 9"
+   ],
+   [
+    "NGSL CSV",
+    "https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv",
+    "1"
+   ],
+   [
+    "TSL CSV",
+    "https://www.newgeneralservicelist.com/s/TSL_12_stats.csv",
+    "2"
+   ],
+   [
+    "Việt–Anh ZIP",
+    "https://www.manythings.org/anki/vie-eng.zip",
+    "9"
+   ],
+   [
+    "Từ vựng CEFR-J",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/cefrj-vocabulary-profile-1.5.csv",
+    "3"
+   ],
+   [
+    "Ngữ pháp CEFR-J",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/cefrj-grammar-profile-20180315.csv",
+    "3"
+   ],
+   [
+    "Anh–Việt",
+    "Chưa có từ điển song ngữ đã kiểm đầy đủ nghĩa, ví dụ, IPA, trọng âm, cấp độ và quyền tái phân phối. Cambridge chỉ dùng đối chiếu. Kaikki cần kiểm từng nguồn và lỗi trích xuất.",
+    "6–11"
+   ],
+   [
+    "Ngữ pháp và đề",
+    "Chưa có ngân hàng mở Part 5–6 đủ lời giải Việt từng phương án. Chưa có đề đủ 200 câu kèm audio, transcript và đáp án được cấp quyền phát hành lại. Không dùng đề nhớ lại từ phòng thi.",
+    "14–16, 24–26"
+   ],
+   [
+    "Sách",
+    "Chưa xác minh độc lập toàn bộ các ấn bản ETS, YBM, Hackers Listening, Vocabulary, New Economy và Big Step. Chưa kiểm mã audio, thời hạn truy cập và số đề từng bản. Không suy diễn từ trang bán sách.",
+    "42–45"
+   ],
+   [
+    "Đánh giá",
+    "Cần bản CEFR Companion Volume 2020 để cập nhật bản 2018, nghiên cứu riêng về phản hồi sửa lỗi, tải nhận thức và bằng chứng đối chiếu các thuật toán trên người học Việt.",
+    "19, 28–29, 68–70"
+   ],
+   [
+    "Đại học",
+    "Chưa có đề cương KMA đúng khóa, đề thi nội bộ công bố hợp pháp, nguồn thống kê chuyên sâu, học liệu mạng và các bộ câu hỏi lý luận kèm lời giải có quyền sử dụng.",
+    "30, 46–67"
+   ],
+   [
+    "Media và truy cập",
+    "Chưa tải ảnh, giọng đọc riêng, biểu đồ hay kiểm quyền cá nhân từng tệp. Không đăng nhập, không mua sách, chưa kiểm hạn mức hoặc khả năng ngoại tuyến. Website Nhớ không mở được qua công cụ web.",
+    "71–73"
+   ]
+  ],
+  "SOURCES": [
+   [
+    "ID",
+    "Tên tra cứu",
+    "Tiêu đề nguồn trên web",
+    "Địa chỉ",
+    "Mức kiểm tra",
+    "Ngày tổng hợp"
+   ],
+   [
+    "1.0",
+    "NGSL 1.2",
+    "New General Service List — New General Service List Project",
+    "https://www.newgeneralservicelist.com/new-general-service-list",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "2.0",
+    "TSL 1.2",
+    "TOEIC Service List — New General Service List Project",
+    "https://www.newgeneralservicelist.com/toeic-service-list",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "3.0",
+    "CEFR-J • Tono Lab",
+    "olp-en-cefrj/README.md at master · openlanguageprofiles/olp-en-cefrj · GitHub",
+    "https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/README.md?plain=1",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "4.0",
+    "Oxford 3000 và 5000",
+    "About the Oxford 3000 and 5000 word lists at Oxford Learner's Dictionaries",
+    "https://www.oxfordlearnersdictionaries.com/us/about/wordlists/oxford3000-5000.html",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "5.0",
+    "English Vocabulary Profile",
+    "English Profile - English Vocabulary Profile",
+    "https://englishprofile.org/?menu=english-vocabulary-profile",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "6.0",
+    "Cambridge Dictionary",
+    "Cambridge English–Vietnamese Dictionary: Translate from English to Vietnamese",
+    "https://dictionary.cambridge.org/dictionary/english-vietnamese/",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "7.0",
+    "Kaikki • viwiktionary",
+    "Raw data downloads extracted from Wiktionary",
+    "https://kaikki.org/viwiktionary/rawdata.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "8.0",
+    "Tatoeba Exports",
+    "Download sentences - Tatoeba",
+    "https://tatoeba.org/en/downloads",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "9.0",
+    "ManyThings • vie-eng",
+    "Tab-delimited Bilingual Sentence Pairs from the Tatoeba Project (Good for Anki and Similar Flashcard Applications)",
+    "https://www.manythings.org/anki/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "10.0",
+    "ipa-dict",
+    "GitHub - open-dict-data/ipa-dict: Monolingual wordlists with pronunciation information in IPA · GitHub",
+    "https://github.com/open-dict-data/ipa-dict",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "11.0",
+    "CMUdict",
+    "GitHub - cmusphinx/cmudict: CMU US English Dictionary · GitHub",
+    "https://github.com/cmusphinx/cmudict",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "12.0",
+    "British Council cơ bản",
+    "A1-A2 grammar | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "13.0",
+    "British Council trung cấp",
+    "B1-B2 grammar | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "14.0",
+    "ETS • Preparation",
+    "Preparation Materials for the TOEIC Tests",
+    "https://www.ets.org/toeic/test-takers/prepare.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "15.0",
+    "ETS • Sample Test",
+    "TOEIC Listening & Reading Test Paper-deliverd testimng",
+    "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "16.0",
+    "IIG • hướng dẫn Việt Nam",
+    "HD du thi TOEIC Online",
+    "https://iigvietnam.com/wp-content/uploads/2022/06/HD-du-thi-TOEIC-Online.pdf",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "17.0",
+    "ETS • CEFR L&R",
+    "® LISTENING AND READING",
+    "https://www.ets.org/content/dam/ets-org/de/pdfs/toeic/mapping-cefr-toeic-listening-reading-test.pdf",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "18.0",
+    "ETS • Examinee Handbook",
+    "TOEIC EXAMINEE HANDBOOK L & R  tests",
+    "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "19.0",
+    "Council of Europe • CEFR 2018",
+    "**Table 4 –** The CEFR descriptive scheme, the 2001 illustrative descriptors, the updates and additions",
+    "https://rm.coe.int/cefr-companion-volume-withnewdescriptors-2018/1680787989",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "20.0",
+    "British Council Listening",
+    "Practise English listening skills | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/listening",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "21.0",
+    "British Council Reading",
+    "Practise English reading skills | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/reading",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "22.0",
+    "ELLLO Beginners",
+    "English For Beginners",
+    "https://elllo.org/english/levels/A1-beginners.htm",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "23.0",
+    "TeachingEnglish • phonemic chart",
+    "Teaching tools: The phonemic chart for English teachers",
+    "https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers?page=0",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "24.0",
+    "EnglishClub Part 5",
+    "TOEIC Practice - Part 5: Incomplete Sentences | EnglishClub",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-5.php",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "25.0",
+    "EnglishClub Part 6",
+    "TOEIC Practice - Part 6: Text Completion | EnglishClub",
+    "https://www.englishclub.com/esl-exams/ets-toeic-practice-6.php",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "26.0",
+    "IIG • thi thử",
+    "Thi thử TOEIC Nghe Đọc - IIG Việt Nam",
+    "https://thithutoeiconline.iigvietnam.com/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "27.0",
+    "Cambridge English • đầu vào",
+    "Tiếng Anh tổng quát",
+    "https://www.cambridgeenglish.org/vn/test-your-english/general-english/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "28.0",
+    "Roediger & Karpicke 2006",
+    "Test-enhanced learning: taking memory tests improves long-term retention.",
+    "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "29.0",
+    "Cepeda và cộng sự 2006",
+    "Distributed practice in verbal recall tasks: A review and quantitative synthesis.",
+    "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "30.0",
+    "MIT 18.01SC",
+    "Single Variable Calculus | Mathematics | MIT OpenCourseWare",
+    "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/exam-solutions/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "31.0",
+    "British Council sơ cấp",
+    "A1-A2 English vocabulary | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "32.0",
+    "British Council trung cấp",
+    "B1-B2 English vocabulary | LearnEnglish",
+    "https://learnenglish.britishcouncil.org/free-resources/vocabulary/b1-b2",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "33.0",
+    "Cambridge A2 Key",
+    "VOCABULARY LIST",
+    "https://www.cambridgeenglish.org/br/Images/506886-a2-key-2020-vocabulary-list.pdf",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "34.0",
+    "Cambridge B1 Preliminary",
+    "VOCABULARY LIST",
+    "https://www.cambridgeenglish.org/br/Images/506887-b1-preliminary-vocabulary-list.pdf",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "35.0",
+    "Open English WordNet",
+    "GitHub - globalwordnet/english-wordnet: The Open English WordNet · GitHub",
+    "https://github.com/globalwordnet/english-wordnet",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "36.0",
+    "UD English EWT",
+    "GitHub - UniversalDependencies/UD_English-EWT: English data · GitHub",
+    "https://github.com/UniversalDependencies/UD_English-EWT",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "37.0",
+    "LibriSpeech • OpenSLR 12",
+    "openslr.org",
+    "https://www.openslr.org/12/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "38.0",
+    "EnglishClub",
+    "English Pronunciation | Learn English",
+    "https://www.englishclub.com/pronunciation/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "39.0",
+    "Essential Grammar in Use",
+    "Cambridge English Shop",
+    "https://shop.cambridge.org/english/product/2700140114",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "40.0",
+    "ETS • About L&R",
+    "About the TOEIC Listening and Reading Test",
+    "https://www.ets.org/toeic/about/listening-reading.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "41.0",
+    "Exam English",
+    "TOEIC® test- about the Test of English for International Communication",
+    "https://www.examenglish.com/TOEIC/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "42.0",
+    "Complete Guide • ETS Global giới thiệu",
+    "Complete Guide to the TOEIC Test | ETS Global",
+    "https://www.etsglobal.org/mt/en/preparation-tool/complete-guide-to-the-toeic-test",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "43.0",
+    "Collins 750+",
+    "TOEIC Listening and Reading Skills: TOEIC 750+ (B1+) by – Collins",
+    "https://collins.co.uk/products/9780008323868",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "44.0",
+    "Hackers Start Reading",
+    "Sách Hackers Toeic Start Reading - 30 Phút Tự Học Toeic Mỗi Ngày - FAHASA.COM",
+    "https://www.fahasa.com/hackers-toeic-start-reading-30-phut-tu-hoc-toeic-moi-ngay.html?fhs_campaign=PERSONALIZE_PRODUCT",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "45.0",
+    "Economy RC1000 Vol.1",
+    "Sách Economy TOEIC RC1000 Volume 1 - FAHASA.COM",
+    "https://www.fahasa.com/catalog/product/view/id/101672/s/economy-toeic-rc1000-volume-1/do-choi-luu-niem.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "46.0",
+    "Harvard CS50x",
+    "CS50x 2026",
+    "https://cs50.harvard.edu/x/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "47.0",
+    "LearnCpp",
+    "Learn C++ – Skill up with our free tutorials",
+    "https://www.learncpp.com/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "48.0",
+    "VNOI Wiki",
+    "VNOI Wiki | VNOI Wiki",
+    "https://wiki.vnoi.info/",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "49.0",
+    "MIT 6.006",
+    "Introduction to Algorithms | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+    "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "50.0",
+    "The Linux Command Line",
+    "Linux Command Line Books by William Shotts",
+    "https://linuxcommand.org/tlcl.php",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "51.0",
+    "Watt & Eng • Database Design 2e",
+    "Database Design – 2nd Edition – The BC Open Textbook Project",
+    "https://opentextbc.ca/dbdesign01/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "52.0",
+    "PostgreSQL Tutorial",
+    "PostgreSQL: Documentation: 19: Part I. Tutorial",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "53.0",
+    "OpenStax Calculus 1",
+    "Preface - Calculus Volume 1 | OpenStax",
+    "https://openstax.org/books/calculus-volume-1/pages/preface",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "54.0",
+    "OpenStax Calculus 2",
+    "Calculus Volume 2",
+    "https://assets.openstax.org/oscms-prodcms/media/documents/calculus-volume-2_-_WEB.pdf",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "55.0",
+    "OpenStax Calculus 3",
+    "Ch. 4 Key Equations - Calculus Volume 3 | OpenStax",
+    "https://openstax.org/books/calculus-volume-3/pages/4-key-equations",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "56.0",
+    "Paul’s Online Notes",
+    "Calculus I",
+    "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "57.0",
+    "LibreTexts • Improper Integration",
+    "6.8: Improper Integration - Mathematics LibreTexts",
+    "https://math.libretexts.org/Bookshelves/Calculus/Calculus_3e_%28Apex%29/06%3A_Techniques_of_Integration/6.08%3A_Improper_Integration",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "58.0",
+    "MIT 18.06SC",
+    "Syllabus | Linear Algebra | Mathematics | MIT OpenCourseWare",
+    "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "59.0",
+    "MIT 6.042J",
+    "Mathematics for Computer Science | Mathematics for Computer Science | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+    "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "60.0",
+    "MIT 6.041SC",
+    "Introduction to Probability | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+    "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "61.0",
+    "OpenStax • Operating Systems",
+    "6.1 What Is an Operating System? - Introduction to Computer Science | OpenStax",
+    "https://openstax.org/books/introduction-computer-science/pages/6-1-what-is-an-operating-system",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "62.0",
+    "NXB CTQG • Triết học",
+    "Giáo trình Triết học Mác - Lênin (Dành cho bậc đại học hệ không chuyên lý luận chính trị)",
+    "https://www.nxbctqg.org.vn/giao-trinh-triet-hoc-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "63.0",
+    "NXB CTQG • Kinh tế chính trị",
+    "Giáo trình Kinh tế chính trị Mác - Lênin (Dành cho bậc đại học hệ không chuyên lý luận chính trị)",
+    "https://www.nxbctqg.org.vn/giao-trinh-kinh-te-chinh-tri-mac-lenin-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "64.0",
+    "NXB CTQG • CNXH khoa học",
+    "Giáo trình Chủ nghĩa xã hội khoa học (Dành cho bậc đại học hệ không chuyên lý luận chính trị)",
+    "https://www.nxbctqg.org.vn/giao-trinh-chu-nghia-xa-hoi-khoa-hoc-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "65.0",
+    "NXB CTQG • Tư tưởng Hồ Chí Minh",
+    "Giáo trình Tư tưởng Hồ Chí Minh (Dành cho bậc đại học hệ không chuyên lý luận chính trị)",
+    "https://nxbctqg.org.vn/giao-trinh-tu-tuong-ho-chi-minh-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri--36.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "66.0",
+    "NXB CTQG • Lịch sử Đảng",
+    "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (Dành cho bậc đại học hệ không chuyên lý luận chính trị)",
+    "https://nxbctqg.org.vn/giao-trinh-lich-su-dang-cong-san-viet-nam-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "67.0",
+    "ĐH Mở TP.HCM • Pháp luật đại cương",
+    "Đọc trực tuyến",
+    "https://thuquan.ou.edu.vn/doc-truc-tuyen/sach/Phap-luat-dai-cuong-%282020%29-MUIwQzRBMjY",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "68.0",
+    "Brunmair & Richter 2019",
+    "Similarity matters: A meta-analysis of interleaved learning and its moderators.",
+    "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ],
+   [
+    "69.0",
+    "SuperMemo • SM-2",
+    "SuperMemo 2: Algorithm",
+    "https://super-memory.com/english/ol/sm2.htm",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "70.0",
+    "FSRS4Anki",
+    "GitHub - open-spaced-repetition/fsrs4anki: A modern Anki custom scheduling based on Free Spaced Repetition Scheduler algorithm · GitHub",
+    "https://github.com/open-spaced-repetition/fsrs4anki",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "71.0",
+    "Wikimedia Commons • Reuse",
+    "Commons:Reusing content outside Wikimedia - Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Commons%3AREUSE",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "72.0",
+    "Commons • phoneme",
+    "File:En-us-phoneme.ogg - Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File%3AEn-us-phoneme.ogg",
+    "Mở được nội dung",
+    "20/12/2026"
+   ],
+   [
+    "73.0",
+    "Standard Ebooks",
+    "Standard Ebooks and the Public Domain - Standard Ebooks: Free and liberated ebooks, carefully produced for the true book lover",
+    "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
+    "Chỉ trích đoạn tìm kiếm",
+    "20/12/2026"
+   ]
+  ]
+ },
+ "links": {
+  "SOURCES": {
+   "C38": "http://openslr.org"
+  }
+ }
+}

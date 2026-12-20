@@ -35,7 +35,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  const listening=split&&now<splitAt(a)
  const allowed=(j:number)=>!split||(j<100)===listening
  const reading=q.part>=6&&q.context
- const choices=q.part===2&&q.options.D==='—'?letters.slice(0,3):letters
+ const choices=q.part<=4&&q.options.D==='—'?letters.slice(0,3):letters
  const scaled=estimate(a)
  const show=done||!exam&&!!chosen
  const {answered,correct,total,percent}=score(a)
@@ -119,7 +119,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <div className="row"><strong>Câu {i+1} / {total}</strong>
  {(!exam||done)&&<Favorite id={'questions:'+q.id}/>}
  {!done?<button className="bookmark" aria-pressed={a.flags[i]} onClick={()=>send({type:'flag',index:i,value:!a.flags[i]})}><Flag size={18}/>{a.flags[i]?'Đã đánh dấu':'Đánh dấu'}</button>:a.flags[i]&&<small>Đã đánh dấu</small>}</div>
- {q.part===1&&<Picture key={q.id} q={q}/>}
+ {q.id.startsWith('path-l')?<CoursePicture q={q}/>:q.part===1&&<Picture key={q.id} q={q}/>}
  <h2>{exam&&!done?q.stem:q.stem.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g).map((s,n)=>n%2?
   <button className="term" key={n} aria-label={'Lưu từ '+s} title="Thêm vào bộ Từ lạ trong đề" onClick={()=>word(s)}>{s}</button>:s)}</h2>
  {notice&&<small className="savedTerm" role="status">{notice}</small>}
@@ -153,4 +153,10 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <div className="launch"><button className="outline" onClick={()=>confirm.current?.close()}>Quay lại</button>
  <button className="primary" onClick={()=>{confirm.current?.close();send({type:'finish'})}}>Xác nhận nộp</button></div></dialog>
  </section>
+}
+
+function CoursePicture({q}:{q:Attempt['questions'][number]}){
+ const pages:Record<string,number[]>={'1.1':[1],'1.2':[2],'1.4':[2],'1.5a':[3],'1.5b':[3],'1.5c':[3],'3.1':[1],'3.2':[1],'3.3':[2],'3.4':[2],'3.5':[2,3],'3.6':[3],'4.1':[1],'4.2':[2],'4.3':[2],'4.4':[3],'4.5':[3],'4.6':[4],'4.7':[4]}
+ const file=q.audio_file?.slice(7,-4)??''
+ return <>{pages[file]?.map(n=><img className="courseImage" key={n} src={'./course/f'+(10+q.part)+'-'+n+'.jpg'} alt={'Đề nghe '+file+' · trang '+n}/>)}</>
 }

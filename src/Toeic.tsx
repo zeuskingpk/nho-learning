@@ -64,8 +64,8 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
   const bar=document.querySelector('.parts'),selected=bar?.querySelector<HTMLElement>('[aria-pressed=true]')
   if(bar&&selected&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft+=selected.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-selected.offsetWidth)/2
  },[runId,part])
- if(active)return <PaperView key={active.id} a={active} store={store} mistakes={mistakes} exit={()=>fromProgress?navigate(-1):set({part:active.mode==='repair'?'errors':active.testId.startsWith('mini')?'mini':active.testId.startsWith('full')?'full':String(active.questions[0].part)},{replace:true})}/>
- return <section className="toeic">
+ if(active)return <PaperView key={active.id} a={active} store={store} mistakes={mistakes} exit={()=>active.testId.startsWith('course:')?navigate('/lo-trinh?bai='+active.testId.slice(7)):fromProgress?navigate(-1):set({part:active.mode==='repair'?'errors':active.testId.startsWith('mini')?'mini':active.testId.startsWith('full')?'full':String(active.questions[0].part)},{replace:true})}/>
+ return <section className="toeic"><Link to="/lo-trinh">← Về lộ trình</Link>
  {error&&<p role="alert">{error}</p>}
  {resume&&<Link className="resume" to={resumeLink(resume.id)}><Play/><div>Tiếp tục bài đang làm<small>{resume.title} · {modes[resume.mode]} · {score(resume).answered}/{resume.questions.length} câu</small></div><ArrowRight/></Link>}
  <div className="catalog">

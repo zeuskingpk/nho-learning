@@ -1,0 +1,19 @@
+.study{margin:18px 0;overflow-wrap:anywhere}
+.study a,.study summary{color:var(--accent);font-weight:700;cursor:pointer}
+.study .tools,.studyNav,.courseList a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.study .courseList,.study article{margin:16px 0}
+.courseList{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.courseList a,.study article,.study details{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.study details{margin:10px 0}
+.study summary{padding:4px 0}
+.study a:hover{background:var(--active)}
+.study h2{margin:14px 0}
+.study input,.study textarea,.study select{padding:10px;border:1px solid var(--line);border-radius:12px;color:inherit;background:var(--surface);font:inherit}
+.study input,.study textarea,.study audio{display:block;width:100%;margin:14px 0}
+.study textarea{min-height:110px}
+.studyNav{margin-bottom:16px}
+.studyNav button{padding:5px;font-weight:700}
+.studyNav select{max-width:40%}
+.study .credits{font-size:14px}
+.study article small{display:block;margin-top:10px}
+.study article strong{display:block;line-height:1.7;font-size:18px}

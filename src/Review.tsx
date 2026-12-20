@@ -68,7 +68,7 @@ export function Review({store,upload}:{store:Store,upload:()=>void}){
  const modes=['Trộn','Nghĩa','Ngữ cảnh','Chính tả','Sở hữu','Sắp xếp từ','Nghe cả câu']
  const subjects=Array.from(new Set(tab.list.map(u=>u.subject)))
  function begin(kind:'new'|'due'|'extra'){
-  const pool=kind==='new'?allowed([...fresh.filter(u=>u.state),...shuffled(fresh.filter(u=>!u.state))]):shuffled(kind==='due'?due:list.filter(u=>u.state))
+  const pool=kind==='new'?allowed([...fresh.filter(u=>u.state),...fresh.filter(u=>!u.state)]):shuffled(kind==='due'?due:list.filter(u=>u.state))
   const selected=pool.slice(0,kind==='new'&&pool.some(u=>u.e.kind==='items')?Math.min(5,count):count)
   start({selected,mode:vocab?mode:'Trộn',learning:kind==='new',repair:hard,all})
  }

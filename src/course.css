@@ -1,0 +1,26 @@
+.pathway{max-width:870px;margin:20px auto;overflow-wrap:anywhere}
+.roadCount,.roadStep{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pathway progress{width:100%;height:8px;accent-color:var(--accent);margin:10px 0 19px}
+.roadNow,.pathway details{border:1px solid var(--line);border-radius:20px;background:var(--surface);margin-bottom:12px}
+.roadNow{padding:clamp(16px,3vw,30px);margin-bottom:28px}
+.roadNow h2{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.pathway p{margin:12px 0 18px}
+.roadNow blockquote{background:var(--side);border-left:4px solid var(--accent);padding:16px;margin:0 0 20px;border-radius:0 12px 12px 0}
+.roadStep{border-top:1px solid var(--line);padding:15px 0;flex-wrap:wrap}
+.roadStep small{display:block;margin-top:4px}
+.pathway details{padding:6px}
+.pathway summary{cursor:pointer;padding:13px;font-weight:750}
+.pathway details button{display:flex;width:100%;padding:12px;text-align:left;gap:12px;border-radius:12px}
+.pathway details button>span{min-width:24px;text-align:center}
+.pathway details button>svg{margin-left:auto;flex:none}
+.pathway [aria-current=step]{background:var(--active);color:var(--accent);font-weight:750}
+button.turnCard,button.turnCard:hover{display:block;width:100%;padding:0;border:0;background:none;perspective:1200px;white-space:normal;margin:16px 0}
+.turnInside{display:grid;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.65,.25,1)}
+.turnCard[aria-pressed=true] .turnInside{transform:rotateY(180deg)}
+.turnFace{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:clamp(210px,32vh,340px);padding:22px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 18px #633a1a0b;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere;text-align:center;white-space:pre-line;font-weight:500;color:var(--ink)}
+.turnFace b{font-size:clamp(22px,3vw,32px);line-height:1.35}
+.turnFace small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.turnBack{transform:rotateY(180deg);background:var(--side)}
+.turnBack b{font-size:22px}
+.courseImage{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){.turnInside{transition:none}}

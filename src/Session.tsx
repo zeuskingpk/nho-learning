@@ -1,3 +1,4 @@
+import {Flip} from './Flip'
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Volume2,X,ArrowRight,ArrowLeft,Check,CircleCheck} from 'lucide-react'
 import type {Entry} from './schema'
@@ -44,7 +45,7 @@ function prompt(t:Task,run:Run):Prompt{
  }
  return {title:v.meaning_vi,hint:'Gõ từ tiếng Anh',answer:v.word,explain}
 }
-export function Session({run,exit}:{run:Run,exit:()=>void}){
+export function Session({run,exit,course}:{run:Run,exit:()=>void,course?:boolean}){
  const [initial]=useState(()=>distanceOrder(run.selected.map(u=>({...u,stage:run.learning&&u.e.kind==='items'?u.state?.level??0:-1,retry:false}))))
  const [queue,setQueue]=useState<Task[]>(initial.result)
  const [total,setTotal]=useState(initial.result.reduce((n,t)=>n+(t.stage<0?1:4-t.stage),0))
@@ -86,7 +87,7 @@ export function Session({run,exit}:{run:Run,exit:()=>void}){
  {current?<Question key={done} task={current} run={run} advance={advance}/>:<div className="studybox sessionEnd">
  <CircleCheck size={40}/><h2 role="status">Đã hoàn thành lượt học</h2>
  <div className="summaryCounts"><div><strong>{stats.ok}</strong><small>Lượt đúng</small></div><div><strong>{stats.wrong}</strong><small>Lượt sai</small></div><div><strong>{stats.skip}</strong><small>Bỏ qua</small></div></div>
- <button className="primary" onClick={exit}>Về Ôn tập</button></div>}
+ <button className="primary" onClick={exit}>{course?'Về lộ trình':'Về Ôn tập'}</button></div>}
  {current&&relaxed&&<small>Ít mục khác nhau nên khoảng cách giữa hai lần gặp lại có thể ngắn hơn 3 câu.</small>}
  </section>
 }
@@ -149,7 +150,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  }
  function next(){
   if(result)advance(result==='correct'?'ok':'wrong')
-  else if(learn)submit(true)
+  else if(learn){if(shown)submit(true);else show(true)}
   else if(q.manual&&!shown)show(true)
   else if(typed)submit()
  }
@@ -182,7 +183,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  }}>
  <div className="row"><small>{t.stage>=0?'L'+t.stage+' · ':''}{q.hint}</small>
  <div className="questionTools"><Favorite id={t.id}/>{!result&&<button onClick={()=>{if(!lock.current)advance('skip')}}>Bỏ qua</button>}</div></div>
- <h2>{q.title}</h2>
+ {learn||q.manual&&!result?<Flip open={shown} turn={show} front={<b>{q.title}</b>} back={<><b>{solution}</b>{card?.type==='formula'&&<Formula value={card.latex}/>}{[explanation,card?.conditions,card?.example].filter(Boolean).join('\n')}</>}/>:<h2>{q.title}</h2>}
  {q.speak&&<button className="sound" onClick={()=>{speak();if(!result)input.current?.focus()}}><Volume2 size={20}/>{typed?'Nghe lại':'Phát âm'}</button>}
  {audio&&<p>Thiết bị chưa phát được giọng Anh. {typed&&t.e.kind==='items'?(q.answer===t.e.data.word?t.e.data.meaning_vi:t.e.data.example_vi):''}</p>}
  {q.choices&&<div className="answers">{q.choices.map((c,i)=><button key={i} disabled={!!result} className={result?i===q.correct?'right':selected===i?'wrong':'':''} onClick={()=>submit(i===q.correct,i)}><b>{'ABCD'[i]}</b><span>{c}</span>{result&&(i===q.correct?<Check size={19}/>:selected===i?<X size={19}/>:null)}</button>)}</div>}
@@ -190,8 +191,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  {q.tiles&&<div className="chips">{q.tiles.map((s,i)=><button key={i} disabled={!!result||picked.includes(i)} onClick={()=>{pick([...picked,i]);type((answer+' '+s).trim())}}>{s}</button>)}<button disabled={!!result} onClick={()=>{pick([]);type('')}}>Làm lại</button></div>}
  <input ref={input} autoFocus autoComplete="off" autoCapitalize="none" spellCheck={false} aria-label="Câu trả lời" placeholder="Gõ câu trả lời…" value={answer} readOnly={!!result} onChange={e=>{type(e.target.value);if(q.tiles)pick([])}}/>
  {!result&&<button className="primary" disabled={!answer.trim()} onClick={()=>submit()}>Kiểm tra</button>}</>}
- {q.manual&&!shown&&!result&&<button className="primary" onClick={()=>show(true)}>Xem đáp án</button>}
- {(learn||shown||result)&&<div ref={feedback} className="feedback" data-result={result} role="status">
+ {result&&<div ref={feedback} className="feedback" data-result={result} role="status">
  {result&&<strong>{result==='correct'?'Chính xác!':result==='typo'?'Gần đúng · kiểm tra lại chính tả':'Chưa đúng'}</strong>}
  {card?.type==='formula'&&<Formula value={card.latex}/>}
  {card?.type==='code'?<pre>{solution}</pre>:<p>{solution}</p>}
@@ -200,6 +200,6 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  {q.manual&&!result&&<><small>Vuốt trái hoặc nhấn ← nếu chưa nhớ.<br/>Vuốt phải hoặc nhấn → nếu đã nhớ.</small>
  {shown&&<div className="ratings"><button className="outline" onClick={()=>submit(false)}><ArrowLeft/>Chưa nhớ</button><button className="primary" onClick={()=>submit(true)}>Đã nhớ<ArrowRight/></button></div>}</>}
  {error&&<p role="alert">Chưa lưu được. Vui lòng thử lại.</p>}
- {(result||learn)&&<button className="primary" onClick={next}>{learn?'Đã làm quen':'Tiếp tục'}<ArrowRight size={18}/></button>}
+ {(result||learn&&shown)&&<button className="primary" onClick={next}>{learn?'Đã làm quen':'Tiếp tục'}<ArrowRight size={18}/></button>}
  </div>
 }

@@ -1,0 +1,14 @@
+.research,.researchLink{margin-top:20px;overflow-wrap:anywhere}
+.research a,.researchLink,.research summary{color:var(--accent);font-weight:700;cursor:pointer}
+.research a:hover,.researchLink:hover,.research summary:hover{text-decoration:underline}
+.research svg{flex:none}
+.research label{display:block;margin-top:20px;font-weight:700}
+.research select,.research input{display:block;width:100%;min-width:0;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px}
+.research label select{margin-top:6px}
+.researchFilters,.researchList{display:grid;gap:12px;margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.researchFilters input{grid-column:1/-1}
+.research article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.research h3,.research p{margin:6px 0}
+.research summary{padding:10px 0}
+.research details div{padding-bottom:10px}
+@media(max-width:760px){.researchList{grid-template-columns:minmax(0,1fr)}.research article{padding:14px}}

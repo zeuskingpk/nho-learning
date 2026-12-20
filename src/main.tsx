@@ -1,3 +1,7 @@
+import {Course,useCourse} from './Course'
+import {Anna} from './Anna'
+import {Study} from './Study'
+import {Research} from './Research'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {useWidget} from './native'
 import {Toeic} from './Toeic'
@@ -61,7 +65,8 @@ function Library({store,upload}:{store:Store,upload:()=>void}){
   </section>
 }
 function App(){
-  const {state:store,failed}=useLibrary()
+  const {state:raw,failed}=useLibrary()
+  const {store,units,failed:courseFailed}=useCourse(raw)
   const [target,setTarget]=useState<string>()
   const [notice,tell]=useState('')
   const [session,bump]=useState(0)
@@ -99,7 +104,7 @@ function App(){
     document.title = page.title+' · Nhớ'
     tell('')
     window.scrollTo(0,0)
-  },[page])
+  },[page,path])
   useEffect(()=>{
     document.documentElement.dataset.theme = theme
     try {localStorage.setItem('theme',theme)} catch { /* session only */ }
@@ -114,7 +119,7 @@ function App(){
     </aside>
     <main>
       <header>
-        <div><h1>{page.title}</h1><TodayDate/></div>
+        <div><h1>{path==='/lo-trinh'?'Lộ trình':path==='/khoa-f'?'Khóa F':path==='/hoc-ngay'?'Học ngay':path==='/hoc-lieu'?'Học liệu':page.title}</h1><TodayDate/></div>
         <div className="actions">
           <div className="streak" title="Chuỗi ngày có hoạt động học" aria-label={daily.chain+' ngày học liên tiếp'}><Flame size={18}/>{daily.chain} <span>ngày</span></div>
           <Focus store={store} notify={tell}/>
@@ -128,7 +133,12 @@ function App(){
       {due(store)&&<button className="outline" onClick={()=>open('settings')}>Đã 7 ngày hoặc hơn · Sao lưu ngay</button>}
       {notice&&<button className="notice" onClick={()=>tell('')}>{notice}<X size={16}/></button>}
       <Favorites.Provider value={store.favorites}>
+       {courseFailed&&<p role="alert">Chưa tải được khóa học. <button onClick={()=>location.reload()}>Tải lại</button></p>}
       <Routes>
+        <Route path="/lo-trinh" element={<Course store={store} units={units} tests={tests}/>}/>
+        <Route path="/khoa-f" element={<Anna/>}/>
+        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={<Navigate replace to="/lo-trinh"/>}/>
+        <Route path="/hoc-lieu" element={<Research/>}/>
         <Route path="/" element={<><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
         <Route path="/toeic" element={<Toeic store={store} tests={tests} upload={()=>open('import')}/>}/>
         <Route path="/bo-the" element={<Decks store={store} upload={id=>open('import',id)}/>}/>
@@ -144,13 +154,16 @@ function App(){
       </div>
       {panel==='settings'?<>
         <Exam key={'exam'+session+JSON.stringify(store.plan)} store={store} done={()=>{tell('Đã lưu mục tiêu TOEIC.');dialog.current?.close()}}/>
+        <p>Thư viện riêng</p>
+        <Link to="/thu-vien" onClick={()=>dialog.current?.close()}>Học liệu bổ sung</Link>
+        <Link to="/hoc-lieu" onClick={()=>dialog.current?.close()}>Danh mục và ghi công</Link>
         <p>Giao diện</p>
         {themes.map(({id,name,icon:Icon})=>
           <button className="choice" key={id} aria-pressed={theme===id} onClick={()=>setTheme(id)}>
             <Icon size={20}/>{name}
           </button>)}
-        <BackupPanel key={session} store={store} theme={theme} finish={t=>{if(t!=='sync')setTheme(t);tell(t==='sync'?'Đã đồng bộ kho riêng.':'Đã khôi phục kho học liệu.');dialog.current?.close()}}/>
-      </>:<Importer key={session} store={store} target={target} done={msg=>{tell(msg);dialog.current?.close()}}/>}
+        <BackupPanel key={session} store={raw} theme={theme} finish={t=>{if(t!=='sync')setTheme(t);tell(t==='sync'?'Đã đồng bộ kho riêng.':'Đã khôi phục kho học liệu.');dialog.current?.close()}}/>
+      </>:<Importer key={session} store={raw} target={target} done={msg=>{tell(msg);dialog.current?.close()}}/>}
     </dialog>
   </>
 }

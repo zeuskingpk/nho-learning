@@ -24,6 +24,6 @@ export default defineConfig({
         src: size + '.png', sizes: size + 'x' + size, type: 'image/png'
       }))
     },
-    workbox: { globPatterns: ['**/*.{html,js,css,svg,png,wav,woff2,webmanifest}'] }
+    workbox: { maximumFileSizeToCacheInBytes: 5000000, globPatterns: ['course/*.{json,jpg,mp3}','study/*.{json,md}','**/*.{html,js,css,svg,png,wav,woff2,webmanifest}'] }
   })]
 })

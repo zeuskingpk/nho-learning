@@ -28,7 +28,7 @@ export function Picture({q}:{q:Question}){
 const clips=new Dexie('nho-audio')
 clips.version(1).stores({tracks:''})
 const tracks=clips.table<Blob,string>('tracks')
-const sample=(name:string)=>/^nho-demo-[1-4]\.wav$/.test(name)
+const sample=(name:string)=>/^course\/[1-4]\.\d{1,2}[abc]?\.mp3$/.test(name)||/^nho-demo-[1-4]\.wav$/.test(name)
 const basename=(name:string)=>name.split(/[\\/]/).pop()||name
 export function AudioFiles({questions,refresh}:{questions:Question[],refresh?:()=>void}){
  const names=[...new Set(questions.flatMap(q=>q.part<=4&&q.audio_file&&!sample(q.audio_file)?[q.audio_file]:[]))]

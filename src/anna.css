@@ -1,0 +1,18 @@
+.anna{margin-top:20px;overflow-wrap:anywhere}
+.anna a{color:var(--accent);font-weight:700}
+.annaGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));margin:14px 0 24px}
+.annaGrid a,.anna article{display:block;padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:16px}
+.annaGrid a{font-weight:500;color:var(--ink)}
+.annaGrid a:hover,.annaTabs [aria-pressed=true]{background:var(--active);color:var(--accent);border-color:var(--accent)}
+.annaGrid strong,.anna small{display:block;margin:4px 0}
+.anna h2{margin:12px 0}
+.anna article{margin:12px 0;min-width:0}
+.annaTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.annaTabs button{border:1px solid var(--line);padding:8px 12px;border-radius:12px;white-space:normal;text-align:left}
+.annaTabs button[aria-pressed=true]{opacity:1}
+.anna input,.anna select{border-radius:10px;background:var(--surface);color:inherit;padding:11px;border:1px solid var(--line);font:inherit;display:block;margin-top:12px;width:100%;min-width:0}
+.annaResult{padding:12px;margin-top:12px;background:var(--side);border-radius:10px}
+.anna audio,.anna img{width:100%;max-width:100%}
+.annaPaper>div{min-width:0}
+.annaQuiz{margin:18px 0}
+@media(min-width:950px){.annaPaper:has(img){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px;align-items:start}.annaPaper:has(img) .annaQuiz{position:sticky;top:12px;max-height:85vh;overflow:auto}}
