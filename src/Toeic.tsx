@@ -1,3 +1,4 @@
+import {remember} from './bookmark'
 import {useEffect,useRef,useState} from 'react'
 import {Link,useSearchParams,useLocation,useNavigate} from 'react-router-dom'
 import {ArrowRight,BookOpen,Clock3,Import,NotebookPen,Play,Search,X} from 'lucide-react'
@@ -17,6 +18,9 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
  const runId=params.get('run')
  const {attempts,mistakes}=tests
  const active=attempts.find(a=>a.id===runId)
+ useEffect(()=>{
+  if(active?.testId.startsWith('course:'))remember({lesson:active.testId.slice(7)})
+ },[active?.id,active?.finished])
  const [selected,select]=useState<Paper>()
  const [mode,choose]=useState<'practice'|'exam'>('practice')
  const [status,filter]=useState(0)

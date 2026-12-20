@@ -1,5 +1,6 @@
 import {Flip} from './Flip'
 import {useState,useEffect} from 'react'
+import {remember} from './bookmark'
 import {Link,useSearchParams} from 'react-router-dom'
 import './anna.css'
 
@@ -37,7 +38,7 @@ export function Anna(){
 function Vocab({unit:[id,title]}:{unit:Unit}){
  const {data,failed}=useJSON<Lesson>('v'+id)
  const [params]=useSearchParams()
- const [tab,select]=useState(params.get('tab')==='1'?1:0),[i,go]=useState(0),[open,flip]=useState(false)
+ const [tab,select]=useState([1,2,3].includes(Number(params.get('tab')))?Number(params.get('tab')):0),[i,go]=useState(0),[open,flip]=useState(false)
  if(!data)return <p>{failed?'Không đọc được bài.':'Đang mở…'}</p>
  const [w,v,pos,ipa,en,vi]=data.words[i]
  const groups=[[],data.qs.filter(q=>q[2].match(/^[a-t]$/)&&Object.keys(q[3]).length),data.qs.filter(q=>q[3].A),data.qs.filter(q=>!Object.keys(q[3]).length)]
@@ -58,7 +59,10 @@ function Quiz({name,list,after}:{name:string,list:Q[],after?:React.ReactNode}){
  const [state,set]=useState<Attempt>(()=>{try{return JSON.parse(localStorage.getItem(key)||'null')||init()}catch{return init()}})
  const [warn,warning]=useState(false)
  const {values,done}=state
- function update(v:Attempt){set(v);try{localStorage.setItem(key,JSON.stringify(v))}catch{warning(true)}}
+ function update(v:Attempt){
+  const lesson=name.startsWith('v')?name.split('-')[0]:'l'+(10+Number(name.split('.')[0]))
+  remember({lesson,quiz:v.done?undefined:name})
+  set(v);try{localStorage.setItem(key,JSON.stringify(v))}catch{warning(true)}}
  const correct=list.filter((q,j)=>right(q,values[j])).length
  return <div className="annaQuiz">
  <p role="status">{done?'Đúng '+correct+' / '+list.length:'Đã trả lời '+values.filter(v=>v.trim()).length+' / '+list.length}</p>
@@ -98,7 +102,8 @@ const fillPositions:Record<string,string[]>={
  '1.4':['1A · ô 1','1A · ô 2','1A · ô 3','1B','1C · ô 1','1C · ô 2','2A · ô 1','2A · ô 2','2B · ô 1','2B · ô 2','2C']
 }
 function Listening({f}:{f:number}){
- const [j,pick]=useState(0)
+ const [params]=useSearchParams()
+ const [j,pick]=useState(()=>Math.max(0,groups[f].findIndex(([file])=>file===params.get('file'))))
  const [file,n,letters,pages]=groups[f][j]
  const abc=f===12||f===13&&j<3||f===11&&[1,3].includes(j)?'ABC':'ABCD'
  const list:Q[]=Array.from(letters,(k,i)=>[n+i,'Chọn đáp án',k,Object.fromEntries(Array.from(abc,c=>[c,''])),''])

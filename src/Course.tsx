@@ -1,3 +1,4 @@
+import {bookmark,remember} from './bookmark'
 import {useEffect,useState,useMemo} from 'react'
 import {Link,useNavigate,useSearchParams} from 'react-router-dom'
 import {ArrowRight,CheckCircle2,ChevronRight,BookOpen} from 'lucide-react'
@@ -28,23 +29,39 @@ export function useCourse(raw:Store){
  },[raw,bundle])
  return {store,units:bundle?.units??[],failed}
 }
-export function Course({store,units,tests}:{store:Store,units:Lesson[],tests:Tests}){
+function Launch({open}:{open:()=>void}){
+ useEffect(()=>{open()},[])
+ return <p>Đang mở bài học…</p>
+}
+export function Course({store,units,tests,direct}:{direct?:boolean,store:Store,units:Lesson[],tests:Tests}){
  const [params,set]=useSearchParams()
  const navigate=useNavigate()
- const [run,start]=useState<Run>()
+ const [run,start]=useState<Run & {lesson:string}>()
+ const [mark]=useState(bookmark)
  const [busy,lock]=useState(false)
  const [error,warn]=useState(false)
  const today=vietnamDate(new Date())
  const states=useMemo(()=>progress(store.events,today),[store.events,today])
  const id=params.get('bai')
- useEffect(()=>{window.scrollTo(0,0);start(undefined)},[id])
+ useEffect(()=>{window.scrollTo(0,0)},[id])
  if(!units.length)return <p>Đang mở khóa học…</p>
  const learned=(id:string)=>states.get('items:'+id)?.level===4
  const history=(u:Lesson)=>tests.attempts.filter(a=>a.testId==='course:'+u.id)
  const passed=(u:Lesson)=>history(u).some(a=>a.finished&&score(a).correct>=a.questions.length*.8)
  const done=(u:Lesson)=>u.words.every(learned)&&passed(u)
  const next=units.find(u=>!done(u))
- const u=units.find(l=>l.id===id)??next??units[units.length-1]
+ const active=(l:Lesson)=>history(l).some(a=>!a.finished)
+ const saved=units.find(l=>l.id===mark?.lesson&&(!done(l)||active(l)||mark.quiz))
+ function recent(){
+  const byEvent=new Map<string,Lesson>()
+  for(const l of units){
+   if(!done(l))for(const w of l.words)byEvent.set('items:'+w,l)
+   for(const a of history(l))if(!a.finished||!done(l))byEvent.set(a.id,l)
+  }
+  const event=store.events.filter(e=>(e.test||e.study&&e.study.stage>=0)&&byEvent.has(e.itemId)).sort((a,b)=>b.at.localeCompare(a.at))[0]
+  return event&&byEvent.get(event.itemId)
+ }
+ const u=(direct?saved??recent():units.find(l=>l.id===id))??next??units[units.length-1]
  const pos=units.indexOf(u)
  const completed=units.filter(done).length
  const attempts=history(u)
@@ -65,7 +82,9 @@ export function Course({store,units,tests}:{store:Store,units:Lesson[],tests:Tes
  const fresh=words.filter(w=>w.state?.level!==4)
  const due=[...states.values()].filter(s=>s.schedule&&s.schedule.due<=today).length
  function study(){
-  start({all:words,selected:(fresh.length?fresh:words).slice(0,5),mode:'Trộn',learning:!!fresh.length,repair:false})
+  const queue=direct&&saved?mark?.queue:undefined
+  const pending=queue?.flatMap(id=>fresh.filter(w=>w.id===id))??[]
+  start({lesson:u.id,all:words,ordered:!!pending.length,selected:pending.length?pending:(fresh.length?fresh:words).slice(0,5),mode:'Trộn',learning:!!fresh.length,repair:false})
  }
  async function exam(){
   if(busy)return
@@ -73,10 +92,23 @@ export function Course({store,units,tests}:{store:Store,units:Lesson[],tests:Tes
   try{
    const runId=current?.id??crypto.randomUUID()
    if(!current)await command(runId,{type:'start',testId:'course:'+u.id,title:'Bài '+(pos+1)+' · '+u.title,questions,mode:'practice',seconds:0})
-   navigate('/toeic?run='+runId)
+   navigate('/toeic?run='+runId,{replace:direct})
   }catch{warn(true)}finally{lock(false)}
  }
- if(run)return <Session run={run} exit={()=>start(undefined)} course/>
+ if(run)return <Session lesson={'Bài '+(units.findIndex(l=>l.id===run.lesson)+1)+' · '+units.find(l=>l.id===run.lesson)?.title} run={run} onQueue={queue=>{if(run.learning)remember({lesson:run.lesson,queue})}} exit={()=>{
+  if(direct)navigate('/lo-trinh?bai='+run.lesson,{replace:true})
+  else start(undefined)
+ }} course/>
+ function open(){
+  const quiz=saved&&typeof mark?.quiz==='string'?mark.quiz:''
+  if(/^v\d+-[123]$/.test(quiz))return navigate('/khoa-f?bai='+u.id.slice(1)+'&tab='+quiz.slice(-1),{replace:true})
+  if(/^[1-4]\.\d+[a-z]?$/.test(quiz))return navigate('/khoa-f?nghe='+u.id.slice(1)+'&file='+quiz,{replace:true})
+  if(current&&!(saved&&mark?.queue?.length))return exam()
+  if(fresh.length)return study()
+  if(!done(u)||current)return exam()
+  navigate('/lo-trinh',{replace:true})
+ }
+ if(direct&&!error)return <Launch open={open}/>
  const link=(l:Lesson)=>set({bai:l.id})
  const vocab=u.id.startsWith('v')
  return <section className="pathway">

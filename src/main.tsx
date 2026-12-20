@@ -138,7 +138,7 @@ function App(){
       <Routes>
         <Route path="/lo-trinh" element={ready?<Course store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/khoa-f" element={<Anna/>}/>
-        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={<Navigate replace to="/lo-trinh"/>}/>
+        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={ready?<Course key="direct" direct store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/hoc-lieu" element={<Research/>}/>
         <Route path="/" element={<><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
         <Route path="/toeic" element={<Toeic store={store} tests={tests} upload={()=>open('import')}/>}/>

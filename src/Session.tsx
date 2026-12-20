@@ -9,7 +9,7 @@ import {Steps} from './Review'
 import {Favorite} from './Favorite'
 
 export type Unit={id:string,word:string,group:string,subject:string,state?:Progress,e:Extract<Entry,{kind:'items'|'points'|'cards'}>}
-export type Run={selected:Unit[],all:Unit[],mode:string,learning:boolean,repair:boolean}
+export type Run={ordered?:boolean,selected:Unit[],all:Unit[],mode:string,learning:boolean,repair:boolean}
 type Task=Unit&{stage:number,retry:boolean}
 type Prompt={title:string,hint:string,answer:string,explain:string,choices?:string[],correct?:number,speak?:string,tiles?:string[],manual?:boolean}
 function prompt(t:Task,run:Run):Prompt{
@@ -45,9 +45,12 @@ function prompt(t:Task,run:Run):Prompt{
  }
  return {title:v.meaning_vi,hint:'Gõ từ tiếng Anh',answer:v.word,explain}
 }
-export function Session({run,exit,course}:{run:Run,exit:()=>void,course?:boolean}){
- const [initial]=useState(()=>distanceOrder(run.selected.map(u=>({...u,stage:run.learning&&u.e.kind==='items'?u.state?.level??0:-1,retry:false}))))
+export function Session({run,exit,course,onQueue,lesson}:{lesson?:string,onQueue?:(ids:string[])=>void,run:Run,exit:()=>void,course?:boolean}){
+ const [initial]=useState(()=>{const tasks=run.selected.map(u=>({...u,stage:run.learning&&u.e.kind==='items'?u.state?.level??0:-1,retry:false}))
+  return run.ordered?{result:tasks,relaxed:0}:distanceOrder(tasks)
+ })
  const [queue,setQueue]=useState<Task[]>(initial.result)
+ useLayoutEffect(()=>{onQueue?.(queue.map(t=>t.id))},[queue])
  const [total,setTotal]=useState(initial.result.reduce((n,t)=>n+(t.stage<0?1:4-t.stage),0))
  const [relaxed,relax]=useState(initial.relaxed>0)
  const history=useRef<Task[]>([])
@@ -81,6 +84,7 @@ export function Session({run,exit,course}:{run:Run,exit:()=>void,course?:boolean
  },[])
  useLayoutEffect(()=>{if(!current)window.scrollTo(0,0)},[current])
  return <section className="session">
+ {lesson&&<small>{lesson}</small>}
  <div className="row"><strong>{run.learning?'Học mới':run.repair?'Ôn từ khó':'Ôn tập'} · {current?done+1:done}/{total}</strong>{current&&<button onClick={exit}><X size={18}/>Kết thúc</button>}</div>
  <progress aria-label="Tiến độ lượt học" value={done} max={total}/>
  {current&&current.stage>=0&&<Steps stage={current.stage}/>}
