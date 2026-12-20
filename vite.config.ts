@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({mode})=>({
   base: './',
   build: {
     assetsInlineLimit: 0,
@@ -15,6 +15,7 @@ export default defineConfig({
       return html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
     }
   }, react(), VitePWA({
+    disable: mode==='android',
     registerType: 'autoUpdate',
     injectRegister: 'script',
     manifest: {
@@ -26,4 +27,4 @@ export default defineConfig({
     },
     workbox: { maximumFileSizeToCacheInBytes: 5000000, globPatterns: ['course/*.{json,jpg,mp3}','study/*.{json,md}','**/*.{html,js,css,svg,png,wav,woff2,webmanifest}'] }
   })]
-})
+}))

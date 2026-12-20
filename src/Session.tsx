@@ -1,3 +1,4 @@
+import {native,study,useStudyBack} from './native'
 import {Flip} from './Flip'
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Volume2,X,ArrowRight,ArrowLeft,Check,CircleCheck} from 'lucide-react'
@@ -46,6 +47,7 @@ function prompt(t:Task,run:Run):Prompt{
  return {title:v.meaning_vi,hint:'Gõ từ tiếng Anh',answer:v.word,explain}
 }
 export function Session({run,exit,course,onQueue,lesson}:{lesson?:string,onQueue?:(ids:string[])=>void,run:Run,exit:()=>void,course?:boolean}){
+ useStudyBack(exit)
  const [initial]=useState(()=>{const tasks=run.selected.map(u=>({...u,stage:run.learning&&u.e.kind==='items'?u.state?.level??0:-1,retry:false}))
   return run.ordered?{result:tasks,relaxed:0}:distanceOrder(tasks)
  })
@@ -127,6 +129,10 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  const solution=concise?vocab.word+' · '+vocab.ipa+' · '+vocab.meaning_vi:q.answer
  const explanation=concise?vocab.example_en+'\n'+vocab.example_vi:q.explain
  function speak(){
+  if(native&&q.speak){
+   study.speak({text:q.speak}).catch(()=>fallback(true))
+   return
+  }
   if(!q.speak||!window.speechSynthesis)return fallback(true)
   const voice=new SpeechSynthesisUtterance(q.speak)
   voice.lang='en-US'
@@ -138,7 +144,10 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  useEffect(()=>{
   window.scrollTo(0,0)
   if(typed&&q.speak)speak()
-  return ()=>window.speechSynthesis?.cancel()
+  return ()=>{
+   if(native)void study.silence().catch(()=>{})
+   else window.speechSynthesis?.cancel()
+  }
  },[])
  async function submit(ok?:boolean,index?:number){
   if(result||lock.current)return

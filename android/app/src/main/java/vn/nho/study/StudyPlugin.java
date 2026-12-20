@@ -1,6 +1,8 @@
 package vn.nho.study;
 
 import android.content.Intent;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.app.Activity;
 import androidx.activity.result.ActivityResult;
 import com.getcapacitor.Plugin;
@@ -13,6 +15,60 @@ import java.nio.charset.StandardCharsets;
 
 @CapacitorPlugin(name = "Study")
 public class StudyPlugin extends Plugin {
+    private TextToSpeech voice;
+    private PluginCall pending;
+    private boolean ready;
+
+    @PluginMethod public void speak(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            if (pending != null) pending.resolve();
+            pending = call;
+            if (ready) { pronounce(); return; }
+            if (voice != null) return;
+            voice = new TextToSpeech(getContext().getApplicationContext(), status -> {
+                if (voice == null) return;
+                ready = status == TextToSpeech.SUCCESS && voice.setLanguage(Locale.US) >= 0;
+                if (!ready) {
+                    voice.shutdown();
+                    voice = null;
+                    if (pending != null) pending.reject("English voice unavailable");
+                    pending = null;
+                    return;
+                }
+                voice.setSpeechRate(0.9f);
+                pronounce();
+            });
+        });
+    }
+
+    private void pronounce() {
+        PluginCall call = pending;
+        pending = null;
+        if (call == null) return;
+        String text = call.getString("text", "");
+        if (voice.speak(text, TextToSpeech.QUEUE_FLUSH, null, call.getCallbackId()) == TextToSpeech.ERROR)
+            call.reject("Speech unavailable");
+        else call.resolve();
+    }
+
+    private void silence() {
+        if (pending != null) pending.resolve();
+        pending = null;
+        if (voice != null) voice.stop();
+    }
+
+    @PluginMethod public void silence(PluginCall call) {
+        getActivity().runOnUiThread(() -> { silence(); call.resolve(); });
+    }
+
+    @Override protected void handleOnPause() { silence(); }
+    @Override protected void handleOnDestroy() {
+        silence();
+        if (voice != null) voice.shutdown();
+        voice = null;
+        ready = false;
+    }
+
     @PluginMethod public void update(PluginCall call) {
         getContext().getSharedPreferences("nho", 0).edit()
             .putString("summary", call.getString("summary", "")).apply();

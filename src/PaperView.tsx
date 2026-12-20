@@ -1,3 +1,4 @@
+import {useStudyBack} from './native'
 import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,Clock3,Flag,X,Grid2X2} from 'lucide-react'
 import {reasons,type TestAction} from './schema'
@@ -17,6 +18,7 @@ function time(ms:number){
  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
 }
 export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistakes:Mistake[],exit:()=>void}){
+ useStudyBack(exit)
  const [now,tick]=useState(Date.now)
  const [review,setReview]=useState(0)
  const [notice,tell]=useState('')

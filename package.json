@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "android": "npm run build && cap sync android",
+    "android": "npm run build -- --mode android && cap sync android",
     "test": "vitest run",
     "schemas": "node docs/generate.mjs",
     "dev": "vite",
