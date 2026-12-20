@@ -1,0 +1,404 @@
+{
+ "code": "G8",
+ "title": "Đại từ, mạo từ và lượng từ",
+ "tip": "Phân biệt chủ ngữ, tân ngữ, từ sở hữu trước danh từ và đại từ sở hữu đứng riêng. Dùng a hoặc an theo âm đầu của từ kế tiếp. Many và few đi với danh từ đếm được số nhiều, much và little đi với danh từ không đếm được.",
+ "examples": [
+  [
+   "This is her desk.",
+   "Đây là bàn của cô ấy."
+  ],
+  [
+   "That one is hers.",
+   "Cái kia là của cô ấy."
+  ],
+  [
+   "We have little time.",
+   "Chúng ta có ít thời gian."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G8-001",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ architect to join our regional team.",
+   "options": {
+    "A": "an",
+    "B": "many",
+    "C": "a",
+    "D": "these"
+   },
+   "answer": "A",
+   "explanation_vi": "Architect là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-002",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "How _____ suppliers did the branch register in May?",
+   "options": {
+    "A": "many",
+    "B": "much",
+    "C": "each",
+    "D": "every"
+   },
+   "answer": "A",
+   "explanation_vi": "Suppliers đếm được và ở số nhiều nên hỏi how many.",
+   "trap_vi": "Much dùng với danh từ không đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-003",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new architect was surprised by how _____ equipment the office had to manage.",
+   "options": {
+    "A": "much",
+    "B": "many",
+    "C": "several",
+    "D": "few"
+   },
+   "answer": "A",
+   "explanation_vi": "Equipment trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-004",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The accountant asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "their",
+    "B": "theirs",
+    "C": "them",
+    "D": "they"
+   },
+   "answer": "A",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-005",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ inspector to join our regional team.",
+   "options": {
+    "A": "these",
+    "B": "many",
+    "C": "an",
+    "D": "a"
+   },
+   "answer": "C",
+   "explanation_vi": "Inspector là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-006",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "How _____ requests did the branch register in May?",
+   "options": {
+    "A": "every",
+    "B": "much",
+    "C": "many",
+    "D": "each"
+   },
+   "answer": "C",
+   "explanation_vi": "Requests đếm được và ở số nhiều nên hỏi how many.",
+   "trap_vi": "Much dùng với danh từ không đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-007",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new editor was surprised by how _____ advice the office had to manage.",
+   "options": {
+    "A": "several",
+    "B": "few",
+    "C": "much",
+    "D": "many"
+   },
+   "answer": "C",
+   "explanation_vi": "Advice trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-008",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The inspector asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "their",
+    "B": "they",
+    "C": "theirs",
+    "D": "them"
+   },
+   "answer": "A",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-009",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ editor to join our regional team.",
+   "options": {
+    "A": "an",
+    "B": "many",
+    "C": "a",
+    "D": "these"
+   },
+   "answer": "A",
+   "explanation_vi": "Editor là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-010",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "How _____ orders did the branch register in May?",
+   "options": {
+    "A": "many",
+    "B": "every",
+    "C": "each",
+    "D": "much"
+   },
+   "answer": "A",
+   "explanation_vi": "Orders đếm được và ở số nhiều nên hỏi how many.",
+   "trap_vi": "Much dùng với danh từ không đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-011",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new operator was surprised by how _____ traffic the office had to manage.",
+   "options": {
+    "A": "many",
+    "B": "few",
+    "C": "several",
+    "D": "much"
+   },
+   "answer": "D",
+   "explanation_vi": "Traffic trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-012",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The engineer asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "them",
+    "B": "theirs",
+    "C": "their",
+    "D": "they"
+   },
+   "answer": "C",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-013",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ assistant to join our regional team.",
+   "options": {
+    "A": "many",
+    "B": "these",
+    "C": "an",
+    "D": "a"
+   },
+   "answer": "C",
+   "explanation_vi": "Assistant là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-014",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "How _____ applications did the branch register in May?",
+   "options": {
+    "A": "many",
+    "B": "much",
+    "C": "every",
+    "D": "each"
+   },
+   "answer": "A",
+   "explanation_vi": "Applications đếm được và ở số nhiều nên hỏi how many.",
+   "trap_vi": "Much dùng với danh từ không đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-015",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new engineer was surprised by how _____ luggage the office had to manage.",
+   "options": {
+    "A": "few",
+    "B": "many",
+    "C": "several",
+    "D": "much"
+   },
+   "answer": "D",
+   "explanation_vi": "Luggage trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-016",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The editor asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "their",
+    "B": "them",
+    "C": "theirs",
+    "D": "they"
+   },
+   "answer": "A",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-017",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ organizer to join our regional team.",
+   "options": {
+    "A": "an",
+    "B": "a",
+    "C": "these",
+    "D": "many"
+   },
+   "answer": "A",
+   "explanation_vi": "Organizer là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-018",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "How _____ invoices did the branch register in May?",
+   "options": {
+    "A": "much",
+    "B": "many",
+    "C": "every",
+    "D": "each"
+   },
+   "answer": "B",
+   "explanation_vi": "Invoices đếm được và ở số nhiều nên hỏi how many.",
+   "trap_vi": "Much dùng với danh từ không đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-019",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new assistant was surprised by how _____ information the office had to manage.",
+   "options": {
+    "A": "many",
+    "B": "few",
+    "C": "much",
+    "D": "several"
+   },
+   "answer": "C",
+   "explanation_vi": "Information trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G8-020",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The assistant asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "them",
+    "B": "their",
+    "C": "they",
+    "D": "theirs"
+   },
+   "answer": "B",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

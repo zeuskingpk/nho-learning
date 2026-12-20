@@ -1,0 +1,481 @@
+{
+ "code": "T2",
+ "title": "Đề thi thử Reading 02",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 5,
+ "questions": [
+  {
+   "id": "new-T2-081",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which room is reserved for participants with prior experience?",
+   "options": {
+    "A": "Room C",
+    "B": "Room A",
+    "C": "Room D",
+    "D": "Room B"
+   },
+   "answer": "A",
+   "explanation_vi": "Phòng C chỉ dành cho người có kinh nghiệm.",
+   "trap_vi": "Lớp lặp lại vào buổi chiều ở phòng D dành cho người mới.",
+   "evidence": [
+    "Room C • Experienced participants only"
+   ],
+   "passage_id": "text-T2-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-082",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Where can Tariq attend Bookkeeping after the call?",
+   "options": {
+    "A": "Room A",
+    "B": "Room B",
+    "C": "Room D",
+    "D": "Room C"
+   },
+   "answer": "C",
+   "explanation_vi": "Buổi sáng đã bắt đầu trước khi người học tới. Phòng D lặp lại chương trình đó.",
+   "trap_vi": "Phòng A đúng chủ đề nhưng sai giờ.",
+   "evidence": [
+    "I can get to the center by 9:55.",
+    "3:00 – 4:30   Bookkeeping • Room D"
+   ],
+   "passage_id": "text-T2-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-083",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which workshop will both employees attend?",
+   "options": {
+    "A": "Time Management",
+    "B": "Bookkeeping",
+    "C": "Customer Care",
+    "D": "Stock Control"
+   },
+   "answer": "C",
+   "explanation_vi": "Họ đồng ý cùng học ở phòng B, tức Customer Care.",
+   "trap_vi": "Không có dấu hiệu cả hai học ở phòng D.",
+   "evidence": [
+    "Customer Care • Room B",
+    "I have already booked the workshop in Room B.",
+    "Yes, I will sign up for those two"
+   ],
+   "passage_id": "text-T2-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-084",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What will Tariq qualify for at reception?",
+   "options": {
+    "A": "A private lesson",
+    "B": "A parking permit",
+    "C": "A beginner test",
+    "D": "A lunch voucher"
+   },
+   "answer": "D",
+   "explanation_vi": "Đăng ký hai buổi đáp ứng điều kiện nhận phiếu ăn.",
+   "trap_vi": "Thẻ nhân viên phục vụ hoàn phí.",
+   "evidence": [
+    "two or more workshops will receive a lunch voucher",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-T2-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-085",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is an employee card needed?",
+   "options": {
+    "A": "To obtain reimbursement",
+    "B": "To enter Room C",
+    "C": "To meet a client",
+    "D": "To register online"
+   },
+   "answer": "A",
+   "explanation_vi": "Thẻ giúp yêu cầu phòng ban thanh toán lại học phí.",
+   "trap_vi": "Không phải giấy vào lớp.",
+   "evidence": [
+    "claim the training fee from our department."
+   ],
+   "passage_id": "text-T2-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-086",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What must guests do to secure a shuttle seat?",
+   "options": {
+    "A": "Pay for a courtyard room",
+    "B": "Reserve it one day in advance",
+    "C": "Show a rental agreement",
+    "D": "Stay for at least five nights"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần đặt chỗ trước một ngày.",
+   "trap_vi": "Điều kiện miễn phí không phải điều kiện đặt chỗ.",
+   "evidence": [
+    "Shuttle seats must be booked one day in advance."
+   ],
+   "passage_id": "text-T2-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-087",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Why did the guest write to the hotel?",
+   "options": {
+    "A": "To apply for a corporate account",
+    "B": "To request a different hotel",
+    "C": "To modify a reservation",
+    "D": "To dispute a past bill"
+   },
+   "answer": "C",
+   "explanation_vi": "Khách thay đổi ngày đi và dịch vụ bổ sung.",
+   "trap_vi": "Khách giữ nguyên hạng phòng.",
+   "evidence": [
+    "Please move my departure date one day later"
+   ],
+   "passage_id": "text-T2-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-088",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "On what date will the guest now leave?",
+   "options": {
+    "A": "October 11",
+    "B": "October 8",
+    "C": "October 12",
+    "D": "October 10"
+   },
+   "answer": "C",
+   "explanation_vi": "Ngày đi cũ là 11, lùi một ngày thành 12.",
+   "trap_vi": "Ngày đến không đổi.",
+   "evidence": [
+    "Departure: October 11",
+    "move my departure date one day later"
+   ],
+   "passage_id": "text-T2-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-089",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "What will the revised stay cost, including the requested transportation?",
+   "options": {
+    "A": "$300",
+    "B": "$420",
+    "C": "$464",
+    "D": "$400"
+   },
+   "answer": "D",
+   "explanation_vi": "4 đêm phòng tiêu chuẩn với giá 100 đô mỗi đêm. Bỏ đỗ xe và đủ điều kiện miễn phí xe sân bay.",
+   "trap_vi": "Không cộng 20 đô khi ở ít nhất ba đêm.",
+   "evidence": [
+    "A standard room costs $100 per night.",
+    "Arrival: October 8\nDeparture: October 11",
+    "at least three nights",
+    "one day later",
+    "remove the parking charge"
+   ],
+   "passage_id": "text-T2-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-090",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How does the guest plan to reach the hotel?",
+   "options": {
+    "A": "By subway",
+    "B": "By hotel shuttle",
+    "C": "By rental car",
+    "D": "On foot"
+   },
+   "answer": "B",
+   "explanation_vi": "Khách yêu cầu đặt chỗ xe từ sân bay.",
+   "trap_vi": "Thuê xe là phương án đã bỏ.",
+   "evidence": [
+    "reserve a seat on the shuttle from the airport."
+   ],
+   "passage_id": "text-T2-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-091",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What does the coordinator include with the reply?",
+   "options": {
+    "A": "A list of local hotels",
+    "B": "A station map",
+    "C": "A sample lesson",
+    "D": "A link for paying tuition"
+   },
+   "answer": "D",
+   "explanation_vi": "Điều phối viên đính kèm đường dẫn thanh toán.",
+   "trap_vi": "Chỉ đường bằng chữ chứ không có bản đồ.",
+   "evidence": [
+    "A link to our secure payment page is attached."
+   ],
+   "passage_id": "text-T2-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-092",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "When will Ben Lee attend class?",
+   "options": {
+    "A": "On Saturday mornings",
+    "B": "On Friday mornings",
+    "C": "On Saturday evenings",
+    "D": "On Sunday afternoons"
+   },
+   "answer": "A",
+   "explanation_vi": "Người học có sáu tháng kinh nghiệm nên được xếp vào lựa chọn hai, lớp nhập môn sáng thứ Bảy.",
+   "trap_vi": "Lớp nâng cao là nguyện vọng ban đầu.",
+   "evidence": [
+    "introductory course runs on Saturday mornings",
+    "Six months",
+    "enrolled you in your second choice"
+   ],
+   "passage_id": "text-T2-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-093",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much tuition is due for all four dates?",
+   "options": {
+    "A": "$135",
+    "B": "$180",
+    "C": "$90",
+    "D": "$45"
+   },
+   "answer": "A",
+   "explanation_vi": "Đăng ký bốn buổi chỉ trả ba buổi, tức 3 × 45 = 135 đô.",
+   "trap_vi": "Không tính đủ bốn buổi.",
+   "evidence": [
+    "four sessions together pay for only three",
+    "$45 per session",
+    "all four dates"
+   ],
+   "passage_id": "text-T2-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-094",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What can the student leave at home?",
+   "options": {
+    "A": "A required portfolio",
+    "B": "Art supplies",
+    "C": "A ticket for the train",
+    "D": "A letter from an employer"
+   },
+   "answer": "B",
+   "explanation_vi": "Lựa chọn thứ hai là lớp nhập môn đã bao gồm vật liệu.",
+   "trap_vi": "Yêu cầu tự chuẩn bị chỉ áp dụng cho lớp nâng cao.",
+   "evidence": [
+    "includes all materials",
+    "your second choice"
+   ],
+   "passage_id": "text-T2-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-095",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What landmark is opposite the building?",
+   "options": {
+    "A": "A studio entrance",
+    "B": "A shopping mall",
+    "C": "A garden entrance",
+    "D": "A train platform"
+   },
+   "answer": "C",
+   "explanation_vi": "Tòa nhà đối diện lối vào vườn.",
+   "trap_vi": "Nhà ga là điểm khởi hành.",
+   "evidence": [
+    "Our building is opposite the garden entrance."
+   ],
+   "passage_id": "text-T2-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-096",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How soon after delivery was the shortage reported?",
+   "options": {
+    "A": "Ninety minutes later",
+    "B": "Three hours later",
+    "C": "Thirty minutes later",
+    "D": "One day later"
+   },
+   "answer": "A",
+   "explanation_vi": "Nhận lúc 10 giờ và gửi thư lúc 11 giờ 30 cùng ngày.",
+   "trap_vi": "24 giờ là hạn tối đa.",
+   "evidence": [
+    "Time: 10 a.m.",
+    "11:30 a.m."
+   ],
+   "passage_id": "text-T2-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-097",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "In the terms, the word “balance” is closest in meaning to",
+   "options": {
+    "A": "weight",
+    "B": "stability",
+    "C": "financial statement",
+    "D": "remainder"
+   },
+   "answer": "D",
+   "explanation_vi": "Trong ngữ cảnh giao bù, balance là phần hàng còn thiếu.",
+   "trap_vi": "Đừng chọn nghĩa tài chính khi vật được gửi bằng xe tải.",
+   "evidence": [
+    "send the balance with our next truck."
+   ],
+   "passage_id": "text-T2-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-098",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How many kilograms should arrive on the second truck?",
+   "options": {
+    "A": "17",
+    "B": "4",
+    "C": "14",
+    "D": "3"
+   },
+   "answer": "D",
+   "explanation_vi": "Đặt 17 túi, nhận 14 túi. Mỗi túi một kg nên còn thiếu 3 kg.",
+   "trap_vi": "Không lấy số đã giao làm số đang thiếu.",
+   "evidence": [
+    "one kilogram per bag",
+    "Quantity ordered: 17 bags\nQuantity received: 14 bags",
+    "the remaining bags"
+   ],
+   "passage_id": "text-T2-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-099",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a credit unsuitable for the café?",
+   "options": {
+    "A": "It missed the reporting deadline.",
+    "B": "The bags were photographed incorrectly.",
+    "C": "It needs more supplies for a large booking.",
+    "D": "Its bank account has been closed."
+   },
+   "answer": "C",
+   "explanation_vi": "Nhà hàng cần đủ hàng cho bốn mươi khách vào tối mai.",
+   "trap_vi": "Báo lúc 11 giờ 30 vẫn trong hạn.",
+   "evidence": [
+    "a group of forty guests has booked our restaurant for tomorrow evening."
+   ],
+   "passage_id": "text-T2-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-100",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where should the driver go?",
+   "options": {
+    "A": "To the distribution office",
+    "B": "To the side door",
+    "C": "To the repair shop",
+    "D": "To the main entrance"
+   },
+   "answer": "B",
+   "explanation_vi": "Cửa chính đang bị chắn, lái xe cần dùng cửa bên.",
+   "trap_vi": "Không chọn cửa chính chỉ vì được nhắc trước.",
+   "evidence": [
+    "use the side door next to the garden."
+   ],
+   "passage_id": "text-T2-19",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T2-16",
+   "part": 7,
+   "type": "Lịch học và tin nhắn",
+   "setType": "double",
+   "text": "Lake Center • Tuesday professional development program\n\n9:00 – 10:30   Bookkeeping • Room A • Beginners\n10:00 – 11:30   Customer Care • Room B • All levels\n1:00 – 2:30   Stock Control • Room C • Experienced participants only\n3:00 – 4:30   Bookkeeping • Room D • Beginners\n\nEach workshop includes practical exercises and a printed guide. Registration closes two days before the event. Attendees who sign up for two or more workshops will receive a lunch voucher at reception. The afternoon session in Room D repeats the morning program in Room A. Please do not register for both.\n\nMESSAGE THREAD • Riverview Group\n\nTariq: I have just been asked to join a client call from 8:30 to 9:45 on Tuesday. I can get to the center by 9:55. I still want to attend Bookkeeping, even though I have never studied it before.\n\nElena: There is a later option. I have already booked the workshop in Room B. Would you like to join me for that one as well?\n\nTariq: Yes, I will sign up for those two and no others. We can have lunch together between sessions.\n\nElena: Great. Bring your employee card so we can claim the training fee from our department.",
+   "wordCount": 204
+  },
+  {
+   "id": "text-T2-17",
+   "part": 7,
+   "type": "Ưu đãi, xác nhận và email",
+   "setType": "triple",
+   "text": "Cedar Hotel • Business rates for October\n\nA standard room costs $100 per night. A courtyard room costs $125 per night. Breakfast and wireless Internet are included in both rates. Parking is available for $16 per night. Guests staying at least three nights may use the airport shuttle at no charge. For shorter stays, the shuttle costs $20 per person each way. Shuttle seats must be booked one day in advance. Rates include all taxes.\n\nRESERVATION • Reference H281\n\nGuest: Yuna Park\nArrival: October 8\nDeparture: October 11\nRoom: Standard, one guest\nExtras: Parking for the entire stay\nPayment: Corporate account, to be settled at checkout\n\nPlease notify reception of any changes to your reservation before arrival. A confirmation message will be sent to the address on file.\n\nEMAIL • October 2 • To reception\n\nMy employer has just extended my assignment in your city by one day. Please move my departure date one day later and leave my arrival date unchanged. I would like to keep the same room category. I will no longer be renting a car, so please remove the parking charge and reserve a seat on the shuttle from the airport. My flight lands at noon. Please send a revised confirmation to my office so that our accounting team can update its records.\n\nThank you,\nYuna Park",
+   "wordCount": 221
+  },
+  {
+   "id": "text-T2-18",
+   "part": 7,
+   "type": "Quảng cáo, đăng ký và phản hồi",
+   "setType": "triple",
+   "text": "Lake Center Arts • Weekend courses in photography\n\nOur introductory course runs on Saturday mornings and includes all materials. Our advanced course runs on Sunday afternoons and requires at least one year of experience in portrait photography. Advanced students must supply their own film. Tuition for either course is $45 per session. Students who register for four sessions together pay for only three. This offer cannot be combined with any other discount.\n\nONLINE REGISTRATION • Submitted by Ben Lee\n\nCourse requested: Advanced\nSessions requested: Four consecutive weekends\nExperience: Six months of weekly classes at Parkside Studio\nAdditional information: I can attend either day. Please put me in the introductory class if my experience does not meet your requirements. I have not purchased any supplies yet. Could you also tell me how to get to the classroom from the station?\n\nREPLY • From Martin, Program Coordinator\n\nThank you for your application. Based on the background you described, I have enrolled you in your second choice for all four dates. Your place will be held until we receive payment on Friday. A link to our secure payment page is attached. The classroom is a short walk from the station. Leave through the north exit and follow the signs to the public garden. Our building is opposite the garden entrance.",
+   "wordCount": 217
+  },
+  {
+   "id": "text-T2-19",
+   "part": 7,
+   "type": "Quy định, phiếu giao hàng và thư",
+   "setType": "triple",
+   "text": "Maple Foods • Wholesale terms\n\nWe deliver to local restaurants every weekday. Customers must count all packages before signing the delivery record. If the quantity is incorrect, please email our distribution office within 24 hours and include the delivery reference. For items that are missing, we can either issue a credit or send the balance with our next truck. There is no charge for a second delivery. Damaged goods must be photographed before they are returned to us.\n\nDELIVERY RECORD • Ref. W632\n\nDate: Tuesday, March 8 • Time: 10 a.m.\nDestination: Lake Center Café\nProduct: Tea Leaves, one kilogram per bag\nQuantity ordered: 17 bags\nQuantity received: 14 bags\nCondition: All bags intact\nSigned by Sara, kitchen supervisor\n\nEMAIL • Tuesday, March 8, 11:30 a.m.\nFrom: Sara • To: Distribution office\nSubject: Ref. W632\n\nI checked today's shipment against our purchase order and noted the difference on the delivery record. We have enough tea leaves for lunch today, but a group of forty guests has booked our restaurant for tomorrow evening. Please put the remaining bags on tomorrow morning's truck instead of adjusting our account. The main entrance will be blocked by a repair crew until noon, so please ask the driver to use the side door next to the garden.",
+   "wordCount": 212
+  }
+ ]
+}

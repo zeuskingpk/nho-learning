@@ -35,3 +35,4 @@ public/course/
 Nho-Reading-CaNhan*.json
 Nho-Thu-vien*.json
 nho-*.json
+!src/lessons/*.json

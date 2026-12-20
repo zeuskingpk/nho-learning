@@ -1,0 +1,288 @@
+{
+ "code": "P6-7",
+ "title": "Văn bản tổng hợp",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-7-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "specially",
+    "B": "specialty",
+    "C": "special",
+    "D": "specialize"
+   },
+   "answer": "A",
+   "explanation_vi": "Specially bổ nghĩa cho phân từ designed.",
+   "trap_vi": "Không chọn special chỉ vì phía sau có danh từ.",
+   "evidence": [
+    "a [1] designed removable cover"
+   ],
+   "passage_id": "text-P6-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "to",
+    "B": "by",
+    "C": "for",
+    "D": "with"
+   },
+   "answer": "A",
+   "explanation_vi": "Allow someone to do something là cho phép ai làm gì.",
+   "trap_vi": "For không đứng trước động từ nguyên mẫu.",
+   "evidence": [
+    "allows you [2] wash the fabric at home"
+   ],
+   "passage_id": "text-P6-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "This promotion ends at midnight on July 22.",
+    "B": "There is no time limit on this discount.",
+    "C": "All orders are delivered by bicycle.",
+    "D": "Our staff wear green shirts."
+   },
+   "answer": "A",
+   "explanation_vi": "After that và việc trở về giá thường cho thấy câu thiếu phải nêu hạn ưu đãi.",
+   "trap_vi": "No time limit trái với for a limited time.",
+   "evidence": [
+    "After that, the regular price will apply again."
+   ],
+   "passage_id": "text-P6-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "nor",
+    "B": "despite",
+    "C": "and",
+    "D": "so that"
+   },
+   "answer": "C",
+   "explanation_vi": "And nối hai nơi áp dụng ưu đãi là cửa hàng và trang web.",
+   "trap_vi": "Nor cần cấu trúc phủ định.",
+   "evidence": [
+    "in our stores [4] on our website"
+   ],
+   "passage_id": "text-P6-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "exceeding",
+    "B": "excess",
+    "C": "exceeded",
+    "D": "excessive"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-P6-7-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "what",
+    "B": "whose",
+    "C": "that",
+    "D": "where"
+   },
+   "answer": "C",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-P6-7-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "No one has volunteered for the project.",
+    "B": "We plan to start sorting them next month.",
+    "C": "They have packed them into boxes for delivery.",
+    "D": "All donated items have already been sold."
+   },
+   "answer": "C",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-P6-7-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joining",
+    "B": "joined",
+    "C": "join",
+    "D": "joins"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-P6-7-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "writes",
+    "B": "are writing",
+    "C": "have writing",
+    "D": "written"
+   },
+   "answer": "B",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-P6-7-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "same",
+    "B": "equaling",
+    "C": "unchangingly",
+    "D": "similarly"
+   },
+   "answer": "A",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-P6-7-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Everyone must confirm attendance by phone.",
+    "B": "If it is not, you may reschedule your visit.",
+    "C": "Please pay the additional fee at the door.",
+    "D": "Your ticket cannot be changed under any circumstances."
+   },
+   "answer": "B",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-P6-7-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-7-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconveniently",
+    "B": "inconvenience",
+    "C": "inconvenienced",
+    "D": "inconvenient"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-P6-7-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-7-01",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Briar Home • New this month\n\nOur latest office chair comes with a [1] designed removable cover. This feature allows you [2] wash the fabric at home. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-P6-7-02",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Clayton Community News\n\nOur annual school supply drive ended on Wednesday. We collected over 360 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated pencils. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 88
+  },
+  {
+   "id": "text-P6-7-03",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your painting lesson\n\nDear Tariq,\nWe [1] to let you know that the starting time of your painting lesson at Fleet Hall has changed. Due to a festival, we will now begin at 8:30 a.m. on Wednesday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 97
+  }
+ ]
+}

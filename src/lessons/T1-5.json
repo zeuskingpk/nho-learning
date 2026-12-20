@@ -1,0 +1,480 @@
+{
+ "code": "T1",
+ "title": "Đề thi thử Reading 01",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 5,
+ "questions": [
+  {
+   "id": "new-T1-081",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is provided in every workshop?",
+   "options": {
+    "A": "A laptop",
+    "B": "A printed guide",
+    "C": "A professional certificate",
+    "D": "A free meal"
+   },
+   "answer": "B",
+   "explanation_vi": "Mỗi buổi có tài liệu in.",
+   "trap_vi": "Phiếu ăn có điều kiện.",
+   "evidence": [
+    "Each workshop includes practical exercises and a printed guide."
+   ],
+   "passage_id": "text-T1-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-082",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Where can James attend Product Design after the call?",
+   "options": {
+    "A": "Room D",
+    "B": "Room A",
+    "C": "Room C",
+    "D": "Room B"
+   },
+   "answer": "A",
+   "explanation_vi": "Buổi sáng đã bắt đầu trước khi người học tới. Phòng D lặp lại chương trình đó.",
+   "trap_vi": "Phòng A đúng chủ đề nhưng sai giờ.",
+   "evidence": [
+    "I can get to the center by 9:55.",
+    "3:00 – 4:30   Product Design • Room D"
+   ],
+   "passage_id": "text-T1-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-083",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which workshop will both employees attend?",
+   "options": {
+    "A": "Product Design",
+    "B": "Sales Forecasting",
+    "C": "Web Analytics",
+    "D": "Time Management"
+   },
+   "answer": "B",
+   "explanation_vi": "Họ đồng ý cùng học ở phòng B, tức Sales Forecasting.",
+   "trap_vi": "Không có dấu hiệu cả hai học ở phòng D.",
+   "evidence": [
+    "Sales Forecasting • Room B",
+    "I have already booked the workshop in Room B.",
+    "Yes, I will sign up for those two"
+   ],
+   "passage_id": "text-T1-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-084",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What will James qualify for at reception?",
+   "options": {
+    "A": "A private lesson",
+    "B": "A lunch voucher",
+    "C": "A beginner test",
+    "D": "A parking permit"
+   },
+   "answer": "B",
+   "explanation_vi": "Đăng ký hai buổi đáp ứng điều kiện nhận phiếu ăn.",
+   "trap_vi": "Thẻ nhân viên phục vụ hoàn phí.",
+   "evidence": [
+    "two or more workshops will receive a lunch voucher",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-T1-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-085",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is an employee card needed?",
+   "options": {
+    "A": "To obtain reimbursement",
+    "B": "To enter Room C",
+    "C": "To meet a client",
+    "D": "To register online"
+   },
+   "answer": "A",
+   "explanation_vi": "Thẻ giúp yêu cầu phòng ban thanh toán lại học phí.",
+   "trap_vi": "Không phải giấy vào lớp.",
+   "evidence": [
+    "claim the training fee from our department."
+   ],
+   "passage_id": "text-T1-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-086",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which information must be included in a shortage report?",
+   "options": {
+    "A": "A photograph of every package",
+    "B": "A delivery reference",
+    "C": "A copy of the restaurant menu",
+    "D": "The name of the driver"
+   },
+   "answer": "B",
+   "explanation_vi": "Thiếu hàng phải nêu mã giao hàng.",
+   "trap_vi": "Ảnh áp dụng cho hàng hỏng.",
+   "evidence": [
+    "include the delivery reference."
+   ],
+   "passage_id": "text-T1-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-087",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "In the terms, the word “balance” is closest in meaning to",
+   "options": {
+    "A": "weight",
+    "B": "financial statement",
+    "C": "remainder",
+    "D": "stability"
+   },
+   "answer": "C",
+   "explanation_vi": "Trong ngữ cảnh giao bù, balance là phần hàng còn thiếu.",
+   "trap_vi": "Đừng chọn nghĩa tài chính khi vật được gửi bằng xe tải.",
+   "evidence": [
+    "send the balance with our next truck."
+   ],
+   "passage_id": "text-T1-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-088",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How many kilograms should arrive on the second truck?",
+   "options": {
+    "A": "16",
+    "B": "14",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "C",
+   "explanation_vi": "Đặt 16 túi, nhận 14 túi. Mỗi túi một kg nên còn thiếu 2 kg.",
+   "trap_vi": "Không lấy số đã giao làm số đang thiếu.",
+   "evidence": [
+    "one kilogram per bag",
+    "Quantity ordered: 16 bags\nQuantity received: 14 bags",
+    "the remaining bags"
+   ],
+   "passage_id": "text-T1-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-089",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a credit unsuitable for the café?",
+   "options": {
+    "A": "Its bank account has been closed.",
+    "B": "It missed the reporting deadline.",
+    "C": "The bags were photographed incorrectly.",
+    "D": "It needs more supplies for a large booking."
+   },
+   "answer": "D",
+   "explanation_vi": "Nhà hàng cần đủ hàng cho bốn mươi khách vào tối mai.",
+   "trap_vi": "Báo lúc 11 giờ 30 vẫn trong hạn.",
+   "evidence": [
+    "a group of forty guests has booked our restaurant for tomorrow evening."
+   ],
+   "passage_id": "text-T1-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-090",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where should the driver go?",
+   "options": {
+    "A": "To the distribution office",
+    "B": "To the main entrance",
+    "C": "To the repair shop",
+    "D": "To the side door"
+   },
+   "answer": "D",
+   "explanation_vi": "Cửa chính đang bị chắn, lái xe cần dùng cửa bên.",
+   "trap_vi": "Không chọn cửa chính chỉ vì được nhắc trước.",
+   "evidence": [
+    "use the side door next to the garden."
+   ],
+   "passage_id": "text-T1-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-091",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is included with either room type?",
+   "options": {
+    "A": "Parking",
+    "B": "Breakfast",
+    "C": "A rental car",
+    "D": "A meeting space"
+   },
+   "answer": "B",
+   "explanation_vi": "Cả hai hạng phòng đều bao gồm bữa sáng.",
+   "trap_vi": "Đỗ xe có giá riêng.",
+   "evidence": [
+    "Breakfast and wireless Internet are included in both rates."
+   ],
+   "passage_id": "text-T1-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-092",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Why did the guest write to the hotel?",
+   "options": {
+    "A": "To request a different hotel",
+    "B": "To modify a reservation",
+    "C": "To dispute a past bill",
+    "D": "To apply for a corporate account"
+   },
+   "answer": "B",
+   "explanation_vi": "Khách thay đổi ngày đi và dịch vụ bổ sung.",
+   "trap_vi": "Khách giữ nguyên hạng phòng.",
+   "evidence": [
+    "Please move my departure date one day later"
+   ],
+   "passage_id": "text-T1-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-093",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "On what date will the guest now leave?",
+   "options": {
+    "A": "October 7",
+    "B": "October 8",
+    "C": "October 9",
+    "D": "October 10"
+   },
+   "answer": "D",
+   "explanation_vi": "Ngày đi cũ là 9, lùi một ngày thành 10.",
+   "trap_vi": "Ngày đến không đổi.",
+   "evidence": [
+    "Departure: October 9",
+    "move my departure date one day later"
+   ],
+   "passage_id": "text-T1-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-094",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "What will the revised stay cost, including the requested transportation?",
+   "options": {
+    "A": "$315",
+    "B": "$180",
+    "C": "$290",
+    "D": "$270"
+   },
+   "answer": "D",
+   "explanation_vi": "3 đêm phòng tiêu chuẩn với giá 90 đô mỗi đêm. Bỏ đỗ xe và đủ điều kiện miễn phí xe sân bay.",
+   "trap_vi": "Không cộng 20 đô khi ở ít nhất ba đêm.",
+   "evidence": [
+    "A standard room costs $90 per night.",
+    "Arrival: October 7\nDeparture: October 9",
+    "at least three nights",
+    "one day later",
+    "remove the parking charge"
+   ],
+   "passage_id": "text-T1-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-095",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How does the guest plan to reach the hotel?",
+   "options": {
+    "A": "By rental car",
+    "B": "By hotel shuttle",
+    "C": "By subway",
+    "D": "On foot"
+   },
+   "answer": "B",
+   "explanation_vi": "Khách yêu cầu đặt chỗ xe từ sân bay.",
+   "trap_vi": "Thuê xe là phương án đã bỏ.",
+   "evidence": [
+    "reserve a seat on the shuttle from the airport."
+   ],
+   "passage_id": "text-T1-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-096",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What does the advanced course require?",
+   "options": {
+    "A": "Attendance on both days",
+    "B": "A teaching certificate",
+    "C": "A letter of recommendation",
+    "D": "At least a year of experience"
+   },
+   "answer": "D",
+   "explanation_vi": "Lớp nâng cao đòi hỏi ít nhất một năm kinh nghiệm.",
+   "trap_vi": "Sáu tháng là kinh nghiệm của người đăng ký.",
+   "evidence": [
+    "at least one year of experience"
+   ],
+   "passage_id": "text-T1-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-097",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "When will Helena Lee attend class?",
+   "options": {
+    "A": "On Saturday evenings",
+    "B": "On Sunday afternoons",
+    "C": "On Friday mornings",
+    "D": "On Saturday mornings"
+   },
+   "answer": "D",
+   "explanation_vi": "Người học có sáu tháng kinh nghiệm nên được xếp vào lựa chọn hai, lớp nhập môn sáng thứ Bảy.",
+   "trap_vi": "Lớp nâng cao là nguyện vọng ban đầu.",
+   "evidence": [
+    "introductory course runs on Saturday mornings",
+    "Six months",
+    "enrolled you in your second choice"
+   ],
+   "passage_id": "text-T1-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-098",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much tuition is due for all four dates?",
+   "options": {
+    "A": "$80",
+    "B": "$40",
+    "C": "$160",
+    "D": "$120"
+   },
+   "answer": "D",
+   "explanation_vi": "Đăng ký bốn buổi chỉ trả ba buổi, tức 3 × 40 = 120 đô.",
+   "trap_vi": "Không tính đủ bốn buổi.",
+   "evidence": [
+    "four sessions together pay for only three",
+    "$40 per session",
+    "all four dates"
+   ],
+   "passage_id": "text-T1-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-099",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What can the student leave at home?",
+   "options": {
+    "A": "A letter from an employer",
+    "B": "A required portfolio",
+    "C": "Art supplies",
+    "D": "A ticket for the train"
+   },
+   "answer": "C",
+   "explanation_vi": "Lựa chọn thứ hai là lớp nhập môn đã bao gồm vật liệu.",
+   "trap_vi": "Yêu cầu tự chuẩn bị chỉ áp dụng cho lớp nâng cao.",
+   "evidence": [
+    "includes all materials",
+    "your second choice"
+   ],
+   "passage_id": "text-T1-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-100",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What landmark is opposite the building?",
+   "options": {
+    "A": "A train platform",
+    "B": "A shopping mall",
+    "C": "A studio entrance",
+    "D": "A garden entrance"
+   },
+   "answer": "D",
+   "explanation_vi": "Tòa nhà đối diện lối vào vườn.",
+   "trap_vi": "Nhà ga là điểm khởi hành.",
+   "evidence": [
+    "Our building is opposite the garden entrance."
+   ],
+   "passage_id": "text-T1-19",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T1-16",
+   "part": 7,
+   "type": "Lịch học và tin nhắn",
+   "setType": "double",
+   "text": "Cedar Hall • Monday professional development program\n\n9:00 – 10:30   Product Design • Room A • Beginners\n10:00 – 11:30   Sales Forecasting • Room B • All levels\n1:00 – 2:30   Web Analytics • Room C • Experienced participants only\n3:00 – 4:30   Product Design • Room D • Beginners\n\nEach workshop includes practical exercises and a printed guide. Registration closes two days before the event. Attendees who sign up for two or more workshops will receive a lunch voucher at reception. The afternoon session in Room D repeats the morning program in Room A. Please do not register for both.\n\nMESSAGE THREAD • Oak Group\n\nJames: I have just been asked to join a client call from 8:30 to 9:45 on Monday. I can get to the center by 9:55. I still want to attend Product Design, even though I have never studied it before.\n\nKeiko: There is a later option. I have already booked the workshop in Room B. Would you like to join me for that one as well?\n\nJames: Yes, I will sign up for those two and no others. We can have lunch together between sessions.\n\nKeiko: Great. Bring your employee card so we can claim the training fee from our department.",
+   "wordCount": 207
+  },
+  {
+   "id": "text-T1-17",
+   "part": 7,
+   "type": "Quy định, phiếu giao hàng và thư",
+   "setType": "triple",
+   "text": "Stonebridge Foods • Wholesale terms\n\nWe deliver to local restaurants every weekday. Customers must count all packages before signing the delivery record. If the quantity is incorrect, please email our distribution office within 24 hours and include the delivery reference. For items that are missing, we can either issue a credit or send the balance with our next truck. There is no charge for a second delivery. Damaged goods must be photographed before they are returned to us.\n\nDELIVERY RECORD • Ref. W631\n\nDate: Tuesday, March 7 • Time: 10 a.m.\nDestination: Cedar Hall Café\nProduct: Coffee Beans, one kilogram per bag\nQuantity ordered: 16 bags\nQuantity received: 14 bags\nCondition: All bags intact\nSigned by Diego, kitchen supervisor\n\nEMAIL • Tuesday, March 7, 11:30 a.m.\nFrom: Diego • To: Distribution office\nSubject: Ref. W631\n\nI checked today's shipment against our purchase order and noted the difference on the delivery record. We have enough coffee beans for lunch today, but a group of forty guests has booked our restaurant for tomorrow evening. Please put the remaining bags on tomorrow morning's truck instead of adjusting our account. The main entrance will be blocked by a repair crew until noon, so please ask the driver to use the side door next to the garden.",
+   "wordCount": 212
+  },
+  {
+   "id": "text-T1-18",
+   "part": 7,
+   "type": "Ưu đãi, xác nhận và email",
+   "setType": "triple",
+   "text": "Harbor Hotel • Business rates for October\n\nA standard room costs $90 per night. A courtyard room costs $115 per night. Breakfast and wireless Internet are included in both rates. Parking is available for $15 per night. Guests staying at least three nights may use the airport shuttle at no charge. For shorter stays, the shuttle costs $20 per person each way. Shuttle seats must be booked one day in advance. Rates include all taxes.\n\nRESERVATION • Reference H280\n\nGuest: Tariq Park\nArrival: October 7\nDeparture: October 9\nRoom: Standard, one guest\nExtras: Parking for the entire stay\nPayment: Corporate account, to be settled at checkout\n\nPlease notify reception of any changes to your reservation before arrival. A confirmation message will be sent to the address on file.\n\nEMAIL • October 2 • To reception\n\nMy employer has just extended my assignment in your city by one day. Please move my departure date one day later and leave my arrival date unchanged. I would like to keep the same room category. I will no longer be renting a car, so please remove the parking charge and reserve a seat on the shuttle from the airport. My flight lands at noon. Please send a revised confirmation to my office so that our accounting team can update its records.\n\nThank you,\nTariq Park",
+   "wordCount": 221
+  },
+  {
+   "id": "text-T1-19",
+   "part": 7,
+   "type": "Quảng cáo, đăng ký và phản hồi",
+   "setType": "triple",
+   "text": "Cedar Hall Arts • Weekend courses in ceramics\n\nOur introductory course runs on Saturday mornings and includes all materials. Our advanced course runs on Sunday afternoons and requires at least one year of experience in pottery. Advanced students must supply their own clay. Tuition for either course is $40 per session. Students who register for four sessions together pay for only three. This offer cannot be combined with any other discount.\n\nONLINE REGISTRATION • Submitted by Helena Lee\n\nCourse requested: Advanced\nSessions requested: Four consecutive weekends\nExperience: Six months of weekly classes at Orchid Studio\nAdditional information: I can attend either day. Please put me in the introductory class if my experience does not meet your requirements. I have not purchased any supplies yet. Could you also tell me how to get to the classroom from the station?\n\nREPLY • From Sara, Program Coordinator\n\nThank you for your application. Based on the background you described, I have enrolled you in your second choice for all four dates. Your place will be held until we receive payment on Friday. A link to our secure payment page is attached. The classroom is a short walk from the station. Leave through the north exit and follow the signs to the public garden. Our building is opposite the garden entrance.",
+   "wordCount": 216
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "code": "P7-10",
+ "title": "Văn bản đôi · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-10-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is provided in every workshop?",
+   "options": {
+    "A": "A professional certificate",
+    "B": "A printed guide",
+    "C": "A laptop",
+    "D": "A free meal"
+   },
+   "answer": "B",
+   "explanation_vi": "Mỗi buổi có tài liệu in.",
+   "trap_vi": "Phiếu ăn có điều kiện.",
+   "evidence": [
+    "Each workshop includes practical exercises and a printed guide."
+   ],
+   "passage_id": "text-P7-10-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-10-002",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Where can Ben attend First Aid after the call?",
+   "options": {
+    "A": "Room C",
+    "B": "Room D",
+    "C": "Room A",
+    "D": "Room B"
+   },
+   "answer": "B",
+   "explanation_vi": "Buổi sáng đã bắt đầu trước khi người học tới. Phòng D lặp lại chương trình đó.",
+   "trap_vi": "Phòng A đúng chủ đề nhưng sai giờ.",
+   "evidence": [
+    "I can get to the center by 9:55.",
+    "3:00 – 4:30   First Aid • Room D"
+   ],
+   "passage_id": "text-P7-10-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-10-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which workshop will both employees attend?",
+   "options": {
+    "A": "Food Safety",
+    "B": "Fire Prevention",
+    "C": "Time Management",
+    "D": "First Aid"
+   },
+   "answer": "A",
+   "explanation_vi": "Họ đồng ý cùng học ở phòng B, tức Food Safety.",
+   "trap_vi": "Không có dấu hiệu cả hai học ở phòng D.",
+   "evidence": [
+    "Food Safety • Room B",
+    "I have already booked the workshop in Room B.",
+    "Yes, I will sign up for those two"
+   ],
+   "passage_id": "text-P7-10-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-10-004",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What will Ben qualify for at reception?",
+   "options": {
+    "A": "A beginner test",
+    "B": "A parking permit",
+    "C": "A private lesson",
+    "D": "A lunch voucher"
+   },
+   "answer": "D",
+   "explanation_vi": "Đăng ký hai buổi đáp ứng điều kiện nhận phiếu ăn.",
+   "trap_vi": "Thẻ nhân viên phục vụ hoàn phí.",
+   "evidence": [
+    "two or more workshops will receive a lunch voucher",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-P7-10-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-10-005",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is an employee card needed?",
+   "options": {
+    "A": "To obtain reimbursement",
+    "B": "To meet a client",
+    "C": "To register online",
+    "D": "To enter Room C"
+   },
+   "answer": "A",
+   "explanation_vi": "Thẻ giúp yêu cầu phòng ban thanh toán lại học phí.",
+   "trap_vi": "Không phải giấy vào lớp.",
+   "evidence": [
+    "claim the training fee from our department."
+   ],
+   "passage_id": "text-P7-10-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-10-01",
+   "part": 7,
+   "type": "Lịch học và tin nhắn",
+   "setType": "double",
+   "text": "Stanton Plaza • Friday professional development program\n\n9:00 – 10:30   First Aid • Room A • Beginners\n10:00 – 11:30   Food Safety • Room B • All levels\n1:00 – 2:30   Fire Prevention • Room C • Experienced participants only\n3:00 – 4:30   First Aid • Room D • Beginners\n\nEach workshop includes practical exercises and a printed guide. Registration closes two days before the event. Attendees who sign up for two or more workshops will receive a lunch voucher at reception. The afternoon session in Room D repeats the morning program in Room A. Please do not register for both.\n\nMESSAGE THREAD • Rivergate Group\n\nBen: I have just been asked to join a client call from 8:30 to 9:45 on Friday. I can get to the center by 9:55. I still want to attend First Aid, even though I have never studied it before.\n\nMartin: There is a later option. I have already booked the workshop in Room B. Would you like to join me for that one as well?\n\nBen: Yes, I will sign up for those two and no others. We can have lunch together between sessions.\n\nMartin: Great. Bring your employee card so we can claim the training fee from our department.",
+   "wordCount": 207
+  }
+ ]
+}

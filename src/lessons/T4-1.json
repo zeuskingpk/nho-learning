@@ -1,0 +1,391 @@
+{
+ "code": "T4",
+ "title": "Đề thi thử Reading 04",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-T4-001",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The safety equipment has already _____ by the supervisor at a hospital.",
+   "options": {
+    "A": "being tested",
+    "B": "be tested",
+    "C": "been tested",
+    "D": "been testing"
+   },
+   "answer": "C",
+   "explanation_vi": "Has been tested là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-002",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By next June, Ms. Patel will _____ ten years of service with the firm.",
+   "options": {
+    "A": "has completed",
+    "B": "completion",
+    "C": "completing",
+    "D": "have completed"
+   },
+   "answer": "D",
+   "explanation_vi": "Will have completed diễn tả hoàn tất tính đến tháng Sáu tới.",
+   "trap_vi": "Không chia has sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-003",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ the lease this week.",
+   "options": {
+    "A": "renew",
+    "B": "renewal",
+    "C": "renewing",
+    "D": "renewed"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu renew.",
+   "trap_vi": "renewal là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-004",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Our support team responds to inquiries as _____ as possible.",
+   "options": {
+    "A": "quickness",
+    "B": "quickest",
+    "C": "quicker",
+    "D": "quickly"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần trạng từ dạng gốc giữa as và as để bổ nghĩa cho responds.",
+   "trap_vi": "Quicker là so sánh hơn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-005",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ entrance?",
+   "options": {
+    "A": "wider",
+    "B": "more wider",
+    "C": "widest",
+    "D": "most wide"
+   },
+   "answer": "A",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn wider.",
+   "trap_vi": "Không kết hợp more với wider.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-006",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If you _____ any discrepancies, notify the accounts office immediately.",
+   "options": {
+    "A": "noticing",
+    "B": "noticed by",
+    "C": "notice",
+    "D": "notices"
+   },
+   "answer": "C",
+   "explanation_vi": "Mệnh đề if dùng hiện tại đơn với you trước lời yêu cầu.",
+   "trap_vi": "You không đi với notices.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-007",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a charity _____ responsible for auditing the accounts every Friday.",
+   "options": {
+    "A": "have",
+    "B": "is",
+    "C": "be",
+    "D": "are"
+   },
+   "answer": "B",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-008",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Admission to the trade show is free of _____ for registered buyers.",
+   "options": {
+    "A": "charge",
+    "B": "rate",
+    "C": "duty",
+    "D": "fare"
+   },
+   "answer": "A",
+   "explanation_vi": "Free of charge nghĩa là miễn phí.",
+   "trap_vi": "Fare thường chỉ tiền vé đi lại.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-009",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the accounts again.",
+   "options": {
+    "A": "would audit",
+    "B": "would audited",
+    "C": "will audit",
+    "D": "would have auditing"
+   },
+   "answer": "A",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would audit.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-010",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the report was lengthy, every page contained useful information.",
+   "options": {
+    "A": "Despite",
+    "B": "Although",
+    "C": "Because of",
+    "D": "During"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau chỗ trống là mệnh đề đầy đủ, cần although để nối ý tương phản.",
+   "trap_vi": "Despite không đi trực tiếp với mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-011",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the inventory at a warehouse.",
+   "options": {
+    "A": "checked",
+    "B": "check",
+    "C": "checking",
+    "D": "to check"
+   },
+   "answer": "C",
+   "explanation_vi": "Involve đi với danh động từ checking.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-012",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The courier asked the receptionist to sign for the parcel to confirm _____.",
+   "options": {
+    "A": "appointment",
+    "B": "repair",
+    "C": "receipt",
+    "D": "extension"
+   },
+   "answer": "C",
+   "explanation_vi": "Confirm receipt nghĩa là xác nhận đã nhận hàng.",
+   "trap_vi": "Receipt ở đây diễn tả việc nhận, không phải biên lai bán lẻ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-013",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Nadia _____ each parcel before lunch.",
+   "options": {
+    "A": "weighing",
+    "B": "is weigh",
+    "C": "weigh",
+    "D": "weighs"
+   },
+   "answer": "D",
+   "explanation_vi": "Nadia là chủ ngữ số ít nên dùng weighs để tả thói quen.",
+   "trap_vi": "weigh thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-014",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "The finance department _____ the figures yesterday and found a minor error.",
+   "options": {
+    "A": "checked",
+    "B": "checks",
+    "C": "has checked",
+    "D": "is checking"
+   },
+   "answer": "A",
+   "explanation_vi": "Yesterday và found xác định quá khứ đơn.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-015",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Helena, _____ works at a hospital, is responsible for testing the safety equipment.",
+   "options": {
+    "A": "which",
+    "B": "whose",
+    "C": "where",
+    "D": "who"
+   },
+   "answer": "D",
+   "explanation_vi": "Helena là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-016",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "We need a more _____ method of tracking orders during the holiday season.",
+   "options": {
+    "A": "efficiently",
+    "B": "efficient",
+    "C": "efficiency",
+    "D": "efficiencies"
+   },
+   "answer": "B",
+   "explanation_vi": "Trước method cần tính từ efficient.",
+   "trap_vi": "More có thể bổ nghĩa cho tính từ hoặc trạng từ, cần xét danh từ đi sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-017",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new auditor was surprised by how _____ time the office had to manage.",
+   "options": {
+    "A": "several",
+    "B": "many",
+    "C": "much",
+    "D": "few"
+   },
+   "answer": "C",
+   "explanation_vi": "Time trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-018",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The receptionist will _____ a taxi for you if you provide your destination.",
+   "options": {
+    "A": "arrange",
+    "B": "impress",
+    "C": "attend",
+    "D": "reveal"
+   },
+   "answer": "A",
+   "explanation_vi": "Arrange a taxi là thu xếp xe cho khách.",
+   "trap_vi": "Attend không mang nghĩa đặt phương tiện.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-019",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the orders must _____ by a second employee.",
+   "options": {
+    "A": "been processed",
+    "B": "be processed",
+    "C": "be processing",
+    "D": "processed"
+   },
+   "answer": "B",
+   "explanation_vi": "Must be processed là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-020",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The two managers divided the remaining tasks between _____.",
+   "options": {
+    "A": "themselves",
+    "B": "their",
+    "C": "ours",
+    "D": "they"
+   },
+   "answer": "A",
+   "explanation_vi": "Between themselves chỉ hai quản lý tự chia việc cho nhau.",
+   "trap_vi": "Their không thể đứng một mình.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

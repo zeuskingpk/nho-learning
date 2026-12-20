@@ -1,0 +1,436 @@
+{
+ "code": "T3",
+ "title": "Đề thi thử Reading 03",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 2,
+ "questions": [
+  {
+   "id": "new-T3-021",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The month _____ our sales normally peak is December.",
+   "options": {
+    "A": "whose",
+    "B": "whom",
+    "C": "what",
+    "D": "when"
+   },
+   "answer": "D",
+   "explanation_vi": "When liên kết month với một mệnh đề đủ chủ ngữ và động từ.",
+   "trap_vi": "Whose dùng cho sở hữu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-022",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the roof for Amal.",
+   "options": {
+    "A": "will inspect",
+    "B": "inspects",
+    "C": "have inspected",
+    "D": "inspected"
+   },
+   "answer": "D",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn inspected.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-023",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "Neither of the two proposals meets _____ of our safety requirements.",
+   "options": {
+    "A": "everyone",
+    "B": "any",
+    "C": "every",
+    "D": "another"
+   },
+   "answer": "B",
+   "explanation_vi": "Any of đi cùng nhóm danh từ số nhiều trong câu mang nghĩa phủ định.",
+   "trap_vi": "Every không đứng trực tiếp trước of.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-024",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its measurements more _____ than expected.",
+   "options": {
+    "A": "accurately",
+    "B": "most accurate",
+    "C": "accuracy",
+    "D": "accurate"
+   },
+   "answer": "A",
+   "explanation_vi": "accurately bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ accurate.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-025",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The latest version of the software runs considerably _____ than the original.",
+   "options": {
+    "A": "faster",
+    "B": "fast",
+    "C": "fastest",
+    "D": "more faster"
+   },
+   "answer": "A",
+   "explanation_vi": "Than đòi hỏi faster và considerably nhấn mạnh chênh lệch.",
+   "trap_vi": "Không dùng more faster.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-026",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Mira would often check the inventory is now vacant.",
+   "options": {
+    "A": "which",
+    "B": "whose",
+    "C": "where",
+    "D": "who"
+   },
+   "answer": "C",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-027",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The names of the winners will _____ on the company website tomorrow.",
+   "options": {
+    "A": "have posting",
+    "B": "be posted",
+    "C": "post",
+    "D": "posting"
+   },
+   "answer": "B",
+   "explanation_vi": "Tên được đăng nên dùng will be posted.",
+   "trap_vi": "Names không thực hiện việc đăng.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-028",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Tariq has agreed _____ the price list before the next shift.",
+   "options": {
+    "A": "updates",
+    "B": "updated",
+    "C": "updating",
+    "D": "to update"
+   },
+   "answer": "D",
+   "explanation_vi": "Agree to update diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-029",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The committee reached a _____ after reviewing the final two proposals.",
+   "options": {
+    "A": "capacity",
+    "B": "consensus",
+    "C": "reception",
+    "D": "maintenance"
+   },
+   "answer": "B",
+   "explanation_vi": "Reach a consensus là đạt đồng thuận.",
+   "trap_vi": "Capacity nói về năng lực hoặc sức chứa.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-030",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the orders twice.",
+   "options": {
+    "A": "having processed",
+    "B": "has processed",
+    "C": "had processed",
+    "D": "have processed"
+   },
+   "answer": "D",
+   "explanation_vi": "Will have processed chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-031",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "are writing",
+    "B": "writes",
+    "C": "have writing",
+    "D": "written"
+   },
+   "answer": "A",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-T3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-032",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "equaling",
+    "B": "similarly",
+    "C": "same",
+    "D": "unchangingly"
+   },
+   "answer": "C",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-T3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-033",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Please pay the additional fee at the door.",
+    "B": "Your ticket cannot be changed under any circumstances.",
+    "C": "If it is not, you may reschedule your visit.",
+    "D": "Everyone must confirm attendance by phone."
+   },
+   "answer": "C",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-T3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-034",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconvenience",
+    "B": "inconvenienced",
+    "C": "inconveniently",
+    "D": "inconvenient"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-T3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-035",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "register",
+    "B": "registers",
+    "C": "registered",
+    "D": "registering"
+   },
+   "answer": "D",
+   "explanation_vi": "For là giới từ, theo sau là registering.",
+   "trap_vi": "Không dùng nguyên mẫu sau thank you for.",
+   "evidence": [
+    "Thank you for [1]"
+   ],
+   "passage_id": "text-T3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-036",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "confirms",
+    "B": "confirmed",
+    "C": "confirm",
+    "D": "confirmation"
+   },
+   "answer": "B",
+   "explanation_vi": "Đã nhận tiền nên chỗ học được xác nhận, dùng is now confirmed.",
+   "trap_vi": "Confirmation là danh từ.",
+   "evidence": [
+    "We received your payment yesterday"
+   ],
+   "passage_id": "text-T3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-037",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The center no longer offers classes in person.",
+    "B": "You will receive your receipt by mail.",
+    "C": "The instructor will assign each visitor a permanent locker.",
+    "D": "If you do not own a plant pot, we can lend you one."
+   },
+   "answer": "D",
+   "explanation_vi": "Câu sau nói tới việc đặt mượn nên cần nhắc đến plant pot cho mượn.",
+   "trap_vi": "Biên lai liên quan thanh toán chứ không giải thích one of ours.",
+   "evidence": [
+    "Please bring a plant pot with you. [3] You can reserve one of ours by replying to this message before noon tomorrow."
+   ],
+   "passage_id": "text-T3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-038",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "but",
+    "B": "unless",
+    "C": "so",
+    "D": "despite"
+   },
+   "answer": "C",
+   "explanation_vi": "Chỉ có sáu món nên cần liên hệ ngay. So nối nguyên nhân với kết quả.",
+   "trap_vi": "But chỉ tương phản.",
+   "evidence": [
+    "We only have six available"
+   ],
+   "passage_id": "text-T3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-039",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "close it",
+    "B": "closed",
+    "C": "closing down permanently",
+    "D": "closure"
+   },
+   "answer": "B",
+   "explanation_vi": "Will be closed diễn tả tạm ngừng sử dụng trong thời gian bảo trì.",
+   "trap_vi": "Permanently trái với khung giờ cụ thể.",
+   "evidence": [
+    "next Saturday from 7 a.m. until 4 p.m."
+   ],
+   "passage_id": "text-T3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-040",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "We have arranged an alternative for anyone affected.",
+    "B": "The work was completed two months ago.",
+    "C": "Visitors should bring a copy of their résumés.",
+    "D": "No other facilities will be available."
+   },
+   "answer": "A",
+   "explanation_vi": "Câu sau chỉ đường đến rear staircase, tức phương án thay thế.",
+   "trap_vi": "Không thể nói hết lựa chọn khi có địa điểm khác.",
+   "evidence": [
+    "Signs will direct you to the rear staircase"
+   ],
+   "passage_id": "text-T3-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T3-01",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your cooking class\n\nDear Helena,\nWe [1] to let you know that the starting time of your cooking class at Crown Hall has changed. Due to a charity dinner, we will now begin at 9:45 a.m. on Friday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-T3-02",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the gardening class\n\nDear Ben,\nThank you for [1] for our gardening class at Riverview Center. We received your payment yesterday, so your place is now [2]. The class begins at 10:00 a.m. on Saturday in the studio. Please arrive ten minutes early to sign in.\n\nWe will repot a small plant in pairs. Please bring a plant pot with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 96
+  },
+  {
+   "id": "text-T3-03",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Meadow Tower\n\nThe main staircase will be [1] next Saturday from 7 a.m. until 4 p.m. A maintenance crew needs to replace a handrail. [2] Signs will direct you to the rear staircase, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 98
+  }
+ ]
+}

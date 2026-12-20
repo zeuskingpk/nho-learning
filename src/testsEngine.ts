@@ -1,3 +1,4 @@
+import {shift,vietnamDate} from './daily'
 import {type Backup,type TestAction,type Question,type Entry,testAction} from './schema'
 import {db} from './db'
 
@@ -46,7 +47,10 @@ export function score(a:Attempt){
  return {answered,correct,total:a.questions.length,percent:Math.round(100*correct/a.questions.length)}
 }
 export const expired=(a:Attempt,now:number)=>!!a.end&&!a.finished&&now>=a.end
+export type ScheduledError={question:Question,origin:string,due:string,step:number}
+const intervals=[1,3,7,14]
 export function replay(events:Event[]){
+ const scheduled=new Map<string,ScheduledError>()
  const attempts=new Map<string,Attempt>()
  const mistakes=new Map<string,Mistake>()
  const sorted=events.filter(e=>e.test).sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id))
@@ -75,9 +79,20 @@ export function replay(events:Event[]){
   a.last=time
   function judge(run:Attempt,i:number){
    const q=run.questions[i],choice=run.choices[i]
+   const day=vietnamDate(new Date(time))
+   const prior=scheduled.get(q.id)
    if(choice===q.answer){
+    if(run.mode==='repair'&&prior&&day>=prior.due){
+     const step=prior.step+1
+     if(step===intervals.length)scheduled.delete(q.id)
+     else{
+      const planned=shift(prior.origin,intervals[step])
+      scheduled.set(q.id,{...prior,step,due:planned>day?planned:shift(day,1)})
+     }
+    }
     if(run.mode==='repair')mistakes.delete(q.id)
    }else{
+    if(q.part>=5)scheduled.set(q.id,{question:q,origin:day,due:shift(day,1),step:0})
     const old=mistakes.get(q.id)
     mistakes.set(q.id,{question:q,attempt:id,index:i,choice,reason:run.end&&at>=run.end&&!choice?'Hết giờ':old?.reason??''})
    }
@@ -96,7 +111,7 @@ export function replay(events:Event[]){
    })
   }
  }
- return {attempts:[...attempts.values()].sort((a,b)=>b.started-a.started),mistakes:[...mistakes.values()]}
+ return {scheduled:[...scheduled.values()].sort((a,b)=>a.due.localeCompare(b.due)),attempts:[...attempts.values()].sort((a,b)=>b.started-a.started),mistakes:[...mistakes.values()]}
 }
 export function command(id:string,action:TestAction){
  return db.transaction('rw',db.events,db.meta,async()=>{

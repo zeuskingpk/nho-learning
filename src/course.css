@@ -39,3 +39,27 @@ button.turnCard,button.turnCard:hover{display:block;width:100%;padding:0;border:
 .pathway .readingPlan{display:block;padding:10px 14px;margin:4px 0 12px;border-radius:12px;background:var(--side);font-size:.87rem}
 .readingPanel{border-bottom:1px solid var(--line);padding-bottom:18px;overflow-wrap:anywhere}
 .readingPanel small{display:block}
+
+.readingNav,.readingActions,.readScores{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.readingNav>a,.readingNav>button,.mockPapers a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;min-height:44px;border-radius:13px;background:var(--active);color:var(--accent);font-weight:700;font-size:.9rem}
+.readingNav>*{flex:1 1 auto}
+.readingActions button{margin:0}
+.mockPapers,.readingStats,.studyErrors{padding:14px;margin-block:12px;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow-wrap:anywhere}
+.mockPapers a{margin:10px 8px 0 0}
+.readScores>div{flex:1;display:grid;gap:3px;border-radius:12px;background:var(--surface);padding:10px}
+.readingStats>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.readingStats>div span{flex:1 1 155px}
+.readingStats a,.result a{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700}
+.readingStats summary,.mockPapers summary,.studyErrors summary{font-weight:700;cursor:pointer;line-height:1.55}
+.studyErrors details,.studyErrors button,.readingStats>small,.draftNote,.passage small{display:block;margin-top:12px}
+.passage mark{border-radius:3px;background:#ffe39b;color:#372305}
+.passage p{line-height:1.7}
+.pathway details button>span:nth-child(2){text-align:left}
+@media(max-width:560px){.readScores>div{padding:8px}.readScores small{font-size:12px}.readingActions{width:100%}.readingActions button{flex:1 1 auto}}
+
+.passage{scroll-margin-top:12px}
+.sheet .term{padding:0;vertical-align:baseline}
+.toEvidence{margin:10px 0}
+.reading .sheet h2{font-size:clamp(20px,2vw,25px)}
+.reading .sheet .term{min-height:0}
+@media(max-width:760px){.reading .passage{max-height:40dvh}.paper .explain .outline{white-space:normal}}

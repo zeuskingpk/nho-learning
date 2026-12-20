@@ -1,0 +1,486 @@
+{
+ "code": "T3",
+ "title": "Đề thi thử Reading 03",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 4,
+ "questions": [
+  {
+   "id": "new-T3-061",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much time is planned between completing the setup and welcoming guests?",
+   "options": {
+    "A": "Thirty minutes",
+    "B": "One hour",
+    "C": "Ninety minutes",
+    "D": "Ten minutes"
+   },
+   "answer": "A",
+   "explanation_vi": "Hoàn tất lúc mười giờ, đón khách lúc mười giờ rưỡi.",
+   "trap_vi": "Không lấy mốc giờ gửi tin nhắn để tính.",
+   "evidence": [
+    "by ten, and the first guests will be here at ten thirty."
+   ],
+   "passage_id": "text-T3-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-062",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What extra item will be requested?",
+   "options": {
+    "A": "A courier uniform",
+    "B": "A guest list",
+    "C": "A parking ticket",
+    "D": "A receipt for postage"
+   },
+   "answer": "B",
+   "explanation_vi": "Người viết đề nghị in thêm một bản guest list.",
+   "trap_vi": "Không phải in lại cả đơn.",
+   "evidence": [
+    "one more copy of the guest list"
+   ],
+   "passage_id": "text-T3-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-063",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Where will Ben most likely go next?",
+   "options": {
+    "A": "To a traffic control center",
+    "B": "To a print shop",
+    "C": "To a parking office",
+    "D": "To a guest room"
+   },
+   "answer": "B",
+   "explanation_vi": "Đơn in bị chậm và người viết đồng ý đi lấy bằng ô tô.",
+   "trap_vi": "Địa điểm đón khách là nơi người kia trực thay.",
+   "evidence": [
+    "I just called the print shop.",
+    "We could collect the order ourselves",
+    "I will leave now"
+   ],
+   "passage_id": "text-T3-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-064",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What did the customer provide?",
+   "options": {
+    "A": "A payment receipt",
+    "B": "A security pass",
+    "C": "An image of a product label",
+    "D": "A floor plan"
+   },
+   "answer": "C",
+   "explanation_vi": "Câu mở đầu cảm ơn khách đã gửi ảnh nhãn sản phẩm.",
+   "trap_vi": "Thẻ ra vào là thứ có thể cần chuẩn bị sau.",
+   "evidence": [
+    "a photograph of the label"
+   ],
+   "passage_id": "text-T3-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-065",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What could happen if the technician is refused entry?",
+   "options": {
+    "A": "The repair might have to wait until next week.",
+    "B": "The warranty will immediately expire.",
+    "C": "The equipment will be removed.",
+    "D": "The customer will be charged for labor."
+   },
+   "answer": "A",
+   "explanation_vi": "Không đảm bảo có lần ghé khác trong tuần này nên việc sửa có thể phải chờ.",
+   "trap_vi": "Might diễn tả khả năng, không khẳng định chắc chắn.",
+   "evidence": [
+    "We cannot guarantee another visit this week if our technician is unable to enter."
+   ],
+   "passage_id": "text-T3-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-066",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should the customer do before the visit?",
+   "options": {
+    "A": "Call a supplier",
+    "B": "Purchase spare parts",
+    "C": "Clear access to the equipment",
+    "D": "Take the unit to a store"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần dời đồ đạc để kỹ thuật viên tiếp cận máy.",
+   "trap_vi": "Kỹ thuật viên tới văn phòng khách hàng.",
+   "evidence": [
+    "Please move any furniture that might prevent the technician from reaching the unit."
+   ],
+   "passage_id": "text-T3-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-067",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "What is the main purpose of the message?",
+   "options": {
+    "A": "To recruit instructors",
+    "B": "To postpone a training session",
+    "C": "To reduce class sizes",
+    "D": "To announce a change of venue"
+   },
+   "answer": "D",
+   "explanation_vi": "Địa điểm chuyển sang Bay Pavilion, còn giờ không đổi.",
+   "trap_vi": "Đổi nơi không có nghĩa là hoãn.",
+   "evidence": [
+    "We will meet at Bay Pavilion instead of our usual office."
+   ],
+   "passage_id": "text-T3-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-068",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should employees bring?",
+   "options": {
+    "A": "A training certificate",
+    "B": "A portable printer",
+    "C": "An employee handbook",
+    "D": "A printed stock list"
+   },
+   "answer": "D",
+   "explanation_vi": "Người gửi yêu cầu in stock list trước khi đi.",
+   "trap_vi": "Máy in là thứ địa điểm không có, không phải thứ phải mang.",
+   "evidence": [
+    "I have attached a stock list for this activity. Please print a copy before you leave home."
+   ],
+   "passage_id": "text-T3-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-069",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is scheduled immediately after the team exercise?",
+   "options": {
+    "A": "A printing demonstration",
+    "B": "An opportunity to ask questions",
+    "C": "A coffee break",
+    "D": "A tour of the building"
+   },
+   "answer": "B",
+   "explanation_vi": "Cuối hoạt động nhóm có thời gian hỏi đáp.",
+   "trap_vi": "Không có phần hướng dẫn in.",
+   "evidence": [
+    "A short question period will follow the group activity."
+   ],
+   "passage_id": "text-T3-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-070",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What must be provided if a neighbor is to sign?",
+   "options": {
+    "A": "The neighbor’s name in advance",
+    "B": "An evening appointment",
+    "C": "A copy of the driver’s license",
+    "D": "A fee for redelivery"
+   },
+   "answer": "A",
+   "explanation_vi": "Phải báo tên người nhận thay trước khi giao.",
+   "trap_vi": "Không có yêu cầu phí giao lại.",
+   "evidence": [
+    "sending us that person's name in advance"
+   ],
+   "passage_id": "text-T3-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-071",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What should the buyer arrange independently if needed?",
+   "options": {
+    "A": "Moving existing furniture",
+    "B": "Receiving a confirmation",
+    "C": "Removing the packaging",
+    "D": "Selecting a time online"
+   },
+   "answer": "A",
+   "explanation_vi": "Tài xế không thể di chuyển đồ đạc cũ của khách.",
+   "trap_vi": "Có thể nhờ tài xế bỏ bao bì.",
+   "evidence": [
+    "cannot move your existing furniture."
+   ],
+   "passage_id": "text-T3-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-072",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “To save your choice, press the green button marked Submit.” best fit?",
+   "options": {
+    "A": "[1]",
+    "B": "[4]",
+    "C": "[3]",
+    "D": "[2]"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần chọn giờ, lưu lựa chọn rồi mới nhận xác nhận.",
+   "trap_vi": "Không thể lưu trước khi chọn giờ.",
+   "evidence": [
+    "select either the morning or afternoon delivery window. [3] You will then receive an automated message"
+   ],
+   "passage_id": "text-T3-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-073",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is required of applicants?",
+   "options": {
+    "A": "Availability on weekends",
+    "B": "A personal visit to the site",
+    "C": "A university degree",
+    "D": "Previous experience in the field"
+   },
+   "answer": "A",
+   "explanation_vi": "Must be available nêu rõ yêu cầu làm cả thứ Bảy và Chủ nhật.",
+   "trap_vi": "Kinh nghiệm được hoan nghênh nhưng không bắt buộc.",
+   "evidence": [
+    "Applicants must be available every Saturday and Sunday"
+   ],
+   "passage_id": "text-T3-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-074",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will happen before the successful applicant starts work?",
+   "options": {
+    "A": "A visit to another country",
+    "B": "Two paid days of instruction",
+    "C": "A week of unpaid service",
+    "D": "A public speaking test"
+   },
+   "answer": "B",
+   "explanation_vi": "Hai ngày đào tạo có trả lương diễn ra trước ca đầu tiên.",
+   "trap_vi": "Đào tạo có trả lương, không phải làm không công.",
+   "evidence": [
+    "two days of paid training before your first shift."
+   ],
+   "passage_id": "text-T3-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-075",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What are candidates asked to include in the form?",
+   "options": {
+    "A": "A photograph of the workplace",
+    "B": "A training certificate",
+    "C": "The name of a reference",
+    "D": "An interview recording"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần nêu tên người có thể nhận xét về công việc của ứng viên.",
+   "trap_vi": "Không yêu cầu nộp video phỏng vấn.",
+   "evidence": [
+    "the name of a person who can comment on your work."
+   ],
+   "passage_id": "text-T3-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-076",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which service is included in the basic price?",
+   "options": {
+    "A": "One round of corrections",
+    "B": "Delivery anywhere in the country",
+    "C": "On-site distribution",
+    "D": "Unlimited design changes"
+   },
+   "answer": "A",
+   "explanation_vi": "Giá đã gồm một lượt chỉnh sửa.",
+   "trap_vi": "Không được đổi sau khi bắt đầu sản xuất.",
+   "evidence": [
+    "one round of corrections"
+   ],
+   "passage_id": "text-T3-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-077",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "When does the production period start?",
+   "options": {
+    "A": "When the initial artwork is received",
+    "B": "When the customer requests a price list",
+    "C": "When the customer accepts the proof",
+    "D": "When the goods are delivered"
+   },
+   "answer": "C",
+   "explanation_vi": "Thời gian tính từ khi duyệt bản mẫu.",
+   "trap_vi": "Gửi đơn và duyệt bản mẫu là hai mốc khác nhau.",
+   "evidence": [
+    "from the time you approve the proof"
+   ],
+   "passage_id": "text-T3-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-078",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which service will best match the request?",
+   "options": {
+    "A": "The standard package with pickup",
+    "B": "The standard package with delivery",
+    "C": "The deluxe package with pickup",
+    "D": "The deluxe package with delivery"
+   },
+   "answer": "B",
+   "explanation_vi": "Chỉ in màu xanh nên chọn tiêu chuẩn, đồng thời cần giao tận nơi.",
+   "trap_vi": "Một màu không cần gói đủ màu.",
+   "evidence": [
+    "Standard package:",
+    "our logo in blue only",
+    "please deliver everything to the venue."
+   ],
+   "passage_id": "text-T3-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-079",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much should the company expect to pay?",
+   "options": {
+    "A": "$156",
+    "B": "$170",
+    "C": "$248",
+    "D": "$520"
+   },
+   "answer": "B",
+   "explanation_vi": "26 sản phẩm nhân 6 đô cộng 14 đô giao một lần, tổng 170 đô.",
+   "trap_vi": "Đơn dưới 50 món nên chưa được miễn phí giao hàng.",
+   "evidence": [
+    "Standard package: $6 per item",
+    "add $14 per order",
+    "Please prepare 26 mugs"
+   ],
+   "passage_id": "text-T3-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-080",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Who will take responsibility for the goods at the venue?",
+   "options": {
+    "A": "A graphic designer",
+    "B": "A receptionist",
+    "C": "A print technician",
+    "D": "A transport manager"
+   },
+   "answer": "B",
+   "explanation_vi": "Nhân viên lễ tân sẽ ký và phân phát hàng.",
+   "trap_vi": "Nhà thiết kế chỉ gửi tệp.",
+   "evidence": [
+    "Our receptionist will sign for the shipment"
+   ],
+   "passage_id": "text-T3-15",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T3-10",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Team chat • Rivergate Events\n\nBen 8:30   Has the courier brought the badges yet? I need to set up the registration desk by ten, and the first guests will be here at ten thirty.\n\nSara 8:34   I just called the print shop. The courier is stuck in traffic. We could collect the order ourselves if someone is free to go now.\n\nBen 8:35   I have my car here, but someone would need to take my place.\n\nSara 8:36   I can cover for you at the registration desk until you return. Could you also ask them to print one more copy of the guest list?\n\nBen 8:38   Certainly. I will leave now and text you when I get back.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T3-11",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Granite Service Desk\nTo: Louis\nSubject: Case 910\n\nThank you for sending us a photograph of the label on your refrigerator. We have confirmed that the unit is still under warranty. A technician will visit your office on Wednesday between 9 a.m. and noon to adjust the door seal. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T3-12",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Tariq • Training Department\nTo: New employees\nSubject: Wednesday orientation\n\nI am writing about the session on inventory control scheduled for Wednesday morning. Our regular training room is too small for the number of employees who have signed up. We will meet at Bay Pavilion instead of our usual office. The starting time of 9 a.m. has not changed. Please arrive ten minutes early to check in. Please use the side entrance next to the bookstore, since the front doors will be locked until ten.\n\nYou will learn how to count supplies in teams of four. I have attached a stock list for this activity. Please print a copy before you leave home. We will not have access to a printer at the venue. A short question period will follow the group activity.",
+   "wordCount": 134
+  },
+  {
+   "id": "text-T3-13",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your order from Riverview Interiors\nDear Mira,\n\nThe desks you ordered last month are ready for delivery. [1] Our driver has been assigned to your neighborhood on Wednesday. [2] Please use the calendar link below to select either the morning or afternoon delivery window. [3] You will then receive an automated message confirming your selection. [4]\n\nAn adult must be present to sign for the goods. If no one is available, you may authorize a neighbor to receive the delivery by sending us that person's name in advance. Our driver can remove the packaging on request but cannot move your existing furniture. Thank you for choosing our store.\n\nDiego, Dispatch",
+   "wordCount": 111
+  },
+  {
+   "id": "text-T3-14",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Clayton • Gallery Attendant\n\nWe are looking for a gallery attendant to help us through the busy summer season. The job involves organizing deliveries of artwork and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in customer service is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 14. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 112
+  },
+  {
+   "id": "text-T3-15",
+   "part": 7,
+   "type": "Bảng giá và email",
+   "setType": "double",
+   "text": "Parkside Print • Personalized Mugs\n\nStandard package: $6 per item for a single-color logo.\nDeluxe package: $9 per item for a full-color logo.\nMinimum order: 20 items per design.\n\nPrices include a digital proof, one round of corrections and pickup at our shop. Production takes five business days from the time you approve the proof, not from the day you submit your order. For delivery to a single address within the city, add $14 per order. Customers ordering 50 or more items receive free delivery. We cannot accept changes once production begins.\n\nEMAIL • From Tariq, Office Manager • To Parkside Print\n\nI am arranging a welcome reception at Bay Pavilion for our new employees. Please prepare 26 mugs with our logo in blue only. Our designer sent you the artwork yesterday, but the telephone number shown in that file is out of date. Please use the revised file attached here instead.\n\nI will be traveling when the order is ready, so please deliver everything to the venue. It is within the city limits. Our receptionist will sign for the shipment and distribute the items at the registration table.",
+   "wordCount": 189
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import {Steps} from './Review'
 import {Favorite} from './Favorite'
 
 export type Unit={id:string,word:string,group:string,subject:string,state?:Progress,e:Extract<Entry,{kind:'items'|'points'|'cards'}>}
-export type Run={ordered?:boolean,selected:Unit[],all:Unit[],mode:string,learning:boolean,repair:boolean}
+export type Run={extra?:boolean,ordered?:boolean,selected:Unit[],all:Unit[],mode:string,learning:boolean,repair:boolean}
 type Task=Unit&{stage:number,retry:boolean}
 type Prompt={title:string,hint:string,answer:string,explain:string,choices?:string[],correct?:number,speak?:string,tiles?:string[],manual?:boolean}
 function prompt(t:Task,run:Run):Prompt{
@@ -36,13 +36,18 @@ function prompt(t:Task,run:Run):Prompt{
   const choices=shuffled([v.meaning_vi,...shuffled(others).slice(0,3)])
   return {title:v.word,hint:choices.length===1?'Tự nhớ nghĩa của từ':'Chọn nghĩa phù hợp',answer:v.meaning_vi,choices:choices.length>1?choices:undefined,correct:choices.indexOf(v.meaning_vi),manual:choices.length===1,explain,speak:v.word}
  }
+ if(mode==='Gõ nguyên câu')return {title:v.example_vi,hint:'Gõ câu tiếng Anh theo mẫu đã học',answer:v.example_en,explain}
  if(mode==='Nghe cả câu')return {title:'Nghe và gõ lại câu',hint:mode,answer:v.example_en,speak:v.example_en,explain}
  if(mode==='Sắp xếp từ')return {title:v.example_vi,hint:'Chạm từng từ theo thứ tự đúng',answer:v.example_en,tiles:shuffled(v.example_en.trim().split(/\s+/)),explain}
  if(mode==='Chính tả')return {title:'Nghe và gõ lại từ',hint:mode,answer:v.word,speak:v.word,explain}
  if(mode==='Ngữ cảnh'){
   const escaped=v.word.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')
   const sentence=v.example_en.replace(new RegExp('(?<![a-z])'+escaped+'(?![a-z])','gi'),'_____')
-  if(sentence!==v.example_en)return {title:sentence,hint:'Điền từ còn thiếu',answer:v.word,explain}
+  if(sentence!==v.example_en&&/[A-Za-z]/.test(sentence))return {title:sentence,hint:'Điền từ còn thiếu · '+v.meaning_vi,answer:v.word,explain}
+  const base=v.word.match(/[A-Za-z]+/g)?.filter(w=>w.length>=3).map(w=>w.toLowerCase().slice(0,4))??[]
+  const terms=v.example_en.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)??[]
+  const blank=terms.find(w=>base.some(b=>w.toLowerCase().startsWith(b)))??[...terms].sort((a,b)=>b.length-a.length)[0]
+  if(blank)return {title:v.example_en.replace(blank,'_____'),hint:'Điền theo câu mẫu · '+v.example_vi,answer:blank,explain}
  }
  return {title:v.meaning_vi,hint:'Gõ từ tiếng Anh',answer:v.word,explain}
 }
@@ -156,7 +161,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
   lock.current=true
   const score=ok===undefined?grade(answer,q.answer):ok?'correct':'wrong'
   try{
-   await appendEvent(t.id,learn?'learn':'review',{stage:t.stage,quality:score==='correct'?4:1,subject:t.subject,repair:run.repair})
+   if(!run.extra)await appendEvent(t.id,learn?'learn':'review',{stage:t.stage,quality:score==='correct'?4:1,subject:t.subject,repair:run.repair})
    if(learn){advance('ok');return}
    if(index!==undefined)select(index)
    set(score)
@@ -170,6 +175,9 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  }
  useLayoutEffect(()=>{
   function key(e:KeyboardEvent){
+   if(typed&&!result&&e.key.length===1&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.isComposing&&e.target===document.body){
+    e.preventDefault();input.current?.focus();type(v=>v+e.key);return
+   }
    if(e.repeat||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return
    if(e.key==='Enter'){
     if(e.target instanceof HTMLButtonElement&&!e.target.disabled)return

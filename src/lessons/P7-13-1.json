@@ -1,0 +1,130 @@
+{
+ "code": "P7-13",
+ "title": "Văn bản ba · Bài 1",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-13-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is included with either room type?",
+   "options": {
+    "A": "A meeting space",
+    "B": "Breakfast",
+    "C": "A rental car",
+    "D": "Parking"
+   },
+   "answer": "B",
+   "explanation_vi": "Cả hai hạng phòng đều bao gồm bữa sáng.",
+   "trap_vi": "Đỗ xe có giá riêng.",
+   "evidence": [
+    "Breakfast and wireless Internet are included in both rates."
+   ],
+   "passage_id": "text-P7-13-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-13-002",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Why did the guest write to the hotel?",
+   "options": {
+    "A": "To apply for a corporate account",
+    "B": "To dispute a past bill",
+    "C": "To modify a reservation",
+    "D": "To request a different hotel"
+   },
+   "answer": "C",
+   "explanation_vi": "Khách thay đổi ngày đi và dịch vụ bổ sung.",
+   "trap_vi": "Khách giữ nguyên hạng phòng.",
+   "evidence": [
+    "Please move my departure date one day later"
+   ],
+   "passage_id": "text-P7-13-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-13-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "On what date will the guest now leave?",
+   "options": {
+    "A": "October 13",
+    "B": "October 15",
+    "C": "October 11",
+    "D": "October 14"
+   },
+   "answer": "B",
+   "explanation_vi": "Ngày đi cũ là 14, lùi một ngày thành 15.",
+   "trap_vi": "Ngày đến không đổi.",
+   "evidence": [
+    "Departure: October 14",
+    "move my departure date one day later"
+   ],
+   "passage_id": "text-P7-13-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-13-004",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "What will the revised stay cost, including the requested transportation?",
+   "options": {
+    "A": "$520",
+    "B": "$390",
+    "C": "$596",
+    "D": "$540"
+   },
+   "answer": "A",
+   "explanation_vi": "4 đêm phòng tiêu chuẩn với giá 130 đô mỗi đêm. Bỏ đỗ xe và đủ điều kiện miễn phí xe sân bay.",
+   "trap_vi": "Không cộng 20 đô khi ở ít nhất ba đêm.",
+   "evidence": [
+    "A standard room costs $130 per night.",
+    "Arrival: October 11\nDeparture: October 14",
+    "at least three nights",
+    "one day later",
+    "remove the parking charge"
+   ],
+   "passage_id": "text-P7-13-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-13-005",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How does the guest plan to reach the hotel?",
+   "options": {
+    "A": "On foot",
+    "B": "By rental car",
+    "C": "By hotel shuttle",
+    "D": "By subway"
+   },
+   "answer": "C",
+   "explanation_vi": "Khách yêu cầu đặt chỗ xe từ sân bay.",
+   "trap_vi": "Thuê xe là phương án đã bỏ.",
+   "evidence": [
+    "reserve a seat on the shuttle from the airport."
+   ],
+   "passage_id": "text-P7-13-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-13-01",
+   "part": 7,
+   "type": "Ưu đãi, xác nhận và email",
+   "setType": "triple",
+   "text": "Pine Hotel • Business rates for October\n\nA standard room costs $130 per night. A courtyard room costs $155 per night. Breakfast and wireless Internet are included in both rates. Parking is available for $19 per night. Guests staying at least three nights may use the airport shuttle at no charge. For shorter stays, the shuttle costs $20 per person each way. Shuttle seats must be booked one day in advance. Rates include all taxes.\n\nRESERVATION • Reference H284\n\nGuest: Nadia Park\nArrival: October 11\nDeparture: October 14\nRoom: Standard, one guest\nExtras: Parking for the entire stay\nPayment: Corporate account, to be settled at checkout\n\nPlease notify reception of any changes to your reservation before arrival. A confirmation message will be sent to the address on file.\n\nEMAIL • October 2 • To reception\n\nMy employer has just extended my assignment in your city by one day. Please move my departure date one day later and leave my arrival date unchanged. I would like to keep the same room category. I will no longer be renting a car, so please remove the parking charge and reserve a seat on the shuttle from the airport. My flight lands at noon. Please send a revised confirmation to my office so that our accounting team can update its records.\n\nThank you,\nNadia Park",
+   "wordCount": 221
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "code": "P6-6",
+ "title": "Chọn câu phù hợp",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-6-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "closing down permanently",
+    "B": "closed",
+    "C": "close it",
+    "D": "closure"
+   },
+   "answer": "B",
+   "explanation_vi": "Will be closed diễn tả tạm ngừng sử dụng trong thời gian bảo trì.",
+   "trap_vi": "Permanently trái với khung giờ cụ thể.",
+   "evidence": [
+    "next Wednesday from 7 a.m. until 4 p.m."
+   ],
+   "passage_id": "text-P6-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-002",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "No other facilities will be available.",
+    "B": "Visitors should bring a copy of their résumés.",
+    "C": "The work was completed two months ago.",
+    "D": "We have arranged an alternative for anyone affected."
+   },
+   "answer": "D",
+   "explanation_vi": "Câu sau chỉ đường đến south entrance, tức phương án thay thế.",
+   "trap_vi": "Không thể nói hết lựa chọn khi có địa điểm khác.",
+   "evidence": [
+    "Signs will direct you to the south entrance"
+   ],
+   "passage_id": "text-P6-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-003",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "In other words",
+    "B": "However",
+    "C": "Similarly",
+    "D": "For instance"
+   },
+   "answer": "B",
+   "explanation_vi": "Tác giả chuyển từ dự kiến đúng hạn sang khả năng chậm. However diễn đạt sự tương phản.",
+   "trap_vi": "Không phải diễn đạt lại thông tin cũ.",
+   "evidence": [
+    "We expect to finish the work on schedule. [3], if additional repairs are necessary"
+   ],
+   "passage_id": "text-P6-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "information",
+    "B": "informing",
+    "C": "inform",
+    "D": "informed"
+   },
+   "answer": "D",
+   "explanation_vi": "Visitors nhận thông tin nên dùng are informed of.",
+   "trap_vi": "Không dùng chủ động informing với khách là đối tượng được báo.",
+   "evidence": [
+    "visitors you are expecting are [4] of this temporary change"
+   ],
+   "passage_id": "text-P6-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "have received",
+    "B": "received",
+    "C": "will receive",
+    "D": "receive"
+   },
+   "answer": "B",
+   "explanation_vi": "Last week xác định thời gian quá khứ đã kết thúc, cần received.",
+   "trap_vi": "Không dùng have received với last week.",
+   "evidence": [
+    "Last week we [1]"
+   ],
+   "passage_id": "text-P6-6-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "for",
+    "B": "among",
+    "C": "at",
+    "D": "during"
+   },
+   "answer": "A",
+   "explanation_vi": "Exchange A for B nghĩa là đổi A lấy B.",
+   "trap_vi": "Không nhầm với exchange information with someone.",
+   "evidence": [
+    "exchange the damaged items [2] new ones"
+   ],
+   "passage_id": "text-P6-6-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Please cancel the exchange and issue a refund.",
+    "B": "Our accounts office only accepts cash.",
+    "C": "We have decided to delay our opening indefinitely.",
+    "D": "Could you arrange express delivery at your expense?"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần hàng trước ngày khai trương nên đề nghị giao nhanh.",
+   "trap_vi": "Tác giả đã chọn đổi hàng thay vì hoàn tiền.",
+   "evidence": [
+    "we need the replacements before then."
+   ],
+   "passage_id": "text-P6-6-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "immediately",
+    "B": "immediacy",
+    "C": "more immediate",
+    "D": "immediate"
+   },
+   "answer": "A",
+   "explanation_vi": "Immediately là trạng từ bổ nghĩa cho call.",
+   "trap_vi": "Immediate là tính từ.",
+   "evidence": [
+    "please call me [4]"
+   ],
+   "passage_id": "text-P6-6-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "candidacy",
+    "B": "application",
+    "C": "position",
+    "D": "candidate"
+   },
+   "answer": "D",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will check articles"
+   ],
+   "passage_id": "text-P6-6-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "are",
+    "B": "being",
+    "C": "have",
+    "D": "is"
+   },
+   "answer": "D",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in publishing [2] required."
+   ],
+   "passage_id": "text-P6-6-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The office is near the railway station.",
+    "B": "We have a large staff cafeteria.",
+    "C": "Our current staff members speak several languages.",
+    "D": "Both documents must reach us by June 14."
+   },
+   "answer": "D",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-P6-6-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-6-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "attendances",
+    "B": "applied",
+    "C": "schedule",
+    "D": "printing"
+   },
+   "answer": "C",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-P6-6-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-6-01",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Parkside Tower\n\nThe north entrance will be [1] next Wednesday from 7 a.m. until 4 p.m. A maintenance crew needs to repair a step. [2] Signs will direct you to the south entrance, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-P6-6-02",
+   "part": 6,
+   "type": "Thư khách hàng",
+   "setType": "single",
+   "text": "To: Elm Customer Care\nSubject: Order 4722\n\nLast week we [1] a shipment of jackets for our new branch. When our assistant opened the bags, she noticed that three of the jackets had faulty zippers. We have attached photographs showing the problem in detail.\n\nWe would like to exchange the damaged items [2] new ones rather than request a refund. Our branch opens next Wednesday, and we need the replacements before then. [3] If you cannot meet that deadline, please call me [4] so that I can make other arrangements.\n\nRegards,\nAmal",
+   "wordCount": 92
+  },
+  {
+   "id": "text-P6-6-03",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Bayside Services • Open position\n\nWe are seeking a full-time copy editor to join our downtown office. The successful [1] will check articles and help train new staff. Experience in publishing [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 99
+  }
+ ]
+}

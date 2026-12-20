@@ -1,0 +1,130 @@
+{
+ "code": "P7-15",
+ "title": "Văn bản ba · Bài 3",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-15-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What does the advanced course require?",
+   "options": {
+    "A": "Attendance on both days",
+    "B": "At least a year of experience",
+    "C": "A teaching certificate",
+    "D": "A letter of recommendation"
+   },
+   "answer": "B",
+   "explanation_vi": "Lớp nâng cao đòi hỏi ít nhất một năm kinh nghiệm.",
+   "trap_vi": "Sáu tháng là kinh nghiệm của người đăng ký.",
+   "evidence": [
+    "at least one year of experience"
+   ],
+   "passage_id": "text-P7-15-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-15-002",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "When will Amal Lee attend class?",
+   "options": {
+    "A": "On Saturday mornings",
+    "B": "On Saturday evenings",
+    "C": "On Friday mornings",
+    "D": "On Sunday afternoons"
+   },
+   "answer": "A",
+   "explanation_vi": "Người học có sáu tháng kinh nghiệm nên được xếp vào lựa chọn hai, lớp nhập môn sáng thứ Bảy.",
+   "trap_vi": "Lớp nâng cao là nguyện vọng ban đầu.",
+   "evidence": [
+    "introductory course runs on Saturday mornings",
+    "Six months",
+    "enrolled you in your second choice"
+   ],
+   "passage_id": "text-P7-15-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-15-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much tuition is due for all four dates?",
+   "options": {
+    "A": "$60",
+    "B": "$240",
+    "C": "$180",
+    "D": "$120"
+   },
+   "answer": "C",
+   "explanation_vi": "Đăng ký bốn buổi chỉ trả ba buổi, tức 3 × 60 = 180 đô.",
+   "trap_vi": "Không tính đủ bốn buổi.",
+   "evidence": [
+    "four sessions together pay for only three",
+    "$60 per session",
+    "all four dates"
+   ],
+   "passage_id": "text-P7-15-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-15-004",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What can the student leave at home?",
+   "options": {
+    "A": "A letter from an employer",
+    "B": "Art supplies",
+    "C": "A ticket for the train",
+    "D": "A required portfolio"
+   },
+   "answer": "B",
+   "explanation_vi": "Lựa chọn thứ hai là lớp nhập môn đã bao gồm vật liệu.",
+   "trap_vi": "Yêu cầu tự chuẩn bị chỉ áp dụng cho lớp nâng cao.",
+   "evidence": [
+    "includes all materials",
+    "your second choice"
+   ],
+   "passage_id": "text-P7-15-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-15-005",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What landmark is opposite the building?",
+   "options": {
+    "A": "A studio entrance",
+    "B": "A garden entrance",
+    "C": "A train platform",
+    "D": "A shopping mall"
+   },
+   "answer": "B",
+   "explanation_vi": "Tòa nhà đối diện lối vào vườn.",
+   "trap_vi": "Nhà ga là điểm khởi hành.",
+   "evidence": [
+    "Our building is opposite the garden entrance."
+   ],
+   "passage_id": "text-P7-15-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-15-01",
+   "part": 7,
+   "type": "Quảng cáo, đăng ký và phản hồi",
+   "setType": "triple",
+   "text": "Stanton Plaza Arts • Weekend courses in painting\n\nOur introductory course runs on Saturday mornings and includes all materials. Our advanced course runs on Sunday afternoons and requires at least one year of experience in landscape painting. Advanced students must supply their own paint. Tuition for either course is $60 per session. Students who register for four sessions together pay for only three. This offer cannot be combined with any other discount.\n\nONLINE REGISTRATION • Submitted by Amal Lee\n\nCourse requested: Advanced\nSessions requested: Four consecutive weekends\nExperience: Six months of weekly classes at Bayside Studio\nAdditional information: I can attend either day. Please put me in the introductory class if my experience does not meet your requirements. I have not purchased any supplies yet. Could you also tell me how to get to the classroom from the station?\n\nREPLY • From Ken, Program Coordinator\n\nThank you for your application. Based on the background you described, I have enrolled you in your second choice for all four dates. Your place will be held until we receive payment on Friday. A link to our secure payment page is attached. The classroom is a short walk from the station. Leave through the north exit and follow the signs to the public garden. Our building is opposite the garden entrance.",
+   "wordCount": 217
+  }
+ ]
+}

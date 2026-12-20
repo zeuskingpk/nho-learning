@@ -1,0 +1,100 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
+const url='http://127.0.0.1:48138/#/'
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ for(const width of [400,1366,320]){
+  const p=await b.newPage({viewport:{width,height:width===400?904:800},serviceWorkers:'block'})
+  p.setDefaultTimeout(5500)
+  const errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e)})
+  await p.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:48138/')?r.continue():r.abort())
+  const go=s=>p.goto(url+s)
+  const btn=name=>p.getByRole('button',{name,exact:true}).first().click()
+  const el=s=>p.locator(s).first()
+  const title=()=>el('.roadNow h2').innerText()
+  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
+  const submit=async()=>{
+   await btn('Nộp bài');await btn('Xác nhận nộp')
+   await el('.result').waitFor()
+  }
+  const lesson=async n=>{await go('lo-trinh?bai=r'+n);await el('.roadNow h2').waitFor();await fit()}
+  try{
+   await go('lo-trinh?bai=b1')
+   await p.locator('.roadNow details summary').first().click()
+   await btn('Gõ nguyên câu')
+   await el('.studybox input').waitFor()
+   assert(await el('.studybox input').evaluate(e=>e===document.activeElement))
+   await p.keyboard.type('some text')
+   await btn('Kiểm tra')
+   await el('.feedback').waitFor()
+   await btn('Kết thúc')
+   await lesson(101)
+   assert.match(await title(),/Loại từ/)
+   await btn('Học')
+   await el('.answers button').click()
+   await el('.explain').waitFor()
+   await btn('Báo câu hỏi có vấn đề')
+   await p.getByText('Đã lưu trong Sổ lỗi').waitFor()
+   await submit()
+   await btn('Hoàn tất')
+   await btn('Thi · 20 giây/câu')
+   await el('.answers button').click()
+   assert.equal(await p.locator('.explain').count(),0)
+   await btn('Sau')
+   await p.locator('.sheet strong').filter({hasText:'Câu 2 / 20'}).waitFor()
+   await p.reload()
+   await p.locator('.sheet strong').filter({hasText:'Câu 2 / 20'}).waitFor()
+   assert.equal(await p.locator('.explain').count(),0)
+   await submit()
+   await el('.readingStats summary').click()
+   await fit()
+   await go('toeic?part=errors')
+   await el('.studyErrors').waitFor()
+   assert.match(await el('.studyErrors').innerText(),/có vấn đề · 1/)
+   await fit()
+   for(const n of [111,119,127,131,100,135,136,137,138]){
+    await lesson(n)
+    const timed=n===100||n>=135
+    if(timed)await btn(n===100?'Thi · 30 phút':'Thi · 75 phút')
+    else await btn('Học')
+    await el('.sheet').waitFor()
+    await fit()
+    if(timed){
+     const total=n===100?40:100
+     assert.match(await el('.sheet strong').innerText(),new RegExp('/ '+total))
+     if(total===100)assert.match(await el('.clock').innerText(),/^7[45]:/)
+     await el('.answers button').click()
+     assert.equal(await p.locator('.explain').count(),0)
+     await el('.gridToggle').click()
+     await p.locator('.numbers button').last().click()
+     await p.locator('.sheet strong').filter({hasText:'Câu '+total+' /'}).waitFor()
+     await el('.answers button').click()
+     assert.equal(await p.locator('mark').count(),0)
+     await p.reload()
+     await el('.passage').waitFor()
+     await submit()
+     if(total===100)assert.match(await el('.result').innerText(),/495/)
+    }else{
+     assert.equal(await p.locator('mark').count(),0)
+     await el('.answers button').click()
+     await el('.passage mark').waitFor()
+     await fit()
+     await btn('Xem bằng chứng trong bài ↑')
+     await el('.passage mark').scrollIntoViewIfNeeded()
+     if(n===131&&width!==320)await p.screenshot({path:'../reading-final-'+width+'.png'})
+     await submit()
+     await el('.passage mark').waitFor()
+    }
+    await btn('Hoàn tất')
+   }
+   await go('tien-do')
+   await el('.readingStats').waitFor()
+   await fit()
+   assert.deepEqual(errors,[])
+   console.log(width,'passed')
+  }catch(e){console.log(p.url(),(await p.locator('body').innerText()).slice(0,520));throw e}
+  await p.close()
+ }
+ }finally{await b.close()}
+})()

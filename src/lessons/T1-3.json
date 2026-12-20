@@ -1,0 +1,491 @@
+{
+ "code": "T1",
+ "title": "Đề thi thử Reading 01",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 3,
+ "questions": [
+  {
+   "id": "new-T1-041",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The instructor will assign each visitor a permanent locker.",
+    "B": "You will receive your receipt by mail.",
+    "C": "If you do not own a draft, we can lend you one.",
+    "D": "The center no longer offers classes in person."
+   },
+   "answer": "C",
+   "explanation_vi": "Câu sau nói tới việc đặt mượn nên cần nhắc đến draft cho mượn.",
+   "trap_vi": "Biên lai liên quan thanh toán chứ không giải thích one of ours.",
+   "evidence": [
+    "Please bring a draft with you. [3] You can reserve one of ours by replying to this message before noon tomorrow."
+   ],
+   "passage_id": "text-T1-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-042",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "unless",
+    "B": "despite",
+    "C": "so",
+    "D": "but"
+   },
+   "answer": "C",
+   "explanation_vi": "Chỉ có sáu món nên cần liên hệ ngay. So nối nguyên nhân với kết quả.",
+   "trap_vi": "But chỉ tương phản.",
+   "evidence": [
+    "We only have six available"
+   ],
+   "passage_id": "text-T1-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-043",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "closure",
+    "B": "close it",
+    "C": "closing down permanently",
+    "D": "closed"
+   },
+   "answer": "D",
+   "explanation_vi": "Will be closed diễn tả tạm ngừng sử dụng trong thời gian bảo trì.",
+   "trap_vi": "Permanently trái với khung giờ cụ thể.",
+   "evidence": [
+    "next Friday from 7 a.m. until 4 p.m."
+   ],
+   "passage_id": "text-T1-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-044",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "No other facilities will be available.",
+    "B": "The work was completed two months ago.",
+    "C": "Visitors should bring a copy of their résumés.",
+    "D": "We have arranged an alternative for anyone affected."
+   },
+   "answer": "D",
+   "explanation_vi": "Câu sau chỉ đường đến gym next door, tức phương án thay thế.",
+   "trap_vi": "Không thể nói hết lựa chọn khi có địa điểm khác.",
+   "evidence": [
+    "Signs will direct you to the gym next door"
+   ],
+   "passage_id": "text-T1-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-045",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "For instance",
+    "B": "However",
+    "C": "In other words",
+    "D": "Similarly"
+   },
+   "answer": "B",
+   "explanation_vi": "Tác giả chuyển từ dự kiến đúng hạn sang khả năng chậm. However diễn đạt sự tương phản.",
+   "trap_vi": "Không phải diễn đạt lại thông tin cũ.",
+   "evidence": [
+    "We expect to finish the work on schedule. [3], if additional repairs are necessary"
+   ],
+   "passage_id": "text-T1-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-046",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "informing",
+    "B": "information",
+    "C": "inform",
+    "D": "informed"
+   },
+   "answer": "D",
+   "explanation_vi": "Visitors nhận thông tin nên dùng are informed of.",
+   "trap_vi": "Không dùng chủ động informing với khách là đối tượng được báo.",
+   "evidence": [
+    "visitors you are expecting are [4] of this temporary change"
+   ],
+   "passage_id": "text-T1-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-047",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Who is the advertisement primarily intended for?",
+   "options": {
+    "A": "People new to bike maintenance",
+    "B": "Professional instructors",
+    "C": "Equipment manufacturers",
+    "D": "Experienced competitors"
+   },
+   "answer": "A",
+   "explanation_vi": "No prior experience cho biết khóa học hướng tới người mới.",
+   "trap_vi": "Người hướng dẫn là bên cung cấp dịch vụ.",
+   "evidence": [
+    "No prior experience is required."
+   ],
+   "passage_id": "text-T1-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-048",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much will two people pay if they book together online?",
+   "options": {
+    "A": "$15",
+    "B": "$30",
+    "C": "$40",
+    "D": "$50"
+   },
+   "answer": "C",
+   "explanation_vi": "Hai suất giá 25 đô mỗi suất, trừ 10 đô cho cả đơn còn 40 đô.",
+   "trap_vi": "Ưu đãi chỉ trừ một lần cho cả giao dịch.",
+   "evidence": [
+    "The regular fee of $25 includes the use of a pump and all other necessary equipment.",
+    "Book two places in the same transaction and save $10 on the total cost."
+   ],
+   "passage_id": "text-T1-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-049",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How can a customer move a reservation to a different date?",
+   "options": {
+    "A": "Call the store at least two days beforehand",
+    "B": "Visit the instructor after class",
+    "C": "Make a new payment by mail",
+    "D": "Cancel online on the same day"
+   },
+   "answer": "A",
+   "explanation_vi": "48 giờ bằng hai ngày và khách cần gọi cho cửa hàng.",
+   "trap_vi": "Đặt trực tuyến để giảm giá khác với đổi lịch qua điện thoại.",
+   "evidence": [
+    "call the store at least 48 hours before your class."
+   ],
+   "passage_id": "text-T1-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-050",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where is the temporary pickup point?",
+   "options": {
+    "A": "Inside the construction site",
+    "B": "Outside Terminal Two",
+    "C": "At the dispatch office",
+    "D": "At Cedar Hall"
+   },
+   "answer": "D",
+   "explanation_vi": "Hành khách được hướng dẫn đợi dưới đồng hồ ở lối vào mới.",
+   "trap_vi": "Điểm dừng thường lệ tạm ngưng.",
+   "evidence": [
+    "under the clock at the entrance to Cedar Hall"
+   ],
+   "passage_id": "text-T1-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-051",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When is the second shuttle scheduled to depart?",
+   "options": {
+    "A": "6:05 a.m.",
+    "B": "6:40 a.m.",
+    "C": "6:20 a.m.",
+    "D": "6:00 a.m."
+   },
+   "answer": "C",
+   "explanation_vi": "Chuyến đầu lúc 6 giờ, cộng 20 phút là chuyến thứ hai.",
+   "trap_vi": "Năm phút là thời gian đi bộ.",
+   "evidence": [
+    "every twenty minutes.",
+    "The first bus will depart at 6:00 a.m."
+   ],
+   "passage_id": "text-T1-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-052",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How can a passenger request assistance?",
+   "options": {
+    "A": "By paying a driver",
+    "B": "By sending an email",
+    "C": "By contacting a construction worker",
+    "D": "By calling the dispatch office"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần gọi cho văn phòng điều phối trước ít nhất một giờ.",
+   "trap_vi": "Không có yêu cầu trả phí.",
+   "evidence": [
+    "call the dispatch office at least an hour"
+   ],
+   "passage_id": "text-T1-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-053",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Why was this email sent?",
+   "options": {
+    "A": "To investigate a complaint",
+    "B": "To arrange a delivery",
+    "C": "To advertise a seasonal sale",
+    "D": "To announce a price increase"
+   },
+   "answer": "B",
+   "explanation_vi": "Hàng đã sẵn sàng và người mua được yêu cầu chọn khung giờ.",
+   "trap_vi": "Đơn đã đặt nên không phải quảng cáo.",
+   "evidence": [
+    "are ready for delivery.",
+    "select either the morning or afternoon delivery window."
+   ],
+   "passage_id": "text-T1-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-054",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What service is available on request?",
+   "options": {
+    "A": "A free replacement",
+    "B": "An evening delivery",
+    "C": "Disposal of packing material",
+    "D": "Assembly of old furniture"
+   },
+   "answer": "C",
+   "explanation_vi": "Người giao có thể mang bao bì đi nếu khách yêu cầu.",
+   "trap_vi": "Không nhận di chuyển đồ cũ.",
+   "evidence": [
+    "Our driver can remove the packaging on request"
+   ],
+   "passage_id": "text-T1-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-055",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “To save your choice, press the green button marked Submit.” best fit?",
+   "options": {
+    "A": "[2]",
+    "B": "[4]",
+    "C": "[3]",
+    "D": "[1]"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần chọn giờ, lưu lựa chọn rồi mới nhận xác nhận.",
+   "trap_vi": "Không thể lưu trước khi chọn giờ.",
+   "evidence": [
+    "select either the morning or afternoon delivery window. [3] You will then receive an automated message"
+   ],
+   "passage_id": "text-T1-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-056",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Who proposed the project?",
+   "options": {
+    "A": "Building contractors",
+    "B": "Local residents",
+    "C": "City accountants",
+    "D": "Shop owners from another city"
+   },
+   "answer": "B",
+   "explanation_vi": "Ý tưởng đến từ người dân trong khu vực.",
+   "trap_vi": "Hội đồng phê duyệt nhưng không đề xuất.",
+   "evidence": [
+    "The idea was first suggested by neighborhood residents"
+   ],
+   "passage_id": "text-T1-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-057",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “For that reason, the council asked the public to volunteer.” best belong?",
+   "options": {
+    "A": "[4]",
+    "B": "[3]",
+    "C": "[1]",
+    "D": "[2]"
+   },
+   "answer": "D",
+   "explanation_vi": "Thiếu tiền thuê nhân công dẫn đến lời kêu gọi, rồi mới có người đăng ký.",
+   "trap_vi": "That reason phải có nguyên nhân ngay trước nó.",
+   "evidence": [
+    "it cannot afford to hire additional workers. [2] More than forty residents have already signed up"
+   ],
+   "passage_id": "text-T1-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-058",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What might affect the opening date?",
+   "options": {
+    "A": "The distance from downtown",
+    "B": "The cost of materials",
+    "C": "A vote in winter",
+    "D": "Weather conditions"
+   },
+   "answer": "D",
+   "explanation_vi": "Thời tiết quyết định ngày cụ thể.",
+   "trap_vi": "Tháng 11 chỉ là kế hoạch.",
+   "evidence": [
+    "the exact date depends on the weather."
+   ],
+   "passage_id": "text-T1-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-059",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "What is the main purpose of the message?",
+   "options": {
+    "A": "To reduce class sizes",
+    "B": "To recruit instructors",
+    "C": "To announce a change of venue",
+    "D": "To postpone a training session"
+   },
+   "answer": "C",
+   "explanation_vi": "Địa điểm chuyển sang Cedar Hall, còn giờ không đổi.",
+   "trap_vi": "Đổi nơi không có nghĩa là hoãn.",
+   "evidence": [
+    "We will meet at Cedar Hall instead of our usual office."
+   ],
+   "passage_id": "text-T1-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-060",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should employees bring?",
+   "options": {
+    "A": "A portable printer",
+    "B": "A training certificate",
+    "C": "An employee handbook",
+    "D": "A printed floor plan"
+   },
+   "answer": "D",
+   "explanation_vi": "Người gửi yêu cầu in floor plan trước khi đi.",
+   "trap_vi": "Máy in là thứ địa điểm không có, không phải thứ phải mang.",
+   "evidence": [
+    "I have attached a floor plan for this activity. Please print a copy before you leave home."
+   ],
+   "passage_id": "text-T1-09",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T1-03",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the writing workshop\n\nDear Helena,\nThank you for [1] for our writing workshop at Orchid Center. We received your payment yesterday, so your place is now [2]. The class begins at 9:45 a.m. on Friday in the lounge. Please arrive ten minutes early to sign in.\n\nWe will edit a short article in pairs. Please bring a draft with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 95
+  },
+  {
+   "id": "text-T1-04",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Brighton Tower\n\nThe fitness room will be [1] next Friday from 7 a.m. until 4 p.m. A maintenance crew needs to install new equipment. [2] Signs will direct you to the gym next door, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-T1-05",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Brighton Outdoors • Learn by doing\n\nInterested in bicycles but unsure where to begin? Our two-hour introduction to bike maintenance takes place at Cedar Hall every Monday this month. An instructor will demonstrate each step before you try it yourself. Groups are limited to eight people so that every participant receives individual attention. No prior experience is required.\n\nThe regular fee of $25 includes the use of a pump and all other necessary equipment. Book two places in the same transaction and save $10 on the total cost. This discount is available for online reservations only. If you need to change your booking, call the store at least 48 hours before your class. We will transfer your payment to another session, subject to availability.",
+   "wordCount": 124
+  },
+  {
+   "id": "text-T1-06",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Highland Transit • Airport shuttle\n\nStarting this Monday, the free airport shuttle will no longer stop directly outside Terminal Two. Construction crews will be working on the pavement for approximately three weeks. During that time, passengers should wait under the clock at the entrance to Cedar Hall, a five-minute walk from the regular stop.\n\nThe bus will continue to run every twenty minutes. The first bus will depart at 6:00 a.m. and the last one at 6 p.m. Passengers with large bags should allow extra time to board. For assistance walking to the temporary stop, call the dispatch office at least an hour before you plan to travel.",
+   "wordCount": 108
+  },
+  {
+   "id": "text-T1-07",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your order from Stonebridge Interiors\nDear Ken,\n\nThe chairs you ordered last month are ready for delivery. [1] Our driver has been assigned to your neighborhood on Monday. [2] Please use the calendar link below to select either the morning or afternoon delivery window. [3] You will then receive an automated message confirming your selection. [4]\n\nAn adult must be present to sign for the goods. If no one is available, you may authorize a neighbor to receive the delivery by sending us that person's name in advance. Our driver can remove the packaging on request but cannot move your existing furniture. Thank you for choosing our store.\n\nKeiko, Dispatch",
+   "wordCount": 111
+  },
+  {
+   "id": "text-T1-08",
+   "part": 7,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Bayside Council Approves New Project\n\nThe city council has approved a plan to open a community garden next to Cedar Hall. The idea was first suggested by neighborhood residents at a public meeting last winter. [1] The city will pay for the building materials, but it cannot afford to hire additional workers. [2] More than forty residents have already signed up to help on weekends. [3] Their first task will be to plant fruit trees. [4]\n\nWork is expected to begin in early September. Once the project is complete, residents will have access to fresh produce within walking distance of their homes. A public opening ceremony is planned for November, although the exact date depends on the weather.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T1-09",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Mira • Training Department\nTo: New employees\nSubject: Monday orientation\n\nI am writing about the session on workplace safety scheduled for Monday morning. Our regular training room is too small for the number of employees who have signed up. We will meet at Cedar Hall instead of our usual office. The starting time of 9 a.m. has not changed. Please arrive ten minutes early to check in. Please use the side entrance next to the bookstore, since the front doors will be locked until ten.\n\nYou will learn how to identify hazards in teams of four. I have attached a floor plan for this activity. Please print a copy before you leave home. We will not have access to a printer at the venue. A short question period will follow the group activity.",
+   "wordCount": 134
+  }
+ ]
+}

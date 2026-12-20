@@ -1,0 +1,391 @@
+{
+ "code": "T1",
+ "title": "Đề thi thử Reading 01",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-T1-001",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The architect's revised proposal places greater _____ on natural lighting.",
+   "options": {
+    "A": "emphasize",
+    "B": "emphatic",
+    "C": "emphasis",
+    "D": "emphatically"
+   },
+   "answer": "C",
+   "explanation_vi": "Place emphasis on là nhấn mạnh điều gì.",
+   "trap_vi": "Greater cần một danh từ sau nó.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-002",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the budget twice.",
+   "options": {
+    "A": "have reviewed",
+    "B": "having reviewed",
+    "C": "had reviewed",
+    "D": "has reviewed"
+   },
+   "answer": "A",
+   "explanation_vi": "Will have reviewed chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-003",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "The last train leaves at midnight, _____ the station café closes at nine.",
+   "options": {
+    "A": "despite",
+    "B": "during",
+    "C": "because of",
+    "D": "whereas"
+   },
+   "answer": "D",
+   "explanation_vi": "Whereas nối hai mệnh đề để đối chiếu hai giờ đóng cửa.",
+   "trap_vi": "Despite không đi trực tiếp với mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-004",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to sort the mail starts at seven.",
+   "options": {
+    "A": "where",
+    "B": "who",
+    "C": "whose",
+    "D": "whom"
+   },
+   "answer": "C",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-005",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The repair shop will provide a _____ vehicle while your van is being serviced.",
+   "options": {
+    "A": "courtesy",
+    "B": "cautious",
+    "C": "customary",
+    "D": "courteous"
+   },
+   "answer": "A",
+   "explanation_vi": "A courtesy vehicle là xe cho khách dùng tạm khi xe đang được sửa.",
+   "trap_vi": "Courteous chỉ thái độ lịch sự của người.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-006",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, each parcel is being _____ by a specialist at a shipping center.",
+   "options": {
+    "A": "weigh",
+    "B": "weighing",
+    "C": "weighs",
+    "D": "weighed"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau is being dùng weighed để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-007",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Candidates _____ applications arrive after June 1 will be considered next year.",
+   "options": {
+    "A": "whose",
+    "B": "whom",
+    "C": "which",
+    "D": "what"
+   },
+   "answer": "A",
+   "explanation_vi": "Applications thuộc về candidates nên cần whose.",
+   "trap_vi": "Whom làm tân ngữ, không chỉ sở hữu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-008",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The warehouse at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "larger",
+    "B": "more large",
+    "C": "large",
+    "D": "largest"
+   },
+   "answer": "C",
+   "explanation_vi": "As + large + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng larger giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-009",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "Each of the hotel rooms has _____ own thermostat.",
+   "options": {
+    "A": "its",
+    "B": "it",
+    "C": "theirs",
+    "D": "them"
+   },
+   "answer": "A",
+   "explanation_vi": "Each chỉ từng phòng riêng lẻ nên dùng its trước own thermostat.",
+   "trap_vi": "Theirs là đại từ sở hữu đứng riêng.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-010",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ ticket?",
+   "options": {
+    "A": "cheapest",
+    "B": "most cheap",
+    "C": "cheaper",
+    "D": "more cheaper"
+   },
+   "answer": "C",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn cheaper.",
+   "trap_vi": "Không kết hợp more với cheaper.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-011",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "When the auditor entered the room, the accountants _____ the quarterly figures.",
+   "options": {
+    "A": "will discuss",
+    "B": "discuss",
+    "C": "were discussing",
+    "D": "are discussing"
+   },
+   "answer": "C",
+   "explanation_vi": "Hoạt động đang diễn ra khi một việc quá khứ xen vào, dùng were discussing.",
+   "trap_vi": "Không dùng hiện tại tiếp diễn với mốc entered.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-012",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the safety equipment for a hospital.",
+   "options": {
+    "A": "testing",
+    "B": "test",
+    "C": "tested",
+    "D": "tests"
+   },
+   "answer": "A",
+   "explanation_vi": "Are + testing diễn tả việc đang làm.",
+   "trap_vi": "tested sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-013",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new coating lasts almost twice as _____ as the old one.",
+   "options": {
+    "A": "longer",
+    "B": "length",
+    "C": "long",
+    "D": "longest"
+   },
+   "answer": "C",
+   "explanation_vi": "Twice as long as diễn đạt thời lượng gấp đôi.",
+   "trap_vi": "Không dùng dạng so sánh hơn ở giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-014",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Tariq _____ the price list twice a month.",
+   "options": {
+    "A": "should updates",
+    "B": "to update",
+    "C": "updating",
+    "D": "update"
+   },
+   "answer": "D",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc update.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-015",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "All travel claims must _____ by a supervisor before payment.",
+   "options": {
+    "A": "be authorized",
+    "B": "have authorizing",
+    "C": "authorize",
+    "D": "authorization"
+   },
+   "answer": "A",
+   "explanation_vi": "Claims là đối tượng được duyệt, cần must be authorized.",
+   "trap_vi": "Sau must vẫn phải giữ be trong câu bị động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-016",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ high demand, our team still met its deadline.",
+   "options": {
+    "A": "Despite",
+    "B": "Even though",
+    "C": "Whereas",
+    "D": "Although"
+   },
+   "answer": "A",
+   "explanation_vi": "Despite + high demand diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-017",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Our company _____ three overseas branches since January.",
+   "options": {
+    "A": "opens",
+    "B": "has opened",
+    "C": "opening",
+    "D": "will open"
+   },
+   "answer": "B",
+   "explanation_vi": "Since January nối mốc đầu năm với hiện tại, dùng has opened.",
+   "trap_vi": "Company là chủ ngữ số ít.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-018",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the roof _____ by Amal before the office closed.",
+   "options": {
+    "A": "was inspecting",
+    "B": "is inspected",
+    "C": "was inspected",
+    "D": "will be inspected"
+   },
+   "answer": "C",
+   "explanation_vi": "The roof nhận tác động trong quá khứ nên chọn was inspected.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-019",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the supplier had warned us sooner, we _____ a replacement in time.",
+   "options": {
+    "A": "can find",
+    "B": "have found",
+    "C": "will find",
+    "D": "could have found"
+   },
+   "answer": "D",
+   "explanation_vi": "Điều kiện đã không xảy ra ở quá khứ nên dùng could have found.",
+   "trap_vi": "Không dùng will cho kết quả trái quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-020",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the samples again.",
+   "options": {
+    "A": "would have packing",
+    "B": "would pack",
+    "C": "will pack",
+    "D": "would packed"
+   },
+   "answer": "B",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would pack.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

@@ -1,3 +1,6 @@
+import {Evidence,ReadingResults} from './ReadingResults'
+import {appendEvent} from './db'
+import {clues,notes} from './curriculum'
 import {useStudyBack} from './native'
 import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,Clock3,Flag,X,Grid2X2} from 'lucide-react'
@@ -9,7 +12,7 @@ import {command,letters,saveWord,score,type Attempt,type Mistake} from './testsE
 export function Reason({m}:{m:Mistake}){
  const [failed,fail]=useState(false)
  return <div className="why"><small>Vì sao bạn sai?</small><div className="chips">{reasons.filter(r=>r!=='Nghe không kịp').map(r=>
-  <button key={r} aria-pressed={m.reason===r} onClick={()=>command(m.attempt,{type:'reason',reason:r,index:m.index}).catch(()=>fail(true))}>{r}</button>
+  <button key={r} aria-pressed={m.reason===r} onClick={()=>command(m.attempt,{type:'reason',reason:r,index:m.index}).catch(()=>fail(true))}>{r==='Đọc sót'?'Hiểu sai ý / đọc sót':r}</button>
  )}</div>{failed&&<small role="alert">Không lưu được lý do.</small>}</div>
 }
 function time(ms:number){
@@ -48,10 +51,12 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  const choices=letters
  const show=done||!exam&&!!chosen
  const {answered,correct,total,percent}=score(a)
+ const note=notes.get(q.id)
+ const reported=store.events.some(e=>e.action==='reading-report'&&e.itemId===q.id)
  const m=mistakes.find(x=>x.attempt===a.id&&x.index===i)
  const flags=a.flags.filter(Boolean).length
  const words=Array.from(new Set([q.stem,...Object.values(q.options),reading?reading.text:''].join(' ').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)??[]))
- const mode=exam?'Thi':a.mode==='repair'?'Sửa lỗi':a.testId==='course:r48'?'Luyện · Hiện đáp án sau mỗi câu':'Luyện'
+ const mode=exam?'Thi':a.mode==='repair'?'Sửa lỗi':a.testId==='course:r48'?'Học · Hiện đáp án sau mỗi câu':'Học'
  function send(c:TestAction){
   warn('')
   return command(a.id,c).catch(()=>warn('Chưa lưu được thao tác. Vui lòng thử lại.'))
@@ -73,6 +78,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  },[])
  useLayoutEffect(()=>{
   content.current?.scrollTo(0,0);tell('')
+  if(done&&i>0)content.current?.querySelector('.questionLayout')?.scrollIntoView({block:'start'})
   if(done)confirm.current?.close()
   closeGrid()
  },[i,done])
@@ -85,7 +91,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
   }
  },[i,expanded])
  useLayoutEffect(()=>{
-  if(!show||done||expanded)return
+  if(!show||done||expanded||reading&&window.innerWidth>900)return
   const panel=content.current,feedback=explanation.current
   if(!panel||!feedback)return
   const bounds=panel.getBoundingClientRect(),box=feedback.getBoundingClientRect()
@@ -118,16 +124,17 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <small>{exam&&a.finished>=a.end?'Hết giờ · Đã tự nộp':'Kết quả · '+a.title}</small>
  <h2>{correct}/{total} câu đúng · {percent}%</h2>
  <small>{answered-correct} sai · {total-answered} bỏ trống · {time(clock)} phút:giây</small>
+ <ReadingResults a={a}/>
  </div>}
  {error&&<p role="alert">{error}</p>}
  <div className="questionLayout">
- {reading&&<section className="passage" key={reading.id}><strong>Part {q.part} · {reading.type}</strong><p>{reading.text}</p></section>}
+ {reading&&<Evidence key={q.id} q={q} show={show}/>}
  <article className="sheet">
  <div className="row"><strong>Câu {i+1} / {total}</strong>
  {(!exam||done)&&<Favorite id={'questions:'+q.id}/>}
  {!done?<button className="bookmark" aria-pressed={a.flags[i]} onClick={()=>send({type:'flag',index:i,value:!a.flags[i]})}><Flag size={18}/>{a.flags[i]?'Đã đánh dấu':'Đánh dấu'}</button>:a.flags[i]&&<small>Đã đánh dấu</small>}</div>
- <h2>{exam&&!done?q.stem:q.stem.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g).map((s,n)=>n%2?
-  <button className="term" key={n} aria-label={'Lưu từ '+s} title="Thêm vào bộ Từ lạ trong đề" onClick={()=>word(s)}>{s}</button>:s)}</h2>
+ <h2>{exam&&!done?q.stem:q.stem.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*[.,?!]?)/g).map((s,n)=>n%2?
+  <button className="term" key={n} aria-label={'Lưu từ '+s} title="Thêm vào bộ Từ lạ trong đề" onClick={()=>word(s.replace(/[.,?!]$/,''))}>{s}</button>:s)}</h2>
  {notice&&<small className="savedTerm" role="status">{notice}</small>}
  <div className={choices.every(l=>q.options[l]===l)?'answers letterChoices':'answers'}>{choices.map(l=><button key={l} aria-pressed={chosen===l} disabled={show}
    className={show&&l===q.answer?'right':show&&l===chosen?'wrong':chosen===l?'picked':''}
@@ -137,7 +144,13 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
   {revised&&revised.kind==='questions'?<>
  {revised.data.stem!==q.stem&&<small>Đề cũ được giữ nguyên điểm. Câu đã được làm rõ ở phiên bản mới.</small>}
  <p>{revised.data.explanation_vi}</p>
- </>:<p>{q.explanation_vi}</p>}{m&&<Reason m={m}/>}
+ </>:<p>{q.explanation_vi}</p>}
+ {reading&&clues(q).length>0&&<button className="outline toEvidence" onClick={()=>{
+  content.current?.querySelector('.passage mark')?.scrollIntoView({block:'center'})
+ }}>Xem bằng chứng trong bài ↑</button>}
+ {note&&note.stem===q.stem&&<p><b>Bẫy dễ nhầm</b> · {note.trap_vi}</p>}
+ {m&&<Reason m={m}/>}
+ <button className="outline" disabled={reported} onClick={()=>appendEvent(q.id,'reading-report').catch(()=>warn('Chưa lưu được báo cáo.'))}>{reported?'Đã lưu trong Sổ lỗi':'Báo câu hỏi có vấn đề'}</button>
  </section>}
  {(!exam||done)&&<details key={q.id}><summary>Từ lạ · Chạm từ để tạo thẻ</summary>
  <small>Nếu chưa có nghĩa trong kho, thẻ sẽ lưu ngữ cảnh và lời giải để bạn bổ sung sau.</small>

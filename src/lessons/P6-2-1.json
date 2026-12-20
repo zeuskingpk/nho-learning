@@ -1,0 +1,288 @@
+{
+ "code": "P6-2",
+ "title": "Thông báo nội bộ",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-2-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "candidacy",
+    "B": "position",
+    "C": "candidate",
+    "D": "application"
+   },
+   "answer": "C",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will welcome guests"
+   ],
+   "passage_id": "text-P6-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "being",
+    "B": "have",
+    "C": "is",
+    "D": "are"
+   },
+   "answer": "C",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in customer service [2] required."
+   ],
+   "passage_id": "text-P6-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The office is near the railway station.",
+    "B": "Our current staff members speak several languages.",
+    "C": "We have a large staff cafeteria.",
+    "D": "Both documents must reach us by June 12."
+   },
+   "answer": "D",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-P6-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "printing",
+    "B": "applied",
+    "C": "attendances",
+    "D": "schedule"
+   },
+   "answer": "D",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-P6-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "specially",
+    "B": "specialize",
+    "C": "specialty",
+    "D": "special"
+   },
+   "answer": "A",
+   "explanation_vi": "Specially bổ nghĩa cho phân từ designed.",
+   "trap_vi": "Không chọn special chỉ vì phía sau có danh từ.",
+   "evidence": [
+    "a [1] designed adjustable arm"
+   ],
+   "passage_id": "text-P6-2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "to",
+    "B": "by",
+    "C": "with",
+    "D": "for"
+   },
+   "answer": "A",
+   "explanation_vi": "Allow someone to do something là cho phép ai làm gì.",
+   "trap_vi": "For không đứng trước động từ nguyên mẫu.",
+   "evidence": [
+    "allows you [2] direct the light where you need it"
+   ],
+   "passage_id": "text-P6-2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "There is no time limit on this discount.",
+    "B": "All orders are delivered by bicycle.",
+    "C": "This promotion ends at midnight on July 20.",
+    "D": "Our staff wear green shirts."
+   },
+   "answer": "C",
+   "explanation_vi": "After that và việc trở về giá thường cho thấy câu thiếu phải nêu hạn ưu đãi.",
+   "trap_vi": "No time limit trái với for a limited time.",
+   "evidence": [
+    "After that, the regular price will apply again."
+   ],
+   "passage_id": "text-P6-2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "so that",
+    "B": "and",
+    "C": "despite",
+    "D": "nor"
+   },
+   "answer": "B",
+   "explanation_vi": "And nối hai nơi áp dụng ưu đãi là cửa hàng và trang web.",
+   "trap_vi": "Nor cần cấu trúc phủ định.",
+   "evidence": [
+    "in our stores [4] on our website"
+   ],
+   "passage_id": "text-P6-2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "excessive",
+    "B": "exceeded",
+    "C": "exceeding",
+    "D": "excess"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-P6-2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "what",
+    "B": "where",
+    "C": "that",
+    "D": "whose"
+   },
+   "answer": "C",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-P6-2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "No one has volunteered for the project.",
+    "B": "All donated items have already been sold.",
+    "C": "They have packed them into boxes for delivery.",
+    "D": "We plan to start sorting them next month."
+   },
+   "answer": "C",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-P6-2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-2-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joining",
+    "B": "joined",
+    "C": "join",
+    "D": "joins"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-P6-2-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-2-01",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Pine Services • Open position\n\nWe are seeking a full-time receptionist to join our downtown office. The successful [1] will welcome guests and help train new staff. Experience in customer service [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-P6-2-02",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Fairview Home • New this month\n\nOur latest desk lamp comes with a [1] designed adjustable arm. This feature allows you [2] direct the light where you need it. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 100
+  },
+  {
+   "id": "text-P6-2-03",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Windsor Community News\n\nOur annual literacy drive ended on Monday. We collected over 310 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated books. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 87
+  }
+ ]
+}

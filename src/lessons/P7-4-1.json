@@ -1,0 +1,84 @@
+{
+ "code": "P7-4",
+ "title": "Thông báo · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-4-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where is the temporary pickup point?",
+   "options": {
+    "A": "At the dispatch office",
+    "B": "Outside Park Gate",
+    "C": "At Park Building",
+    "D": "Inside the construction site"
+   },
+   "answer": "C",
+   "explanation_vi": "Hành khách được hướng dẫn đợi dưới đồng hồ ở lối vào mới.",
+   "trap_vi": "Điểm dừng thường lệ tạm ngưng.",
+   "evidence": [
+    "under the clock at the entrance to Park Building"
+   ],
+   "passage_id": "text-P7-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-4-002",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When is the second shuttle scheduled to depart?",
+   "options": {
+    "A": "11:40 a.m.",
+    "B": "11:20 a.m.",
+    "C": "11:00 a.m.",
+    "D": "11:05 a.m."
+   },
+   "answer": "B",
+   "explanation_vi": "Chuyến đầu lúc 11 giờ, cộng 20 phút là chuyến thứ hai.",
+   "trap_vi": "Năm phút là thời gian đi bộ.",
+   "evidence": [
+    "every twenty minutes.",
+    "The first bus will depart at 11:00 a.m."
+   ],
+   "passage_id": "text-P7-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-4-003",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How can a passenger request assistance?",
+   "options": {
+    "A": "By sending an email",
+    "B": "By paying a driver",
+    "C": "By contacting a construction worker",
+    "D": "By calling the dispatch office"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần gọi cho văn phòng điều phối trước ít nhất một giờ.",
+   "trap_vi": "Không có yêu cầu trả phí.",
+   "evidence": [
+    "call the dispatch office at least an hour"
+   ],
+   "passage_id": "text-P7-4-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-4-01",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Crown Transit • Festival shuttle\n\nStarting this Saturday, the free festival shuttle will no longer stop directly outside Park Gate. Construction crews will be working on the pavement for approximately three weeks. During that time, passengers should wait under the clock at the entrance to Park Building, a five-minute walk from the regular stop.\n\nThe bus will continue to run every twenty minutes. The first bus will depart at 11:00 a.m. and the last one at 6 p.m. Passengers with large bags should allow extra time to board. For assistance walking to the temporary stop, call the dispatch office at least an hour before you plan to travel.",
+   "wordCount": 108
+  }
+ ]
+}

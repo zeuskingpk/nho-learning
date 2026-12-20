@@ -1,0 +1,391 @@
+{
+ "code": "T3",
+ "title": "Đề thi thử Reading 03",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-T3-001",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "Our office ordered twenty chairs, but only half of _____ arrived on Friday.",
+   "options": {
+    "A": "their",
+    "B": "them",
+    "C": "themselves",
+    "D": "they"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau of cần tân ngữ them thay cho chairs.",
+   "trap_vi": "They chỉ dùng ở vị trí chủ ngữ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-002",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the accounts _____ by Louis before the office closed.",
+   "options": {
+    "A": "will be audited",
+    "B": "were auditing",
+    "C": "were audited",
+    "D": "are audited"
+   },
+   "answer": "C",
+   "explanation_vi": "The accounts nhận tác động trong quá khứ nên chọn were audited.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-003",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "While we were setting up the display, a customer _____ for a catalog.",
+   "options": {
+    "A": "asked",
+    "B": "asks",
+    "C": "has asked",
+    "D": "will ask"
+   },
+   "answer": "A",
+   "explanation_vi": "Việc hỏi xảy ra xen vào hành động đang diễn ra trong quá khứ.",
+   "trap_vi": "Mệnh đề while đã cho mốc quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-004",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to collect the invoices last week, Dina _____ the delay yesterday.",
+   "options": {
+    "A": "will report",
+    "B": "would have reported",
+    "C": "has reported",
+    "D": "would reporting"
+   },
+   "answer": "B",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-005",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of all the routes tested, the coastal road was the _____ congested.",
+   "options": {
+    "A": "least",
+    "B": "less",
+    "C": "fewer",
+    "D": "little"
+   },
+   "answer": "A",
+   "explanation_vi": "The least congested chỉ mức ít tắc nhất trong nhóm.",
+   "trap_vi": "Less không diễn tả mức thấp nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-006",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a local school _____ responsible for inspecting the roof every Friday.",
+   "options": {
+    "A": "be",
+    "B": "are",
+    "C": "is",
+    "D": "have"
+   },
+   "answer": "C",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-007",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The annual budget is currently _____ by the finance committee.",
+   "options": {
+    "A": "being reviewed",
+    "B": "been reviewing",
+    "C": "reviewing",
+    "D": "reviews"
+   },
+   "answer": "A",
+   "explanation_vi": "Currently và by cho thấy đang được xem xét, dùng being reviewed.",
+   "trap_vi": "Been không đứng sau is ở thì này.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-008",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Sara, _____ works at a research center, is responsible for sorting the mail.",
+   "options": {
+    "A": "which",
+    "B": "who",
+    "C": "where",
+    "D": "whose"
+   },
+   "answer": "B",
+   "explanation_vi": "Sara là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-009",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "The bakery _____ in the same family for more than fifty years and is still thriving.",
+   "options": {
+    "A": "remain",
+    "B": "has remained",
+    "C": "was remaining",
+    "D": "remaining"
+   },
+   "answer": "B",
+   "explanation_vi": "Khoảng thời gian kéo dài đến hiện tại cần has remained.",
+   "trap_vi": "Bakery là số ít.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-010",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the strategy for its impressive _____.",
+   "options": {
+    "A": "ineffective",
+    "B": "effective",
+    "C": "effectively",
+    "D": "effectiveness"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau its impressive cần danh từ effectiveness.",
+   "trap_vi": "effective là tính từ, còn effectively là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-011",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Were the factory closer to town, more employees _____ to work.",
+   "options": {
+    "A": "cycling",
+    "B": "will cycling",
+    "C": "would cycle",
+    "D": "have cycled"
+   },
+   "answer": "C",
+   "explanation_vi": "Were đảo lên đầu thay cho If the factory were, kết quả dùng would cycle.",
+   "trap_vi": "Đây là giả định hiện tại.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-012",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ accountant to join our regional team.",
+   "options": {
+    "A": "these",
+    "B": "an",
+    "C": "a",
+    "D": "many"
+   },
+   "answer": "B",
+   "explanation_vi": "Accountant là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-013",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The distributor is willing to issue a full _____ if the seal is broken on arrival.",
+   "options": {
+    "A": "subscription",
+    "B": "permission",
+    "C": "forecast",
+    "D": "refund"
+   },
+   "answer": "D",
+   "explanation_vi": "Issue a full refund là hoàn trả toàn bộ tiền.",
+   "trap_vi": "Forecast là dự báo.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-014",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a water leak, the museum closed.",
+   "options": {
+    "A": "Because of",
+    "B": "Even though",
+    "C": "Because",
+    "D": "Whereas"
+   },
+   "answer": "A",
+   "explanation_vi": "“a water leak” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-015",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "The payment was made _____ behalf of the entire association.",
+   "options": {
+    "A": "at",
+    "B": "to",
+    "C": "on",
+    "D": "with"
+   },
+   "answer": "C",
+   "explanation_vi": "On behalf of nghĩa là thay mặt cho.",
+   "trap_vi": "Không dịch riêng từng giới từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-016",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this branch is by far the _____.",
+   "options": {
+    "A": "more smaller",
+    "B": "smallest",
+    "C": "small",
+    "D": "smaller"
+   },
+   "answer": "B",
+   "explanation_vi": "So với cả năm phương án, smallest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-017",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The product demonstration was so _____ that several visitors placed orders immediately.",
+   "options": {
+    "A": "persuasive",
+    "B": "persuasion",
+    "C": "persuasively",
+    "D": "persuade"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau was so cần tính từ persuasive mô tả buổi trình diễn.",
+   "trap_vi": "Persuasively bổ nghĩa cho hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-018",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the receipts earlier, we would have noticed the error.",
+   "options": {
+    "A": "scanned",
+    "B": "scan",
+    "C": "scans",
+    "D": "scanning"
+   },
+   "answer": "A",
+   "explanation_vi": "Had we scanned tương đương If we had scanned.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-019",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "A valid parking permit must be clearly _____ on the dashboard.",
+   "options": {
+    "A": "conducted",
+    "B": "assumed",
+    "C": "extended",
+    "D": "displayed"
+   },
+   "answer": "D",
+   "explanation_vi": "Display a permit là trưng giấy phép để nhìn thấy được.",
+   "trap_vi": "Extend thường nói đến gia hạn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-020",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the roads were icy, the branch closed early.",
+   "options": {
+    "A": "Despite",
+    "B": "Owing to",
+    "C": "During",
+    "D": "Because"
+   },
+   "answer": "D",
+   "explanation_vi": "“the roads were icy” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

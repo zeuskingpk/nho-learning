@@ -1,0 +1,85 @@
+{
+ "code": "P7-7",
+ "title": "Tin nhắn · Bài 1",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-7-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What problem is mentioned?",
+   "options": {
+    "A": "A car has broken down.",
+    "B": "A venue is fully booked.",
+    "C": "A printing error was found.",
+    "D": "A delivery has been delayed."
+   },
+   "answer": "D",
+   "explanation_vi": "Người giao hàng bị kẹt xe nên đơn chưa tới.",
+   "trap_vi": "Không có thông tin xe hỏng.",
+   "evidence": [
+    "The courier is stuck in traffic."
+   ],
+   "passage_id": "text-P7-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-7-002",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "What does “cover for you” mean in the conversation?",
+   "options": {
+    "A": "Protect your belongings",
+    "B": "Pay your expenses",
+    "C": "Perform your duties temporarily",
+    "D": "Offer you a ride"
+   },
+   "answer": "C",
+   "explanation_vi": "Jin tạm làm thay công việc tại box office.",
+   "trap_vi": "Cover ở đây không mang nghĩa thanh toán.",
+   "evidence": [
+    "I can cover for you at the box office until you return."
+   ],
+   "passage_id": "text-P7-7-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-7-003",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Where will Amal most likely go next?",
+   "options": {
+    "A": "To a print shop",
+    "B": "To a parking office",
+    "C": "To a traffic control center",
+    "D": "To a guest room"
+   },
+   "answer": "A",
+   "explanation_vi": "Đơn in bị chậm và người viết đồng ý đi lấy bằng ô tô.",
+   "trap_vi": "Địa điểm đón khách là nơi người kia trực thay.",
+   "evidence": [
+    "I just called the print shop.",
+    "We could collect the order ourselves",
+    "I will leave now"
+   ],
+   "passage_id": "text-P7-7-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-7-01",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Team chat • Bayside Events\n\nAmal 8:30   Has the courier brought the tickets yet? I need to set up the box office by ten, and the first guests will be here at ten thirty.\n\nJin 8:34   I just called the print shop. The courier is stuck in traffic. We could collect the order ourselves if someone is free to go now.\n\nAmal 8:35   I have my car here, but someone would need to take my place.\n\nJin 8:36   I can cover for you at the box office until you return. Could you also ask them to print one more copy of the seating plan?\n\nAmal 8:38   Certainly. I will leave now and text you when I get back.",
+   "wordCount": 118
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "code": "P6-3",
+ "title": "Thì và dạng động từ",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-3-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "have writing",
+    "B": "written",
+    "C": "writes",
+    "D": "are writing"
+   },
+   "answer": "D",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-P6-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "same",
+    "B": "equaling",
+    "C": "unchangingly",
+    "D": "similarly"
+   },
+   "answer": "A",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-P6-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Everyone must confirm attendance by phone.",
+    "B": "Your ticket cannot be changed under any circumstances.",
+    "C": "Please pay the additional fee at the door.",
+    "D": "If it is not, you may reschedule your visit."
+   },
+   "answer": "D",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-P6-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconvenience",
+    "B": "inconveniently",
+    "C": "inconvenienced",
+    "D": "inconvenient"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-P6-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "register",
+    "B": "registered",
+    "C": "registers",
+    "D": "registering"
+   },
+   "answer": "D",
+   "explanation_vi": "For là giới từ, theo sau là registering.",
+   "trap_vi": "Không dùng nguyên mẫu sau thank you for.",
+   "evidence": [
+    "Thank you for [1]"
+   ],
+   "passage_id": "text-P6-3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "confirms",
+    "B": "confirm",
+    "C": "confirmation",
+    "D": "confirmed"
+   },
+   "answer": "D",
+   "explanation_vi": "Đã nhận tiền nên chỗ học được xác nhận, dùng is now confirmed.",
+   "trap_vi": "Confirmation là danh từ.",
+   "evidence": [
+    "We received your payment yesterday"
+   ],
+   "passage_id": "text-P6-3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The center no longer offers classes in person.",
+    "B": "If you do not own a calculator, we can lend you one.",
+    "C": "The instructor will assign each visitor a permanent locker.",
+    "D": "You will receive your receipt by mail."
+   },
+   "answer": "B",
+   "explanation_vi": "Câu sau nói tới việc đặt mượn nên cần nhắc đến calculator cho mượn.",
+   "trap_vi": "Biên lai liên quan thanh toán chứ không giải thích one of ours.",
+   "evidence": [
+    "Please bring a calculator with you. [3] You can reserve one of ours by replying to this message before noon tomorrow."
+   ],
+   "passage_id": "text-P6-3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "so",
+    "B": "unless",
+    "C": "but",
+    "D": "despite"
+   },
+   "answer": "A",
+   "explanation_vi": "Chỉ có sáu món nên cần liên hệ ngay. So nối nguyên nhân với kết quả.",
+   "trap_vi": "But chỉ tương phản.",
+   "evidence": [
+    "We only have six available"
+   ],
+   "passage_id": "text-P6-3-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "close it",
+    "B": "closed",
+    "C": "closure",
+    "D": "closing down permanently"
+   },
+   "answer": "B",
+   "explanation_vi": "Will be closed diễn tả tạm ngừng sử dụng trong thời gian bảo trì.",
+   "trap_vi": "Permanently trái với khung giờ cụ thể.",
+   "evidence": [
+    "next Tuesday from 7 a.m. until 4 p.m."
+   ],
+   "passage_id": "text-P6-3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-010",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "The work was completed two months ago.",
+    "B": "We have arranged an alternative for anyone affected.",
+    "C": "No other facilities will be available.",
+    "D": "Visitors should bring a copy of their résumés."
+   },
+   "answer": "B",
+   "explanation_vi": "Câu sau chỉ đường đến cafeteria upstairs, tức phương án thay thế.",
+   "trap_vi": "Không thể nói hết lựa chọn khi có địa điểm khác.",
+   "evidence": [
+    "Signs will direct you to the cafeteria upstairs"
+   ],
+   "passage_id": "text-P6-3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-011",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Similarly",
+    "B": "In other words",
+    "C": "However",
+    "D": "For instance"
+   },
+   "answer": "C",
+   "explanation_vi": "Tác giả chuyển từ dự kiến đúng hạn sang khả năng chậm. However diễn đạt sự tương phản.",
+   "trap_vi": "Không phải diễn đạt lại thông tin cũ.",
+   "evidence": [
+    "We expect to finish the work on schedule. [3], if additional repairs are necessary"
+   ],
+   "passage_id": "text-P6-3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-3-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "informing",
+    "B": "information",
+    "C": "informed",
+    "D": "inform"
+   },
+   "answer": "C",
+   "explanation_vi": "Visitors nhận thông tin nên dùng are informed of.",
+   "trap_vi": "Không dùng chủ động informing với khách là đối tượng được báo.",
+   "evidence": [
+    "visitors you are expecting are [4] of this temporary change"
+   ],
+   "passage_id": "text-P6-3-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-3-01",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your museum tour\n\nDear Mira,\nWe [1] to let you know that the starting time of your museum tour at Seaview Hall has changed. Due to a private reception, we will now begin at 9:00 a.m. on Monday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-P6-3-02",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the budget workshop\n\nDear James,\nThank you for [1] for our budget workshop at Oak Center. We received your payment yesterday, so your place is now [2]. The class begins at 10:30 a.m. on Tuesday in the main hall. Please arrive ten minutes early to sign in.\n\nWe will compare last year's expenses in pairs. Please bring a calculator with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 96
+  },
+  {
+   "id": "text-P6-3-03",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Maple Tower\n\nThe staff kitchen will be [1] next Tuesday from 7 a.m. until 4 p.m. A maintenance crew needs to replace a pipe. [2] Signs will direct you to the cafeteria upstairs, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 98
+  }
+ ]
+}

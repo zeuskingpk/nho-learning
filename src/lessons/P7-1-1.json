@@ -1,0 +1,84 @@
+{
+ "code": "P7-1",
+ "title": "Email · Bài 1",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-1-001",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "What is the main purpose of the message?",
+   "options": {
+    "A": "To announce a change of venue",
+    "B": "To postpone a training session",
+    "C": "To reduce class sizes",
+    "D": "To recruit instructors"
+   },
+   "answer": "A",
+   "explanation_vi": "Địa điểm chuyển sang Park Building, còn giờ không đổi.",
+   "trap_vi": "Đổi nơi không có nghĩa là hoãn.",
+   "evidence": [
+    "We will meet at Park Building instead of our usual office."
+   ],
+   "passage_id": "text-P7-1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-1-002",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should employees bring?",
+   "options": {
+    "A": "A training certificate",
+    "B": "A portable printer",
+    "C": "An employee handbook",
+    "D": "A printed job description"
+   },
+   "answer": "D",
+   "explanation_vi": "Người gửi yêu cầu in job description trước khi đi.",
+   "trap_vi": "Máy in là thứ địa điểm không có, không phải thứ phải mang.",
+   "evidence": [
+    "I have attached a job description for this activity. Please print a copy before you leave home."
+   ],
+   "passage_id": "text-P7-1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-1-003",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why will participants probably avoid the front entrance?",
+   "options": {
+    "A": "It is reserved for instructors.",
+    "B": "It will still be locked when the session begins.",
+    "C": "It is being painted.",
+    "D": "It is inside a bookstore."
+   },
+   "answer": "B",
+   "explanation_vi": "Buổi học bắt đầu lúc 9 giờ, cửa chính đến 10 giờ mới mở.",
+   "trap_vi": "Hiệu sách là mốc chỉ đường.",
+   "evidence": [
+    "The starting time of 9 a.m. has not changed.",
+    "the front doors will be locked until ten."
+   ],
+   "passage_id": "text-P7-1-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-1-01",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Ben • Training Department\nTo: New employees\nSubject: Saturday orientation\n\nI am writing about the session on recruitment scheduled for Saturday morning. Our regular training room is too small for the number of employees who have signed up. We will meet at Park Building instead of our usual office. The starting time of 9 a.m. has not changed. Please arrive ten minutes early to check in. Please use the side entrance next to the bookstore, since the front doors will be locked until ten.\n\nYou will learn how to compare applications in teams of four. I have attached a job description for this activity. Please print a copy before you leave home. We will not have access to a printer at the venue. A short question period will follow the group activity.",
+   "wordCount": 133
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "code": "D",
+ "title": "Đánh giá đầu vào",
+ "tip": "Làm 40 câu trong 30 phút. Có thể bỏ qua và bắt đầu từ nền tảng. Sau mỗi chặng, làm lại cùng đề để so sánh kết quả. Điểm có thể tăng do đã nhớ câu.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-D-001",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the route for its impressive _____.",
+   "options": {
+    "A": "unsafe",
+    "B": "safety",
+    "C": "safely",
+    "D": "safe"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau its impressive cần danh từ safety.",
+   "trap_vi": "safe là tính từ, còn safely là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-002",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Amal _____ the roof before lunch.",
+   "options": {
+    "A": "inspecting",
+    "B": "is inspect",
+    "C": "inspects",
+    "D": "inspect"
+   },
+   "answer": "C",
+   "explanation_vi": "Amal là chủ ngữ số ít nên dùng inspects để tả thói quen.",
+   "trap_vi": "inspect thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-003",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Yuna _____ the payroll every week since joining the company.",
+   "options": {
+    "A": "have prepared",
+    "B": "prepares",
+    "C": "is prepared",
+    "D": "has prepared"
+   },
+   "answer": "D",
+   "explanation_vi": "Since nối quá khứ với hiện tại. Yuna đi với has prepared.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-004",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the price list _____ by Tariq before the office closed.",
+   "options": {
+    "A": "is updated",
+    "B": "was updated",
+    "C": "will be updated",
+    "D": "was updating"
+   },
+   "answer": "B",
+   "explanation_vi": "The price list nhận tác động trong quá khứ nên chọn was updated.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-005",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Nadia, _____ works at a shipping center, is responsible for weighing each parcel.",
+   "options": {
+    "A": "whose",
+    "B": "where",
+    "C": "which",
+    "D": "who"
+   },
+   "answer": "D",
+   "explanation_vi": "Nadia là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-006",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new branch is much _____ than the previous one.",
+   "options": {
+    "A": "smallness",
+    "B": "smallest",
+    "C": "small",
+    "D": "smaller"
+   },
+   "answer": "D",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn smaller.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-007",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If Diego _____ the receipts tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "will scan",
+    "B": "scans",
+    "C": "scanning",
+    "D": "would scan"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn scans.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-008",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ engineer to join our regional team.",
+   "options": {
+    "A": "an",
+    "B": "a",
+    "C": "many",
+    "D": "these"
+   },
+   "answer": "A",
+   "explanation_vi": "Engineer là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-009",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a power failure, the elevators stopped.",
+   "options": {
+    "A": "Because",
+    "B": "Whereas",
+    "C": "Because of",
+    "D": "Even though"
+   },
+   "answer": "C",
+   "explanation_vi": "“a power failure” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-010",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the safety equipment at a hospital.",
+   "options": {
+    "A": "testing",
+    "B": "test",
+    "C": "tested",
+    "D": "to test"
+   },
+   "answer": "A",
+   "explanation_vi": "Involve đi với danh động từ testing.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-011",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new policy is both _____ and practical.",
+   "options": {
+    "A": "consistently",
+    "B": "consistent",
+    "C": "to improve",
+    "D": "consistency"
+   },
+   "answer": "B",
+   "explanation_vi": "consistent song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ consistently sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-012",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the orders for Ben.",
+   "options": {
+    "A": "will process",
+    "B": "processes",
+    "C": "have processed",
+    "D": "processed"
+   },
+   "answer": "D",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn processed.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-013",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time Helena arrived yesterday, the assistants _____ the safety equipment.",
+   "options": {
+    "A": "have tested",
+    "B": "will have tested",
+    "C": "had tested",
+    "D": "are testing"
+   },
+   "answer": "C",
+   "explanation_vi": "Việc test hoàn tất trước khi Helena đến nên dùng had tested.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-014",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, each parcel must _____ by a second employee.",
+   "options": {
+    "A": "be weighing",
+    "B": "be weighed",
+    "C": "weighed",
+    "D": "been weighed"
+   },
+   "answer": "B",
+   "explanation_vi": "Must be weighed là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-015",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Amal would often check inspection reports is now vacant.",
+   "options": {
+    "A": "who",
+    "B": "whose",
+    "C": "where",
+    "D": "which"
+   },
+   "answer": "C",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-016",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this entrance is by far the _____.",
+   "options": {
+    "A": "wider",
+    "B": "more wider",
+    "C": "wide",
+    "D": "widest"
+   },
+   "answer": "D",
+   "explanation_vi": "So với cả năm phương án, widest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-017",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "position",
+    "B": "candidate",
+    "C": "application",
+    "D": "candidacy"
+   },
+   "answer": "B",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will lead walking tours"
+   ],
+   "passage_id": "text-D-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-018",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "have",
+    "B": "being",
+    "C": "is",
+    "D": "are"
+   },
+   "answer": "C",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in public speaking [2] required."
+   ],
+   "passage_id": "text-D-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-019",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "The office is near the railway station.",
+    "B": "We have a large staff cafeteria.",
+    "C": "Our current staff members speak several languages.",
+    "D": "Both documents must reach us by June 15."
+   },
+   "answer": "D",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-D-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-D-020",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "attendances",
+    "B": "applied",
+    "C": "schedule",
+    "D": "printing"
+   },
+   "answer": "C",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-D-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-D-01",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Greenway Services • Open position\n\nWe are seeking a full-time tour guide to join our downtown office. The successful [1] will lead walking tours and help train new staff. Experience in public speaking [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 101
+  }
+ ]
+}

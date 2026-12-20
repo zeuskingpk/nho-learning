@@ -1,0 +1,288 @@
+{
+ "code": "P6-5",
+ "title": "Liên kết ý",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-5-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "excessive",
+    "B": "exceeded",
+    "C": "excess",
+    "D": "exceeding"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-P6-5-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "that",
+    "B": "where",
+    "C": "whose",
+    "D": "what"
+   },
+   "answer": "A",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-P6-5-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "They have packed them into boxes for delivery.",
+    "B": "We plan to start sorting them next month.",
+    "C": "No one has volunteered for the project.",
+    "D": "All donated items have already been sold."
+   },
+   "answer": "A",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-P6-5-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joining",
+    "B": "joins",
+    "C": "joined",
+    "D": "join"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-P6-5-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "written",
+    "B": "are writing",
+    "C": "have writing",
+    "D": "writes"
+   },
+   "answer": "B",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-P6-5-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "same",
+    "B": "equaling",
+    "C": "unchangingly",
+    "D": "similarly"
+   },
+   "answer": "A",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-P6-5-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "If it is not, you may reschedule your visit.",
+    "B": "Everyone must confirm attendance by phone.",
+    "C": "Please pay the additional fee at the door.",
+    "D": "Your ticket cannot be changed under any circumstances."
+   },
+   "answer": "A",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-P6-5-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconvenienced",
+    "B": "inconvenience",
+    "C": "inconveniently",
+    "D": "inconvenient"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-P6-5-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "registers",
+    "B": "register",
+    "C": "registering",
+    "D": "registered"
+   },
+   "answer": "C",
+   "explanation_vi": "For là giới từ, theo sau là registering.",
+   "trap_vi": "Không dùng nguyên mẫu sau thank you for.",
+   "evidence": [
+    "Thank you for [1]"
+   ],
+   "passage_id": "text-P6-5-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "confirms",
+    "B": "confirmed",
+    "C": "confirmation",
+    "D": "confirm"
+   },
+   "answer": "B",
+   "explanation_vi": "Đã nhận tiền nên chỗ học được xác nhận, dùng is now confirmed.",
+   "trap_vi": "Confirmation là danh từ.",
+   "evidence": [
+    "We received your payment yesterday"
+   ],
+   "passage_id": "text-P6-5-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "You will receive your receipt by mail.",
+    "B": "The instructor will assign each visitor a permanent locker.",
+    "C": "If you do not own a helmet, we can lend you one.",
+    "D": "The center no longer offers classes in person."
+   },
+   "answer": "C",
+   "explanation_vi": "Câu sau nói tới việc đặt mượn nên cần nhắc đến helmet cho mượn.",
+   "trap_vi": "Biên lai liên quan thanh toán chứ không giải thích one of ours.",
+   "evidence": [
+    "Please bring a helmet with you. [3] You can reserve one of ours by replying to this message before noon tomorrow."
+   ],
+   "passage_id": "text-P6-5-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-5-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "but",
+    "B": "so",
+    "C": "unless",
+    "D": "despite"
+   },
+   "answer": "B",
+   "explanation_vi": "Chỉ có sáu món nên cần liên hệ ngay. So nối nguyên nhân với kết quả.",
+   "trap_vi": "But chỉ tương phản.",
+   "evidence": [
+    "We only have six available"
+   ],
+   "passage_id": "text-P6-5-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-5-01",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Linden Community News\n\nOur annual winter relief drive ended on Tuesday. We collected over 335 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated coats. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 88
+  },
+  {
+   "id": "text-P6-5-02",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your factory visit\n\nDear James,\nWe [1] to let you know that the starting time of your factory visit at Sterling Hall has changed. Due to a safety inspection, we will now begin at 10:30 a.m. on Tuesday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-P6-5-03",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the safety course\n\nDear Tariq,\nThank you for [1] for our safety course at Harbor Center. We received your payment yesterday, so your place is now [2]. The class begins at 8:30 a.m. on Wednesday in the auditorium. Please arrive ten minutes early to sign in.\n\nWe will learn how to secure heavy loads in pairs. Please bring a helmet with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 97
+  }
+ ]
+}

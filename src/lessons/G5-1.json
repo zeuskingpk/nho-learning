@@ -1,0 +1,404 @@
+{
+ "code": "G5",
+ "title": "Mệnh đề quan hệ",
+ "tip": "Who thay cho người, which thay cho vật. Whose đứng trước danh từ để chỉ sở hữu. Where giới thiệu một nơi mà mệnh đề sau đã có chủ ngữ và động từ. Sau dấu phẩy trong mệnh đề bổ sung không dùng that.",
+ "examples": [
+  [
+   "Meet the chef who won.",
+   "Hãy gặp đầu bếp đã thắng giải."
+  ],
+  [
+   "The van, which is new, is outside.",
+   "Chiếc xe tải nhỏ mới mua đang ở ngoài."
+  ],
+  [
+   "This is the hall where we met.",
+   "Đây là hội trường nơi chúng tôi đã gặp nhau."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G5-001",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Tariq, _____ works at a retail chain, is responsible for updating the price list.",
+   "options": {
+    "A": "which",
+    "B": "whose",
+    "C": "where",
+    "D": "who"
+   },
+   "answer": "D",
+   "explanation_vi": "Tariq là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-002",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Sara would often sort the mail is now vacant.",
+   "options": {
+    "A": "who",
+    "B": "where",
+    "C": "which",
+    "D": "whose"
+   },
+   "answer": "B",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-003",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to check the inventory starts at seven.",
+   "options": {
+    "A": "whose",
+    "B": "where",
+    "C": "whom",
+    "D": "who"
+   },
+   "answer": "A",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-004",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The device, _____ helps Elena verify the figures, is under warranty.",
+   "options": {
+    "A": "that",
+    "B": "who",
+    "C": "which",
+    "D": "what"
+   },
+   "answer": "C",
+   "explanation_vi": "Device là vật nên dùng which làm chủ ngữ trong mệnh đề bổ sung.",
+   "trap_vi": "Không dùng that trong mệnh đề sau dấu phẩy.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-005",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Mira, _____ works at a warehouse, is responsible for checking the inventory.",
+   "options": {
+    "A": "whose",
+    "B": "where",
+    "C": "which",
+    "D": "who"
+   },
+   "answer": "D",
+   "explanation_vi": "Mira là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-006",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Elena would often verify the figures is now vacant.",
+   "options": {
+    "A": "where",
+    "B": "who",
+    "C": "which",
+    "D": "whose"
+   },
+   "answer": "A",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-007",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to test the safety equipment starts at seven.",
+   "options": {
+    "A": "where",
+    "B": "whose",
+    "C": "who",
+    "D": "whom"
+   },
+   "answer": "B",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-008",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The device, _____ helps Nadia weigh each parcel, is under warranty.",
+   "options": {
+    "A": "that",
+    "B": "which",
+    "C": "who",
+    "D": "what"
+   },
+   "answer": "B",
+   "explanation_vi": "Device là vật nên dùng which làm chủ ngữ trong mệnh đề bổ sung.",
+   "trap_vi": "Không dùng that trong mệnh đề sau dấu phẩy.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-009",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Elena, _____ works at a bank, is responsible for verifying the figures.",
+   "options": {
+    "A": "who",
+    "B": "where",
+    "C": "whose",
+    "D": "which"
+   },
+   "answer": "A",
+   "explanation_vi": "Elena là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-010",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Nadia would often weigh each parcel is now vacant.",
+   "options": {
+    "A": "which",
+    "B": "whose",
+    "C": "where",
+    "D": "who"
+   },
+   "answer": "C",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-011",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to inspect the roof starts at seven.",
+   "options": {
+    "A": "where",
+    "B": "whom",
+    "C": "who",
+    "D": "whose"
+   },
+   "answer": "D",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-012",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The device, _____ helps Tariq update the price list, is under warranty.",
+   "options": {
+    "A": "that",
+    "B": "what",
+    "C": "which",
+    "D": "who"
+   },
+   "answer": "C",
+   "explanation_vi": "Device là vật nên dùng which làm chủ ngữ trong mệnh đề bổ sung.",
+   "trap_vi": "Không dùng that trong mệnh đề sau dấu phẩy.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-013",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Ken, _____ works at a distributor, is responsible for filing the tax returns.",
+   "options": {
+    "A": "who",
+    "B": "whose",
+    "C": "which",
+    "D": "where"
+   },
+   "answer": "A",
+   "explanation_vi": "Ken là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-014",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Ken would often file the tax returns is now vacant.",
+   "options": {
+    "A": "where",
+    "B": "who",
+    "C": "which",
+    "D": "whose"
+   },
+   "answer": "A",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-015",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to print the tickets starts at seven.",
+   "options": {
+    "A": "where",
+    "B": "whom",
+    "C": "who",
+    "D": "whose"
+   },
+   "answer": "D",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-016",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The device, _____ helps Priya print the tickets, is under warranty.",
+   "options": {
+    "A": "who",
+    "B": "what",
+    "C": "which",
+    "D": "that"
+   },
+   "answer": "C",
+   "explanation_vi": "Device là vật nên dùng which làm chủ ngữ trong mệnh đề bổ sung.",
+   "trap_vi": "Không dùng that trong mệnh đề sau dấu phẩy.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-017",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Priya, _____ works at a concert hall, is responsible for printing the tickets.",
+   "options": {
+    "A": "which",
+    "B": "who",
+    "C": "whose",
+    "D": "where"
+   },
+   "answer": "B",
+   "explanation_vi": "Priya là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-018",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The office _____ Priya would often print the tickets is now vacant.",
+   "options": {
+    "A": "which",
+    "B": "where",
+    "C": "whose",
+    "D": "who"
+   },
+   "answer": "B",
+   "explanation_vi": "Mệnh đề sau đã có đủ chủ ngữ, động từ và tân ngữ. Where bổ sung địa điểm.",
+   "trap_vi": "Which không tự thay thế giới từ chỉ nơi chốn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-019",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The employee _____ duty is to weigh each parcel starts at seven.",
+   "options": {
+    "A": "whose",
+    "B": "where",
+    "C": "who",
+    "D": "whom"
+   },
+   "answer": "A",
+   "explanation_vi": "Duty thuộc về nhân viên, vì vậy dùng whose duty.",
+   "trap_vi": "Who không thể làm từ sở hữu trước duty.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G5-020",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The device, _____ helps Amal inspect the roof, is under warranty.",
+   "options": {
+    "A": "who",
+    "B": "what",
+    "C": "that",
+    "D": "which"
+   },
+   "answer": "D",
+   "explanation_vi": "Device là vật nên dùng which làm chủ ngữ trong mệnh đề bổ sung.",
+   "trap_vi": "Không dùng that trong mệnh đề sau dấu phẩy.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

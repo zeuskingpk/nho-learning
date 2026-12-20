@@ -1,0 +1,404 @@
+{
+ "code": "G7",
+ "title": "Câu điều kiện",
+ "tip": "Việc có thể xảy ra dùng if + hiện tại đơn, mệnh đề chính dùng will + động từ. Giả định trái hiện tại thường dùng quá khứ đơn với would. Việc đã không xảy ra dùng if + had + phân từ quá khứ, đi kèm would have + phân từ quá khứ. Unless nghĩa là nếu không.",
+ "examples": [
+  [
+   "If it rains, we will wait.",
+   "Nếu trời mưa, chúng tôi sẽ đợi."
+  ],
+  [
+   "If I had a car, I would drive.",
+   "Nếu có xe, tôi sẽ tự lái."
+  ],
+  [
+   "If he had called, I would have stayed.",
+   "Nếu anh ấy gọi thì tôi đã ở lại."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G7-001",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If Louis _____ the accounts tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "will audit",
+    "B": "audits",
+    "C": "auditing",
+    "D": "would audit"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn audits.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-002",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the samples earlier, we would have noticed the error.",
+   "options": {
+    "A": "packed",
+    "B": "pack",
+    "C": "packing",
+    "D": "packs"
+   },
+   "answer": "A",
+   "explanation_vi": "Had we packed tương đương If we had packed.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-003",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the orders again.",
+   "options": {
+    "A": "would have processing",
+    "B": "would processed",
+    "C": "will process",
+    "D": "would process"
+   },
+   "answer": "D",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would process.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-004",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to clean the lobby last week, Keiko _____ the delay yesterday.",
+   "options": {
+    "A": "would reporting",
+    "B": "would have reported",
+    "C": "will report",
+    "D": "has reported"
+   },
+   "answer": "B",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-005",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If James _____ the budget tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "reviews",
+    "B": "reviewing",
+    "C": "will review",
+    "D": "would review"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn reviews.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-006",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the payroll earlier, we would have noticed the error.",
+   "options": {
+    "A": "prepare",
+    "B": "preparing",
+    "C": "prepared",
+    "D": "prepares"
+   },
+   "answer": "C",
+   "explanation_vi": "Had we prepared tương đương If we had prepared.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-007",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the payroll again.",
+   "options": {
+    "A": "will prepare",
+    "B": "would have preparing",
+    "C": "would prepare",
+    "D": "would prepared"
+   },
+   "answer": "C",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would prepare.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-008",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to review the budget last week, James _____ the delay yesterday.",
+   "options": {
+    "A": "would have reported",
+    "B": "will report",
+    "C": "would reporting",
+    "D": "has reported"
+   },
+   "answer": "A",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-009",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If Dina _____ the invoices tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "collects",
+    "B": "would collect",
+    "C": "will collect",
+    "D": "collecting"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn collects.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-010",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the budget earlier, we would have noticed the error.",
+   "options": {
+    "A": "reviewing",
+    "B": "reviewed",
+    "C": "reviews",
+    "D": "review"
+   },
+   "answer": "B",
+   "explanation_vi": "Had we reviewed tương đương If we had reviewed.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-011",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the lobby again.",
+   "options": {
+    "A": "would clean",
+    "B": "would have cleaning",
+    "C": "will clean",
+    "D": "would cleaned"
+   },
+   "answer": "A",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would clean.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-012",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to pack the samples last week, Martin _____ the delay yesterday.",
+   "options": {
+    "A": "would have reported",
+    "B": "would reporting",
+    "C": "has reported",
+    "D": "will report"
+   },
+   "answer": "A",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-013",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If Martin _____ the samples tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "will pack",
+    "B": "would pack",
+    "C": "packs",
+    "D": "packing"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn packs.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-014",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the accounts earlier, we would have noticed the error.",
+   "options": {
+    "A": "audits",
+    "B": "auditing",
+    "C": "audit",
+    "D": "audited"
+   },
+   "answer": "D",
+   "explanation_vi": "Had we audited tương đương If we had audited.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-015",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the readings again.",
+   "options": {
+    "A": "will record",
+    "B": "would record",
+    "C": "would have recording",
+    "D": "would recorded"
+   },
+   "answer": "B",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would record.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-016",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to scan the receipts last week, Diego _____ the delay yesterday.",
+   "options": {
+    "A": "has reported",
+    "B": "would reporting",
+    "C": "would have reported",
+    "D": "will report"
+   },
+   "answer": "C",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-017",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If Ben _____ the orders tomorrow, we will be ready by noon.",
+   "options": {
+    "A": "processing",
+    "B": "will process",
+    "C": "would process",
+    "D": "processes"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau if chỉ khả năng tương lai, dùng hiện tại đơn processes.",
+   "trap_vi": "Will thuộc về mệnh đề kết quả.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-018",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "Had we _____ the orders earlier, we would have noticed the error.",
+   "options": {
+    "A": "processes",
+    "B": "process",
+    "C": "processed",
+    "D": "processing"
+   },
+   "answer": "C",
+   "explanation_vi": "Had we processed tương đương If we had processed.",
+   "trap_vi": "Đảo ngữ đã có had nên không dùng dạng nguyên mẫu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-019",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If we had more time now, we _____ the invoices again.",
+   "options": {
+    "A": "would collect",
+    "B": "would have collecting",
+    "C": "will collect",
+    "D": "would collected"
+   },
+   "answer": "A",
+   "explanation_vi": "Giả định không có thật hiện tại dùng would collect.",
+   "trap_vi": "Now loại cách diễn đạt kết quả giả định quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G7-020",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to audit the accounts last week, Louis _____ the delay yesterday.",
+   "options": {
+    "A": "would have reported",
+    "B": "will report",
+    "C": "would reporting",
+    "D": "has reported"
+   },
+   "answer": "A",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

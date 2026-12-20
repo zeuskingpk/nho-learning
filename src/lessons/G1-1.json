@@ -1,0 +1,404 @@
+{
+ "code": "G1",
+ "title": "Loại từ và hậu tố",
+ "tip": "Xem vị trí trống trước khi dịch. Sau tính từ thường là danh từ. Trước danh từ thường là tính từ. Trạng từ bổ nghĩa cho động từ hoặc tính từ. Hậu tố -tion, -ment thường tạo danh từ, -ive và -al thường tạo tính từ. Hãy kiểm tra cả nghĩa vì một họ từ có thể có hai danh từ.",
+ "examples": [
+  [
+   "We need approval.",
+   "Chúng tôi cần sự chấp thuận."
+  ],
+  [
+   "Send a written request.",
+   "Hãy gửi yêu cầu bằng văn bản."
+  ],
+  [
+   "She spoke clearly.",
+   "Cô ấy nói rõ ràng."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G1-001",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the supplier for its impressive _____.",
+   "options": {
+    "A": "reliably",
+    "B": "unreliable",
+    "C": "reliability",
+    "D": "reliable"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau its impressive cần danh từ reliability.",
+   "trap_vi": "reliable là tính từ, còn reliably là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-002",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new strategy is both _____ and practical.",
+   "options": {
+    "A": "effectively",
+    "B": "to improve",
+    "C": "effectiveness",
+    "D": "effective"
+   },
+   "answer": "D",
+   "explanation_vi": "effective song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ effectively sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-003",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its results more _____ than expected.",
+   "options": {
+    "A": "most consistent",
+    "B": "consistency",
+    "C": "consistent",
+    "D": "consistently"
+   },
+   "answer": "D",
+   "explanation_vi": "consistently bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ consistent.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-004",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ a vendor this week.",
+   "options": {
+    "A": "selected",
+    "B": "selecting",
+    "C": "selection",
+    "D": "select"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu select.",
+   "trap_vi": "selection là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-005",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the estimate for its impressive _____.",
+   "options": {
+    "A": "accurately",
+    "B": "inaccurate",
+    "C": "accuracy",
+    "D": "accurate"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau its impressive cần danh từ accuracy.",
+   "trap_vi": "accurate là tính từ, còn accurately là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-006",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new approach is both _____ and practical.",
+   "options": {
+    "A": "professional",
+    "B": "professionalism",
+    "C": "professionally",
+    "D": "to improve"
+   },
+   "answer": "A",
+   "explanation_vi": "professional song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ professionally sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-007",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its presentations more _____ than expected.",
+   "options": {
+    "A": "most professional",
+    "B": "professional",
+    "C": "professionalism",
+    "D": "professionally"
+   },
+   "answer": "D",
+   "explanation_vi": "professionally bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ professional.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-008",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ the briefing this week.",
+   "options": {
+    "A": "attended",
+    "B": "attend",
+    "C": "attending",
+    "D": "attendance"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu attend.",
+   "trap_vi": "attendance là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-009",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the connection for its impressive _____.",
+   "options": {
+    "A": "securely",
+    "B": "secure",
+    "C": "insecure",
+    "D": "security"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau its impressive cần danh từ security.",
+   "trap_vi": "secure là tính từ, còn securely là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-010",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new estimate is both _____ and practical.",
+   "options": {
+    "A": "to improve",
+    "B": "accuracy",
+    "C": "accurate",
+    "D": "accurately"
+   },
+   "answer": "C",
+   "explanation_vi": "accurate song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ accurately sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-011",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its negotiations more _____ than expected.",
+   "options": {
+    "A": "success",
+    "B": "most successful",
+    "C": "successful",
+    "D": "successfully"
+   },
+   "answer": "D",
+   "explanation_vi": "successfully bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ successful.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-012",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ the price this week.",
+   "options": {
+    "A": "reduce",
+    "B": "reducing",
+    "C": "reduction",
+    "D": "reduced"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu reduce.",
+   "trap_vi": "reduction là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-013",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the system for its impressive _____.",
+   "options": {
+    "A": "efficiently",
+    "B": "efficient",
+    "C": "inefficient",
+    "D": "efficiency"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau its impressive cần danh từ efficiency.",
+   "trap_vi": "efficient là tính từ, còn efficiently là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-014",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new system is both _____ and practical.",
+   "options": {
+    "A": "efficiently",
+    "B": "efficient",
+    "C": "efficiency",
+    "D": "to improve"
+   },
+   "answer": "B",
+   "explanation_vi": "efficient song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ efficiently sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-015",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its shipments more _____ than expected.",
+   "options": {
+    "A": "reliability",
+    "B": "most reliable",
+    "C": "reliable",
+    "D": "reliably"
+   },
+   "answer": "D",
+   "explanation_vi": "reliably bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ reliable.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-016",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ the outcome this week.",
+   "options": {
+    "A": "decision",
+    "B": "decide",
+    "C": "deciding",
+    "D": "decided"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu decide.",
+   "trap_vi": "decision là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-017",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the launch for its impressive _____.",
+   "options": {
+    "A": "success",
+    "B": "unsuccessful",
+    "C": "successful",
+    "D": "successfully"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau its impressive cần danh từ success.",
+   "trap_vi": "successful là tính từ, còn successfully là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-018",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The new launch is both _____ and practical.",
+   "options": {
+    "A": "successful",
+    "B": "successfully",
+    "C": "to improve",
+    "D": "success"
+   },
+   "answer": "A",
+   "explanation_vi": "successful song song với tính từ practical sau both.",
+   "trap_vi": "Không chọn trạng từ successfully sau is ở đây.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-019",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The team handled its operations more _____ than expected.",
+   "options": {
+    "A": "efficient",
+    "B": "most efficient",
+    "C": "efficiency",
+    "D": "efficiently"
+   },
+   "answer": "D",
+   "explanation_vi": "efficiently bổ nghĩa cho managed, mô tả cách tổ chức công việc.",
+   "trap_vi": "More không tự động kéo theo tính từ efficient.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G1-020",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "Only the director can _____ the budget this week.",
+   "options": {
+    "A": "approve",
+    "B": "approved",
+    "C": "approvingly",
+    "D": "approval"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau can cần động từ nguyên mẫu approve.",
+   "trap_vi": "approval là danh từ cùng họ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

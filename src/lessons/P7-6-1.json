@@ -1,0 +1,83 @@
+{
+ "code": "P7-6",
+ "title": "Quảng cáo · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-6-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is required of applicants?",
+   "options": {
+    "A": "A university degree",
+    "B": "Availability on weekends",
+    "C": "Previous experience in the field",
+    "D": "A personal visit to the site"
+   },
+   "answer": "B",
+   "explanation_vi": "Must be available nêu rõ yêu cầu làm cả thứ Bảy và Chủ nhật.",
+   "trap_vi": "Kinh nghiệm được hoan nghênh nhưng không bắt buộc.",
+   "evidence": [
+    "Applicants must be available every Saturday and Sunday"
+   ],
+   "passage_id": "text-P7-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-6-002",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “essential” is closest in meaning to",
+   "options": {
+    "A": "necessary",
+    "B": "expensive",
+    "C": "temporary",
+    "D": "profitable"
+   },
+   "answer": "A",
+   "explanation_vi": "Welcome but not essential nghĩa là được khuyến khích nhưng không bắt buộc.",
+   "trap_vi": "Không nhầm mức độ cần thiết với thời hạn công việc.",
+   "evidence": [
+    "welcome but not essential"
+   ],
+   "passage_id": "text-P7-6-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-6-003",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why are applicants asked to apply remotely?",
+   "options": {
+    "A": "The workplace is undergoing repairs.",
+    "B": "The hiring manager has resigned.",
+    "C": "All positions are overseas.",
+    "D": "Interviews have already ended."
+   },
+   "answer": "A",
+   "explanation_vi": "Nơi làm việc đang được cải tạo nên hồ sơ phải gửi trực tuyến.",
+   "trap_vi": "Phỏng vấn qua video chưa diễn ra.",
+   "evidence": [
+    "the site is currently being renovated."
+   ],
+   "passage_id": "text-P7-6-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-6-01",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Highland • Shop Assistant\n\nWe are looking for a shop assistant to help us through the busy summer season. The job involves organizing deliveries of gifts and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in retail is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 17. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 111
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "code": "T4",
+ "title": "Đề thi thử Reading 04",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 4,
+ "questions": [
+  {
+   "id": "new-T4-061",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What are candidates asked to include in the form?",
+   "options": {
+    "A": "A training certificate",
+    "B": "An interview recording",
+    "C": "A photograph of the workplace",
+    "D": "The name of a reference"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần nêu tên người có thể nhận xét về công việc của ứng viên.",
+   "trap_vi": "Không yêu cầu nộp video phỏng vấn.",
+   "evidence": [
+    "the name of a person who can comment on your work."
+   ],
+   "passage_id": "text-T4-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-062",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What must be provided if a neighbor is to sign?",
+   "options": {
+    "A": "An evening appointment",
+    "B": "The neighbor’s name in advance",
+    "C": "A fee for redelivery",
+    "D": "A copy of the driver’s license"
+   },
+   "answer": "B",
+   "explanation_vi": "Phải báo tên người nhận thay trước khi giao.",
+   "trap_vi": "Không có yêu cầu phí giao lại.",
+   "evidence": [
+    "sending us that person's name in advance"
+   ],
+   "passage_id": "text-T4-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-063",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What should the buyer arrange independently if needed?",
+   "options": {
+    "A": "Selecting a time online",
+    "B": "Moving existing furniture",
+    "C": "Receiving a confirmation",
+    "D": "Removing the packaging"
+   },
+   "answer": "B",
+   "explanation_vi": "Tài xế không thể di chuyển đồ đạc cũ của khách.",
+   "trap_vi": "Có thể nhờ tài xế bỏ bao bì.",
+   "evidence": [
+    "cannot move your existing furniture."
+   ],
+   "passage_id": "text-T4-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-064",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “To save your choice, press the green button marked Submit.” best fit?",
+   "options": {
+    "A": "[4]",
+    "B": "[2]",
+    "C": "[1]",
+    "D": "[3]"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần chọn giờ, lưu lựa chọn rồi mới nhận xác nhận.",
+   "trap_vi": "Không thể lưu trước khi chọn giờ.",
+   "evidence": [
+    "select either the morning or afternoon delivery window. [3] You will then receive an automated message"
+   ],
+   "passage_id": "text-T4-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-065",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What are three potential guests waiting for?",
+   "options": {
+    "A": "Authorization to travel",
+    "B": "A vegetarian menu",
+    "C": "A hotel invoice",
+    "D": "Directions to the venue"
+   },
+   "answer": "A",
+   "explanation_vi": "Ba người chờ duyệt đề nghị đi lại.",
+   "trap_vi": "Hai khách khác yêu cầu món chay.",
+   "evidence": [
+    "whether their travel requests have been approved"
+   ],
+   "passage_id": "text-T4-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-066",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How many people will attend if all the pending requests are approved and everyone comes?",
+   "options": {
+    "A": "47",
+    "B": "45",
+    "C": "50",
+    "D": "48"
+   },
+   "answer": "D",
+   "explanation_vi": "Cộng ba người đang chờ với 45 người đã xác nhận.",
+   "trap_vi": "Hai người ăn chay không phải hai khách mới.",
+   "evidence": [
+    "We have 45 confirmations. Three more people"
+   ],
+   "passage_id": "text-T4-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-067",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What is the caterer likely to be asked about in addition to attendance?",
+   "options": {
+    "A": "A train reservation",
+    "B": "A refund",
+    "C": "A dietary request",
+    "D": "A faulty speaker"
+   },
+   "answer": "C",
+   "explanation_vi": "Khách yêu cầu món chay nên nhà cung cấp sẽ được hỏi về chế độ ăn.",
+   "trap_vi": "Âm thanh do người khác phụ trách.",
+   "evidence": [
+    "ask about the vegetarian meals as well?",
+    "Yes, please."
+   ],
+   "passage_id": "text-T4-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-068",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much time is planned between completing the setup and welcoming guests?",
+   "options": {
+    "A": "Thirty minutes",
+    "B": "One hour",
+    "C": "Ninety minutes",
+    "D": "Ten minutes"
+   },
+   "answer": "A",
+   "explanation_vi": "Hoàn tất lúc mười giờ, đón khách lúc mười giờ rưỡi.",
+   "trap_vi": "Không lấy mốc giờ gửi tin nhắn để tính.",
+   "evidence": [
+    "by ten, and the first guests will be here at ten thirty."
+   ],
+   "passage_id": "text-T4-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-069",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What extra item will be requested?",
+   "options": {
+    "A": "A receipt for postage",
+    "B": "A parking ticket",
+    "C": "A event schedule",
+    "D": "A courier uniform"
+   },
+   "answer": "C",
+   "explanation_vi": "Người viết đề nghị in thêm một bản event schedule.",
+   "trap_vi": "Không phải in lại cả đơn.",
+   "evidence": [
+    "one more copy of the event schedule"
+   ],
+   "passage_id": "text-T4-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-070",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is attendance limited?",
+   "options": {
+    "A": "To protect a historic site",
+    "B": "To reduce rental expenses",
+    "C": "To allow individual instruction",
+    "D": "To encourage online payments"
+   },
+   "answer": "C",
+   "explanation_vi": "Nhóm nhỏ giúp từng người được chú ý.",
+   "trap_vi": "Giảm giá không phải lý do giới hạn số người.",
+   "evidence": [
+    "so that every participant receives individual attention."
+   ],
+   "passage_id": "text-T4-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-071",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much will two people pay if they book together online?",
+   "options": {
+    "A": "$70",
+    "B": "$80",
+    "C": "$30",
+    "D": "$60"
+   },
+   "answer": "A",
+   "explanation_vi": "Hai suất giá 40 đô mỗi suất, trừ 10 đô cho cả đơn còn 70 đô.",
+   "trap_vi": "Ưu đãi chỉ trừ một lần cho cả giao dịch.",
+   "evidence": [
+    "The regular fee of $40 includes the use of a sewing kit and all other necessary equipment.",
+    "Book two places in the same transaction and save $10 on the total cost."
+   ],
+   "passage_id": "text-T4-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-072",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "What does “subject to availability” indicate?",
+   "options": {
+    "A": "A different instructor must approve the transfer.",
+    "B": "A new date is possible only if space remains.",
+    "C": "The store guarantees a refund.",
+    "D": "Students must supply the equipment."
+   },
+   "answer": "B",
+   "explanation_vi": "Việc chuyển lớp phụ thuộc chỗ còn trống.",
+   "trap_vi": "Chuyển khoản học phí sang ngày khác không phải hoàn tiền.",
+   "evidence": [
+    "transfer your payment to another session, subject to availability."
+   ],
+   "passage_id": "text-T4-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-073",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When should the employees arrive?",
+   "options": {
+    "A": "At 8:50 a.m.",
+    "B": "At 9:30 a.m.",
+    "C": "At 10 a.m.",
+    "D": "At 9:10 a.m."
+   },
+   "answer": "A",
+   "explanation_vi": "Buổi học lúc chín giờ. Đến trước mười phút tức 8 giờ 50.",
+   "trap_vi": "Mười giờ là lúc mở cửa chính.",
+   "evidence": [
+    "9 a.m. has not changed. Please arrive ten minutes early"
+   ],
+   "passage_id": "text-T4-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-074",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should employees bring?",
+   "options": {
+    "A": "A portable printer",
+    "B": "An employee handbook",
+    "C": "A printed sample dialogue",
+    "D": "A training certificate"
+   },
+   "answer": "C",
+   "explanation_vi": "Người gửi yêu cầu in sample dialogue trước khi đi.",
+   "trap_vi": "Máy in là thứ địa điểm không có, không phải thứ phải mang.",
+   "evidence": [
+    "I have attached a sample dialogue for this activity. Please print a copy before you leave home."
+   ],
+   "passage_id": "text-T4-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-075",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is scheduled immediately after the team exercise?",
+   "options": {
+    "A": "An opportunity to ask questions",
+    "B": "A printing demonstration",
+    "C": "A tour of the building",
+    "D": "A coffee break"
+   },
+   "answer": "A",
+   "explanation_vi": "Cuối hoạt động nhóm có thời gian hỏi đáp.",
+   "trap_vi": "Không có phần hướng dẫn in.",
+   "evidence": [
+    "A short question period will follow the group activity."
+   ],
+   "passage_id": "text-T4-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-076",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which room is reserved for participants with prior experience?",
+   "options": {
+    "A": "Room D",
+    "B": "Room A",
+    "C": "Room B",
+    "D": "Room C"
+   },
+   "answer": "D",
+   "explanation_vi": "Phòng C chỉ dành cho người có kinh nghiệm.",
+   "trap_vi": "Lớp lặp lại vào buổi chiều ở phòng D dành cho người mới.",
+   "evidence": [
+    "Room C • Experienced participants only"
+   ],
+   "passage_id": "text-T4-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-077",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Where can Helena attend Business English after the call?",
+   "options": {
+    "A": "Room A",
+    "B": "Room B",
+    "C": "Room C",
+    "D": "Room D"
+   },
+   "answer": "D",
+   "explanation_vi": "Buổi sáng đã bắt đầu trước khi người học tới. Phòng D lặp lại chương trình đó.",
+   "trap_vi": "Phòng A đúng chủ đề nhưng sai giờ.",
+   "evidence": [
+    "I can get to the center by 9:55.",
+    "3:00 – 4:30   Business English • Room D"
+   ],
+   "passage_id": "text-T4-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-078",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which workshop will both employees attend?",
+   "options": {
+    "A": "Business English",
+    "B": "Team Leadership",
+    "C": "Contract Law",
+    "D": "Time Management"
+   },
+   "answer": "C",
+   "explanation_vi": "Họ đồng ý cùng học ở phòng B, tức Contract Law.",
+   "trap_vi": "Không có dấu hiệu cả hai học ở phòng D.",
+   "evidence": [
+    "Contract Law • Room B",
+    "I have already booked the workshop in Room B.",
+    "Yes, I will sign up for those two"
+   ],
+   "passage_id": "text-T4-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-079",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What will Helena qualify for at reception?",
+   "options": {
+    "A": "A private lesson",
+    "B": "A lunch voucher",
+    "C": "A parking permit",
+    "D": "A beginner test"
+   },
+   "answer": "B",
+   "explanation_vi": "Đăng ký hai buổi đáp ứng điều kiện nhận phiếu ăn.",
+   "trap_vi": "Thẻ nhân viên phục vụ hoàn phí.",
+   "evidence": [
+    "two or more workshops will receive a lunch voucher",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-T4-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-080",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How long is the break between the two workshops chosen by the first writer?",
+   "options": {
+    "A": "Two hours",
+    "B": "Ninety minutes",
+    "C": "Three and a half hours",
+    "D": "One hour"
+   },
+   "answer": "C",
+   "explanation_vi": "Buổi ở phòng B kết thúc 11 giờ 30 và phòng D bắt đầu 15 giờ.",
+   "trap_vi": "Không lấy giờ bắt đầu của lớp phòng C.",
+   "evidence": [
+    "10:00 – 11:30",
+    "3:00 – 4:30",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-T4-15",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T4-09",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Orchard • Warehouse Clerk\n\nWe are looking for a warehouse clerk to help us through the busy summer season. The job involves organizing deliveries of packages and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in stock control is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 15. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 112
+  },
+  {
+   "id": "text-T4-10",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your order from Cedar Interiors\nDear James,\n\nThe shelving units you ordered last month are ready for delivery. [1] Our driver has been assigned to your neighborhood on Thursday. [2] Please use the calendar link below to select either the morning or afternoon delivery window. [3] You will then receive an automated message confirming your selection. [4]\n\nAn adult must be present to sign for the goods. If no one is available, you may authorize a neighbor to receive the delivery by sending us that person's name in advance. Our driver can remove the packaging on request but cannot move your existing furniture. Thank you for choosing our store.\n\nSara, Dispatch",
+   "wordCount": 112
+  },
+  {
+   "id": "text-T4-11",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Planning chat • Book Launch\n\nDiego   I just heard from the catering company. The final number of guests for the book launch is due by four this afternoon. How many people have confirmed so far?\n\nMira   We have 45 confirmations. Three more people are waiting to hear whether their travel requests have been approved. They promised to get back to me by three.\n\nDiego   Good. Please call the caterer once you hear from them. I will be at Harbor House all afternoon checking the sound system with the event coordinator.\n\nMira   No problem. Do you want me to ask about the vegetarian meals as well?\n\nDiego   Yes, please. Two of our guests requested them this morning.",
+   "wordCount": 116
+  },
+  {
+   "id": "text-T4-12",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Team chat • Pine Events\n\nNadia 8:30   Has the courier brought the posters yet? I need to set up the main lobby by ten, and the first guests will be here at ten thirty.\n\nMartin 8:34   I just called the print shop. The courier is stuck in traffic. We could collect the order ourselves if someone is free to go now.\n\nNadia 8:35   I have my car here, but someone would need to take my place.\n\nMartin 8:36   I can cover for you at the main lobby until you return. Could you also ask them to print one more copy of the event schedule?\n\nNadia 8:38   Certainly. I will leave now and text you when I get back.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T4-13",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Union Outdoors • Learn by doing\n\nInterested in sewing machines but unsure where to begin? Our two-hour introduction to machine embroidery takes place at Harbor House every Thursday this month. An instructor will demonstrate each step before you try it yourself. Groups are limited to eight people so that every participant receives individual attention. No prior experience is required.\n\nThe regular fee of $40 includes the use of a sewing kit and all other necessary equipment. Book two places in the same transaction and save $10 on the total cost. This discount is available for online reservations only. If you need to change your booking, call the store at least 48 hours before your class. We will transfer your payment to another session, subject to availability.",
+   "wordCount": 126
+  },
+  {
+   "id": "text-T4-14",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Yuna • Training Department\nTo: New employees\nSubject: Thursday orientation\n\nI am writing about the session on customer service scheduled for Thursday morning. Our regular training room is too small for the number of employees who have signed up. We will meet at Harbor House instead of our usual office. The starting time of 9 a.m. has not changed. Please arrive ten minutes early to check in. Please use the side entrance next to the bookstore, since the front doors will be locked until ten.\n\nYou will learn how to handle complaints in teams of four. I have attached a sample dialogue for this activity. Please print a copy before you leave home. We will not have access to a printer at the venue. A short question period will follow the group activity.",
+   "wordCount": 134
+  },
+  {
+   "id": "text-T4-15",
+   "part": 7,
+   "type": "Lịch học và tin nhắn",
+   "setType": "double",
+   "text": "Harbor House • Thursday professional development program\n\n9:00 – 10:30   Business English • Room A • Beginners\n10:00 – 11:30   Contract Law • Room B • All levels\n1:00 – 2:30   Team Leadership • Room C • Experienced participants only\n3:00 – 4:30   Business English • Room D • Beginners\n\nEach workshop includes practical exercises and a printed guide. Registration closes two days before the event. Attendees who sign up for two or more workshops will receive a lunch voucher at reception. The afternoon session in Room D repeats the morning program in Room A. Please do not register for both.\n\nMESSAGE THREAD • Union Group\n\nHelena: I have just been asked to join a client call from 8:30 to 9:45 on Thursday. I can get to the center by 9:55. I still want to attend Business English, even though I have never studied it before.\n\nSara: There is a later option. I have already booked the workshop in Room B. Would you like to join me for that one as well?\n\nHelena: Yes, I will sign up for those two and no others. We can have lunch together between sessions.\n\nSara: Great. Bring your employee card so we can claim the training fee from our department.",
+   "wordCount": 207
+  }
+ ]
+}

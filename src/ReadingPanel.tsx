@@ -26,13 +26,13 @@ export function ReadingPanel({theme,installed,close}:{theme:string,installed:boo
     if(pending.entries.some(e=>ids.has(e.kind+':'+e.data.id)))throw Error('Có mã trùng với kho cá nhân. Đã dừng để giữ dữ liệu của bạn.')
     await db.meta.add({id:readingKey,value:JSON.stringify(pending)})
    })
-   set(undefined);tell('Đã nhập 44 bài. Bạn có thể học ngoại tuyến.')
+   set(undefined);tell('Đã nhận đủ 44 bài cũ. Bạn có thể học ngoại tuyến.')
   }catch(e){tell((e as Error).message.startsWith('Có mã')?(e as Error).message:'Không thể nhập. Hãy kiểm tra dung lượng hoặc gói đã có.')}
   finally{lock(false)}
  }
  return <section className="transfer readingPanel">
  <h3>Nhập học liệu Reading</h3>
- <small>{installed?'Đã có 44 bài trên thiết bị này. Gói cá nhân không tự đồng bộ.':'Có sẵn 10 bài nền tảng. Nhập tệp Nho-Reading-CaNhan-v1.json để mở đủ 44 bài. Tệp chỉ được lưu trên máy này.'}</small>
+ <small>{installed?'Đã có đủ 83 bài và đề trên thiết bị này. Gói cá nhân không tự đồng bộ.':'Có sẵn 49 bài và đề. Nhập tệp Nho-Reading-CaNhan-v1.json để mở đủ 83 mục. Trong gói có 10 bài nền tảng đã tích hợp. Tệp chỉ được lưu trên máy này.'}</small>
  <button disabled={busy} className="outline" onClick={async()=>{
   lock(true)
   try{await exportAll(theme);tell('Đã xuất bản sao. Hãy kiểm tra thư mục tải xuống.')}

@@ -1,0 +1,404 @@
+{
+ "code": "G2",
+ "title": "Các thì cơ bản",
+ "tip": "Dùng hiện tại đơn cho lịch trình và thói quen, hiện tại tiếp diễn cho việc đang xảy ra, quá khứ đơn cho sự việc đã kết thúc. Sau will dùng động từ nguyên mẫu. Tìm chủ ngữ chính trước khi chọn giữa dạng có s và không có s.",
+ "examples": [
+  [
+   "The store opens at nine.",
+   "Cửa hàng mở lúc chín giờ."
+  ],
+  [
+   "They are unloading a truck.",
+   "Họ đang dỡ hàng trên xe tải."
+  ],
+  [
+   "He called yesterday.",
+   "Hôm qua anh ấy đã gọi."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G2-001",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Mira _____ the inventory before lunch.",
+   "options": {
+    "A": "is check",
+    "B": "check",
+    "C": "checks",
+    "D": "checking"
+   },
+   "answer": "C",
+   "explanation_vi": "Mira là chủ ngữ số ít nên dùng checks để tả thói quen.",
+   "trap_vi": "check thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-002",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the inventory for Mira.",
+   "options": {
+    "A": "checked",
+    "B": "will check",
+    "C": "checks",
+    "D": "have checked"
+   },
+   "answer": "A",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn checked.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-003",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the roof for a local school.",
+   "options": {
+    "A": "inspects",
+    "B": "inspect",
+    "C": "inspecting",
+    "D": "inspected"
+   },
+   "answer": "C",
+   "explanation_vi": "Are + inspecting diễn tả việc đang làm.",
+   "trap_vi": "inspected sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-004",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Starting next month, the new coordinator will _____ the price list at a retail chain.",
+   "options": {
+    "A": "updating",
+    "B": "updates",
+    "C": "updated",
+    "D": "update"
+   },
+   "answer": "D",
+   "explanation_vi": "Will đi với dạng gốc update.",
+   "trap_vi": "Không chia theo coordinator sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-005",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Ben _____ the orders before lunch.",
+   "options": {
+    "A": "processing",
+    "B": "processes",
+    "C": "process",
+    "D": "is process"
+   },
+   "answer": "B",
+   "explanation_vi": "Ben là chủ ngữ số ít nên dùng processes để tả thói quen.",
+   "trap_vi": "process thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-006",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the safety equipment for Helena.",
+   "options": {
+    "A": "tests",
+    "B": "have tested",
+    "C": "will test",
+    "D": "tested"
+   },
+   "answer": "D",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn tested.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-007",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the budget for a design studio.",
+   "options": {
+    "A": "reviews",
+    "B": "review",
+    "C": "reviewed",
+    "D": "reviewing"
+   },
+   "answer": "D",
+   "explanation_vi": "Are + reviewing diễn tả việc đang làm.",
+   "trap_vi": "reviewed sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-008",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Starting next month, the new coordinator will _____ the roof at a local school.",
+   "options": {
+    "A": "inspecting",
+    "B": "inspected",
+    "C": "inspect",
+    "D": "inspects"
+   },
+   "answer": "C",
+   "explanation_vi": "Will đi với dạng gốc inspect.",
+   "trap_vi": "Không chia theo coordinator sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-009",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Helena _____ the safety equipment before lunch.",
+   "options": {
+    "A": "testing",
+    "B": "is test",
+    "C": "tests",
+    "D": "test"
+   },
+   "answer": "C",
+   "explanation_vi": "Helena là chủ ngữ số ít nên dùng tests để tả thói quen.",
+   "trap_vi": "test thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-010",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the accounts for Louis.",
+   "options": {
+    "A": "audited",
+    "B": "have audited",
+    "C": "audits",
+    "D": "will audit"
+   },
+   "answer": "A",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn audited.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-011",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the accounts for a charity.",
+   "options": {
+    "A": "audited",
+    "B": "audit",
+    "C": "audits",
+    "D": "auditing"
+   },
+   "answer": "D",
+   "explanation_vi": "Are + auditing diễn tả việc đang làm.",
+   "trap_vi": "audited sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-012",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Starting next month, the new coordinator will _____ the payroll at a law firm.",
+   "options": {
+    "A": "preparing",
+    "B": "prepared",
+    "C": "prepare",
+    "D": "prepares"
+   },
+   "answer": "C",
+   "explanation_vi": "Will đi với dạng gốc prepare.",
+   "trap_vi": "Không chia theo coordinator sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-013",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, Louis _____ the accounts before lunch.",
+   "options": {
+    "A": "auditing",
+    "B": "audits",
+    "C": "audit",
+    "D": "is audit"
+   },
+   "answer": "B",
+   "explanation_vi": "Louis là chủ ngữ số ít nên dùng audits để tả thói quen.",
+   "trap_vi": "audit thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-014",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ the price list for Tariq.",
+   "options": {
+    "A": "updated",
+    "B": "will update",
+    "C": "updates",
+    "D": "have updated"
+   },
+   "answer": "A",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn updated.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-015",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the price list for a retail chain.",
+   "options": {
+    "A": "updated",
+    "B": "updates",
+    "C": "updating",
+    "D": "update"
+   },
+   "answer": "C",
+   "explanation_vi": "Are + updating diễn tả việc đang làm.",
+   "trap_vi": "updated sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-016",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Starting next month, the new coordinator will _____ the orders at a wholesaler.",
+   "options": {
+    "A": "process",
+    "B": "processing",
+    "C": "processes",
+    "D": "processed"
+   },
+   "answer": "A",
+   "explanation_vi": "Will đi với dạng gốc process.",
+   "trap_vi": "Không chia theo coordinator sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-017",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Every Monday, James _____ the budget before lunch.",
+   "options": {
+    "A": "reviews",
+    "B": "review",
+    "C": "reviewing",
+    "D": "is review"
+   },
+   "answer": "A",
+   "explanation_vi": "James là chủ ngữ số ít nên dùng reviews để tả thói quen.",
+   "trap_vi": "review thiếu đuôi ngôi thứ ba.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-018",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Yesterday afternoon two assistants _____ each parcel for Nadia.",
+   "options": {
+    "A": "will weigh",
+    "B": "have weighed",
+    "C": "weighed",
+    "D": "weighs"
+   },
+   "answer": "C",
+   "explanation_vi": "Yesterday afternoon chỉ quá khứ đã kết thúc nên chọn weighed.",
+   "trap_vi": "Không dùng hiện tại hoàn thành với yesterday.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-019",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Please wait while our staff members are _____ the payroll for a law firm.",
+   "options": {
+    "A": "prepare",
+    "B": "prepared",
+    "C": "prepares",
+    "D": "preparing"
+   },
+   "answer": "D",
+   "explanation_vi": "Are + preparing diễn tả việc đang làm.",
+   "trap_vi": "prepared sau are sẽ tạo dạng bị động dù nhân viên thực hiện hành động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G2-020",
+   "part": 5,
+   "topic": "Các thì cơ bản",
+   "stem": "Starting next month, the new coordinator will _____ the accounts at a charity.",
+   "options": {
+    "A": "audited",
+    "B": "audits",
+    "C": "auditing",
+    "D": "audit"
+   },
+   "answer": "D",
+   "explanation_vi": "Will đi với dạng gốc audit.",
+   "trap_vi": "Không chia theo coordinator sau will.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

@@ -1,0 +1,404 @@
+{
+ "code": "G6",
+ "title": "So sánh",
+ "tip": "Than báo hiệu so sánh hơn. Dùng dạng đuôi -er hoặc more, không kết hợp cả hai. As + dạng gốc + as diễn đạt mức ngang bằng. Khi so với cả nhóm, thường dùng the + dạng nhất. Much và far có thể nhấn mạnh mức chênh lệch.",
+ "examples": [
+  [
+   "This route is shorter.",
+   "Tuyến này ngắn hơn."
+  ],
+  [
+   "It is as fast as ours.",
+   "Nó nhanh ngang với cái của chúng ta."
+  ],
+  [
+   "July was our busiest month.",
+   "Tháng Bảy là tháng bận nhất của chúng tôi."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G6-001",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new warehouse is much _____ than the previous one.",
+   "options": {
+    "A": "size",
+    "B": "largest",
+    "C": "larger",
+    "D": "large"
+   },
+   "answer": "C",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn larger.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-002",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this ticket is by far the _____.",
+   "options": {
+    "A": "cheap",
+    "B": "cheapest",
+    "C": "more cheaper",
+    "D": "cheaper"
+   },
+   "answer": "B",
+   "explanation_vi": "So với cả năm phương án, cheapest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-003",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The branch at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "more small",
+    "B": "smaller",
+    "C": "small",
+    "D": "smallest"
+   },
+   "answer": "C",
+   "explanation_vi": "As + small + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng smaller giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-004",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ printer?",
+   "options": {
+    "A": "most fast",
+    "B": "fastest",
+    "C": "more faster",
+    "D": "faster"
+   },
+   "answer": "D",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn faster.",
+   "trap_vi": "Không kết hợp more với faster.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-005",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new route is much _____ than the previous one.",
+   "options": {
+    "A": "long",
+    "B": "longer",
+    "C": "longest",
+    "D": "length"
+   },
+   "answer": "B",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn longer.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-006",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this route is by far the _____.",
+   "options": {
+    "A": "longer",
+    "B": "long",
+    "C": "more longer",
+    "D": "longest"
+   },
+   "answer": "D",
+   "explanation_vi": "So với cả năm phương án, longest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-007",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The ceiling at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "more high",
+    "B": "highest",
+    "C": "high",
+    "D": "higher"
+   },
+   "answer": "C",
+   "explanation_vi": "As + high + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng higher giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-008",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ warehouse?",
+   "options": {
+    "A": "more larger",
+    "B": "most large",
+    "C": "larger",
+    "D": "largest"
+   },
+   "answer": "C",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn larger.",
+   "trap_vi": "Không kết hợp more với larger.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-009",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new ceiling is much _____ than the previous one.",
+   "options": {
+    "A": "height",
+    "B": "higher",
+    "C": "highest",
+    "D": "high"
+   },
+   "answer": "B",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn higher.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-010",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this ceiling is by far the _____.",
+   "options": {
+    "A": "highest",
+    "B": "more higher",
+    "C": "higher",
+    "D": "high"
+   },
+   "answer": "A",
+   "explanation_vi": "So với cả năm phương án, highest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-011",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The route at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "longer",
+    "B": "more long",
+    "C": "long",
+    "D": "longest"
+   },
+   "answer": "C",
+   "explanation_vi": "As + long + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng longer giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-012",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ branch?",
+   "options": {
+    "A": "smallest",
+    "B": "more smaller",
+    "C": "smaller",
+    "D": "most small"
+   },
+   "answer": "C",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn smaller.",
+   "trap_vi": "Không kết hợp more với smaller.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-013",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new lamp is much _____ than the previous one.",
+   "options": {
+    "A": "brighter",
+    "B": "brightest",
+    "C": "brightness",
+    "D": "bright"
+   },
+   "answer": "A",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn brighter.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-014",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this warehouse is by far the _____.",
+   "options": {
+    "A": "more larger",
+    "B": "largest",
+    "C": "large",
+    "D": "larger"
+   },
+   "answer": "B",
+   "explanation_vi": "So với cả năm phương án, largest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-015",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The printer at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "fastest",
+    "B": "more fast",
+    "C": "fast",
+    "D": "faster"
+   },
+   "answer": "C",
+   "explanation_vi": "As + fast + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng faster giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-016",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ laptop?",
+   "options": {
+    "A": "lightest",
+    "B": "more lighter",
+    "C": "lighter",
+    "D": "most light"
+   },
+   "answer": "C",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn lighter.",
+   "trap_vi": "Không kết hợp more với lighter.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-017",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The new entrance is much _____ than the previous one.",
+   "options": {
+    "A": "wide",
+    "B": "widest",
+    "C": "wider",
+    "D": "width"
+   },
+   "answer": "C",
+   "explanation_vi": "Than báo hiệu so sánh hơn nên chọn wider.",
+   "trap_vi": "Much nhấn mạnh mức chênh lệch, không dùng dạng nhất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-018",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this laptop is by far the _____.",
+   "options": {
+    "A": "lightest",
+    "B": "more lighter",
+    "C": "light",
+    "D": "lighter"
+   },
+   "answer": "A",
+   "explanation_vi": "So với cả năm phương án, lightest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-019",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The entrance at our Osaka branch is just as _____ as the one in Kyoto.",
+   "options": {
+    "A": "more wide",
+    "B": "wide",
+    "C": "wider",
+    "D": "widest"
+   },
+   "answer": "B",
+   "explanation_vi": "As + wide + as diễn tả ngang bằng.",
+   "trap_vi": "Không dùng wider giữa hai từ as.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G6-020",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ ceiling?",
+   "options": {
+    "A": "most high",
+    "B": "higher",
+    "C": "more higher",
+    "D": "highest"
+   },
+   "answer": "B",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn higher.",
+   "trap_vi": "Không kết hợp more với higher.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

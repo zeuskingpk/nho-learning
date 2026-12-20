@@ -1,0 +1,404 @@
+{
+ "code": "G3",
+ "title": "Các thì hoàn thành",
+ "tip": "Have hoặc has + phân từ quá khứ nối một sự việc với hiện tại. Since chỉ mốc, for chỉ khoảng. Dùng had + phân từ quá khứ cho việc xảy ra trước một mốc quá khứ khác. Will have + phân từ quá khứ nhìn lại từ một mốc tương lai.",
+ "examples": [
+  [
+   "She has worked here since May.",
+   "Cô ấy làm ở đây từ tháng Năm."
+  ],
+  [
+   "The bus had left when we arrived.",
+   "Xe buýt đã đi trước khi chúng tôi đến."
+  ],
+  [
+   "By noon I will have finished.",
+   "Đến trưa tôi sẽ làm xong."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G3-001",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Mira _____ the inventory every week since joining the company.",
+   "options": {
+    "A": "has checked",
+    "B": "is checked",
+    "C": "checks",
+    "D": "have checked"
+   },
+   "answer": "A",
+   "explanation_vi": "Since nối quá khứ với hiện tại. Mira đi với has checked.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-002",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time Mira arrived yesterday, the assistants _____ the inventory.",
+   "options": {
+    "A": "had checked",
+    "B": "will have checked",
+    "C": "are checking",
+    "D": "have checked"
+   },
+   "answer": "A",
+   "explanation_vi": "Việc check hoàn tất trước khi Mira đến nên dùng had checked.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-003",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the safety equipment twice.",
+   "options": {
+    "A": "has tested",
+    "B": "had tested",
+    "C": "having tested",
+    "D": "have tested"
+   },
+   "answer": "D",
+   "explanation_vi": "Will have tested chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-004",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ the payroll at a law firm.",
+   "options": {
+    "A": "are just prepare",
+    "B": "have just prepared",
+    "C": "has just prepared",
+    "D": "have just preparing"
+   },
+   "answer": "B",
+   "explanation_vi": "Two technicians là số nhiều, cần have just prepared.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-005",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "James _____ the budget every week since joining the company.",
+   "options": {
+    "A": "have reviewed",
+    "B": "is reviewed",
+    "C": "reviews",
+    "D": "has reviewed"
+   },
+   "answer": "D",
+   "explanation_vi": "Since nối quá khứ với hiện tại. James đi với has reviewed.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-006",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time James arrived yesterday, the assistants _____ the budget.",
+   "options": {
+    "A": "are reviewing",
+    "B": "have reviewed",
+    "C": "had reviewed",
+    "D": "will have reviewed"
+   },
+   "answer": "C",
+   "explanation_vi": "Việc review hoàn tất trước khi James đến nên dùng had reviewed.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-007",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the inventory twice.",
+   "options": {
+    "A": "having checked",
+    "B": "has checked",
+    "C": "had checked",
+    "D": "have checked"
+   },
+   "answer": "D",
+   "explanation_vi": "Will have checked chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-008",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ the price list at a retail chain.",
+   "options": {
+    "A": "has just updated",
+    "B": "are just update",
+    "C": "have just updated",
+    "D": "have just updating"
+   },
+   "answer": "C",
+   "explanation_vi": "Two technicians là số nhiều, cần have just updated.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-009",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Nadia _____ each parcel every week since joining the company.",
+   "options": {
+    "A": "have weighed",
+    "B": "weighs",
+    "C": "is weighed",
+    "D": "has weighed"
+   },
+   "answer": "D",
+   "explanation_vi": "Since nối quá khứ với hiện tại. Nadia đi với has weighed.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-010",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time Ben arrived yesterday, the assistants _____ the orders.",
+   "options": {
+    "A": "have processed",
+    "B": "had processed",
+    "C": "will have processed",
+    "D": "are processing"
+   },
+   "answer": "B",
+   "explanation_vi": "Việc process hoàn tất trước khi Ben đến nên dùng had processed.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-011",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the payroll twice.",
+   "options": {
+    "A": "having prepared",
+    "B": "has prepared",
+    "C": "had prepared",
+    "D": "have prepared"
+   },
+   "answer": "D",
+   "explanation_vi": "Will have prepared chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-012",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ the budget at a design studio.",
+   "options": {
+    "A": "are just review",
+    "B": "have just reviewing",
+    "C": "has just reviewed",
+    "D": "have just reviewed"
+   },
+   "answer": "D",
+   "explanation_vi": "Two technicians là số nhiều, cần have just reviewed.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-013",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Louis _____ the accounts every week since joining the company.",
+   "options": {
+    "A": "has audited",
+    "B": "is audited",
+    "C": "audits",
+    "D": "have audited"
+   },
+   "answer": "A",
+   "explanation_vi": "Since nối quá khứ với hiện tại. Louis đi với has audited.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-014",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time Tariq arrived yesterday, the assistants _____ the price list.",
+   "options": {
+    "A": "had updated",
+    "B": "have updated",
+    "C": "are updating",
+    "D": "will have updated"
+   },
+   "answer": "A",
+   "explanation_vi": "Việc update hoàn tất trước khi Tariq đến nên dùng had updated.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-015",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ each parcel twice.",
+   "options": {
+    "A": "have weighed",
+    "B": "having weighed",
+    "C": "had weighed",
+    "D": "has weighed"
+   },
+   "answer": "A",
+   "explanation_vi": "Will have weighed chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-016",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ each parcel at a shipping center.",
+   "options": {
+    "A": "are just weigh",
+    "B": "have just weighed",
+    "C": "has just weighed",
+    "D": "have just weighing"
+   },
+   "answer": "B",
+   "explanation_vi": "Two technicians là số nhiều, cần have just weighed.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-017",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Tariq _____ the price list every week since joining the company.",
+   "options": {
+    "A": "has updated",
+    "B": "updates",
+    "C": "have updated",
+    "D": "is updated"
+   },
+   "answer": "A",
+   "explanation_vi": "Since nối quá khứ với hiện tại. Tariq đi với has updated.",
+   "trap_vi": "Every week không loại trừ thì hoàn thành khi có since.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-018",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By the time Louis arrived yesterday, the assistants _____ the accounts.",
+   "options": {
+    "A": "have audited",
+    "B": "had audited",
+    "C": "are auditing",
+    "D": "will have audited"
+   },
+   "answer": "B",
+   "explanation_vi": "Việc audit hoàn tất trước khi Louis đến nên dùng had audited.",
+   "trap_vi": "Mốc arrived đã ở quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-019",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "By this time next Friday, our team will _____ the price list twice.",
+   "options": {
+    "A": "having updated",
+    "B": "has updated",
+    "C": "have updated",
+    "D": "had updated"
+   },
+   "answer": "C",
+   "explanation_vi": "Will have updated chỉ kết quả tính đến mốc tương lai.",
+   "trap_vi": "Sau will dùng have, không chia has theo team.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G3-020",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ the safety equipment at a hospital.",
+   "options": {
+    "A": "have just testing",
+    "B": "have just tested",
+    "C": "has just tested",
+    "D": "are just test"
+   },
+   "answer": "B",
+   "explanation_vi": "Two technicians là số nhiều, cần have just tested.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

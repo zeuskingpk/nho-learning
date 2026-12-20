@@ -1,0 +1,436 @@
+{
+ "code": "T2",
+ "title": "Đề thi thử Reading 02",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 2,
+ "questions": [
+  {
+   "id": "new-T2-021",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Yuna has agreed _____ the payroll before the next shift.",
+   "options": {
+    "A": "preparing",
+    "B": "prepared",
+    "C": "to prepare",
+    "D": "prepares"
+   },
+   "answer": "C",
+   "explanation_vi": "Agree to prepare diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-022",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The supplier agreed to _____ the cost of returning the defective parts.",
+   "options": {
+    "A": "cover",
+    "B": "feature",
+    "C": "assign",
+    "D": "locate"
+   },
+   "answer": "A",
+   "explanation_vi": "Cover the cost nghĩa là chịu chi phí.",
+   "trap_vi": "Cover không mang nghĩa che phủ theo nghĩa đen.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-023",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Which of these two designs would give us a slightly _____ route?",
+   "options": {
+    "A": "more longer",
+    "B": "longer",
+    "C": "longest",
+    "D": "most long"
+   },
+   "answer": "B",
+   "explanation_vi": "Slightly bổ nghĩa cho dạng so sánh hơn longer.",
+   "trap_vi": "Không kết hợp more với longer.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-024",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "New recruits are encouraged to ask for _____ whenever a procedure is unclear.",
+   "options": {
+    "A": "clarified",
+    "B": "clearly",
+    "C": "clarification",
+    "D": "clarify"
+   },
+   "answer": "C",
+   "explanation_vi": "Ask for clarification nghĩa là xin giải thích rõ.",
+   "trap_vi": "Sau giới từ for cần danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-025",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Yuna _____ the payroll twice a month.",
+   "options": {
+    "A": "should prepares",
+    "B": "prepare",
+    "C": "to prepare",
+    "D": "preparing"
+   },
+   "answer": "B",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc prepare.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-026",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ strong competition, the local firm won the contract.",
+   "options": {
+    "A": "Whereas",
+    "B": "Although",
+    "C": "Even though",
+    "D": "Despite"
+   },
+   "answer": "D",
+   "explanation_vi": "Strong competition là cụm danh từ, dùng despite để chỉ sự nhượng bộ.",
+   "trap_vi": "Although cần một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-027",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The new organizer was surprised by how _____ storage space the office had to manage.",
+   "options": {
+    "A": "few",
+    "B": "much",
+    "C": "several",
+    "D": "many"
+   },
+   "answer": "B",
+   "explanation_vi": "Storage space trong câu này không đếm được nên dùng much.",
+   "trap_vi": "Không chọn many theo nghĩa tiếng Việt là nhiều.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-028",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The restaurant can _____ up to sixty guests in its private dining room.",
+   "options": {
+    "A": "deliver",
+    "B": "conclude",
+    "C": "accommodate",
+    "D": "install"
+   },
+   "answer": "C",
+   "explanation_vi": "Accommodate diễn tả sức chứa của phòng ăn.",
+   "trap_vi": "Deliver không diễn đạt khả năng chứa khách.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-029",
+   "part": 5,
+   "topic": "Các thì hoàn thành",
+   "stem": "Two new technicians _____ the roof at a local school.",
+   "options": {
+    "A": "are just inspect",
+    "B": "have just inspected",
+    "C": "have just inspecting",
+    "D": "has just inspected"
+   },
+   "answer": "B",
+   "explanation_vi": "Two technicians là số nhiều, cần have just inspected.",
+   "trap_vi": "Sau have trong thì hoàn thành phải dùng phân từ quá khứ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-030",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Please return the key to the employee from _____ you borrowed it.",
+   "options": {
+    "A": "whom",
+    "B": "whose",
+    "C": "which",
+    "D": "where"
+   },
+   "answer": "A",
+   "explanation_vi": "Sau giới từ from cần đại từ quan hệ chỉ người làm tân ngữ.",
+   "trap_vi": "Whose cần danh từ sau nó.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-031",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "received",
+    "B": "receive",
+    "C": "have received",
+    "D": "will receive"
+   },
+   "answer": "A",
+   "explanation_vi": "Last week xác định thời gian quá khứ đã kết thúc, cần received.",
+   "trap_vi": "Không dùng have received với last week.",
+   "evidence": [
+    "Last week we [1]"
+   ],
+   "passage_id": "text-T2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-032",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "during",
+    "B": "for",
+    "C": "among",
+    "D": "at"
+   },
+   "answer": "B",
+   "explanation_vi": "Exchange A for B nghĩa là đổi A lấy B.",
+   "trap_vi": "Không nhầm với exchange information with someone.",
+   "evidence": [
+    "exchange the damaged items [2] new ones"
+   ],
+   "passage_id": "text-T2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-033",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Could you arrange express delivery at your expense?",
+    "B": "We have decided to delay our opening indefinitely.",
+    "C": "Please cancel the exchange and issue a refund.",
+    "D": "Our accounts office only accepts cash."
+   },
+   "answer": "A",
+   "explanation_vi": "Cần hàng trước ngày khai trương nên đề nghị giao nhanh.",
+   "trap_vi": "Tác giả đã chọn đổi hàng thay vì hoàn tiền.",
+   "evidence": [
+    "we need the replacements before then."
+   ],
+   "passage_id": "text-T2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-034",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "immediately",
+    "B": "more immediate",
+    "C": "immediacy",
+    "D": "immediate"
+   },
+   "answer": "A",
+   "explanation_vi": "Immediately là trạng từ bổ nghĩa cho call.",
+   "trap_vi": "Immediate là tính từ.",
+   "evidence": [
+    "please call me [4]"
+   ],
+   "passage_id": "text-T2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-035",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "candidate",
+    "B": "application",
+    "C": "candidacy",
+    "D": "position"
+   },
+   "answer": "A",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will prepare invoices"
+   ],
+   "passage_id": "text-T2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-036",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "have",
+    "B": "are",
+    "C": "is",
+    "D": "being"
+   },
+   "answer": "C",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in accounting [2] required."
+   ],
+   "passage_id": "text-T2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-037",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Our current staff members speak several languages.",
+    "B": "The office is near the railway station.",
+    "C": "We have a large staff cafeteria.",
+    "D": "Both documents must reach us by June 16."
+   },
+   "answer": "D",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-T2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-038",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "schedule",
+    "B": "applied",
+    "C": "attendances",
+    "D": "printing"
+   },
+   "answer": "A",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-T2-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-039",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "specialty",
+    "B": "specially",
+    "C": "specialize",
+    "D": "special"
+   },
+   "answer": "B",
+   "explanation_vi": "Specially bổ nghĩa cho phân từ designed.",
+   "trap_vi": "Không chọn special chỉ vì phía sau có danh từ.",
+   "evidence": [
+    "a [1] designed wireless connection"
+   ],
+   "passage_id": "text-T2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-040",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "with",
+    "B": "by",
+    "C": "for",
+    "D": "to"
+   },
+   "answer": "D",
+   "explanation_vi": "Allow someone to do something là cho phép ai làm gì.",
+   "trap_vi": "For không đứng trước động từ nguyên mẫu.",
+   "evidence": [
+    "allows you [2] send files directly to your phone"
+   ],
+   "passage_id": "text-T2-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T2-01",
+   "part": 6,
+   "type": "Thư khách hàng",
+   "setType": "single",
+   "text": "To: Marina Customer Care\nSubject: Order 4724\n\nLast week we [1] a shipment of chairs for our new branch. When our assistant opened the crates, she noticed that three of the chairs had loose screws. We have attached photographs showing the problem in detail.\n\nWe would like to exchange the damaged items [2] new ones rather than request a refund. Our branch opens next Friday, and we need the replacements before then. [3] If you cannot meet that deadline, please call me [4] so that I can make other arrangements.\n\nRegards,\nElena",
+   "wordCount": 92
+  },
+  {
+   "id": "text-T2-02",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Lakeside Services • Open position\n\nWe are seeking a full-time bookkeeper to join our downtown office. The successful [1] will prepare invoices and help train new staff. Experience in accounting [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-T2-03",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Walnut Home • New this month\n\nOur latest document scanner comes with a [1] designed wireless connection. This feature allows you [2] send files directly to your phone. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 99
+  }
+ ]
+}

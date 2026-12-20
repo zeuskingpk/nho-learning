@@ -1,3 +1,6 @@
+import {vietnamDate} from './daily'
+import type {ScheduledError} from './testsEngine'
+import {supplements} from './curriculum'
 import {remember} from './bookmark'
 import {useEffect,useRef,useState} from 'react'
 import {Link,useSearchParams,useLocation,useNavigate} from 'react-router-dom'
@@ -7,15 +10,18 @@ import {command,papers,score,type Attempt,type Paper,type Mistake} from './tests
 import {PaperView,Reason} from './PaperView'
 import './toeic.css'
 
-export type Tests={attempts:Attempt[],mistakes:Mistake[]}
-export const modes={practice:'Luyện',exam:'Thi',repair:'Sửa lỗi'}
+export type Tests={scheduled:ScheduledError[],attempts:Attempt[],mistakes:Mistake[]}
+export const modes={practice:'Học',exam:'Thi',repair:'Sửa lỗi'}
 export function resumeLink(id:string){return '/toeic?run='+encodeURIComponent(id)}
 export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>void}){
  const [params,set]=useSearchParams()
  const navigate=useNavigate()
  const fromProgress=useLocation().state?.fromProgress===true
  const runId=params.get('run')
- const {attempts,mistakes}=tests
+ const {attempts,mistakes,scheduled}=tests
+ const due=scheduled.filter(s=>s.due<=vietnamDate(new Date()))
+ const flagged=new Set(store.events.filter(e=>e.action==='reading-report').map(e=>e.itemId))
+ const reports=new Map([...attempts].reverse().flatMap(a=>a.questions.flatMap((q,i)=>flagged.has(q.id)&&(a.finished||a.mode!=='exam'&&a.choices[i])?[[q.id,{q,a,i}] as const]:[])))
  const active=attempts.find(a=>a.id===runId)
  useEffect(()=>{
   if(active?.testId.startsWith('course:'))remember({lesson:active.testId.slice(7)})
@@ -67,6 +73,14 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
  },[runId,part])
  if(active)return <PaperView key={active.id} a={active} store={store} mistakes={mistakes} exit={()=>active.testId.startsWith('course:')?navigate('/lo-trinh?bai='+active.testId.slice(7)):fromProgress?navigate(-1):set({part:active.mode==='repair'?'errors':active.testId.startsWith('mini')?'mini':String(active.questions[0].part)},{replace:true})}/>
  return <section className="toeic"><Link to="/lo-trinh">← Về lộ trình</Link>
+ <div className="readingNav">
+ <Link to="/lo-trinh?bai=r100">Đánh giá đầu vào</Link>
+ <Link to="/lo-trinh?bai=r101">Ngữ pháp Part 5</Link>
+ <Link to="/lo-trinh?bai=r111">Đọc Part 6</Link>
+ <Link to="/lo-trinh?bai=r119">Đọc Part 7</Link>
+ </div>
+ <details className="mockPapers" open={requested==='full'}><summary>4 đề thi thử Reading · 100 câu · 75 phút</summary>
+ {[...supplements.values()].filter(u=>u.code?.startsWith('T')).map(u=><Link key={u.id} to={'/lo-trinh?bai='+u.id}>{u.title} →</Link>)}</details>
  {error&&<p role="alert">{error}</p>}
  {resume&&<Link className="resume" to={resumeLink(resume.id)}><Play/><div>Tiếp tục bài đang làm<small>{resume.title} · {modes[resume.mode]} · {score(resume).answered}/{resume.questions.length} câu</small></div><ArrowRight/></Link>}
  <div className="catalog">
@@ -78,6 +92,14 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
  {errors?<><div className="row"><h2>Sổ lỗi · {mistakes.length}</h2>
  {repair?<Link className="outline" to={resumeLink(repair.id)}>Ôn tiếp</Link>:!!mistakes.length&&<button className="primary" disabled={busy} onClick={()=>launch({questions:mistakes.slice(0,30).map(m=>m.question),testId:'repair',title:'Ôn lỗi TOEIC'},'repair')}>Ôn ngay · {Math.min(30,mistakes.length)} câu</button>}</div>
  <p>{mistakes.length?'Chỉ câu trả lời đúng trong lượt ôn riêng mới rời sổ.':'Bạn chưa có lỗi TOEIC cần sửa.'}</p>
+ <section className="studyErrors"><h3>Ôn cách quãng · {due.length} câu đến hạn</h3>
+ <small>Ôn sau 1, 3, 7 và 14 ngày. Ôn đúng trước hạn vẫn giữ lịch. Sai lại sẽ bắt đầu từ ngày mai.</small>
+ {due.length>0&&!repair&&<button disabled={busy} className="primary" onClick={()=>launch({questions:due.slice(0,30).map(s=>s.question),testId:'repair-due',title:'Ôn đến hạn'},'repair')}>Ôn đến hạn · {Math.min(due.length,30)}</button>}
+ {!!scheduled.length&&<details><summary>Lịch ôn · {scheduled.length} câu</summary>{scheduled.map(r=><p key={r.question.id}>{r.due.split('-').reverse().join('/')} · Lượt {r.step+1}/4 · {r.question.stem}</p>)}</details>}
+ <details><summary>Câu đã báo có vấn đề · {reports.size}</summary>{[...reports.values()].map(({q,a,i})=><details key={q.id}><summary>{a.title} · Câu {i+1}</summary>
+ <small>{q.id}</small>{q.context&&<p style={{whiteSpace:'pre-wrap'}}>{q.context.text}</p>}<b>{q.stem}</b>
+ {Object.entries(q.options).map(([l,opt])=><div key={l}>{l}. {opt}</div>)}
+ <p>Đáp án {q.answer} · {q.explanation_vi}</p></details>)}</details></section>
  {mistakes.map(m=><article key={m.question.id}><strong>{m.question.stem}</strong><p>{m.choice?'Bạn chọn '+m.choice:'Chưa trả lời'} · Đáp án {m.question.answer}. {m.question.explanation_vi}</p><Reason m={m}/></article>)}
  </>:<>
  <div className="row"><h2>{title}</h2>
@@ -89,7 +111,7 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
  <div className="papers">{views[status].map(({paper:p,open,last})=><article key={p.testId}>
  <div className="row"><span className="tile"><NotebookPen/></span><small>{open?'Đang làm':last?'Đã xong':'Chưa làm'}</small></div>
  <h3>{p.title}</h3>
- <small>{p.questions.length} câu · khoảng {Math.ceil(p.questions.length*(Number(part)>=6?1:.5))} phút</small>
+ <small>{p.questions.length} câu · khoảng {Math.ceil(p.questions.length*(Number(part)>=6?1:1/3))} phút</small>
  {last&&<Link to={resumeLink(last.id)}>Gần nhất · {score(last).correct}/{last.questions.length} đúng <ArrowRight size={16}/></Link>}
  {open?<Link className="primary" to={resumeLink(open.id)}>Tiếp tục · {score(open).answered}/{open.questions.length}</Link>:
  <button className="primary" onClick={()=>{select(p);choose('practice');dialog.current?.showModal()}}>{last?'Làm lại':'Bắt đầu'} <ArrowRight size={17}/></button>}
@@ -105,7 +127,7 @@ export function Toeic({store,tests,upload}:{store:Store,tests:Tests,upload:()=>v
  <div className="chips">{(['practice','exam'] as const).map(m=><button key={m} type="button" aria-pressed={mode===m} onClick={()=>choose(m)}>{modes[m]}</button>)}</div>
  {mode==='practice'?<p>Xem lời giải ngay sau mỗi lựa chọn. Đáp án đã chọn sẽ được giữ nguyên.</p>:<>
  <p>Được đổi lựa chọn trước khi nộp. Đồng hồ vẫn chạy nếu rời bài. Hết giờ sẽ tự nộp.</p>
- <label>Thời gian cả bài (giây)<input type="number" name="seconds" min={1} max={7200} defaultValue={selected.questions.length*(Number(part)>=6?60:30)} required/></label></>}
+ <label>Thời gian cả bài (giây)<input type="number" name="seconds" min={1} max={7200} defaultValue={selected.questions.length*(Number(part)>=6?60:20)} required/></label></>}
  <button disabled={busy} className="primary"><Clock3 size={17}/>Vào bài · {selected.questions.length} câu</button>
  {error&&<p role="alert">{error}</p>}
  </form>}

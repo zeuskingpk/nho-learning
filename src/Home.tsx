@@ -76,6 +76,7 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  const states=useMemo(()=>progress(store.events,today),[store.events,today])
  const available=store.entries.filter(e=>['items','cards','points'].includes(e.kind))
  const hard=available.filter(e=>states.get(key(e))?.hard).length
+ const dueErrors=tests.scheduled.filter(r=>r.due<=today).length
  const wrong=tests.mistakes.length
  const ongoing=tests.attempts.find(a=>!a.finished)
  const hasTest=store.entries.some(e=>e.kind==='questions')
@@ -142,7 +143,8 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  <section className="mistakes"><span className="symbol"><RotateCcw size={23}/></span><h3>Từ khó và lỗi cần sửa</h3>
  <small>{hard+wrong?hard+' thẻ khó · '+wrong+' lỗi TOEIC · khoảng '+Math.ceil((hard+wrong)*.5)+' phút':'Chưa có mục nào cần sửa.'}</small>
  {hard>0&&<Link className="outline" to="/on-tap?tab=hard&start=1">Ôn ngay <ArrowRight size={17}/></Link>}
- {wrong>0&&<Link className="outline" to="/toeic?part=errors">{hard?'Sổ lỗi TOEIC':'Ôn ngay'} <ArrowRight size={17}/></Link>}
+ {dueErrors>0&&<Link className="primary" to="/toeic?part=errors">Ôn {dueErrors} câu đến hạn →</Link>}
+ {wrong>0&&!dueErrors&&<Link className="outline" to="/toeic?part=errors">{hard?'Sổ lỗi TOEIC':'Ôn ngay'} <ArrowRight size={17}/></Link>}
  </section>
  </div>
  <Planner store={store} date={date} select={d=>select(d===today?'':d)}/>

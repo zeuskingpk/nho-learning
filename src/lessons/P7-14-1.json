@@ -1,0 +1,127 @@
+{
+ "code": "P7-14",
+ "title": "Văn bản ba · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-14-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which information must be included in a shortage report?",
+   "options": {
+    "A": "A delivery reference",
+    "B": "A copy of the restaurant menu",
+    "C": "A photograph of every package",
+    "D": "The name of the driver"
+   },
+   "answer": "A",
+   "explanation_vi": "Thiếu hàng phải nêu mã giao hàng.",
+   "trap_vi": "Ảnh áp dụng cho hàng hỏng.",
+   "evidence": [
+    "include the delivery reference."
+   ],
+   "passage_id": "text-P7-14-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-14-002",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "In the terms, the word “balance” is closest in meaning to",
+   "options": {
+    "A": "weight",
+    "B": "stability",
+    "C": "remainder",
+    "D": "financial statement"
+   },
+   "answer": "C",
+   "explanation_vi": "Trong ngữ cảnh giao bù, balance là phần hàng còn thiếu.",
+   "trap_vi": "Đừng chọn nghĩa tài chính khi vật được gửi bằng xe tải.",
+   "evidence": [
+    "send the balance with our next truck."
+   ],
+   "passage_id": "text-P7-14-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-14-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How many kilograms should arrive on the second truck?",
+   "options": {
+    "A": "20",
+    "B": "3",
+    "C": "4",
+    "D": "17"
+   },
+   "answer": "B",
+   "explanation_vi": "Đặt 20 túi, nhận 17 túi. Mỗi túi một kg nên còn thiếu 3 kg.",
+   "trap_vi": "Không lấy số đã giao làm số đang thiếu.",
+   "evidence": [
+    "one kilogram per bag",
+    "Quantity ordered: 20 bags\nQuantity received: 17 bags",
+    "the remaining bags"
+   ],
+   "passage_id": "text-P7-14-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-14-004",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a credit unsuitable for the café?",
+   "options": {
+    "A": "It missed the reporting deadline.",
+    "B": "It needs more supplies for a large booking.",
+    "C": "The bags were photographed incorrectly.",
+    "D": "Its bank account has been closed."
+   },
+   "answer": "B",
+   "explanation_vi": "Nhà hàng cần đủ hàng cho bốn mươi khách vào tối mai.",
+   "trap_vi": "Báo lúc 11 giờ 30 vẫn trong hạn.",
+   "evidence": [
+    "a group of forty guests has booked our restaurant for tomorrow evening."
+   ],
+   "passage_id": "text-P7-14-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-14-005",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where should the driver go?",
+   "options": {
+    "A": "To the side door",
+    "B": "To the repair shop",
+    "C": "To the main entrance",
+    "D": "To the distribution office"
+   },
+   "answer": "A",
+   "explanation_vi": "Cửa chính đang bị chắn, lái xe cần dùng cửa bên.",
+   "trap_vi": "Không chọn cửa chính chỉ vì được nhắc trước.",
+   "evidence": [
+    "use the side door next to the garden."
+   ],
+   "passage_id": "text-P7-14-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-14-01",
+   "part": 7,
+   "type": "Quy định, phiếu giao hàng và thư",
+   "setType": "triple",
+   "text": "Aspen Foods • Wholesale terms\n\nWe deliver to local restaurants every weekday. Customers must count all packages before signing the delivery record. If the quantity is incorrect, please email our distribution office within 24 hours and include the delivery reference. For items that are missing, we can either issue a credit or send the balance with our next truck. There is no charge for a second delivery. Damaged goods must be photographed before they are returned to us.\n\nDELIVERY RECORD • Ref. W635\n\nDate: Tuesday, March 11 • Time: 10 a.m.\nDestination: Stanton Plaza Café\nProduct: Dried Fruit, one kilogram per bag\nQuantity ordered: 20 bags\nQuantity received: 17 bags\nCondition: All bags intact\nSigned by Jin, kitchen supervisor\n\nEMAIL • Tuesday, March 11, 11:30 a.m.\nFrom: Jin • To: Distribution office\nSubject: Ref. W635\n\nI checked today's shipment against our purchase order and noted the difference on the delivery record. We have enough dried fruit for lunch today, but a group of forty guests has booked our restaurant for tomorrow evening. Please put the remaining bags on tomorrow morning's truck instead of adjusting our account. The main entrance will be blocked by a repair crew until noon, so please ask the driver to use the side door next to the garden.",
+   "wordCount": 212
+  }
+ ]
+}

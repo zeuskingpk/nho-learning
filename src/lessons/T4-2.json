@@ -1,0 +1,436 @@
+{
+ "code": "T4",
+ "title": "Đề thi thử Reading 04",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 2,
+ "questions": [
+  {
+   "id": "new-T4-021",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The architect asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "they",
+    "B": "theirs",
+    "C": "them",
+    "D": "their"
+   },
+   "answer": "D",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-022",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "The more orders we process, the _____ time we have for administrative tasks.",
+   "options": {
+    "A": "less",
+    "B": "fewest",
+    "C": "least",
+    "D": "fewer"
+   },
+   "answer": "A",
+   "explanation_vi": "Cấu trúc the more… the less đi với time không đếm được.",
+   "trap_vi": "Fewer chỉ số lượng đếm được.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-023",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "We are looking for _____ auditor to join our regional team.",
+   "options": {
+    "A": "a",
+    "B": "these",
+    "C": "many",
+    "D": "an"
+   },
+   "answer": "D",
+   "explanation_vi": "Auditor là danh từ số ít bắt đầu bằng âm nguyên âm, cần an.",
+   "trap_vi": "Quyết định theo âm đọc, không chỉ theo chữ viết.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-024",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Safety glasses are to _____ whenever the machine is running.",
+   "options": {
+    "A": "wore",
+    "B": "be worn",
+    "C": "wear",
+    "D": "wearing"
+   },
+   "answer": "B",
+   "explanation_vi": "Kính được đeo nên dùng nguyên mẫu bị động be worn.",
+   "trap_vi": "Wore là quá khứ đơn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-025",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a power failure, our team still met its deadline.",
+   "options": {
+    "A": "Even though",
+    "B": "Whereas",
+    "C": "Despite",
+    "D": "Although"
+   },
+   "answer": "C",
+   "explanation_vi": "Despite + a power failure diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-026",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "The consultant _____ we hired last month will lead the workshop.",
+   "options": {
+    "A": "what",
+    "B": "where",
+    "C": "whom",
+    "D": "whose"
+   },
+   "answer": "C",
+   "explanation_vi": "We hired cần tân ngữ chỉ người là whom.",
+   "trap_vi": "Whose cần danh từ theo sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-027",
+   "part": 5,
+   "topic": "So sánh",
+   "stem": "Of the five options shown in the catalog, this printer is by far the _____.",
+   "options": {
+    "A": "faster",
+    "B": "fast",
+    "C": "more faster",
+    "D": "fastest"
+   },
+   "answer": "D",
+   "explanation_vi": "So với cả năm phương án, fastest thể hiện mức cao nhất.",
+   "trap_vi": "By far ở đây nhấn mạnh dạng nhất sau the.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-028",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "We will offer a second session _____ enough people express interest.",
+   "options": {
+    "A": "due to",
+    "B": "provided that",
+    "C": "in addition to",
+    "D": "regardless of"
+   },
+   "answer": "B",
+   "explanation_vi": "Provided that đưa ra điều kiện với một mệnh đề đầy đủ.",
+   "trap_vi": "Các lựa chọn còn lại cần cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-029",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the heavy snow, the branch closed early.",
+   "options": {
+    "A": "Whereas",
+    "B": "Even though",
+    "C": "Because",
+    "D": "Because of"
+   },
+   "answer": "D",
+   "explanation_vi": "“the heavy snow” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-030",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The bank requires two forms of identification to _____ a customer's identity.",
+   "options": {
+    "A": "verify",
+    "B": "assign",
+    "C": "deliver",
+    "D": "enclose"
+   },
+   "answer": "A",
+   "explanation_vi": "Verify an identity là xác minh danh tính.",
+   "trap_vi": "Enclose dùng khi gửi kèm tài liệu.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-031",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "position",
+    "B": "candidate",
+    "C": "candidacy",
+    "D": "application"
+   },
+   "answer": "B",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will design bouquets"
+   ],
+   "passage_id": "text-T4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-032",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "being",
+    "B": "have",
+    "C": "are",
+    "D": "is"
+   },
+   "answer": "D",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in floral design [2] required."
+   ],
+   "passage_id": "text-T4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-033",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "We have a large staff cafeteria.",
+    "B": "Our current staff members speak several languages.",
+    "C": "Both documents must reach us by June 17.",
+    "D": "The office is near the railway station."
+   },
+   "answer": "C",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-T4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-034",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "printing",
+    "B": "schedule",
+    "C": "applied",
+    "D": "attendances"
+   },
+   "answer": "B",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-T4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-035",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "specialty",
+    "B": "special",
+    "C": "specialize",
+    "D": "specially"
+   },
+   "answer": "D",
+   "explanation_vi": "Specially bổ nghĩa cho phân từ designed.",
+   "trap_vi": "Không chọn special chỉ vì phía sau có danh từ.",
+   "evidence": [
+    "a [1] designed folding handle"
+   ],
+   "passage_id": "text-T4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-036",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "with",
+    "B": "by",
+    "C": "for",
+    "D": "to"
+   },
+   "answer": "D",
+   "explanation_vi": "Allow someone to do something là cho phép ai làm gì.",
+   "trap_vi": "For không đứng trước động từ nguyên mẫu.",
+   "evidence": [
+    "allows you [2] store it in a small shed"
+   ],
+   "passage_id": "text-T4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-037",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Our staff wear green shirts.",
+    "B": "This promotion ends at midnight on July 25.",
+    "C": "There is no time limit on this discount.",
+    "D": "All orders are delivered by bicycle."
+   },
+   "answer": "B",
+   "explanation_vi": "After that và việc trở về giá thường cho thấy câu thiếu phải nêu hạn ưu đãi.",
+   "trap_vi": "No time limit trái với for a limited time.",
+   "evidence": [
+    "After that, the regular price will apply again."
+   ],
+   "passage_id": "text-T4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-038",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "nor",
+    "B": "so that",
+    "C": "and",
+    "D": "despite"
+   },
+   "answer": "C",
+   "explanation_vi": "And nối hai nơi áp dụng ưu đãi là cửa hàng và trang web.",
+   "trap_vi": "Nor cần cấu trúc phủ định.",
+   "evidence": [
+    "in our stores [4] on our website"
+   ],
+   "passage_id": "text-T4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-039",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "exceeded",
+    "B": "excessive",
+    "C": "exceeding",
+    "D": "excess"
+   },
+   "answer": "A",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-T4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-040",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "where",
+    "B": "what",
+    "C": "that",
+    "D": "whose"
+   },
+   "answer": "C",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-T4-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T4-01",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Rosewood Services • Open position\n\nWe are seeking a full-time florist to join our downtown office. The successful [1] will design bouquets and help train new staff. Experience in floral design [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-T4-02",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Hawthorn Home • New this month\n\nOur latest garden cart comes with a [1] designed folding handle. This feature allows you [2] store it in a small shed. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-T4-03",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Highland Community News\n\nOur annual animal shelter drive ended on Saturday. We collected over 435 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated blankets. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 88
+  }
+ ]
+}

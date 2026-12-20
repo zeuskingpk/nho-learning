@@ -1,0 +1,495 @@
+{
+ "code": "T2",
+ "title": "Đề thi thử Reading 02",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 4,
+ "questions": [
+  {
+   "id": "new-T2-061",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should the customer do before the visit?",
+   "options": {
+    "A": "Take the unit to a store",
+    "B": "Purchase spare parts",
+    "C": "Clear access to the equipment",
+    "D": "Call a supplier"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần dời đồ đạc để kỹ thuật viên tiếp cận máy.",
+   "trap_vi": "Kỹ thuật viên tới văn phòng khách hàng.",
+   "evidence": [
+    "Please move any furniture that might prevent the technician from reaching the unit."
+   ],
+   "passage_id": "text-T2-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-062",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When should the employees arrive?",
+   "options": {
+    "A": "At 9:10 a.m.",
+    "B": "At 9:30 a.m.",
+    "C": "At 8:50 a.m.",
+    "D": "At 10 a.m."
+   },
+   "answer": "C",
+   "explanation_vi": "Buổi học lúc chín giờ. Đến trước mười phút tức 8 giờ 50.",
+   "trap_vi": "Mười giờ là lúc mở cửa chính.",
+   "evidence": [
+    "9 a.m. has not changed. Please arrive ten minutes early"
+   ],
+   "passage_id": "text-T2-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-063",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should employees bring?",
+   "options": {
+    "A": "A portable printer",
+    "B": "A training certificate",
+    "C": "An employee handbook",
+    "D": "A printed sample receipt"
+   },
+   "answer": "D",
+   "explanation_vi": "Người gửi yêu cầu in sample receipt trước khi đi.",
+   "trap_vi": "Máy in là thứ địa điểm không có, không phải thứ phải mang.",
+   "evidence": [
+    "I have attached a sample receipt for this activity. Please print a copy before you leave home."
+   ],
+   "passage_id": "text-T2-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-064",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why will participants probably avoid the front entrance?",
+   "options": {
+    "A": "It is inside a bookstore.",
+    "B": "It is being painted.",
+    "C": "It will still be locked when the session begins.",
+    "D": "It is reserved for instructors."
+   },
+   "answer": "C",
+   "explanation_vi": "Buổi học bắt đầu lúc 9 giờ, cửa chính đến 10 giờ mới mở.",
+   "trap_vi": "Hiệu sách là mốc chỉ đường.",
+   "evidence": [
+    "The starting time of 9 a.m. has not changed.",
+    "the front doors will be locked until ten."
+   ],
+   "passage_id": "text-T2-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-065",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is attendance limited?",
+   "options": {
+    "A": "To encourage online payments",
+    "B": "To reduce rental expenses",
+    "C": "To protect a historic site",
+    "D": "To allow individual instruction"
+   },
+   "answer": "D",
+   "explanation_vi": "Nhóm nhỏ giúp từng người được chú ý.",
+   "trap_vi": "Giảm giá không phải lý do giới hạn số người.",
+   "evidence": [
+    "so that every participant receives individual attention."
+   ],
+   "passage_id": "text-T2-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-066",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much will two people pay if they book together online?",
+   "options": {
+    "A": "$40",
+    "B": "$60",
+    "C": "$50",
+    "D": "$20"
+   },
+   "answer": "C",
+   "explanation_vi": "Hai suất giá 30 đô mỗi suất, trừ 10 đô cho cả đơn còn 50 đô.",
+   "trap_vi": "Ưu đãi chỉ trừ một lần cho cả giao dịch.",
+   "evidence": [
+    "The regular fee of $30 includes the use of a tripod and all other necessary equipment.",
+    "Book two places in the same transaction and save $10 on the total cost."
+   ],
+   "passage_id": "text-T2-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-067",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How can a customer move a reservation to a different date?",
+   "options": {
+    "A": "Cancel online on the same day",
+    "B": "Call the store at least two days beforehand",
+    "C": "Make a new payment by mail",
+    "D": "Visit the instructor after class"
+   },
+   "answer": "B",
+   "explanation_vi": "48 giờ bằng hai ngày và khách cần gọi cho cửa hàng.",
+   "trap_vi": "Đặt trực tuyến để giảm giá khác với đổi lịch qua điện thoại.",
+   "evidence": [
+    "call the store at least 48 hours before your class."
+   ],
+   "passage_id": "text-T2-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-068",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How long is the temporary arrangement expected to last?",
+   "options": {
+    "A": "About three weeks",
+    "B": "One hour",
+    "C": "Twenty minutes",
+    "D": "One weekday"
+   },
+   "answer": "A",
+   "explanation_vi": "Thời gian làm vỉa hè dự kiến khoảng ba tuần.",
+   "trap_vi": "Hai mươi phút là khoảng cách giữa hai chuyến.",
+   "evidence": [
+    "approximately three weeks."
+   ],
+   "passage_id": "text-T2-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-069",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When is the second shuttle scheduled to depart?",
+   "options": {
+    "A": "7:40 a.m.",
+    "B": "7:20 a.m.",
+    "C": "7:05 a.m.",
+    "D": "7:00 a.m."
+   },
+   "answer": "B",
+   "explanation_vi": "Chuyến đầu lúc 7 giờ, cộng 20 phút là chuyến thứ hai.",
+   "trap_vi": "Năm phút là thời gian đi bộ.",
+   "evidence": [
+    "every twenty minutes.",
+    "The first bus will depart at 7:00 a.m."
+   ],
+   "passage_id": "text-T2-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-070",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How can a passenger request assistance?",
+   "options": {
+    "A": "By sending an email",
+    "B": "By paying a driver",
+    "C": "By calling the dispatch office",
+    "D": "By contacting a construction worker"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần gọi cho văn phòng điều phối trước ít nhất một giờ.",
+   "trap_vi": "Không có yêu cầu trả phí.",
+   "evidence": [
+    "call the dispatch office at least an hour"
+   ],
+   "passage_id": "text-T2-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-071",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What must be provided if a neighbor is to sign?",
+   "options": {
+    "A": "The neighbor’s name in advance",
+    "B": "An evening appointment",
+    "C": "A fee for redelivery",
+    "D": "A copy of the driver’s license"
+   },
+   "answer": "A",
+   "explanation_vi": "Phải báo tên người nhận thay trước khi giao.",
+   "trap_vi": "Không có yêu cầu phí giao lại.",
+   "evidence": [
+    "sending us that person's name in advance"
+   ],
+   "passage_id": "text-T2-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-072",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What service is available on request?",
+   "options": {
+    "A": "Assembly of old furniture",
+    "B": "A free replacement",
+    "C": "Disposal of packing material",
+    "D": "An evening delivery"
+   },
+   "answer": "C",
+   "explanation_vi": "Người giao có thể mang bao bì đi nếu khách yêu cầu.",
+   "trap_vi": "Không nhận di chuyển đồ cũ.",
+   "evidence": [
+    "Our driver can remove the packaging on request"
+   ],
+   "passage_id": "text-T2-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-073",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “To save your choice, press the green button marked Submit.” best fit?",
+   "options": {
+    "A": "[2]",
+    "B": "[3]",
+    "C": "[1]",
+    "D": "[4]"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần chọn giờ, lưu lựa chọn rồi mới nhận xác nhận.",
+   "trap_vi": "Không thể lưu trước khi chọn giờ.",
+   "evidence": [
+    "select either the morning or afternoon delivery window. [3] You will then receive an automated message"
+   ],
+   "passage_id": "text-T2-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-074",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is part of the building closing?",
+   "options": {
+    "A": "To open a new café",
+    "B": "To host a private function",
+    "C": "To prepare for a sale",
+    "D": "To repair the ceiling"
+   },
+   "answer": "D",
+   "explanation_vi": "So that giới thiệu mục đích của việc đóng cửa.",
+   "trap_vi": "Quán cà phê vẫn hoạt động.",
+   "evidence": [
+    "so that contractors can repair the ceiling."
+   ],
+   "passage_id": "text-T2-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-075",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What information must visitors supply?",
+   "options": {
+    "A": "A list of past visits",
+    "B": "A payment reference",
+    "C": "A telephone extension",
+    "D": "A membership number and a visit date"
+   },
+   "answer": "D",
+   "explanation_vi": "Include chỉ ra hai thông tin cần cung cấp.",
+   "trap_vi": "Dịch vụ không thu phí.",
+   "evidence": [
+    "Include your membership number and the date of your visit."
+   ],
+   "passage_id": "text-T2-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-076",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which service is included in the basic price?",
+   "options": {
+    "A": "Delivery anywhere in the country",
+    "B": "Unlimited design changes",
+    "C": "One round of corrections",
+    "D": "On-site distribution"
+   },
+   "answer": "C",
+   "explanation_vi": "Giá đã gồm một lượt chỉnh sửa.",
+   "trap_vi": "Không được đổi sau khi bắt đầu sản xuất.",
+   "evidence": [
+    "one round of corrections"
+   ],
+   "passage_id": "text-T2-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-077",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "When does the production period start?",
+   "options": {
+    "A": "When the initial artwork is received",
+    "B": "When the customer accepts the proof",
+    "C": "When the customer requests a price list",
+    "D": "When the goods are delivered"
+   },
+   "answer": "B",
+   "explanation_vi": "Thời gian tính từ khi duyệt bản mẫu.",
+   "trap_vi": "Gửi đơn và duyệt bản mẫu là hai mốc khác nhau.",
+   "evidence": [
+    "from the time you approve the proof"
+   ],
+   "passage_id": "text-T2-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-078",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which service will best match the request?",
+   "options": {
+    "A": "The deluxe package with delivery",
+    "B": "The standard package with pickup",
+    "C": "The standard package with delivery",
+    "D": "The deluxe package with pickup"
+   },
+   "answer": "C",
+   "explanation_vi": "Chỉ in màu xanh nên chọn tiêu chuẩn, đồng thời cần giao tận nơi.",
+   "trap_vi": "Một màu không cần gói đủ màu.",
+   "evidence": [
+    "Standard package:",
+    "our logo in blue only",
+    "please deliver everything to the venue."
+   ],
+   "passage_id": "text-T2-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-079",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much should the company expect to pay?",
+   "options": {
+    "A": "$450",
+    "B": "$138",
+    "C": "$213",
+    "D": "$125"
+   },
+   "answer": "B",
+   "explanation_vi": "25 sản phẩm nhân 5 đô cộng 13 đô giao một lần, tổng 138 đô.",
+   "trap_vi": "Đơn dưới 50 món nên chưa được miễn phí giao hàng.",
+   "evidence": [
+    "Standard package: $5 per item",
+    "add $13 per order",
+    "Please prepare 25 folders"
+   ],
+   "passage_id": "text-T2-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-080",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a new file attached?",
+   "options": {
+    "A": "To supply a second logo",
+    "B": "To authorize payment",
+    "C": "To change the order quantity",
+    "D": "To correct contact information"
+   },
+   "answer": "D",
+   "explanation_vi": "Số điện thoại trên tệp cũ không còn đúng.",
+   "trap_vi": "Không có yêu cầu in thêm biểu trưng.",
+   "evidence": [
+    "the telephone number shown in that file is out of date."
+   ],
+   "passage_id": "text-T2-15",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T2-09",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Briar Service Desk\nTo: Nadia\nSubject: Case 909\n\nThank you for sending us a photograph of the label on your air conditioner. We have confirmed that the unit is still under warranty. A technician will visit your office on Tuesday between 9 a.m. and noon to clean the filter. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T2-10",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: James • Training Department\nTo: New employees\nSubject: Tuesday orientation\n\nI am writing about the session on travel expenses scheduled for Tuesday morning. Our regular training room is too small for the number of employees who have signed up. We will meet at Lake Center instead of our usual office. The starting time of 9 a.m. has not changed. Please arrive ten minutes early to check in. Please use the side entrance next to the bookstore, since the front doors will be locked until ten.\n\nYou will learn how to submit claims in teams of four. I have attached a sample receipt for this activity. Please print a copy before you leave home. We will not have access to a printer at the venue. A short question period will follow the group activity.",
+   "wordCount": 134
+  },
+  {
+   "id": "text-T2-11",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Meadow Outdoors • Learn by doing\n\nInterested in cameras but unsure where to begin? Our two-hour introduction to photography takes place at Lake Center every Tuesday this month. An instructor will demonstrate each step before you try it yourself. Groups are limited to eight people so that every participant receives individual attention. No prior experience is required.\n\nThe regular fee of $30 includes the use of a tripod and all other necessary equipment. Book two places in the same transaction and save $10 on the total cost. This discount is available for online reservations only. If you need to change your booking, call the store at least 48 hours before your class. We will transfer your payment to another session, subject to availability.",
+   "wordCount": 123
+  },
+  {
+   "id": "text-T2-12",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Seaview Transit • Campus shuttle\n\nStarting this Tuesday, the free campus shuttle will no longer stop directly outside North Library. Construction crews will be working on the pavement for approximately three weeks. During that time, passengers should wait under the clock at the entrance to Lake Center, a five-minute walk from the regular stop.\n\nThe bus will continue to run every twenty minutes. The first bus will depart at 7:00 a.m. and the last one at 6 p.m. Passengers with large bags should allow extra time to board. For assistance walking to the temporary stop, call the dispatch office at least an hour before you plan to travel.",
+   "wordCount": 108
+  },
+  {
+   "id": "text-T2-13",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your order from Orchid Interiors\nDear Dina,\n\nThe luggage sets you ordered last month are ready for delivery. [1] Our driver has been assigned to your neighborhood on Tuesday. [2] Please use the calendar link below to select either the morning or afternoon delivery window. [3] You will then receive an automated message confirming your selection. [4]\n\nAn adult must be present to sign for the goods. If no one is available, you may authorize a neighbor to receive the delivery by sending us that person's name in advance. Our driver can remove the packaging on request but cannot move your existing furniture. Thank you for choosing our store.\n\nElena, Dispatch",
+   "wordCount": 112
+  },
+  {
+   "id": "text-T2-14",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Cedar Art Gallery • Temporary access arrangements\n\nFrom August 7 through August 12, the west wing of the art gallery will be closed so that contractors can repair the ceiling. All other rooms will be open as usual, including the reading room and the ground-floor café. Visitors who normally enter from Station Road should follow the green signs to the courtyard entrance.\n\nStaff can bring paintings to the front desk if you request them at least one business day in advance. Use the online form rather than leaving a voice message, as the telephone line in the west wing has already been disconnected. Include your membership number and the date of your visit. There is no additional charge for this service. Guided tours will resume once the west wing reopens.",
+   "wordCount": 130
+  },
+  {
+   "id": "text-T2-15",
+   "part": 7,
+   "type": "Bảng giá và email",
+   "setType": "double",
+   "text": "Orchid Print • Personalized Folders\n\nStandard package: $5 per item for a single-color logo.\nDeluxe package: $8 per item for a full-color logo.\nMinimum order: 20 items per design.\n\nPrices include a digital proof, one round of corrections and pickup at our shop. Production takes five business days from the time you approve the proof, not from the day you submit your order. For delivery to a single address within the city, add $13 per order. Customers ordering 50 or more items receive free delivery. We cannot accept changes once production begins.\n\nEMAIL • From James, Office Manager • To Orchid Print\n\nI am arranging a welcome reception at Lake Center for our new employees. Please prepare 25 folders with our logo in blue only. Our designer sent you the artwork yesterday, but the telephone number shown in that file is out of date. Please use the revised file attached here instead.\n\nI will be traveling when the order is ready, so please deliver everything to the venue. It is within the city limits. Our receptionist will sign for the shipment and distribute the items at the registration table.",
+   "wordCount": 189
+  }
+ ]
+}

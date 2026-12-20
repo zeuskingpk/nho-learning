@@ -1,0 +1,493 @@
+{
+ "code": "T3",
+ "title": "Đề thi thử Reading 03",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 3,
+ "questions": [
+  {
+   "id": "new-T3-041",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "However",
+    "B": "For instance",
+    "C": "In other words",
+    "D": "Similarly"
+   },
+   "answer": "A",
+   "explanation_vi": "Tác giả chuyển từ dự kiến đúng hạn sang khả năng chậm. However diễn đạt sự tương phản.",
+   "trap_vi": "Không phải diễn đạt lại thông tin cũ.",
+   "evidence": [
+    "We expect to finish the work on schedule. [3], if additional repairs are necessary"
+   ],
+   "passage_id": "text-T3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-042",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inform",
+    "B": "information",
+    "C": "informed",
+    "D": "informing"
+   },
+   "answer": "C",
+   "explanation_vi": "Visitors nhận thông tin nên dùng are informed of.",
+   "trap_vi": "Không dùng chủ động informing với khách là đối tượng được báo.",
+   "evidence": [
+    "visitors you are expecting are [4] of this temporary change"
+   ],
+   "passage_id": "text-T3-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-043",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "have received",
+    "B": "receive",
+    "C": "received",
+    "D": "will receive"
+   },
+   "answer": "C",
+   "explanation_vi": "Last week xác định thời gian quá khứ đã kết thúc, cần received.",
+   "trap_vi": "Không dùng have received với last week.",
+   "evidence": [
+    "Last week we [1]"
+   ],
+   "passage_id": "text-T3-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-044",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "during",
+    "B": "at",
+    "C": "for",
+    "D": "among"
+   },
+   "answer": "C",
+   "explanation_vi": "Exchange A for B nghĩa là đổi A lấy B.",
+   "trap_vi": "Không nhầm với exchange information with someone.",
+   "evidence": [
+    "exchange the damaged items [2] new ones"
+   ],
+   "passage_id": "text-T3-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-045",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "We have decided to delay our opening indefinitely.",
+    "B": "Could you arrange express delivery at your expense?",
+    "C": "Please cancel the exchange and issue a refund.",
+    "D": "Our accounts office only accepts cash."
+   },
+   "answer": "B",
+   "explanation_vi": "Cần hàng trước ngày khai trương nên đề nghị giao nhanh.",
+   "trap_vi": "Tác giả đã chọn đổi hàng thay vì hoàn tiền.",
+   "evidence": [
+    "we need the replacements before then."
+   ],
+   "passage_id": "text-T3-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-046",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "more immediate",
+    "B": "immediately",
+    "C": "immediate",
+    "D": "immediacy"
+   },
+   "answer": "B",
+   "explanation_vi": "Immediately là trạng từ bổ nghĩa cho call.",
+   "trap_vi": "Immediate là tính từ.",
+   "evidence": [
+    "please call me [4]"
+   ],
+   "passage_id": "text-T3-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-047",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What are three potential guests waiting for?",
+   "options": {
+    "A": "Authorization to travel",
+    "B": "A vegetarian menu",
+    "C": "A hotel invoice",
+    "D": "Directions to the venue"
+   },
+   "answer": "A",
+   "explanation_vi": "Ba người chờ duyệt đề nghị đi lại.",
+   "trap_vi": "Hai khách khác yêu cầu món chay.",
+   "evidence": [
+    "whether their travel requests have been approved"
+   ],
+   "passage_id": "text-T3-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-048",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How many people will attend if all the pending requests are approved and everyone comes?",
+   "options": {
+    "A": "47",
+    "B": "49",
+    "C": "44",
+    "D": "46"
+   },
+   "answer": "A",
+   "explanation_vi": "Cộng ba người đang chờ với 44 người đã xác nhận.",
+   "trap_vi": "Hai người ăn chay không phải hai khách mới.",
+   "evidence": [
+    "We have 44 confirmations. Three more people"
+   ],
+   "passage_id": "text-T3-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-049",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What is the caterer likely to be asked about in addition to attendance?",
+   "options": {
+    "A": "A refund",
+    "B": "A train reservation",
+    "C": "A faulty speaker",
+    "D": "A dietary request"
+   },
+   "answer": "D",
+   "explanation_vi": "Khách yêu cầu món chay nên nhà cung cấp sẽ được hỏi về chế độ ăn.",
+   "trap_vi": "Âm thanh do người khác phụ trách.",
+   "evidence": [
+    "ask about the vegetarian meals as well?",
+    "Yes, please."
+   ],
+   "passage_id": "text-T3-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-050",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Who is the advertisement primarily intended for?",
+   "options": {
+    "A": "People new to guitar tuning",
+    "B": "Professional instructors",
+    "C": "Equipment manufacturers",
+    "D": "Experienced competitors"
+   },
+   "answer": "A",
+   "explanation_vi": "No prior experience cho biết khóa học hướng tới người mới.",
+   "trap_vi": "Người hướng dẫn là bên cung cấp dịch vụ.",
+   "evidence": [
+    "No prior experience is required."
+   ],
+   "passage_id": "text-T3-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-051",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much will two people pay if they book together online?",
+   "options": {
+    "A": "$25",
+    "B": "$70",
+    "C": "$50",
+    "D": "$60"
+   },
+   "answer": "D",
+   "explanation_vi": "Hai suất giá 35 đô mỗi suất, trừ 10 đô cho cả đơn còn 60 đô.",
+   "trap_vi": "Ưu đãi chỉ trừ một lần cho cả giao dịch.",
+   "evidence": [
+    "The regular fee of $35 includes the use of a tuner and all other necessary equipment.",
+    "Book two places in the same transaction and save $10 on the total cost."
+   ],
+   "passage_id": "text-T3-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-052",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How long is the temporary arrangement expected to last?",
+   "options": {
+    "A": "Twenty minutes",
+    "B": "One hour",
+    "C": "One weekday",
+    "D": "About three weeks"
+   },
+   "answer": "D",
+   "explanation_vi": "Thời gian làm vỉa hè dự kiến khoảng ba tuần.",
+   "trap_vi": "Hai mươi phút là khoảng cách giữa hai chuyến.",
+   "evidence": [
+    "approximately three weeks."
+   ],
+   "passage_id": "text-T3-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-053",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When is the second shuttle scheduled to depart?",
+   "options": {
+    "A": "8:05 a.m.",
+    "B": "8:20 a.m.",
+    "C": "8:40 a.m.",
+    "D": "8:00 a.m."
+   },
+   "answer": "B",
+   "explanation_vi": "Chuyến đầu lúc 8 giờ, cộng 20 phút là chuyến thứ hai.",
+   "trap_vi": "Năm phút là thời gian đi bộ.",
+   "evidence": [
+    "every twenty minutes.",
+    "The first bus will depart at 8:00 a.m."
+   ],
+   "passage_id": "text-T3-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-054",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What is the latest time to request help for the last bus?",
+   "options": {
+    "A": "6:20 p.m.",
+    "B": "5 p.m.",
+    "C": "6 p.m.",
+    "D": "5:40 p.m."
+   },
+   "answer": "B",
+   "explanation_vi": "Chuyến cuối lúc sáu giờ chiều, phải báo trước tối thiểu một giờ.",
+   "trap_vi": "Không trừ theo tần suất xe chạy.",
+   "evidence": [
+    "last one at 6 p.m.",
+    "at least an hour before"
+   ],
+   "passage_id": "text-T3-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-055",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will the city pay for?",
+   "options": {
+    "A": "Monthly rent",
+    "B": "Building materials",
+    "C": "Travel for residents",
+    "D": "Labor on weekends"
+   },
+   "answer": "B",
+   "explanation_vi": "Thành phố chỉ nhận chi phí vật liệu.",
+   "trap_vi": "Không đủ ngân sách để thuê thêm người.",
+   "evidence": [
+    "The city will pay for the building materials"
+   ],
+   "passage_id": "text-T3-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-056",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “For that reason, the council asked the public to volunteer.” best belong?",
+   "options": {
+    "A": "[2]",
+    "B": "[4]",
+    "C": "[1]",
+    "D": "[3]"
+   },
+   "answer": "A",
+   "explanation_vi": "Thiếu tiền thuê nhân công dẫn đến lời kêu gọi, rồi mới có người đăng ký.",
+   "trap_vi": "That reason phải có nguyên nhân ngay trước nó.",
+   "evidence": [
+    "it cannot afford to hire additional workers. [2] More than forty residents have already signed up"
+   ],
+   "passage_id": "text-T3-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-057",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “afford” is closest in meaning to",
+   "options": {
+    "A": "find workers for",
+    "B": "have enough money for",
+    "C": "postpone",
+    "D": "ask permission for"
+   },
+   "answer": "B",
+   "explanation_vi": "Ngân sách không đủ thuê thêm nhân công.",
+   "trap_vi": "Vấn đề là tiền chứ không phải quyền hạn.",
+   "evidence": [
+    "cannot afford to hire additional workers."
+   ],
+   "passage_id": "text-T3-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-058",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Which activity remains possible during the work?",
+   "options": {
+    "A": "Entering the work area",
+    "B": "Using the reading room",
+    "C": "Touring the west wing",
+    "D": "Calling the west wing directly"
+   },
+   "answer": "B",
+   "explanation_vi": "Các phòng khác mở cửa bình thường, kể cả phòng đọc.",
+   "trap_vi": "Đường dây điện thoại ở khu phía tây đã ngắt.",
+   "evidence": [
+    "All other rooms will be open as usual, including the reading room"
+   ],
+   "passage_id": "text-T3-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-059",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What should a member do to see maps during the closure?",
+   "options": {
+    "A": "Buy a tour ticket",
+    "B": "Submit an online request in advance",
+    "C": "Leave a telephone message",
+    "D": "Visit the west wing without an appointment"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần yêu cầu trước ít nhất một ngày làm việc qua biểu mẫu trực tuyến.",
+   "trap_vi": "Điện thoại đã bị ngắt.",
+   "evidence": [
+    "Staff can bring maps to the front desk if you request them at least one business day in advance.",
+    "Use the online form rather than leaving a voice message"
+   ],
+   "passage_id": "text-T3-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T3-060",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “resume” is closest in meaning to",
+   "options": {
+    "A": "end permanently",
+    "B": "start again",
+    "C": "describe briefly",
+    "D": "change direction"
+   },
+   "answer": "B",
+   "explanation_vi": "Các chuyến tham quan sẽ bắt đầu lại khi cánh nhà mở cửa.",
+   "trap_vi": "Resume ở đây là động từ, không phải hồ sơ xin việc.",
+   "evidence": [
+    "Guided tours will resume once the west wing reopens."
+   ],
+   "passage_id": "text-T3-09",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T3-03",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Meadow Tower\n\nThe main staircase will be [1] next Saturday from 7 a.m. until 4 p.m. A maintenance crew needs to replace a handrail. [2] Signs will direct you to the rear staircase, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-T3-04",
+   "part": 6,
+   "type": "Thư khách hàng",
+   "setType": "single",
+   "text": "To: Rivergate Customer Care\nSubject: Order 4725\n\nLast week we [1] a shipment of posters for our new branch. When our assistant opened the tubes, she noticed that three of the posters had faded colors. We have attached photographs showing the problem in detail.\n\nWe would like to exchange the damaged items [2] new ones rather than request a refund. Our branch opens next Saturday, and we need the replacements before then. [3] If you cannot meet that deadline, please call me [4] so that I can make other arrangements.\n\nRegards,\nDiego",
+   "wordCount": 92
+  },
+  {
+   "id": "text-T3-05",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Planning chat • Award Ceremony\n\nElena   I just heard from the catering company. The final number of guests for the award ceremony is due by four this afternoon. How many people have confirmed so far?\n\nDina   We have 44 confirmations. Three more people are waiting to hear whether their travel requests have been approved. They promised to get back to me by three.\n\nElena   Good. Please call the caterer once you hear from them. I will be at Bay Pavilion all afternoon checking the sound system with the event coordinator.\n\nDina   No problem. Do you want me to ask about the vegetarian meals as well?\n\nElena   Yes, please. Two of our guests requested them this morning.",
+   "wordCount": 116
+  },
+  {
+   "id": "text-T3-06",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Hilltop Outdoors • Learn by doing\n\nInterested in guitars but unsure where to begin? Our two-hour introduction to guitar tuning takes place at Bay Pavilion every Wednesday this month. An instructor will demonstrate each step before you try it yourself. Groups are limited to eight people so that every participant receives individual attention. No prior experience is required.\n\nThe regular fee of $35 includes the use of a tuner and all other necessary equipment. Book two places in the same transaction and save $10 on the total cost. This discount is available for online reservations only. If you need to change your booking, call the store at least 48 hours before your class. We will transfer your payment to another session, subject to availability.",
+   "wordCount": 124
+  },
+  {
+   "id": "text-T3-07",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Sterling Transit • Harbor shuttle\n\nStarting this Wednesday, the free harbor shuttle will no longer stop directly outside Pier Six. Construction crews will be working on the pavement for approximately three weeks. During that time, passengers should wait under the clock at the entrance to Bay Pavilion, a five-minute walk from the regular stop.\n\nThe bus will continue to run every twenty minutes. The first bus will depart at 8:00 a.m. and the last one at 6 p.m. Passengers with large bags should allow extra time to board. For assistance walking to the temporary stop, call the dispatch office at least an hour before you plan to travel.",
+   "wordCount": 108
+  },
+  {
+   "id": "text-T3-08",
+   "part": 7,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Lakeside Council Approves New Project\n\nThe city council has approved a plan to open a reading room next to Bay Pavilion. The idea was first suggested by neighborhood residents at a public meeting last winter. [1] The city will pay for the building materials, but it cannot afford to hire additional workers. [2] More than forty residents have already signed up to help on weekends. [3] Their first task will be to build more shelves. [4]\n\nWork is expected to begin in early September. Once the project is complete, residents will have access to a wider selection of books within walking distance of their homes. A public opening ceremony is planned for November, although the exact date depends on the weather.",
+   "wordCount": 121
+  },
+  {
+   "id": "text-T3-09",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Maple History Museum • Temporary access arrangements\n\nFrom August 8 through August 13, the west wing of the history museum will be closed so that contractors can install fire alarms. All other rooms will be open as usual, including the reading room and the ground-floor café. Visitors who normally enter from Station Road should follow the green signs to the courtyard entrance.\n\nStaff can bring maps to the front desk if you request them at least one business day in advance. Use the online form rather than leaving a voice message, as the telephone line in the west wing has already been disconnected. Include your membership number and the date of your visit. There is no additional charge for this service. Guided tours will resume once the west wing reopens.",
+   "wordCount": 130
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "code": "G10",
+ "title": "Tổng hợp bẫy Part 5",
+ "tip": "Gạch chân chủ ngữ thật và tìm động từ chính. Sau giới từ, nếu dùng động từ thì chọn V-ing. Sau một số động từ như agree, plan và decide, dùng to + động từ nguyên mẫu. Với yêu cầu trang trọng sau recommend that, dùng dạng nguyên mẫu. Cuối cùng kiểm tra cụm từ thường đi với nhau.",
+ "examples": [
+  [
+   "We look forward to meeting you.",
+   "Chúng tôi mong được gặp bạn."
+  ],
+  [
+   "They decided to stay.",
+   "Họ quyết định ở lại."
+  ],
+  [
+   "I suggest that he apply.",
+   "Tôi đề nghị anh ấy nộp đơn."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G10-001",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the orders at a wholesaler.",
+   "options": {
+    "A": "process",
+    "B": "to process",
+    "C": "processing",
+    "D": "processed"
+   },
+   "answer": "C",
+   "explanation_vi": "Involve đi với danh động từ processing.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-002",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Nadia has agreed _____ each parcel before the next shift.",
+   "options": {
+    "A": "weighing",
+    "B": "weighs",
+    "C": "weighed",
+    "D": "to weigh"
+   },
+   "answer": "D",
+   "explanation_vi": "Agree to weigh diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-003",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Amal _____ the roof twice a month.",
+   "options": {
+    "A": "to inspect",
+    "B": "inspecting",
+    "C": "should inspects",
+    "D": "inspect"
+   },
+   "answer": "D",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc inspect.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-004",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a shipping center _____ responsible for weighing each parcel every Friday.",
+   "options": {
+    "A": "are",
+    "B": "be",
+    "C": "have",
+    "D": "is"
+   },
+   "answer": "D",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-005",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the accounts at a charity.",
+   "options": {
+    "A": "auditing",
+    "B": "audit",
+    "C": "to audit",
+    "D": "audited"
+   },
+   "answer": "A",
+   "explanation_vi": "Involve đi với danh động từ auditing.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-006",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Ben has agreed _____ the orders before the next shift.",
+   "options": {
+    "A": "to process",
+    "B": "processing",
+    "C": "processed",
+    "D": "processes"
+   },
+   "answer": "A",
+   "explanation_vi": "Agree to process diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-007",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Ben _____ the orders twice a month.",
+   "options": {
+    "A": "to process",
+    "B": "should processes",
+    "C": "processing",
+    "D": "process"
+   },
+   "answer": "D",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc process.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-008",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a retail chain _____ responsible for updating the price list every Friday.",
+   "options": {
+    "A": "is",
+    "B": "are",
+    "C": "have",
+    "D": "be"
+   },
+   "answer": "A",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-009",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the price list at a retail chain.",
+   "options": {
+    "A": "updating",
+    "B": "to update",
+    "C": "update",
+    "D": "updated"
+   },
+   "answer": "A",
+   "explanation_vi": "Involve đi với danh động từ updating.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-010",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Helena has agreed _____ the safety equipment before the next shift.",
+   "options": {
+    "A": "tests",
+    "B": "testing",
+    "C": "to test",
+    "D": "tested"
+   },
+   "answer": "C",
+   "explanation_vi": "Agree to test diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-011",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Louis _____ the accounts twice a month.",
+   "options": {
+    "A": "to audit",
+    "B": "auditing",
+    "C": "audit",
+    "D": "should audits"
+   },
+   "answer": "C",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc audit.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-012",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a design studio _____ responsible for reviewing the budget every Friday.",
+   "options": {
+    "A": "be",
+    "B": "are",
+    "C": "have",
+    "D": "is"
+   },
+   "answer": "D",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-013",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the budget at a design studio.",
+   "options": {
+    "A": "reviewing",
+    "B": "review",
+    "C": "to review",
+    "D": "reviewed"
+   },
+   "answer": "A",
+   "explanation_vi": "Involve đi với danh động từ reviewing.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-014",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "James has agreed _____ the budget before the next shift.",
+   "options": {
+    "A": "reviewed",
+    "B": "reviews",
+    "C": "reviewing",
+    "D": "to review"
+   },
+   "answer": "D",
+   "explanation_vi": "Agree to review diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-015",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Helena _____ the safety equipment twice a month.",
+   "options": {
+    "A": "test",
+    "B": "testing",
+    "C": "to test",
+    "D": "should tests"
+   },
+   "answer": "A",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc test.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-016",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a wholesaler _____ responsible for processing the orders every Friday.",
+   "options": {
+    "A": "is",
+    "B": "are",
+    "C": "have",
+    "D": "be"
+   },
+   "answer": "A",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-017",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The new procedure involves _____ the roof at a local school.",
+   "options": {
+    "A": "to inspect",
+    "B": "inspecting",
+    "C": "inspected",
+    "D": "inspect"
+   },
+   "answer": "B",
+   "explanation_vi": "Involve đi với danh động từ inspecting.",
+   "trap_vi": "Không dùng to V sau involve.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-018",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "Louis has agreed _____ the accounts before the next shift.",
+   "options": {
+    "A": "to audit",
+    "B": "audits",
+    "C": "auditing",
+    "D": "audited"
+   },
+   "answer": "A",
+   "explanation_vi": "Agree to audit diễn đạt sự đồng ý thực hiện công việc.",
+   "trap_vi": "Phân biệt agree to do và agree with someone.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-019",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board recommends that Nadia _____ each parcel twice a month.",
+   "options": {
+    "A": "weighing",
+    "B": "should weighs",
+    "C": "weigh",
+    "D": "to weigh"
+   },
+   "answer": "C",
+   "explanation_vi": "Trong cấu trúc kiến nghị trang trọng, dùng dạng gốc weigh.",
+   "trap_vi": "Sau should cũng cần động từ nguyên mẫu, không thêm đuôi -s.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G10-020",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "One of the employees at a hospital _____ responsible for testing the safety equipment every Friday.",
+   "options": {
+    "A": "are",
+    "B": "be",
+    "C": "is",
+    "D": "have"
+   },
+   "answer": "C",
+   "explanation_vi": "Chủ ngữ chính là one nên dùng is responsible for.",
+   "trap_vi": "Employees đứng sau of không quyết định dạng động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

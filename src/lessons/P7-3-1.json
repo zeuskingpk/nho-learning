@@ -1,0 +1,84 @@
+{
+ "code": "P7-3",
+ "title": "Thông báo · Bài 1",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-3-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is part of the building closing?",
+   "options": {
+    "A": "To open a new café",
+    "B": "To upgrade the ventilation",
+    "C": "To prepare for a sale",
+    "D": "To host a private function"
+   },
+   "answer": "B",
+   "explanation_vi": "So that giới thiệu mục đích của việc đóng cửa.",
+   "trap_vi": "Quán cà phê vẫn hoạt động.",
+   "evidence": [
+    "so that contractors can upgrade the ventilation."
+   ],
+   "passage_id": "text-P7-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-3-002",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What should a member do to see models during the closure?",
+   "options": {
+    "A": "Visit the west wing without an appointment",
+    "B": "Submit an online request in advance",
+    "C": "Leave a telephone message",
+    "D": "Buy a tour ticket"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần yêu cầu trước ít nhất một ngày làm việc qua biểu mẫu trực tuyến.",
+   "trap_vi": "Điện thoại đã bị ngắt.",
+   "evidence": [
+    "Staff can bring models to the front desk if you request them at least one business day in advance.",
+    "Use the online form rather than leaving a voice message"
+   ],
+   "passage_id": "text-P7-3-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-3-003",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “resume” is closest in meaning to",
+   "options": {
+    "A": "describe briefly",
+    "B": "change direction",
+    "C": "start again",
+    "D": "end permanently"
+   },
+   "answer": "C",
+   "explanation_vi": "Các chuyến tham quan sẽ bắt đầu lại khi cánh nhà mở cửa.",
+   "trap_vi": "Resume ở đây là động từ, không phải hồ sơ xin việc.",
+   "evidence": [
+    "Guided tours will resume once the west wing reopens."
+   ],
+   "passage_id": "text-P7-3-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-3-01",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Brighton Science Center • Temporary access arrangements\n\nFrom August 11 through August 16, the west wing of the science center will be closed so that contractors can upgrade the ventilation. All other rooms will be open as usual, including the reading room and the ground-floor café. Visitors who normally enter from Station Road should follow the green signs to the courtyard entrance.\n\nStaff can bring models to the front desk if you request them at least one business day in advance. Use the online form rather than leaving a voice message, as the telephone line in the west wing has already been disconnected. Include your membership number and the date of your visit. There is no additional charge for this service. Guided tours will resume once the west wing reopens.",
+   "wordCount": 130
+  }
+ ]
+}

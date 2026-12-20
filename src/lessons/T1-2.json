@@ -1,0 +1,436 @@
+{
+ "code": "T1",
+ "title": "Đề thi thử Reading 01",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 2,
+ "questions": [
+  {
+   "id": "new-T1-021",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "The board voted to _____ the launch until the final safety checks were complete.",
+   "options": {
+    "A": "inspect",
+    "B": "restore",
+    "C": "accompany",
+    "D": "postpone"
+   },
+   "answer": "D",
+   "explanation_vi": "Postpone the launch until nghĩa là hoãn việc ra mắt cho tới một mốc.",
+   "trap_vi": "Inspect không diễn tả việc dời lịch.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-022",
+   "part": 5,
+   "topic": "Câu điều kiện",
+   "stem": "If the team had failed to prepare the payroll last week, Yuna _____ the delay yesterday.",
+   "options": {
+    "A": "would reporting",
+    "B": "has reported",
+    "C": "would have reported",
+    "D": "will report"
+   },
+   "answer": "C",
+   "explanation_vi": "Điều kiện trái quá khứ dùng would have reported cho kết quả đã không xảy ra.",
+   "trap_vi": "Không dùng will với tình huống giả định đã qua.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-023",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Please submit your travel receipts _____ ten days of returning home.",
+   "options": {
+    "A": "toward",
+    "B": "within",
+    "C": "among",
+    "D": "along"
+   },
+   "answer": "B",
+   "explanation_vi": "Within ten days of nghĩa là trong vòng mười ngày kể từ khi về.",
+   "trap_vi": "Among chỉ vị trí trong một nhóm.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-024",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The auditor asked all employees to submit _____ own reports by Friday.",
+   "options": {
+    "A": "they",
+    "B": "theirs",
+    "C": "their",
+    "D": "them"
+   },
+   "answer": "C",
+   "explanation_vi": "Their own reports cần tính từ sở hữu của employees.",
+   "trap_vi": "Theirs đứng riêng, không đứng trước own reports.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-025",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The warehouse is _____ located near two major highways.",
+   "options": {
+    "A": "conveniently",
+    "B": "convenient",
+    "C": "conveniences",
+    "D": "convenience"
+   },
+   "answer": "A",
+   "explanation_vi": "Trạng từ conveniently bổ nghĩa cho located.",
+   "trap_vi": "Không chọn tính từ chỉ vì thấy is.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-026",
+   "part": 5,
+   "topic": "Loại từ và hậu tố",
+   "stem": "The panel praised the policy for its impressive _____.",
+   "options": {
+    "A": "consistently",
+    "B": "inconsistent",
+    "C": "consistent",
+    "D": "consistency"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau its impressive cần danh từ consistency.",
+   "trap_vi": "consistent là tính từ, còn consistently là trạng từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-027",
+   "part": 5,
+   "topic": "Đại từ, mạo từ và lượng từ",
+   "stem": "The partners exchanged business cards and promised to contact _____.",
+   "options": {
+    "A": "every",
+    "B": "their",
+    "C": "each other",
+    "D": "another"
+   },
+   "answer": "C",
+   "explanation_vi": "Hai phía liên lạc với nhau nên dùng each other.",
+   "trap_vi": "Their thiếu danh từ đi kèm.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-028",
+   "part": 5,
+   "topic": "Mệnh đề quan hệ",
+   "stem": "Amal, _____ works at a local school, is responsible for inspecting the roof.",
+   "options": {
+    "A": "which",
+    "B": "where",
+    "C": "whose",
+    "D": "who"
+   },
+   "answer": "D",
+   "explanation_vi": "Amal là người và chỗ trống làm chủ ngữ của works.",
+   "trap_vi": "Whose cần danh từ phía sau.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-029",
+   "part": 5,
+   "topic": "Tổng hợp bẫy Part 5",
+   "stem": "A copy of the invoice is _____ to this message for your records.",
+   "options": {
+    "A": "attached",
+    "B": "raised",
+    "C": "observed",
+    "D": "recommended"
+   },
+   "answer": "A",
+   "explanation_vi": "Attached to this message nghĩa là được đính kèm thư.",
+   "trap_vi": "Không chọn từ chỉ hành động đề xuất.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-030",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the outage.",
+   "options": {
+    "A": "while",
+    "B": "during",
+    "C": "because",
+    "D": "although"
+   },
+   "answer": "B",
+   "explanation_vi": "During đi với the outage để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-031",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "excess",
+    "B": "exceeding",
+    "C": "exceeded",
+    "D": "excessive"
+   },
+   "answer": "C",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-T1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-032",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "whose",
+    "B": "where",
+    "C": "that",
+    "D": "what"
+   },
+   "answer": "C",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-T1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-033",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "They have packed them into boxes for delivery.",
+    "B": "No one has volunteered for the project.",
+    "C": "We plan to start sorting them next month.",
+    "D": "All donated items have already been sold."
+   },
+   "answer": "A",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-T1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-034",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joined",
+    "B": "joining",
+    "C": "join",
+    "D": "joins"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-T1-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-035",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "written",
+    "B": "are writing",
+    "C": "writes",
+    "D": "have writing"
+   },
+   "answer": "B",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-T1-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-036",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "similarly",
+    "B": "equaling",
+    "C": "unchangingly",
+    "D": "same"
+   },
+   "answer": "D",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-T1-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-037",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Everyone must confirm attendance by phone.",
+    "B": "Your ticket cannot be changed under any circumstances.",
+    "C": "Please pay the additional fee at the door.",
+    "D": "If it is not, you may reschedule your visit."
+   },
+   "answer": "D",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-T1-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-038",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconvenient",
+    "B": "inconvenience",
+    "C": "inconvenienced",
+    "D": "inconveniently"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-T1-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-039",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "registers",
+    "B": "register",
+    "C": "registering",
+    "D": "registered"
+   },
+   "answer": "C",
+   "explanation_vi": "For là giới từ, theo sau là registering.",
+   "trap_vi": "Không dùng nguyên mẫu sau thank you for.",
+   "evidence": [
+    "Thank you for [1]"
+   ],
+   "passage_id": "text-T1-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-040",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "confirms",
+    "B": "confirmed",
+    "C": "confirmation",
+    "D": "confirm"
+   },
+   "answer": "B",
+   "explanation_vi": "Đã nhận tiền nên chỗ học được xác nhận, dùng is now confirmed.",
+   "trap_vi": "Confirmation là danh từ.",
+   "evidence": [
+    "We received your payment yesterday"
+   ],
+   "passage_id": "text-T1-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T1-01",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Orchard Community News\n\nOur annual food bank drive ended on Thursday. We collected over 385 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated canned goods. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 89
+  },
+  {
+   "id": "text-T1-02",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your walking tour\n\nDear Yuna,\nWe [1] to let you know that the starting time of your walking tour at Abbey Hall has changed. Due to a street closure, we will now begin at 11:15 a.m. on Thursday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-T1-03",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the writing workshop\n\nDear Helena,\nThank you for [1] for our writing workshop at Orchid Center. We received your payment yesterday, so your place is now [2]. The class begins at 9:45 a.m. on Friday in the lounge. Please arrive ten minutes early to sign in.\n\nWe will edit a short article in pairs. Please bring a draft with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 95
+  }
+ ]
+}

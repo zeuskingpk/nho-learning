@@ -1,0 +1,288 @@
+{
+ "code": "P6-4",
+ "title": "Từ vựng theo ngữ cảnh",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-4-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "have received",
+    "B": "receive",
+    "C": "will receive",
+    "D": "received"
+   },
+   "answer": "D",
+   "explanation_vi": "Last week xác định thời gian quá khứ đã kết thúc, cần received.",
+   "trap_vi": "Không dùng have received với last week.",
+   "evidence": [
+    "Last week we [1]"
+   ],
+   "passage_id": "text-P6-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "among",
+    "B": "for",
+    "C": "during",
+    "D": "at"
+   },
+   "answer": "B",
+   "explanation_vi": "Exchange A for B nghĩa là đổi A lấy B.",
+   "trap_vi": "Không nhầm với exchange information with someone.",
+   "evidence": [
+    "exchange the damaged items [2] new ones"
+   ],
+   "passage_id": "text-P6-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Our accounts office only accepts cash.",
+    "B": "Could you arrange express delivery at your expense?",
+    "C": "Please cancel the exchange and issue a refund.",
+    "D": "We have decided to delay our opening indefinitely."
+   },
+   "answer": "B",
+   "explanation_vi": "Cần hàng trước ngày khai trương nên đề nghị giao nhanh.",
+   "trap_vi": "Tác giả đã chọn đổi hàng thay vì hoàn tiền.",
+   "evidence": [
+    "we need the replacements before then."
+   ],
+   "passage_id": "text-P6-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "more immediate",
+    "B": "immediacy",
+    "C": "immediately",
+    "D": "immediate"
+   },
+   "answer": "C",
+   "explanation_vi": "Immediately là trạng từ bổ nghĩa cho call.",
+   "trap_vi": "Immediate là tính từ.",
+   "evidence": [
+    "please call me [4]"
+   ],
+   "passage_id": "text-P6-4-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "position",
+    "B": "candidacy",
+    "C": "candidate",
+    "D": "application"
+   },
+   "answer": "C",
+   "explanation_vi": "Candidate là người được chọn để làm việc.",
+   "trap_vi": "Application là hồ sơ, không thể thực hiện công việc.",
+   "evidence": [
+    "The successful [1] will repair printers"
+   ],
+   "passage_id": "text-P6-4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-006",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "are",
+    "B": "being",
+    "C": "is",
+    "D": "have"
+   },
+   "answer": "C",
+   "explanation_vi": "Experience là danh từ không đếm được, dùng is required.",
+   "trap_vi": "Không chọn are theo danh từ chỉ ngành nghề.",
+   "evidence": [
+    "Experience in equipment maintenance [2] required."
+   ],
+   "passage_id": "text-P6-4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-007",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "We have a large staff cafeteria.",
+    "B": "Our current staff members speak several languages.",
+    "C": "The office is near the railway station.",
+    "D": "Both documents must reach us by June 13."
+   },
+   "answer": "D",
+   "explanation_vi": "That date cần một mốc hạn nộp hồ sơ ở câu trước.",
+   "trap_vi": "Thông tin địa điểm không giải thích that date.",
+   "evidence": [
+    "Applications received after that date will not be considered."
+   ],
+   "passage_id": "text-P6-4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "schedule",
+    "B": "printing",
+    "C": "applied",
+    "D": "attendances"
+   },
+   "answer": "A",
+   "explanation_vi": "Schedule an interview nghĩa là sắp lịch phỏng vấn.",
+   "trap_vi": "Sau to cần động từ nguyên mẫu.",
+   "evidence": [
+    "contact selected applicants by phone to [4] an interview"
+   ],
+   "passage_id": "text-P6-4-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "specialize",
+    "B": "special",
+    "C": "specialty",
+    "D": "specially"
+   },
+   "answer": "D",
+   "explanation_vi": "Specially bổ nghĩa cho phân từ designed.",
+   "trap_vi": "Không chọn special chỉ vì phía sau có danh từ.",
+   "evidence": [
+    "a [1] designed padded strap"
+   ],
+   "passage_id": "text-P6-4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "for",
+    "B": "by",
+    "C": "with",
+    "D": "to"
+   },
+   "answer": "D",
+   "explanation_vi": "Allow someone to do something là cho phép ai làm gì.",
+   "trap_vi": "For không đứng trước động từ nguyên mẫu.",
+   "evidence": [
+    "allows you [2] carry heavy items in comfort"
+   ],
+   "passage_id": "text-P6-4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "All orders are delivered by bicycle.",
+    "B": "There is no time limit on this discount.",
+    "C": "This promotion ends at midnight on July 21.",
+    "D": "Our staff wear green shirts."
+   },
+   "answer": "C",
+   "explanation_vi": "After that và việc trở về giá thường cho thấy câu thiếu phải nêu hạn ưu đãi.",
+   "trap_vi": "No time limit trái với for a limited time.",
+   "evidence": [
+    "After that, the regular price will apply again."
+   ],
+   "passage_id": "text-P6-4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-4-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "nor",
+    "B": "so that",
+    "C": "despite",
+    "D": "and"
+   },
+   "answer": "D",
+   "explanation_vi": "And nối hai nơi áp dụng ưu đãi là cửa hàng và trang web.",
+   "trap_vi": "Nor cần cấu trúc phủ định.",
+   "evidence": [
+    "in our stores [4] on our website"
+   ],
+   "passage_id": "text-P6-4-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-4-01",
+   "part": 6,
+   "type": "Thư khách hàng",
+   "setType": "single",
+   "text": "To: Union Customer Care\nSubject: Order 4721\n\nLast week we [1] a shipment of mugs for our new branch. When our assistant opened the boxes, she noticed that three of the mugs had broken handles. We have attached photographs showing the problem in detail.\n\nWe would like to exchange the damaged items [2] new ones rather than request a refund. Our branch opens next Tuesday, and we need the replacements before then. [3] If you cannot meet that deadline, please call me [4] so that I can make other arrangements.\n\nRegards,\nLouis",
+   "wordCount": 92
+  },
+  {
+   "id": "text-P6-4-02",
+   "part": 6,
+   "type": "Tuyển dụng",
+   "setType": "single",
+   "text": "Aspen Services • Open position\n\nWe are seeking a full-time technician to join our downtown office. The successful [1] will repair printers and help train new staff. Experience in equipment maintenance [2] required. Applicants should have at least two years of relevant experience. The position includes health insurance and a monthly transportation allowance.\n\nTo apply, send a résumé and a short cover letter to our hiring manager. [3] Applications received after that date will not be considered. We will contact selected applicants by phone to [4] an interview. Please do not send original certificates, as we cannot return them.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-P6-4-03",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Summit Home • New this month\n\nOur latest travel bag comes with a [1] designed padded strap. This feature allows you [2] carry heavy items in comfort. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 98
+  }
+ ]
+}

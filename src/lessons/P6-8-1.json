@@ -1,0 +1,288 @@
+{
+ "code": "P6-8",
+ "title": "Luyện tốc độ",
+ "tip": "Đọc toàn đoạn trước khi điền. Mỗi đoạn có 4 chỗ trống, trong đó có một câu hoàn chỉnh. Đọc lại câu trước và sau để kiểm tra mạch ý.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P6-8-001",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "registering",
+    "B": "registered",
+    "C": "register",
+    "D": "registers"
+   },
+   "answer": "A",
+   "explanation_vi": "For là giới từ, theo sau là registering.",
+   "trap_vi": "Không dùng nguyên mẫu sau thank you for.",
+   "evidence": [
+    "Thank you for [1]"
+   ],
+   "passage_id": "text-P6-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-002",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "confirmed",
+    "B": "confirm",
+    "C": "confirmation",
+    "D": "confirms"
+   },
+   "answer": "A",
+   "explanation_vi": "Đã nhận tiền nên chỗ học được xác nhận, dùng is now confirmed.",
+   "trap_vi": "Confirmation là danh từ.",
+   "evidence": [
+    "We received your payment yesterday"
+   ],
+   "passage_id": "text-P6-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-003",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "You will receive your receipt by mail.",
+    "B": "The center no longer offers classes in person.",
+    "C": "If you do not own a sketchbook, we can lend you one.",
+    "D": "The instructor will assign each visitor a permanent locker."
+   },
+   "answer": "C",
+   "explanation_vi": "Câu sau nói tới việc đặt mượn nên cần nhắc đến sketchbook cho mượn.",
+   "trap_vi": "Biên lai liên quan thanh toán chứ không giải thích one of ours.",
+   "evidence": [
+    "Please bring a sketchbook with you. [3] You can reserve one of ours by replying to this message before noon tomorrow."
+   ],
+   "passage_id": "text-P6-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-004",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "despite",
+    "B": "so",
+    "C": "but",
+    "D": "unless"
+   },
+   "answer": "B",
+   "explanation_vi": "Chỉ có sáu món nên cần liên hệ ngay. So nối nguyên nhân với kết quả.",
+   "trap_vi": "But chỉ tương phản.",
+   "evidence": [
+    "We only have six available"
+   ],
+   "passage_id": "text-P6-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-005",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "close it",
+    "B": "closing down permanently",
+    "C": "closure",
+    "D": "closed"
+   },
+   "answer": "D",
+   "explanation_vi": "Will be closed diễn tả tạm ngừng sử dụng trong thời gian bảo trì.",
+   "trap_vi": "Permanently trái với khung giờ cụ thể.",
+   "evidence": [
+    "next Thursday from 7 a.m. until 4 p.m."
+   ],
+   "passage_id": "text-P6-8-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-006",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "No other facilities will be available.",
+    "B": "We have arranged an alternative for anyone affected.",
+    "C": "Visitors should bring a copy of their résumés.",
+    "D": "The work was completed two months ago."
+   },
+   "answer": "B",
+   "explanation_vi": "Câu sau chỉ đường đến east delivery area, tức phương án thay thế.",
+   "trap_vi": "Không thể nói hết lựa chọn khi có địa điểm khác.",
+   "evidence": [
+    "Signs will direct you to the east delivery area"
+   ],
+   "passage_id": "text-P6-8-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-007",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "However",
+    "B": "In other words",
+    "C": "For instance",
+    "D": "Similarly"
+   },
+   "answer": "A",
+   "explanation_vi": "Tác giả chuyển từ dự kiến đúng hạn sang khả năng chậm. However diễn đạt sự tương phản.",
+   "trap_vi": "Không phải diễn đạt lại thông tin cũ.",
+   "evidence": [
+    "We expect to finish the work on schedule. [3], if additional repairs are necessary"
+   ],
+   "passage_id": "text-P6-8-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-008",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "information",
+    "B": "inform",
+    "C": "informing",
+    "D": "informed"
+   },
+   "answer": "D",
+   "explanation_vi": "Visitors nhận thông tin nên dùng are informed of.",
+   "trap_vi": "Không dùng chủ động informing với khách là đối tượng được báo.",
+   "evidence": [
+    "visitors you are expecting are [4] of this temporary change"
+   ],
+   "passage_id": "text-P6-8-02",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-009",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "will receive",
+    "B": "received",
+    "C": "have received",
+    "D": "receive"
+   },
+   "answer": "B",
+   "explanation_vi": "Last week xác định thời gian quá khứ đã kết thúc, cần received.",
+   "trap_vi": "Không dùng have received với last week.",
+   "evidence": [
+    "Last week we [1]"
+   ],
+   "passage_id": "text-P6-8-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-010",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "at",
+    "B": "among",
+    "C": "during",
+    "D": "for"
+   },
+   "answer": "D",
+   "explanation_vi": "Exchange A for B nghĩa là đổi A lấy B.",
+   "trap_vi": "Không nhầm với exchange information with someone.",
+   "evidence": [
+    "exchange the damaged items [2] new ones"
+   ],
+   "passage_id": "text-P6-8-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-011",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "Could you arrange express delivery at your expense?",
+    "B": "Please cancel the exchange and issue a refund.",
+    "C": "Our accounts office only accepts cash.",
+    "D": "We have decided to delay our opening indefinitely."
+   },
+   "answer": "A",
+   "explanation_vi": "Cần hàng trước ngày khai trương nên đề nghị giao nhanh.",
+   "trap_vi": "Tác giả đã chọn đổi hàng thay vì hoàn tiền.",
+   "evidence": [
+    "we need the replacements before then."
+   ],
+   "passage_id": "text-P6-8-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P6-8-012",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "more immediate",
+    "B": "immediate",
+    "C": "immediately",
+    "D": "immediacy"
+   },
+   "answer": "C",
+   "explanation_vi": "Immediately là trạng từ bổ nghĩa cho call.",
+   "trap_vi": "Immediate là tính từ.",
+   "evidence": [
+    "please call me [4]"
+   ],
+   "passage_id": "text-P6-8-03",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P6-8-01",
+   "part": 6,
+   "type": "Email",
+   "setType": "single",
+   "text": "Subject: Your place in the design seminar\n\nDear Yuna,\nThank you for [1] for our design seminar at Stonebridge Center. We received your payment yesterday, so your place is now [2]. The class begins at 11:15 a.m. on Thursday in the conference room. Please arrive ten minutes early to sign in.\n\nWe will make a pencil sketch in pairs. Please bring a sketchbook with you. [3] You can reserve one of ours by replying to this message before noon tomorrow. We only have six available, [4] please contact us promptly if you need one.\n\nTraining Office",
+   "wordCount": 96
+  },
+  {
+   "id": "text-P6-8-02",
+   "part": 6,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Building notice • Westport Tower\n\nThe loading dock will be [1] next Thursday from 7 a.m. until 4 p.m. A maintenance crew needs to resurface the pavement. [2] Signs will direct you to the east delivery area, which will be available throughout the day.\n\nWe expect to finish the work on schedule. [3], if additional repairs are necessary, the building manager will send a second notice by 3 p.m. Please make sure that any visitors you are expecting are [4] of this temporary change before they leave for our building. Thank you for helping us keep the premises safe.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-P6-8-03",
+   "part": 6,
+   "type": "Thư khách hàng",
+   "setType": "single",
+   "text": "To: Central Customer Care\nSubject: Order 4723\n\nLast week we [1] a shipment of notebooks for our new branch. When our assistant opened the packages, she noticed that three of the notebooks had missing pages. We have attached photographs showing the problem in detail.\n\nWe would like to exchange the damaged items [2] new ones rather than request a refund. Our branch opens next Thursday, and we need the replacements before then. [3] If you cannot meet that deadline, please call me [4] so that I can make other arrangements.\n\nRegards,\nKeiko",
+   "wordCount": 92
+  }
+ ]
+}

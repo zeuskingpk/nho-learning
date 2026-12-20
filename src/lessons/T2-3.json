@@ -1,0 +1,491 @@
+{
+ "code": "T2",
+ "title": "Đề thi thử Reading 02",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 3,
+ "questions": [
+  {
+   "id": "new-T2-041",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "All orders are delivered by bicycle.",
+    "B": "This promotion ends at midnight on July 24.",
+    "C": "Our staff wear green shirts.",
+    "D": "There is no time limit on this discount."
+   },
+   "answer": "B",
+   "explanation_vi": "After that và việc trở về giá thường cho thấy câu thiếu phải nêu hạn ưu đãi.",
+   "trap_vi": "No time limit trái với for a limited time.",
+   "evidence": [
+    "After that, the regular price will apply again."
+   ],
+   "passage_id": "text-T2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-042",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "and",
+    "B": "so that",
+    "C": "despite",
+    "D": "nor"
+   },
+   "answer": "A",
+   "explanation_vi": "And nối hai nơi áp dụng ưu đãi là cửa hàng và trang web.",
+   "trap_vi": "Nor cần cấu trúc phủ định.",
+   "evidence": [
+    "in our stores [4] on our website"
+   ],
+   "passage_id": "text-T2-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-043",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "excess",
+    "B": "excessive",
+    "C": "exceeding",
+    "D": "exceeded"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần động từ quá khứ exceeded để nói tổng số đã vượt mức năm trước.",
+   "trap_vi": "Excess là danh từ.",
+   "evidence": [
+    "a total that [1] last year's figure"
+   ],
+   "passage_id": "text-T2-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-044",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "that",
+    "B": "where",
+    "C": "whose",
+    "D": "what"
+   },
+   "answer": "A",
+   "explanation_vi": "That làm chủ ngữ của provided và bổ nghĩa cho businesses.",
+   "trap_vi": "Whose phải đi cùng danh từ.",
+   "evidence": [
+    "businesses [2] provided"
+   ],
+   "passage_id": "text-T2-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-045",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "They have packed them into boxes for delivery.",
+    "B": "All donated items have already been sold.",
+    "C": "We plan to start sorting them next month.",
+    "D": "No one has volunteered for the project."
+   },
+   "answer": "A",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-T2-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-046",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joins",
+    "B": "join",
+    "C": "joining",
+    "D": "joined"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-T2-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-047",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will the city pay for?",
+   "options": {
+    "A": "Monthly rent",
+    "B": "Labor on weekends",
+    "C": "Building materials",
+    "D": "Travel for residents"
+   },
+   "answer": "C",
+   "explanation_vi": "Thành phố chỉ nhận chi phí vật liệu.",
+   "trap_vi": "Không đủ ngân sách để thuê thêm người.",
+   "evidence": [
+    "The city will pay for the building materials"
+   ],
+   "passage_id": "text-T2-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-048",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “For that reason, the council asked the public to volunteer.” best belong?",
+   "options": {
+    "A": "[1]",
+    "B": "[4]",
+    "C": "[3]",
+    "D": "[2]"
+   },
+   "answer": "D",
+   "explanation_vi": "Thiếu tiền thuê nhân công dẫn đến lời kêu gọi, rồi mới có người đăng ký.",
+   "trap_vi": "That reason phải có nguyên nhân ngay trước nó.",
+   "evidence": [
+    "it cannot afford to hire additional workers. [2] More than forty residents have already signed up"
+   ],
+   "passage_id": "text-T2-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-049",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What might affect the opening date?",
+   "options": {
+    "A": "The distance from downtown",
+    "B": "Weather conditions",
+    "C": "The cost of materials",
+    "D": "A vote in winter"
+   },
+   "answer": "B",
+   "explanation_vi": "Thời tiết quyết định ngày cụ thể.",
+   "trap_vi": "Tháng 11 chỉ là kế hoạch.",
+   "evidence": [
+    "the exact date depends on the weather."
+   ],
+   "passage_id": "text-T2-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-050",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What are three potential guests waiting for?",
+   "options": {
+    "A": "Directions to the venue",
+    "B": "Authorization to travel",
+    "C": "A hotel invoice",
+    "D": "A vegetarian menu"
+   },
+   "answer": "B",
+   "explanation_vi": "Ba người chờ duyệt đề nghị đi lại.",
+   "trap_vi": "Hai khách khác yêu cầu món chay.",
+   "evidence": [
+    "whether their travel requests have been approved"
+   ],
+   "passage_id": "text-T2-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-051",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How many people will attend if all the pending requests are approved and everyone comes?",
+   "options": {
+    "A": "45",
+    "B": "46",
+    "C": "43",
+    "D": "48"
+   },
+   "answer": "B",
+   "explanation_vi": "Cộng ba người đang chờ với 43 người đã xác nhận.",
+   "trap_vi": "Hai người ăn chay không phải hai khách mới.",
+   "evidence": [
+    "We have 43 confirmations. Three more people"
+   ],
+   "passage_id": "text-T2-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-052",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will Keiko do this afternoon?",
+   "options": {
+    "A": "Test audio equipment",
+    "B": "Prepare a meal",
+    "C": "Approve travel requests",
+    "D": "Call the catering company"
+   },
+   "answer": "A",
+   "explanation_vi": "Người viết sẽ kiểm tra hệ thống âm thanh.",
+   "trap_vi": "Người còn lại chịu trách nhiệm gọi cho nhà cung cấp.",
+   "evidence": [
+    "checking the sound system with the event coordinator"
+   ],
+   "passage_id": "text-T2-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-053",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How much time is planned between completing the setup and welcoming guests?",
+   "options": {
+    "A": "Ninety minutes",
+    "B": "One hour",
+    "C": "Ten minutes",
+    "D": "Thirty minutes"
+   },
+   "answer": "D",
+   "explanation_vi": "Hoàn tất lúc mười giờ, đón khách lúc mười giờ rưỡi.",
+   "trap_vi": "Không lấy mốc giờ gửi tin nhắn để tính.",
+   "evidence": [
+    "by ten, and the first guests will be here at ten thirty."
+   ],
+   "passage_id": "text-T2-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-054",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "What does “cover for you” mean in the conversation?",
+   "options": {
+    "A": "Pay your expenses",
+    "B": "Perform your duties temporarily",
+    "C": "Offer you a ride",
+    "D": "Protect your belongings"
+   },
+   "answer": "B",
+   "explanation_vi": "Diego tạm làm thay công việc tại banquet hall.",
+   "trap_vi": "Cover ở đây không mang nghĩa thanh toán.",
+   "evidence": [
+    "I can cover for you at the banquet hall until you return."
+   ],
+   "passage_id": "text-T2-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-055",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Where will Helena most likely go next?",
+   "options": {
+    "A": "To a traffic control center",
+    "B": "To a parking office",
+    "C": "To a guest room",
+    "D": "To a print shop"
+   },
+   "answer": "D",
+   "explanation_vi": "Đơn in bị chậm và người viết đồng ý đi lấy bằng ô tô.",
+   "trap_vi": "Địa điểm đón khách là nơi người kia trực thay.",
+   "evidence": [
+    "I just called the print shop.",
+    "We could collect the order ourselves",
+    "I will leave now"
+   ],
+   "passage_id": "text-T2-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-056",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is required of applicants?",
+   "options": {
+    "A": "Availability on weekends",
+    "B": "A personal visit to the site",
+    "C": "A university degree",
+    "D": "Previous experience in the field"
+   },
+   "answer": "A",
+   "explanation_vi": "Must be available nêu rõ yêu cầu làm cả thứ Bảy và Chủ nhật.",
+   "trap_vi": "Kinh nghiệm được hoan nghênh nhưng không bắt buộc.",
+   "evidence": [
+    "Applicants must be available every Saturday and Sunday"
+   ],
+   "passage_id": "text-T2-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-057",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will happen before the successful applicant starts work?",
+   "options": {
+    "A": "A visit to another country",
+    "B": "A public speaking test",
+    "C": "Two paid days of instruction",
+    "D": "A week of unpaid service"
+   },
+   "answer": "C",
+   "explanation_vi": "Hai ngày đào tạo có trả lương diễn ra trước ca đầu tiên.",
+   "trap_vi": "Đào tạo có trả lương, không phải làm không công.",
+   "evidence": [
+    "two days of paid training before your first shift."
+   ],
+   "passage_id": "text-T2-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-058",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why are applicants asked to apply remotely?",
+   "options": {
+    "A": "All positions are overseas.",
+    "B": "Interviews have already ended.",
+    "C": "The workplace is undergoing repairs.",
+    "D": "The hiring manager has resigned."
+   },
+   "answer": "C",
+   "explanation_vi": "Nơi làm việc đang được cải tạo nên hồ sơ phải gửi trực tuyến.",
+   "trap_vi": "Phỏng vấn qua video chưa diễn ra.",
+   "evidence": [
+    "the site is currently being renovated."
+   ],
+   "passage_id": "text-T2-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-059",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is needed to track the service request?",
+   "options": {
+    "A": "A visitor pass",
+    "B": "A case number",
+    "C": "A purchase date",
+    "D": "A model name"
+   },
+   "answer": "B",
+   "explanation_vi": "Phần cuối hướng dẫn sử dụng mã hồ sơ.",
+   "trap_vi": "Thẻ khách dùng để vào tòa nhà.",
+   "evidence": [
+    "use the case number in the subject line."
+   ],
+   "passage_id": "text-T2-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T2-060",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why will the service be free?",
+   "options": {
+    "A": "The technician is a friend.",
+    "B": "The visit was delayed.",
+    "C": "The warranty is still valid.",
+    "D": "The item is being returned."
+   },
+   "answer": "C",
+   "explanation_vi": "Thiết bị còn bảo hành nên khách không phải trả công và linh kiện.",
+   "trap_vi": "Không có dấu hiệu đổi trả.",
+   "evidence": [
+    "the unit is still under warranty.",
+    "You will not have to pay for parts or labor."
+   ],
+   "passage_id": "text-T2-09",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T2-03",
+   "part": 6,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Walnut Home • New this month\n\nOur latest document scanner comes with a [1] designed wireless connection. This feature allows you [2] send files directly to your phone. Visit our store for a demonstration any afternoon this week. Our sales team will be happy to answer your questions and show you the available colors.\n\nFor a limited time, customers who buy two units will receive a 15 percent discount. [3] After that, the regular price will apply again. The offer is valid in our stores [4] on our website, so you can choose whichever shopping method suits you best.",
+   "wordCount": 99
+  },
+  {
+   "id": "text-T2-04",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Ashford Community News\n\nOur annual sports equipment drive ended on Friday. We collected over 410 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated tennis rackets. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 89
+  },
+  {
+   "id": "text-T2-05",
+   "part": 7,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Greenway Council Approves New Project\n\nThe city council has approved a plan to open a bike station next to Lake Center. The idea was first suggested by neighborhood residents at a public meeting last winter. [1] The city will pay for the building materials, but it cannot afford to hire additional workers. [2] More than forty residents have already signed up to help on weekends. [3] Their first task will be to install free pumps. [4]\n\nWork is expected to begin in early September. Once the project is complete, residents will have access to basic repair tools within walking distance of their homes. A public opening ceremony is planned for November, although the exact date depends on the weather.",
+   "wordCount": 119
+  },
+  {
+   "id": "text-T2-06",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Planning chat • Staff Retreat\n\nKeiko   I just heard from the catering company. The final number of guests for the staff retreat is due by four this afternoon. How many people have confirmed so far?\n\nKen   We have 43 confirmations. Three more people are waiting to hear whether their travel requests have been approved. They promised to get back to me by three.\n\nKeiko   Good. Please call the caterer once you hear from them. I will be at Lake Center all afternoon checking the sound system with the event coordinator.\n\nKen   No problem. Do you want me to ask about the vegetarian meals as well?\n\nKeiko   Yes, please. Two of our guests requested them this morning.",
+   "wordCount": 116
+  },
+  {
+   "id": "text-T2-07",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Team chat • Marina Events\n\nHelena 8:30   Has the courier brought the menus yet? I need to set up the banquet hall by ten, and the first guests will be here at ten thirty.\n\nDiego 8:34   I just called the print shop. The courier is stuck in traffic. We could collect the order ourselves if someone is free to go now.\n\nHelena 8:35   I have my car here, but someone would need to take my place.\n\nDiego 8:36   I can cover for you at the banquet hall until you return. Could you also ask them to print one more copy of the price list?\n\nHelena 8:38   Certainly. I will leave now and text you when I get back.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T2-08",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Linden • Garden Assistant\n\nWe are looking for a garden assistant to help us through the busy summer season. The job involves organizing deliveries of plants and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in gardening is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 13. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 111
+  },
+  {
+   "id": "text-T2-09",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Briar Service Desk\nTo: Nadia\nSubject: Case 909\n\nThank you for sending us a photograph of the label on your air conditioner. We have confirmed that the unit is still under warranty. A technician will visit your office on Tuesday between 9 a.m. and noon to clean the filter. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 118
+  }
+ ]
+}

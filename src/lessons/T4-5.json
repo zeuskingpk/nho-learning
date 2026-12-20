@@ -1,0 +1,483 @@
+{
+ "code": "T4",
+ "title": "Đề thi thử Reading 04",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 5,
+ "questions": [
+  {
+   "id": "new-T4-081",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Which service is included in the basic price?",
+   "options": {
+    "A": "On-site distribution",
+    "B": "Unlimited design changes",
+    "C": "Delivery anywhere in the country",
+    "D": "One round of corrections"
+   },
+   "answer": "D",
+   "explanation_vi": "Giá đã gồm một lượt chỉnh sửa.",
+   "trap_vi": "Không được đổi sau khi bắt đầu sản xuất.",
+   "evidence": [
+    "one round of corrections"
+   ],
+   "passage_id": "text-T4-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-082",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "When does the production period start?",
+   "options": {
+    "A": "When the customer accepts the proof",
+    "B": "When the customer requests a price list",
+    "C": "When the goods are delivered",
+    "D": "When the initial artwork is received"
+   },
+   "answer": "A",
+   "explanation_vi": "Thời gian tính từ khi duyệt bản mẫu.",
+   "trap_vi": "Gửi đơn và duyệt bản mẫu là hai mốc khác nhau.",
+   "evidence": [
+    "from the time you approve the proof"
+   ],
+   "passage_id": "text-T4-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-083",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which service will best match the request?",
+   "options": {
+    "A": "The standard package with delivery",
+    "B": "The standard package with pickup",
+    "C": "The deluxe package with pickup",
+    "D": "The deluxe package with delivery"
+   },
+   "answer": "A",
+   "explanation_vi": "Chỉ in màu xanh nên chọn tiêu chuẩn, đồng thời cần giao tận nơi.",
+   "trap_vi": "Một màu không cần gói đủ màu.",
+   "evidence": [
+    "Standard package:",
+    "our logo in blue only",
+    "please deliver everything to the venue."
+   ],
+   "passage_id": "text-T4-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-084",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much should the company expect to pay?",
+   "options": {
+    "A": "$189",
+    "B": "$204",
+    "C": "$594",
+    "D": "$285"
+   },
+   "answer": "B",
+   "explanation_vi": "27 sản phẩm nhân 7 đô cộng 15 đô giao một lần, tổng 204 đô.",
+   "trap_vi": "Đơn dưới 50 món nên chưa được miễn phí giao hàng.",
+   "evidence": [
+    "Standard package: $7 per item",
+    "add $15 per order",
+    "Please prepare 27 canvas bags"
+   ],
+   "passage_id": "text-T4-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-085",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Who will take responsibility for the goods at the venue?",
+   "options": {
+    "A": "A graphic designer",
+    "B": "A print technician",
+    "C": "A transport manager",
+    "D": "A receptionist"
+   },
+   "answer": "D",
+   "explanation_vi": "Nhân viên lễ tân sẽ ký và phân phát hàng.",
+   "trap_vi": "Nhà thiết kế chỉ gửi tệp.",
+   "evidence": [
+    "Our receptionist will sign for the shipment"
+   ],
+   "passage_id": "text-T4-16",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-086",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How soon after delivery was the shortage reported?",
+   "options": {
+    "A": "One day later",
+    "B": "Thirty minutes later",
+    "C": "Three hours later",
+    "D": "Ninety minutes later"
+   },
+   "answer": "D",
+   "explanation_vi": "Nhận lúc 10 giờ và gửi thư lúc 11 giờ 30 cùng ngày.",
+   "trap_vi": "24 giờ là hạn tối đa.",
+   "evidence": [
+    "Time: 10 a.m.",
+    "11:30 a.m."
+   ],
+   "passage_id": "text-T4-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-087",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Why are photographs unnecessary for this claim?",
+   "options": {
+    "A": "The driver took photographs earlier.",
+    "B": "A credit was already issued.",
+    "C": "The café is outside the service area.",
+    "D": "The goods received were undamaged."
+   },
+   "answer": "D",
+   "explanation_vi": "Quy định chụp ảnh áp dụng cho hàng hỏng. Biên bản ghi túi còn nguyên.",
+   "trap_vi": "Thiếu số lượng khác với hư hỏng.",
+   "evidence": [
+    "Damaged goods must be photographed",
+    "All bags intact"
+   ],
+   "passage_id": "text-T4-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-088",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How many kilograms should arrive on the second truck?",
+   "options": {
+    "A": "17",
+    "B": "3",
+    "C": "19",
+    "D": "2"
+   },
+   "answer": "D",
+   "explanation_vi": "Đặt 19 túi, nhận 17 túi. Mỗi túi một kg nên còn thiếu 2 kg.",
+   "trap_vi": "Không lấy số đã giao làm số đang thiếu.",
+   "evidence": [
+    "one kilogram per bag",
+    "Quantity ordered: 19 bags\nQuantity received: 17 bags",
+    "the remaining bags"
+   ],
+   "passage_id": "text-T4-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-089",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a credit unsuitable for the café?",
+   "options": {
+    "A": "The bags were photographed incorrectly.",
+    "B": "It missed the reporting deadline.",
+    "C": "It needs more supplies for a large booking.",
+    "D": "Its bank account has been closed."
+   },
+   "answer": "C",
+   "explanation_vi": "Nhà hàng cần đủ hàng cho bốn mươi khách vào tối mai.",
+   "trap_vi": "Báo lúc 11 giờ 30 vẫn trong hạn.",
+   "evidence": [
+    "a group of forty guests has booked our restaurant for tomorrow evening."
+   ],
+   "passage_id": "text-T4-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-090",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Where should the driver go?",
+   "options": {
+    "A": "To the main entrance",
+    "B": "To the repair shop",
+    "C": "To the distribution office",
+    "D": "To the side door"
+   },
+   "answer": "D",
+   "explanation_vi": "Cửa chính đang bị chắn, lái xe cần dùng cửa bên.",
+   "trap_vi": "Không chọn cửa chính chỉ vì được nhắc trước.",
+   "evidence": [
+    "use the side door next to the garden."
+   ],
+   "passage_id": "text-T4-17",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-091",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What must guests do to secure a shuttle seat?",
+   "options": {
+    "A": "Reserve it one day in advance",
+    "B": "Stay for at least five nights",
+    "C": "Pay for a courtyard room",
+    "D": "Show a rental agreement"
+   },
+   "answer": "A",
+   "explanation_vi": "Cần đặt chỗ trước một ngày.",
+   "trap_vi": "Điều kiện miễn phí không phải điều kiện đặt chỗ.",
+   "evidence": [
+    "Shuttle seats must be booked one day in advance."
+   ],
+   "passage_id": "text-T4-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-092",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "Why did the guest write to the hotel?",
+   "options": {
+    "A": "To modify a reservation",
+    "B": "To dispute a past bill",
+    "C": "To apply for a corporate account",
+    "D": "To request a different hotel"
+   },
+   "answer": "A",
+   "explanation_vi": "Khách thay đổi ngày đi và dịch vụ bổ sung.",
+   "trap_vi": "Khách giữ nguyên hạng phòng.",
+   "evidence": [
+    "Please move my departure date one day later"
+   ],
+   "passage_id": "text-T4-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-093",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "On what date will the guest now leave?",
+   "options": {
+    "A": "October 13",
+    "B": "October 12",
+    "C": "October 10",
+    "D": "October 11"
+   },
+   "answer": "A",
+   "explanation_vi": "Ngày đi cũ là 12, lùi một ngày thành 13.",
+   "trap_vi": "Ngày đến không đổi.",
+   "evidence": [
+    "Departure: October 12",
+    "move my departure date one day later"
+   ],
+   "passage_id": "text-T4-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-094",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "What will the revised stay cost, including the requested transportation?",
+   "options": {
+    "A": "$360",
+    "B": "$414",
+    "C": "$380",
+    "D": "$240"
+   },
+   "answer": "A",
+   "explanation_vi": "3 đêm phòng tiêu chuẩn với giá 120 đô mỗi đêm. Bỏ đỗ xe và đủ điều kiện miễn phí xe sân bay.",
+   "trap_vi": "Không cộng 20 đô khi ở ít nhất ba đêm.",
+   "evidence": [
+    "A standard room costs $120 per night.",
+    "Arrival: October 10\nDeparture: October 12",
+    "at least three nights",
+    "one day later",
+    "remove the parking charge"
+   ],
+   "passage_id": "text-T4-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-095",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why does the guest need another confirmation?",
+   "options": {
+    "A": "To change airlines",
+    "B": "To update company records",
+    "C": "To extend a rental contract",
+    "D": "To reserve a vehicle"
+   },
+   "answer": "B",
+   "explanation_vi": "Văn phòng cần xác nhận mới để cập nhật sổ sách.",
+   "trap_vi": "Khách đã hủy kế hoạch thuê xe.",
+   "evidence": [
+    "so that our accounting team can update its records."
+   ],
+   "passage_id": "text-T4-18",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-096",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What does the coordinator include with the reply?",
+   "options": {
+    "A": "A sample lesson",
+    "B": "A list of local hotels",
+    "C": "A link for paying tuition",
+    "D": "A station map"
+   },
+   "answer": "C",
+   "explanation_vi": "Điều phối viên đính kèm đường dẫn thanh toán.",
+   "trap_vi": "Chỉ đường bằng chữ chứ không có bản đồ.",
+   "evidence": [
+    "A link to our secure payment page is attached."
+   ],
+   "passage_id": "text-T4-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-097",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "When will Louis Lee attend class?",
+   "options": {
+    "A": "On Saturday evenings",
+    "B": "On Sunday afternoons",
+    "C": "On Saturday mornings",
+    "D": "On Friday mornings"
+   },
+   "answer": "C",
+   "explanation_vi": "Người học có sáu tháng kinh nghiệm nên được xếp vào lựa chọn hai, lớp nhập môn sáng thứ Bảy.",
+   "trap_vi": "Lớp nâng cao là nguyện vọng ban đầu.",
+   "evidence": [
+    "introductory course runs on Saturday mornings",
+    "Six months",
+    "enrolled you in your second choice"
+   ],
+   "passage_id": "text-T4-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-098",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much tuition is due for all four dates?",
+   "options": {
+    "A": "$220",
+    "B": "$110",
+    "C": "$55",
+    "D": "$165"
+   },
+   "answer": "D",
+   "explanation_vi": "Đăng ký bốn buổi chỉ trả ba buổi, tức 3 × 55 = 165 đô.",
+   "trap_vi": "Không tính đủ bốn buổi.",
+   "evidence": [
+    "four sessions together pay for only three",
+    "$55 per session",
+    "all four dates"
+   ],
+   "passage_id": "text-T4-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-099",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What can the student leave at home?",
+   "options": {
+    "A": "Art supplies",
+    "B": "A letter from an employer",
+    "C": "A ticket for the train",
+    "D": "A required portfolio"
+   },
+   "answer": "A",
+   "explanation_vi": "Lựa chọn thứ hai là lớp nhập môn đã bao gồm vật liệu.",
+   "trap_vi": "Yêu cầu tự chuẩn bị chỉ áp dụng cho lớp nâng cao.",
+   "evidence": [
+    "includes all materials",
+    "your second choice"
+   ],
+   "passage_id": "text-T4-19",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-100",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why was the original course unsuitable?",
+   "options": {
+    "A": "The applicant could not attend on Sunday.",
+    "B": "The applicant lacked six months of experience.",
+    "C": "It required an additional payment for parking.",
+    "D": "It was only offered on weekdays."
+   },
+   "answer": "B",
+   "explanation_vi": "Yêu cầu tối thiểu 12 tháng, người đăng ký mới học 6 tháng, còn thiếu 6 tháng.",
+   "trap_vi": "Có thể đến cả hai ngày.",
+   "evidence": [
+    "at least one year of experience",
+    "Six months of weekly classes"
+   ],
+   "passage_id": "text-T4-19",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T4-16",
+   "part": 7,
+   "type": "Bảng giá và email",
+   "setType": "double",
+   "text": "Hilltop Print • Personalized Canvas Bags\n\nStandard package: $7 per item for a single-color logo.\nDeluxe package: $10 per item for a full-color logo.\nMinimum order: 20 items per design.\n\nPrices include a digital proof, one round of corrections and pickup at our shop. Production takes five business days from the time you approve the proof, not from the day you submit your order. For delivery to a single address within the city, add $15 per order. Customers ordering 50 or more items receive free delivery. We cannot accept changes once production begins.\n\nEMAIL • From Yuna, Office Manager • To Hilltop Print\n\nI am arranging a welcome reception at Harbor House for our new employees. Please prepare 27 canvas bags with our logo in blue only. Our designer sent you the artwork yesterday, but the telephone number shown in that file is out of date. Please use the revised file attached here instead.\n\nI will be traveling when the order is ready, so please deliver everything to the venue. It is within the city limits. Our receptionist will sign for the shipment and distribute the items at the registration table.",
+   "wordCount": 191
+  },
+  {
+   "id": "text-T4-17",
+   "part": 7,
+   "type": "Quy định, phiếu giao hàng và thư",
+   "setType": "triple",
+   "text": "Central Foods • Wholesale terms\n\nWe deliver to local restaurants every weekday. Customers must count all packages before signing the delivery record. If the quantity is incorrect, please email our distribution office within 24 hours and include the delivery reference. For items that are missing, we can either issue a credit or send the balance with our next truck. There is no charge for a second delivery. Damaged goods must be photographed before they are returned to us.\n\nDELIVERY RECORD • Ref. W634\n\nDate: Tuesday, March 10 • Time: 10 a.m.\nDestination: Harbor House Café\nProduct: Flour, one kilogram per bag\nQuantity ordered: 19 bags\nQuantity received: 17 bags\nCondition: All bags intact\nSigned by Priya, kitchen supervisor\n\nEMAIL • Tuesday, March 10, 11:30 a.m.\nFrom: Priya • To: Distribution office\nSubject: Ref. W634\n\nI checked today's shipment against our purchase order and noted the difference on the delivery record. We have enough flour for lunch today, but a group of forty guests has booked our restaurant for tomorrow evening. Please put the remaining bags on tomorrow morning's truck instead of adjusting our account. The main entrance will be blocked by a repair crew until noon, so please ask the driver to use the side door next to the garden.",
+   "wordCount": 210
+  },
+  {
+   "id": "text-T4-18",
+   "part": 7,
+   "type": "Ưu đãi, xác nhận và email",
+   "setType": "triple",
+   "text": "Elm Hotel • Business rates for October\n\nA standard room costs $120 per night. A courtyard room costs $145 per night. Breakfast and wireless Internet are included in both rates. Parking is available for $18 per night. Guests staying at least three nights may use the airport shuttle at no charge. For shorter stays, the shuttle costs $20 per person each way. Shuttle seats must be booked one day in advance. Rates include all taxes.\n\nRESERVATION • Reference H283\n\nGuest: Ben Park\nArrival: October 10\nDeparture: October 12\nRoom: Standard, one guest\nExtras: Parking for the entire stay\nPayment: Corporate account, to be settled at checkout\n\nPlease notify reception of any changes to your reservation before arrival. A confirmation message will be sent to the address on file.\n\nEMAIL • October 2 • To reception\n\nMy employer has just extended my assignment in your city by one day. Please move my departure date one day later and leave my arrival date unchanged. I would like to keep the same room category. I will no longer be renting a car, so please remove the parking charge and reserve a seat on the shuttle from the airport. My flight lands at noon. Please send a revised confirmation to my office so that our accounting team can update its records.\n\nThank you,\nBen Park",
+   "wordCount": 221
+  },
+  {
+   "id": "text-T4-19",
+   "part": 7,
+   "type": "Quảng cáo, đăng ký và phản hồi",
+   "setType": "triple",
+   "text": "Harbor House Arts • Weekend courses in textiles\n\nOur introductory course runs on Saturday mornings and includes all materials. Our advanced course runs on Sunday afternoons and requires at least one year of experience in weaving. Advanced students must supply their own yarn. Tuition for either course is $55 per session. Students who register for four sessions together pay for only three. This offer cannot be combined with any other discount.\n\nONLINE REGISTRATION • Submitted by Louis Lee\n\nCourse requested: Advanced\nSessions requested: Four consecutive weekends\nExperience: Six months of weekly classes at Marina Studio\nAdditional information: I can attend either day. Please put me in the introductory class if my experience does not meet your requirements. I have not purchased any supplies yet. Could you also tell me how to get to the classroom from the station?\n\nREPLY • From Jin, Program Coordinator\n\nThank you for your application. Based on the background you described, I have enrolled you in your second choice for all four dates. Your place will be held until we receive payment on Friday. A link to our secure payment page is attached. The classroom is a short walk from the station. Leave through the north exit and follow the signs to the public garden. Our building is opposite the garden entrance.",
+   "wordCount": 216
+  }
+ ]
+}

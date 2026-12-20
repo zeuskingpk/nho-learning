@@ -1,3 +1,4 @@
+import {Analysis} from './ReadingResults'
 import {useMemo,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {ArrowRight,BookOpen,CalendarCheck,ChevronLeft,ChevronRight,ClipboardCheck,Import,Star} from 'lucide-react'
@@ -107,6 +108,7 @@ export function Progress({store,tests,daily,upload}:{store:Store,tests:Tests,dai
  {!!maps.length&&<div className="legend"><span><i/>Chưa áp dụng</span><span><i/>Chưa làm</span><span><i/>Đang học</span><span><i/>Đã đạt</span></div>}</div>
  {maps.length?<div className="heats">{maps.map(c=><Heat key={c.goal.id+period+range.start} chart={c} period={period}/>)}</div>:<small>Không có mục tiêu trong kỳ này.</small>}
  <h2>Độ chính xác TOEIC</h2>
+ <Analysis attempts={results}/>
  <div className="statsBox accuracy">{parts.filter(p=>!pending.includes(p)).map(partRow)}
  {!!pending.length&&<details key={period+range.start}><summary>{pending.length} Part khác chưa có dữ liệu</summary>
  {pending.map(partRow)}</details>}</div>

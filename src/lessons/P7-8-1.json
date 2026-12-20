@@ -1,0 +1,83 @@
+{
+ "code": "P7-8",
+ "title": "Tin nhắn · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-8-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What information must be provided by 4 p.m.?",
+   "options": {
+    "A": "The number of guests",
+    "B": "The address of the venue",
+    "C": "The cost of equipment",
+    "D": "A list of travel expenses"
+   },
+   "answer": "A",
+   "explanation_vi": "Công ty phục vụ cần số người cuối cùng trước bốn giờ.",
+   "trap_vi": "Ba giờ là hạn phản hồi của ba khách.",
+   "evidence": [
+    "The final number of guests for the yearly meeting is due by four"
+   ],
+   "passage_id": "text-P7-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-8-002",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How many people will attend if all the pending requests are approved and everyone comes?",
+   "options": {
+    "A": "50",
+    "B": "49",
+    "C": "47",
+    "D": "52"
+   },
+   "answer": "A",
+   "explanation_vi": "Cộng ba người đang chờ với 47 người đã xác nhận.",
+   "trap_vi": "Hai người ăn chay không phải hai khách mới.",
+   "evidence": [
+    "We have 47 confirmations. Three more people"
+   ],
+   "passage_id": "text-P7-8-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-8-003",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will Martin do this afternoon?",
+   "options": {
+    "A": "Prepare a meal",
+    "B": "Call the catering company",
+    "C": "Approve travel requests",
+    "D": "Test audio equipment"
+   },
+   "answer": "D",
+   "explanation_vi": "Người viết sẽ kiểm tra hệ thống âm thanh.",
+   "trap_vi": "Người còn lại chịu trách nhiệm gọi cho nhà cung cấp.",
+   "evidence": [
+    "checking the sound system with the event coordinator"
+   ],
+   "passage_id": "text-P7-8-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-8-01",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Planning chat • Yearly Meeting\n\nMartin   I just heard from the catering company. The final number of guests for the yearly meeting is due by four this afternoon. How many people have confirmed so far?\n\nTariq   We have 47 confirmations. Three more people are waiting to hear whether their travel requests have been approved. They promised to get back to me by three.\n\nMartin   Good. Please call the caterer once you hear from them. I will be at Park Building all afternoon checking the sound system with the event coordinator.\n\nTariq   No problem. Do you want me to ask about the vegetarian meals as well?\n\nMartin   Yes, please. Two of our guests requested them this morning.",
+   "wordCount": 116
+  }
+ ]
+}

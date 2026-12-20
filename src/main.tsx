@@ -89,8 +89,8 @@ function App(){
   const daily=useDaily(store)
   useWidget(store,daily)
   const tests=useMemo(()=>{
-   const {attempts,mistakes}=replay(store.events)
-   return {attempts:attempts.filter(a=>a.questions.every(q=>q.part>=5)),mistakes:mistakes.filter(m=>m.question.part>=5)}
+   const {attempts,mistakes,scheduled}=replay(store.events)
+   return {scheduled,attempts:attempts.filter(a=>a.questions.every(q=>q.part>=5)),mistakes:mistakes.filter(m=>m.question.part>=5)}
   },[store.events])
   useEffect(()=>{
     const running=tests.attempts.filter(a=>a.end&&!a.finished)
@@ -189,4 +189,3 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')!).render(<HashRouter><App/></HashRouter>)
-

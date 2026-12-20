@@ -1,0 +1,404 @@
+{
+ "code": "G4",
+ "title": "Câu bị động",
+ "tip": "Nếu chủ ngữ nhận tác động, dùng be + phân từ quá khứ. Chia be theo thì và chủ ngữ. Sau động từ khuyết thiếu dùng be, khi đang diễn ra dùng being. Người thực hiện có thể đứng sau by.",
+ "examples": [
+  [
+   "The form is signed by Tom.",
+   "Tom ký biểu mẫu."
+  ],
+  [
+   "The forms were checked.",
+   "Các mẫu đơn đã được kiểm tra."
+  ],
+  [
+   "The gate must be locked.",
+   "Cổng phải được khóa."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G4-001",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, each parcel _____ by Nadia before the office closed.",
+   "options": {
+    "A": "will be weighed",
+    "B": "was weighed",
+    "C": "was weighing",
+    "D": "is weighed"
+   },
+   "answer": "B",
+   "explanation_vi": "Each parcel nhận tác động trong quá khứ nên chọn was weighed.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-002",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the budget must _____ by a second employee.",
+   "options": {
+    "A": "be reviewing",
+    "B": "reviewed",
+    "C": "been reviewed",
+    "D": "be reviewed"
+   },
+   "answer": "D",
+   "explanation_vi": "Must be reviewed là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-003",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, the safety equipment is being _____ by a specialist at a hospital.",
+   "options": {
+    "A": "tests",
+    "B": "test",
+    "C": "tested",
+    "D": "testing"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau is being dùng tested để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-004",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The accounts have already _____ by the supervisor at a charity.",
+   "options": {
+    "A": "been auditing",
+    "B": "be audited",
+    "C": "been audited",
+    "D": "being audited"
+   },
+   "answer": "C",
+   "explanation_vi": "Have been audited là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-005",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the inventory _____ by Mira before the office closed.",
+   "options": {
+    "A": "is checked",
+    "B": "was checked",
+    "C": "was checking",
+    "D": "will be checked"
+   },
+   "answer": "B",
+   "explanation_vi": "The inventory nhận tác động trong quá khứ nên chọn was checked.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-006",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the price list must _____ by a second employee.",
+   "options": {
+    "A": "be updated",
+    "B": "be updating",
+    "C": "updated",
+    "D": "been updated"
+   },
+   "answer": "A",
+   "explanation_vi": "Must be updated là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-007",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, the payroll is being _____ by a specialist at a law firm.",
+   "options": {
+    "A": "prepare",
+    "B": "preparing",
+    "C": "prepares",
+    "D": "prepared"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau is being dùng prepared để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-008",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The price list has already _____ by the supervisor at a retail chain.",
+   "options": {
+    "A": "be updated",
+    "B": "been updating",
+    "C": "been updated",
+    "D": "being updated"
+   },
+   "answer": "C",
+   "explanation_vi": "Has been updated là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-009",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the payroll _____ by Yuna before the office closed.",
+   "options": {
+    "A": "will be prepared",
+    "B": "is prepared",
+    "C": "was preparing",
+    "D": "was prepared"
+   },
+   "answer": "D",
+   "explanation_vi": "The payroll nhận tác động trong quá khứ nên chọn was prepared.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-010",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the inventory must _____ by a second employee.",
+   "options": {
+    "A": "been checked",
+    "B": "be checked",
+    "C": "checked",
+    "D": "be checking"
+   },
+   "answer": "B",
+   "explanation_vi": "Must be checked là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-011",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, the roof is being _____ by a specialist at a local school.",
+   "options": {
+    "A": "inspects",
+    "B": "inspect",
+    "C": "inspecting",
+    "D": "inspected"
+   },
+   "answer": "D",
+   "explanation_vi": "Sau is being dùng inspected để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-012",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The roof has already _____ by the supervisor at a local school.",
+   "options": {
+    "A": "be inspected",
+    "B": "been inspecting",
+    "C": "been inspected",
+    "D": "being inspected"
+   },
+   "answer": "C",
+   "explanation_vi": "Has been inspected là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-013",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the budget _____ by James before the office closed.",
+   "options": {
+    "A": "was reviewing",
+    "B": "was reviewed",
+    "C": "is reviewed",
+    "D": "will be reviewed"
+   },
+   "answer": "B",
+   "explanation_vi": "The budget nhận tác động trong quá khứ nên chọn was reviewed.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-014",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the accounts must _____ by a second employee.",
+   "options": {
+    "A": "been audited",
+    "B": "be auditing",
+    "C": "be audited",
+    "D": "audited"
+   },
+   "answer": "C",
+   "explanation_vi": "Must be audited là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-015",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, the orders are being _____ by a specialist at a wholesaler.",
+   "options": {
+    "A": "processes",
+    "B": "processed",
+    "C": "process",
+    "D": "processing"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau are being dùng processed để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-016",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The budget has already _____ by the supervisor at a design studio.",
+   "options": {
+    "A": "been reviewing",
+    "B": "been reviewed",
+    "C": "be reviewed",
+    "D": "being reviewed"
+   },
+   "answer": "B",
+   "explanation_vi": "Has been reviewed là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-017",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Yesterday, the safety equipment _____ by Helena before the office closed.",
+   "options": {
+    "A": "will be tested",
+    "B": "was testing",
+    "C": "was tested",
+    "D": "is tested"
+   },
+   "answer": "C",
+   "explanation_vi": "The safety equipment nhận tác động trong quá khứ nên chọn was tested.",
+   "trap_vi": "By chỉ người thực hiện, không dùng tiếp diễn chủ động.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-018",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "Under company policy, the roof must _____ by a second employee.",
+   "options": {
+    "A": "be inspected",
+    "B": "be inspecting",
+    "C": "been inspected",
+    "D": "inspected"
+   },
+   "answer": "A",
+   "explanation_vi": "Must be inspected là dạng bị động sau động từ khuyết thiếu.",
+   "trap_vi": "Không bỏ be trước phân từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-019",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "At this moment, the price list is being _____ by a specialist at a retail chain.",
+   "options": {
+    "A": "updating",
+    "B": "updated",
+    "C": "updates",
+    "D": "update"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau is being dùng updated để tạo bị động tiếp diễn.",
+   "trap_vi": "Being đã mang dấu hiệu tiếp diễn.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G4-020",
+   "part": 5,
+   "topic": "Câu bị động",
+   "stem": "The inventory has already _____ by the supervisor at a warehouse.",
+   "options": {
+    "A": "being checked",
+    "B": "be checked",
+    "C": "been checked",
+    "D": "been checking"
+   },
+   "answer": "C",
+   "explanation_vi": "Has been checked là cấu trúc hoàn thành bị động.",
+   "trap_vi": "Phân biệt been với being.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

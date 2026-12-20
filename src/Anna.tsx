@@ -18,8 +18,10 @@ export function Anna({course}:{course?:Reading}){
  <Vocab key={id} data={data} unit={[id,lesson.title,data.words.length,data.qs.length]}/></section>
 }
 function Vocab({unit:[id,title],data}:{unit:Unit,data:Lesson}){
- const [params]=useSearchParams()
- const [tab,select]=useState([1,2,3].includes(Number(params.get('tab')))?Number(params.get('tab')):0),[i,go]=useState(0),[open,flip]=useState(false)
+ const [params,setParams]=useSearchParams()
+ const tab=[1,2,3].includes(Number(params.get('tab')))?Number(params.get('tab')):0
+ const select=(next:number)=>setParams({bai:String(id),tab:String(next)},{replace:true})
+ const [i,go]=useState(0),[open,flip]=useState(false)
  const [w,v,pos,ipa,en,vi]=data.words[i]
  const groups=[[],data.qs.filter(q=>q[2].match(/^[a-t]$/)&&Object.keys(q[3]).length),data.qs.filter(q=>q[3].A),data.qs.filter(q=>!Object.keys(q[3]).length)]
  return <><small>Từ vựng theo chủ đề · Bộ {id}</small><h2>{title}</h2>
@@ -72,7 +74,14 @@ function Quiz({name,list,after}:{name:string,list:Q[],after?:React.ReactNode}){
  <option value="">Chọn nghĩa…</option>
  {values[j]&&!keys.includes(values[j])&&<option disabled value={values[j]}>{values[j]} · ngoài nhóm, chọn lại</option>}{keys.map(k=><option key={k} value={k}>{k}. {opts[k]}</option>)}</select>:
  keys.length?<div className="annaTabs">{keys.map(k=><button key={k} disabled={done} aria-pressed={values[j]===k} onClick={()=>choose(k)}>{k}{opts[k]?' · '+opts[k]:''}</button>)}</div>:
- <input aria-label={label} autoComplete="off" disabled={done} placeholder="Nhập phần còn thiếu…" value={values[j]} onChange={e=>choose(e.target.value)}/>}
+ <input autoFocus={j===Math.max(0,values.findIndex(v=>!v.trim()))&&!done} autoCapitalize="none" spellCheck={false} enterKeyHint={j===list.length-1?'done':'next'}
+ onKeyDown={e=>{
+  if(e.key!=='Enter'||e.nativeEvent.isComposing)return
+  e.preventDefault()
+  const inputs=e.currentTarget.closest('.annaQuiz')?.querySelectorAll('input')
+  if(inputs?.[j+1])inputs[j+1].focus()
+  else e.currentTarget.closest('.annaQuiz')?.querySelector<HTMLButtonElement>('button.primary')?.focus()
+ }} aria-label={label} autoComplete="off" disabled={done} placeholder="Nhập phần còn thiếu…" value={values[j]} onChange={e=>choose(e.target.value)}/>}
  {done&&<div className="annaResult"><b>{right(q,values[j])?'✓ Đúng':values[j]?'Chưa khớp':'Chưa trả lời'}</b> · {matching?x+' → '+a+'. '+opts[a]:opts[a]?a+'. '+opts[a]:a}{detail&&<p>{detail}</p>}</div>}
  </article>})}
  {done?<><h3>Đúng {correct} / {list.length}</h3>{after}<button className="outline" onClick={()=>update(init())}>Làm lại</button></>:<button className="primary" onClick={()=>update({...state,done:true})}>Chấm bài</button>}

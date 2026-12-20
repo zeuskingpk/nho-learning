@@ -1,0 +1,129 @@
+{
+ "code": "P7-12",
+ "title": "Văn bản đôi · Bài 4",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-12-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is provided in every workshop?",
+   "options": {
+    "A": "A free meal",
+    "B": "A professional certificate",
+    "C": "A printed guide",
+    "D": "A laptop"
+   },
+   "answer": "C",
+   "explanation_vi": "Mỗi buổi có tài liệu in.",
+   "trap_vi": "Phiếu ăn có điều kiện.",
+   "evidence": [
+    "Each workshop includes practical exercises and a printed guide."
+   ],
+   "passage_id": "text-P7-12-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-12-002",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Where can Nadia attend Photography after the call?",
+   "options": {
+    "A": "Room D",
+    "B": "Room A",
+    "C": "Room B",
+    "D": "Room C"
+   },
+   "answer": "A",
+   "explanation_vi": "Buổi sáng đã bắt đầu trước khi người học tới. Phòng D lặp lại chương trình đó.",
+   "trap_vi": "Phòng A đúng chủ đề nhưng sai giờ.",
+   "evidence": [
+    "I can get to the center by 9:55.",
+    "3:00 – 4:30   Photography • Room D"
+   ],
+   "passage_id": "text-P7-12-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-12-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which workshop will both employees attend?",
+   "options": {
+    "A": "Graphic Design",
+    "B": "Photography",
+    "C": "Time Management",
+    "D": "Video Editing"
+   },
+   "answer": "D",
+   "explanation_vi": "Họ đồng ý cùng học ở phòng B, tức Video Editing.",
+   "trap_vi": "Không có dấu hiệu cả hai học ở phòng D.",
+   "evidence": [
+    "Video Editing • Room B",
+    "I have already booked the workshop in Room B.",
+    "Yes, I will sign up for those two"
+   ],
+   "passage_id": "text-P7-12-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-12-004",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What will Nadia qualify for at reception?",
+   "options": {
+    "A": "A lunch voucher",
+    "B": "A parking permit",
+    "C": "A beginner test",
+    "D": "A private lesson"
+   },
+   "answer": "A",
+   "explanation_vi": "Đăng ký hai buổi đáp ứng điều kiện nhận phiếu ăn.",
+   "trap_vi": "Thẻ nhân viên phục vụ hoàn phí.",
+   "evidence": [
+    "two or more workshops will receive a lunch voucher",
+    "I will sign up for those two"
+   ],
+   "passage_id": "text-P7-12-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-12-005",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is an employee card needed?",
+   "options": {
+    "A": "To obtain reimbursement",
+    "B": "To register online",
+    "C": "To meet a client",
+    "D": "To enter Room C"
+   },
+   "answer": "A",
+   "explanation_vi": "Thẻ giúp yêu cầu phòng ban thanh toán lại học phí.",
+   "trap_vi": "Không phải giấy vào lớp.",
+   "evidence": [
+    "claim the training fee from our department."
+   ],
+   "passage_id": "text-P7-12-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-12-01",
+   "part": 7,
+   "type": "Lịch học và tin nhắn",
+   "setType": "double",
+   "text": "Park Building • Saturday professional development program\n\n9:00 – 10:30   Photography • Room A • Beginners\n10:00 – 11:30   Video Editing • Room B • All levels\n1:00 – 2:30   Graphic Design • Room C • Experienced participants only\n3:00 – 4:30   Photography • Room D • Beginners\n\nEach workshop includes practical exercises and a printed guide. Registration closes two days before the event. Attendees who sign up for two or more workshops will receive a lunch voucher at reception. The afternoon session in Room D repeats the morning program in Room A. Please do not register for both.\n\nMESSAGE THREAD • Greenway Group\n\nNadia: I have just been asked to join a client call from 8:30 to 9:45 on Saturday. I can get to the center by 9:55. I still want to attend Photography, even though I have never studied it before.\n\nPriya: There is a later option. I have already booked the workshop in Room B. Would you like to join me for that one as well?\n\nNadia: Yes, I will sign up for those two and no others. We can have lunch together between sessions.\n\nPriya: Great. Bring your employee card so we can claim the training fee from our department.",
+   "wordCount": 204
+  }
+ ]
+}

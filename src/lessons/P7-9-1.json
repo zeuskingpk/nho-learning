@@ -1,0 +1,129 @@
+{
+ "code": "P7-9",
+ "title": "Văn bản đôi · Bài 1",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-9-001",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "What is the purpose of the email?",
+   "options": {
+    "A": "To order customized desk calendars",
+    "B": "To request a refund",
+    "C": "To invite a designer to a reception",
+    "D": "To complain about a late delivery"
+   },
+   "answer": "A",
+   "explanation_vi": "Người viết đặt hàng in biểu trưng cho buổi đón nhân viên.",
+   "trap_vi": "Buổi đón tiếp là lý do đặt hàng.",
+   "evidence": [
+    "Please prepare 28 desk calendars with our logo in blue only."
+   ],
+   "passage_id": "text-P7-9-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-9-002",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "When does the production period start?",
+   "options": {
+    "A": "When the initial artwork is received",
+    "B": "When the customer requests a price list",
+    "C": "When the goods are delivered",
+    "D": "When the customer accepts the proof"
+   },
+   "answer": "D",
+   "explanation_vi": "Thời gian tính từ khi duyệt bản mẫu.",
+   "trap_vi": "Gửi đơn và duyệt bản mẫu là hai mốc khác nhau.",
+   "evidence": [
+    "from the time you approve the proof"
+   ],
+   "passage_id": "text-P7-9-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-9-003",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which service will best match the request?",
+   "options": {
+    "A": "The standard package with pickup",
+    "B": "The deluxe package with delivery",
+    "C": "The standard package with delivery",
+    "D": "The deluxe package with pickup"
+   },
+   "answer": "C",
+   "explanation_vi": "Chỉ in màu xanh nên chọn tiêu chuẩn, đồng thời cần giao tận nơi.",
+   "trap_vi": "Một màu không cần gói đủ màu.",
+   "evidence": [
+    "Standard package:",
+    "our logo in blue only",
+    "please deliver everything to the venue."
+   ],
+   "passage_id": "text-P7-9-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-9-004",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much should the company expect to pay?",
+   "options": {
+    "A": "$224",
+    "B": "$324",
+    "C": "$672",
+    "D": "$240"
+   },
+   "answer": "D",
+   "explanation_vi": "28 sản phẩm nhân 8 đô cộng 16 đô giao một lần, tổng 240 đô.",
+   "trap_vi": "Đơn dưới 50 món nên chưa được miễn phí giao hàng.",
+   "evidence": [
+    "Standard package: $8 per item",
+    "add $16 per order",
+    "Please prepare 28 desk calendars"
+   ],
+   "passage_id": "text-P7-9-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-9-005",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a new file attached?",
+   "options": {
+    "A": "To change the order quantity",
+    "B": "To correct contact information",
+    "C": "To supply a second logo",
+    "D": "To authorize payment"
+   },
+   "answer": "B",
+   "explanation_vi": "Số điện thoại trên tệp cũ không còn đúng.",
+   "trap_vi": "Không có yêu cầu in thêm biểu trưng.",
+   "evidence": [
+    "the telephone number shown in that file is out of date."
+   ],
+   "passage_id": "text-P7-9-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-9-01",
+   "part": 7,
+   "type": "Bảng giá và email",
+   "setType": "double",
+   "text": "Marina Print • Personalized Desk Calendars\n\nStandard package: $8 per item for a single-color logo.\nDeluxe package: $11 per item for a full-color logo.\nMinimum order: 20 items per design.\n\nPrices include a digital proof, one round of corrections and pickup at our shop. Production takes five business days from the time you approve the proof, not from the day you submit your order. For delivery to a single address within the city, add $16 per order. Customers ordering 50 or more items receive free delivery. We cannot accept changes once production begins.\n\nEMAIL • From Helena, Office Manager • To Marina Print\n\nI am arranging a welcome reception at Stanton Plaza for our new employees. Please prepare 28 desk calendars with our logo in blue only. Our designer sent you the artwork yesterday, but the telephone number shown in that file is out of date. Please use the revised file attached here instead.\n\nI will be traveling when the order is ready, so please deliver everything to the venue. It is within the city limits. Our receptionist will sign for the shipment and distribute the items at the registration table.",
+   "wordCount": 191
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "code": "T1",
+ "title": "Đề thi thử Reading 01",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 4,
+ "questions": [
+  {
+   "id": "new-T1-061",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What did the customer provide?",
+   "options": {
+    "A": "A payment receipt",
+    "B": "An image of a product label",
+    "C": "A security pass",
+    "D": "A floor plan"
+   },
+   "answer": "B",
+   "explanation_vi": "Câu mở đầu cảm ơn khách đã gửi ảnh nhãn sản phẩm.",
+   "trap_vi": "Thẻ ra vào là thứ có thể cần chuẩn bị sau.",
+   "evidence": [
+    "a photograph of the label"
+   ],
+   "passage_id": "text-T1-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-062",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why will the service be free?",
+   "options": {
+    "A": "The item is being returned.",
+    "B": "The visit was delayed.",
+    "C": "The warranty is still valid.",
+    "D": "The technician is a friend."
+   },
+   "answer": "C",
+   "explanation_vi": "Thiết bị còn bảo hành nên khách không phải trả công và linh kiện.",
+   "trap_vi": "Không có dấu hiệu đổi trả.",
+   "evidence": [
+    "the unit is still under warranty.",
+    "You will not have to pay for parts or labor."
+   ],
+   "passage_id": "text-T1-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-063",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should the customer do before the visit?",
+   "options": {
+    "A": "Call a supplier",
+    "B": "Take the unit to a store",
+    "C": "Purchase spare parts",
+    "D": "Clear access to the equipment"
+   },
+   "answer": "D",
+   "explanation_vi": "Cần dời đồ đạc để kỹ thuật viên tiếp cận máy.",
+   "trap_vi": "Kỹ thuật viên tới văn phòng khách hàng.",
+   "evidence": [
+    "Please move any furniture that might prevent the technician from reaching the unit."
+   ],
+   "passage_id": "text-T1-10",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-064",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "Why is part of the building closing?",
+   "options": {
+    "A": "To prepare for a sale",
+    "B": "To host a private function",
+    "C": "To open a new café",
+    "D": "To update the lighting"
+   },
+   "answer": "D",
+   "explanation_vi": "So that giới thiệu mục đích của việc đóng cửa.",
+   "trap_vi": "Quán cà phê vẫn hoạt động.",
+   "evidence": [
+    "so that contractors can update the lighting."
+   ],
+   "passage_id": "text-T1-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-065",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What should a member do to see rare books during the closure?",
+   "options": {
+    "A": "Leave a telephone message",
+    "B": "Submit an online request in advance",
+    "C": "Buy a tour ticket",
+    "D": "Visit the west wing without an appointment"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần yêu cầu trước ít nhất một ngày làm việc qua biểu mẫu trực tuyến.",
+   "trap_vi": "Điện thoại đã bị ngắt.",
+   "evidence": [
+    "Staff can bring rare books to the front desk if you request them at least one business day in advance.",
+    "Use the online form rather than leaving a voice message"
+   ],
+   "passage_id": "text-T1-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-066",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “resume” is closest in meaning to",
+   "options": {
+    "A": "start again",
+    "B": "end permanently",
+    "C": "change direction",
+    "D": "describe briefly"
+   },
+   "answer": "A",
+   "explanation_vi": "Các chuyến tham quan sẽ bắt đầu lại khi cánh nhà mở cửa.",
+   "trap_vi": "Resume ở đây là động từ, không phải hồ sơ xin việc.",
+   "evidence": [
+    "Guided tours will resume once the west wing reopens."
+   ],
+   "passage_id": "text-T1-11",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-067",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What information must be provided by 4 p.m.?",
+   "options": {
+    "A": "The address of the venue",
+    "B": "A list of travel expenses",
+    "C": "The number of guests",
+    "D": "The cost of equipment"
+   },
+   "answer": "C",
+   "explanation_vi": "Công ty phục vụ cần số người cuối cùng trước bốn giờ.",
+   "trap_vi": "Ba giờ là hạn phản hồi của ba khách.",
+   "evidence": [
+    "The final number of guests for the donor dinner is due by four"
+   ],
+   "passage_id": "text-T1-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-068",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "How many people will attend if all the pending requests are approved and everyone comes?",
+   "options": {
+    "A": "47",
+    "B": "42",
+    "C": "44",
+    "D": "45"
+   },
+   "answer": "D",
+   "explanation_vi": "Cộng ba người đang chờ với 42 người đã xác nhận.",
+   "trap_vi": "Hai người ăn chay không phải hai khách mới.",
+   "evidence": [
+    "We have 42 confirmations. Three more people"
+   ],
+   "passage_id": "text-T1-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-069",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will Amal do this afternoon?",
+   "options": {
+    "A": "Test audio equipment",
+    "B": "Call the catering company",
+    "C": "Prepare a meal",
+    "D": "Approve travel requests"
+   },
+   "answer": "A",
+   "explanation_vi": "Người viết sẽ kiểm tra hệ thống âm thanh.",
+   "trap_vi": "Người còn lại chịu trách nhiệm gọi cho nhà cung cấp.",
+   "evidence": [
+    "checking the sound system with the event coordinator"
+   ],
+   "passage_id": "text-T1-12",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-070",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is required of applicants?",
+   "options": {
+    "A": "A personal visit to the site",
+    "B": "Previous experience in the field",
+    "C": "Availability on weekends",
+    "D": "A university degree"
+   },
+   "answer": "C",
+   "explanation_vi": "Must be available nêu rõ yêu cầu làm cả thứ Bảy và Chủ nhật.",
+   "trap_vi": "Kinh nghiệm được hoan nghênh nhưng không bắt buộc.",
+   "evidence": [
+    "Applicants must be available every Saturday and Sunday"
+   ],
+   "passage_id": "text-T1-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-071",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “essential” is closest in meaning to",
+   "options": {
+    "A": "necessary",
+    "B": "expensive",
+    "C": "profitable",
+    "D": "temporary"
+   },
+   "answer": "A",
+   "explanation_vi": "Welcome but not essential nghĩa là được khuyến khích nhưng không bắt buộc.",
+   "trap_vi": "Không nhầm mức độ cần thiết với thời hạn công việc.",
+   "evidence": [
+    "welcome but not essential"
+   ],
+   "passage_id": "text-T1-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-072",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why are applicants asked to apply remotely?",
+   "options": {
+    "A": "The hiring manager has resigned.",
+    "B": "All positions are overseas.",
+    "C": "The workplace is undergoing repairs.",
+    "D": "Interviews have already ended."
+   },
+   "answer": "C",
+   "explanation_vi": "Nơi làm việc đang được cải tạo nên hồ sơ phải gửi trực tuyến.",
+   "trap_vi": "Phỏng vấn qua video chưa diễn ra.",
+   "evidence": [
+    "the site is currently being renovated."
+   ],
+   "passage_id": "text-T1-13",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-073",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What problem is mentioned?",
+   "options": {
+    "A": "A venue is fully booked.",
+    "B": "A printing error was found.",
+    "C": "A car has broken down.",
+    "D": "A delivery has been delayed."
+   },
+   "answer": "D",
+   "explanation_vi": "Người giao hàng bị kẹt xe nên đơn chưa tới.",
+   "trap_vi": "Không có thông tin xe hỏng.",
+   "evidence": [
+    "The courier is stuck in traffic."
+   ],
+   "passage_id": "text-T1-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-074",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "What does “cover for you” mean in the conversation?",
+   "options": {
+    "A": "Perform your duties temporarily",
+    "B": "Pay your expenses",
+    "C": "Protect your belongings",
+    "D": "Offer you a ride"
+   },
+   "answer": "A",
+   "explanation_vi": "Elena tạm làm thay công việc tại visitor booth.",
+   "trap_vi": "Cover ở đây không mang nghĩa thanh toán.",
+   "evidence": [
+    "I can cover for you at the visitor booth until you return."
+   ],
+   "passage_id": "text-T1-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-075",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Where will Yuna most likely go next?",
+   "options": {
+    "A": "To a traffic control center",
+    "B": "To a guest room",
+    "C": "To a print shop",
+    "D": "To a parking office"
+   },
+   "answer": "C",
+   "explanation_vi": "Đơn in bị chậm và người viết đồng ý đi lấy bằng ô tô.",
+   "trap_vi": "Địa điểm đón khách là nơi người kia trực thay.",
+   "evidence": [
+    "I just called the print shop.",
+    "We could collect the order ourselves",
+    "I will leave now"
+   ],
+   "passage_id": "text-T1-14",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-076",
+   "part": 7,
+   "topic": "Mục đích",
+   "stem": "What is the purpose of the email?",
+   "options": {
+    "A": "To order customized notebooks",
+    "B": "To invite a designer to a reception",
+    "C": "To request a refund",
+    "D": "To complain about a late delivery"
+   },
+   "answer": "A",
+   "explanation_vi": "Người viết đặt hàng in biểu trưng cho buổi đón nhân viên.",
+   "trap_vi": "Buổi đón tiếp là lý do đặt hàng.",
+   "evidence": [
+    "Please prepare 24 notebooks with our logo in blue only."
+   ],
+   "passage_id": "text-T1-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-077",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "When does the production period start?",
+   "options": {
+    "A": "When the initial artwork is received",
+    "B": "When the goods are delivered",
+    "C": "When the customer requests a price list",
+    "D": "When the customer accepts the proof"
+   },
+   "answer": "D",
+   "explanation_vi": "Thời gian tính từ khi duyệt bản mẫu.",
+   "trap_vi": "Gửi đơn và duyệt bản mẫu là hai mốc khác nhau.",
+   "evidence": [
+    "from the time you approve the proof"
+   ],
+   "passage_id": "text-T1-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-078",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "Which service will best match the request?",
+   "options": {
+    "A": "The standard package with pickup",
+    "B": "The standard package with delivery",
+    "C": "The deluxe package with pickup",
+    "D": "The deluxe package with delivery"
+   },
+   "answer": "B",
+   "explanation_vi": "Chỉ in màu xanh nên chọn tiêu chuẩn, đồng thời cần giao tận nơi.",
+   "trap_vi": "Một màu không cần gói đủ màu.",
+   "evidence": [
+    "Standard package:",
+    "our logo in blue only",
+    "please deliver everything to the venue."
+   ],
+   "passage_id": "text-T1-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-079",
+   "part": 7,
+   "topic": "Đối chiếu văn bản",
+   "stem": "How much should the company expect to pay?",
+   "options": {
+    "A": "$180",
+    "B": "$108",
+    "C": "$384",
+    "D": "$96"
+   },
+   "answer": "B",
+   "explanation_vi": "24 sản phẩm nhân 4 đô cộng 12 đô giao một lần, tổng 108 đô.",
+   "trap_vi": "Đơn dưới 50 món nên chưa được miễn phí giao hàng.",
+   "evidence": [
+    "Standard package: $4 per item",
+    "add $12 per order",
+    "Please prepare 24 notebooks"
+   ],
+   "passage_id": "text-T1-15",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T1-080",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why is a new file attached?",
+   "options": {
+    "A": "To correct contact information",
+    "B": "To supply a second logo",
+    "C": "To authorize payment",
+    "D": "To change the order quantity"
+   },
+   "answer": "A",
+   "explanation_vi": "Số điện thoại trên tệp cũ không còn đúng.",
+   "trap_vi": "Không có yêu cầu in thêm biểu trưng.",
+   "evidence": [
+    "the telephone number shown in that file is out of date."
+   ],
+   "passage_id": "text-T1-15",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T1-10",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Summit Service Desk\nTo: Ben\nSubject: Case 908\n\nThank you for sending us a photograph of the label on your printer. We have confirmed that the unit is still under warranty. A technician will visit your office on Monday between 9 a.m. and noon to replace the paper tray. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T1-11",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Riverview Library • Temporary access arrangements\n\nFrom August 6 through August 11, the west wing of the library will be closed so that contractors can update the lighting. All other rooms will be open as usual, including the reading room and the ground-floor café. Visitors who normally enter from Station Road should follow the green signs to the courtyard entrance.\n\nStaff can bring rare books to the front desk if you request them at least one business day in advance. Use the online form rather than leaving a voice message, as the telephone line in the west wing has already been disconnected. Include your membership number and the date of your visit. There is no additional charge for this service. Guided tours will resume once the west wing reopens.",
+   "wordCount": 129
+  },
+  {
+   "id": "text-T1-12",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Planning chat • Donor Dinner\n\nAmal   I just heard from the catering company. The final number of guests for the donor dinner is due by four this afternoon. How many people have confirmed so far?\n\nJin   We have 42 confirmations. Three more people are waiting to hear whether their travel requests have been approved. They promised to get back to me by three.\n\nAmal   Good. Please call the caterer once you hear from them. I will be at Cedar Hall all afternoon checking the sound system with the event coordinator.\n\nJin   No problem. Do you want me to ask about the vegetarian meals as well?\n\nAmal   Yes, please. Two of our guests requested them this morning.",
+   "wordCount": 116
+  },
+  {
+   "id": "text-T1-13",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Windsor • Bakery Assistant\n\nWe are looking for a bakery assistant to help us through the busy summer season. The job involves organizing deliveries of bread and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in baking is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 12. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 111
+  },
+  {
+   "id": "text-T1-14",
+   "part": 7,
+   "type": "Tin nhắn",
+   "setType": "single",
+   "text": "Team chat • Central Events\n\nYuna 8:30   Has the courier brought the brochures yet? I need to set up the visitor booth by ten, and the first guests will be here at ten thirty.\n\nElena 8:34   I just called the print shop. The courier is stuck in traffic. We could collect the order ourselves if someone is free to go now.\n\nYuna 8:35   I have my car here, but someone would need to take my place.\n\nElena 8:36   I can cover for you at the visitor booth until you return. Could you also ask them to print one more copy of the floor map?\n\nYuna 8:38   Certainly. I will leave now and text you when I get back.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T1-15",
+   "part": 7,
+   "type": "Bảng giá và email",
+   "setType": "double",
+   "text": "Willow Print • Personalized Notebooks\n\nStandard package: $4 per item for a single-color logo.\nDeluxe package: $7 per item for a full-color logo.\nMinimum order: 20 items per design.\n\nPrices include a digital proof, one round of corrections and pickup at our shop. Production takes five business days from the time you approve the proof, not from the day you submit your order. For delivery to a single address within the city, add $12 per order. Customers ordering 50 or more items receive free delivery. We cannot accept changes once production begins.\n\nEMAIL • From Mira, Office Manager • To Willow Print\n\nI am arranging a welcome reception at Cedar Hall for our new employees. Please prepare 24 notebooks with our logo in blue only. Our designer sent you the artwork yesterday, but the telephone number shown in that file is out of date. Please use the revised file attached here instead.\n\nI will be traveling when the order is ready, so please deliver everything to the venue. It is within the city limits. Our receptionist will sign for the shipment and distribute the items at the registration table.",
+   "wordCount": 189
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "code": "T4",
+ "title": "Đề thi thử Reading 04",
+ "tip": "100 câu trong 75 phút. Phân bổ khoảng 10 phút cho Part 5, 10 phút cho Part 6 và 55 phút cho Part 7. Đồng hồ vẫn chạy khi bạn rời bài. Chỉ xem đáp án sau khi nộp.",
+ "examples": [],
+ "group": "",
+ "batch": 3,
+ "questions": [
+  {
+   "id": "new-T4-041",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "We plan to start sorting them next month.",
+    "B": "They have packed them into boxes for delivery.",
+    "C": "All donated items have already been sold.",
+    "D": "No one has volunteered for the project."
+   },
+   "answer": "B",
+   "explanation_vi": "The boxes ở câu sau chỉ những thùng đã đóng để vận chuyển.",
+   "trap_vi": "Chưa phân loại trái với have now sorted.",
+   "evidence": [
+    "Drivers will pick up the boxes"
+   ],
+   "passage_id": "text-T4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-042",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "joining",
+    "B": "join",
+    "C": "joins",
+    "D": "joined"
+   },
+   "answer": "B",
+   "explanation_vi": "Sau can dùng dạng gốc join.",
+   "trap_vi": "Không chia joins theo anyone.",
+   "evidence": [
+    "can [4] our mailing list"
+   ],
+   "passage_id": "text-T4-03",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-043",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [1].",
+   "options": {
+    "A": "have writing",
+    "B": "written",
+    "C": "writes",
+    "D": "are writing"
+   },
+   "answer": "D",
+   "explanation_vi": "We are writing to là cách mở đầu thư thông báo mục đích.",
+   "trap_vi": "Writes không đi với we.",
+   "evidence": [
+    "We [1] to let you know"
+   ],
+   "passage_id": "text-T4-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-044",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [2].",
+   "options": {
+    "A": "similarly",
+    "B": "same",
+    "C": "unchangingly",
+    "D": "equaling"
+   },
+   "answer": "B",
+   "explanation_vi": "Remain the same nghĩa là giữ nguyên.",
+   "trap_vi": "Similarly là trạng từ.",
+   "evidence": [
+    "The meeting place remains the [2]."
+   ],
+   "passage_id": "text-T4-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-045",
+   "part": 6,
+   "topic": "Chèn câu",
+   "stem": "Choose the best answer for [3].",
+   "options": {
+    "A": "If it is not, you may reschedule your visit.",
+    "B": "Your ticket cannot be changed under any circumstances.",
+    "C": "Please pay the additional fee at the door.",
+    "D": "Everyone must confirm attendance by phone."
+   },
+   "answer": "A",
+   "explanation_vi": "Câu sau hướng dẫn chọn ngày khác miễn phí nên câu cần điền đưa ra lựa chọn đổi lịch.",
+   "trap_vi": "Không có phụ phí hay yêu cầu tất cả xác nhận.",
+   "evidence": [
+    "Simply use the link in your original confirmation to choose another date at no extra charge."
+   ],
+   "passage_id": "text-T4-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-046",
+   "part": 6,
+   "topic": "Điền khuyết",
+   "stem": "Choose the best answer for [4].",
+   "options": {
+    "A": "inconvenient",
+    "B": "inconveniently",
+    "C": "inconvenience",
+    "D": "inconvenienced"
+   },
+   "answer": "C",
+   "explanation_vi": "Sau any cần danh từ inconvenience để nói sự bất tiện.",
+   "trap_vi": "Không dùng tính từ inconvenient như danh từ.",
+   "evidence": [
+    "apologize for any [4]"
+   ],
+   "passage_id": "text-T4-04",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-047",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will the city pay for?",
+   "options": {
+    "A": "Monthly rent",
+    "B": "Labor on weekends",
+    "C": "Building materials",
+    "D": "Travel for residents"
+   },
+   "answer": "C",
+   "explanation_vi": "Thành phố chỉ nhận chi phí vật liệu.",
+   "trap_vi": "Không đủ ngân sách để thuê thêm người.",
+   "evidence": [
+    "The city will pay for the building materials"
+   ],
+   "passage_id": "text-T4-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-048",
+   "part": 7,
+   "topic": "Chèn câu",
+   "stem": "Where does the sentence “For that reason, the council asked the public to volunteer.” best belong?",
+   "options": {
+    "A": "[4]",
+    "B": "[3]",
+    "C": "[2]",
+    "D": "[1]"
+   },
+   "answer": "C",
+   "explanation_vi": "Thiếu tiền thuê nhân công dẫn đến lời kêu gọi, rồi mới có người đăng ký.",
+   "trap_vi": "That reason phải có nguyên nhân ngay trước nó.",
+   "evidence": [
+    "it cannot afford to hire additional workers. [2] More than forty residents have already signed up"
+   ],
+   "passage_id": "text-T4-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-049",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “afford” is closest in meaning to",
+   "options": {
+    "A": "find workers for",
+    "B": "postpone",
+    "C": "have enough money for",
+    "D": "ask permission for"
+   },
+   "answer": "C",
+   "explanation_vi": "Ngân sách không đủ thuê thêm nhân công.",
+   "trap_vi": "Vấn đề là tiền chứ không phải quyền hạn.",
+   "evidence": [
+    "cannot afford to hire additional workers."
+   ],
+   "passage_id": "text-T4-05",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-050",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Which activity remains possible during the work?",
+   "options": {
+    "A": "Using the reading room",
+    "B": "Entering the work area",
+    "C": "Calling the west wing directly",
+    "D": "Touring the west wing"
+   },
+   "answer": "A",
+   "explanation_vi": "Các phòng khác mở cửa bình thường, kể cả phòng đọc.",
+   "trap_vi": "Đường dây điện thoại ở khu phía tây đã ngắt.",
+   "evidence": [
+    "All other rooms will be open as usual, including the reading room"
+   ],
+   "passage_id": "text-T4-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-051",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What information must visitors supply?",
+   "options": {
+    "A": "A payment reference",
+    "B": "A list of past visits",
+    "C": "A telephone extension",
+    "D": "A membership number and a visit date"
+   },
+   "answer": "D",
+   "explanation_vi": "Include chỉ ra hai thông tin cần cung cấp.",
+   "trap_vi": "Dịch vụ không thu phí.",
+   "evidence": [
+    "Include your membership number and the date of your visit."
+   ],
+   "passage_id": "text-T4-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-052",
+   "part": 7,
+   "topic": "Từ trong ngữ cảnh",
+   "stem": "The word “resume” is closest in meaning to",
+   "options": {
+    "A": "start again",
+    "B": "describe briefly",
+    "C": "change direction",
+    "D": "end permanently"
+   },
+   "answer": "A",
+   "explanation_vi": "Các chuyến tham quan sẽ bắt đầu lại khi cánh nhà mở cửa.",
+   "trap_vi": "Resume ở đây là động từ, không phải hồ sơ xin việc.",
+   "evidence": [
+    "Guided tours will resume once the west wing reopens."
+   ],
+   "passage_id": "text-T4-06",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-053",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "How long is the temporary arrangement expected to last?",
+   "options": {
+    "A": "About three weeks",
+    "B": "One hour",
+    "C": "Twenty minutes",
+    "D": "One weekday"
+   },
+   "answer": "A",
+   "explanation_vi": "Thời gian làm vỉa hè dự kiến khoảng ba tuần.",
+   "trap_vi": "Hai mươi phút là khoảng cách giữa hai chuyến.",
+   "evidence": [
+    "approximately three weeks."
+   ],
+   "passage_id": "text-T4-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-054",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "When is the second shuttle scheduled to depart?",
+   "options": {
+    "A": "9:20 a.m.",
+    "B": "9:05 a.m.",
+    "C": "9:00 a.m.",
+    "D": "9:40 a.m."
+   },
+   "answer": "A",
+   "explanation_vi": "Chuyến đầu lúc 9 giờ, cộng 20 phút là chuyến thứ hai.",
+   "trap_vi": "Năm phút là thời gian đi bộ.",
+   "evidence": [
+    "every twenty minutes.",
+    "The first bus will depart at 9:00 a.m."
+   ],
+   "passage_id": "text-T4-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-055",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What is the latest time to request help for the last bus?",
+   "options": {
+    "A": "5 p.m.",
+    "B": "6:20 p.m.",
+    "C": "6 p.m.",
+    "D": "5:40 p.m."
+   },
+   "answer": "A",
+   "explanation_vi": "Chuyến cuối lúc sáu giờ chiều, phải báo trước tối thiểu một giờ.",
+   "trap_vi": "Không trừ theo tần suất xe chạy.",
+   "evidence": [
+    "last one at 6 p.m.",
+    "at least an hour before"
+   ],
+   "passage_id": "text-T4-07",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-056",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is needed to track the service request?",
+   "options": {
+    "A": "A model name",
+    "B": "A purchase date",
+    "C": "A visitor pass",
+    "D": "A case number"
+   },
+   "answer": "D",
+   "explanation_vi": "Phần cuối hướng dẫn sử dụng mã hồ sơ.",
+   "trap_vi": "Thẻ khách dùng để vào tòa nhà.",
+   "evidence": [
+    "use the case number in the subject line."
+   ],
+   "passage_id": "text-T4-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-057",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "What could happen if the technician is refused entry?",
+   "options": {
+    "A": "The equipment will be removed.",
+    "B": "The warranty will immediately expire.",
+    "C": "The repair might have to wait until next week.",
+    "D": "The customer will be charged for labor."
+   },
+   "answer": "C",
+   "explanation_vi": "Không đảm bảo có lần ghé khác trong tuần này nên việc sửa có thể phải chờ.",
+   "trap_vi": "Might diễn tả khả năng, không khẳng định chắc chắn.",
+   "evidence": [
+    "We cannot guarantee another visit this week if our technician is unable to enter."
+   ],
+   "passage_id": "text-T4-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-058",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should the customer do before the visit?",
+   "options": {
+    "A": "Call a supplier",
+    "B": "Clear access to the equipment",
+    "C": "Purchase spare parts",
+    "D": "Take the unit to a store"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần dời đồ đạc để kỹ thuật viên tiếp cận máy.",
+   "trap_vi": "Kỹ thuật viên tới văn phòng khách hàng.",
+   "evidence": [
+    "Please move any furniture that might prevent the technician from reaching the unit."
+   ],
+   "passage_id": "text-T4-08",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-059",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What is required of applicants?",
+   "options": {
+    "A": "A personal visit to the site",
+    "B": "Previous experience in the field",
+    "C": "A university degree",
+    "D": "Availability on weekends"
+   },
+   "answer": "D",
+   "explanation_vi": "Must be available nêu rõ yêu cầu làm cả thứ Bảy và Chủ nhật.",
+   "trap_vi": "Kinh nghiệm được hoan nghênh nhưng không bắt buộc.",
+   "evidence": [
+    "Applicants must be available every Saturday and Sunday"
+   ],
+   "passage_id": "text-T4-09",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-T4-060",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What will happen before the successful applicant starts work?",
+   "options": {
+    "A": "Two paid days of instruction",
+    "B": "A public speaking test",
+    "C": "A visit to another country",
+    "D": "A week of unpaid service"
+   },
+   "answer": "A",
+   "explanation_vi": "Hai ngày đào tạo có trả lương diễn ra trước ca đầu tiên.",
+   "trap_vi": "Đào tạo có trả lương, không phải làm không công.",
+   "evidence": [
+    "two days of paid training before your first shift."
+   ],
+   "passage_id": "text-T4-09",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-T4-03",
+   "part": 6,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Highland Community News\n\nOur annual animal shelter drive ended on Saturday. We collected over 435 items, a total that [1] last year's figure by nearly a third. We are especially grateful to the local businesses [2] provided free storage space.\n\nVolunteers have now sorted all the donated blankets. [3] Drivers will pick up the boxes at eight tomorrow morning and take them to three community centers. Anyone interested in helping with next year's campaign can [4] our mailing list by entering an email address on the community website.",
+   "wordCount": 88
+  },
+  {
+   "id": "text-T4-04",
+   "part": 6,
+   "type": "Email thay đổi lịch",
+   "setType": "single",
+   "text": "Subject: Change to your concert rehearsal\n\nDear Ben,\nWe [1] to let you know that the starting time of your concert rehearsal at Valley Hall has changed. Due to a recording session, we will now begin at 10:00 a.m. on Saturday, one hour later than originally planned. The meeting place remains the [2].\n\nIf the new time is convenient for you, no action is necessary. [3] Simply use the link in your original confirmation to choose another date at no extra charge. We apologize for any [4] this change may cause and look forward to seeing you soon.",
+   "wordCount": 98
+  },
+  {
+   "id": "text-T4-05",
+   "part": 7,
+   "type": "Bản tin",
+   "setType": "single",
+   "text": "Rosewood Council Approves New Project\n\nThe city council has approved a plan to open an outdoor market next to Harbor House. The idea was first suggested by neighborhood residents at a public meeting last winter. [1] The city will pay for the building materials, but it cannot afford to hire additional workers. [2] More than forty residents have already signed up to help on weekends. [3] Their first task will be to add covered stalls. [4]\n\nWork is expected to begin in early September. Once the project is complete, residents will have access to locally made goods within walking distance of their homes. A public opening ceremony is planned for November, although the exact date depends on the weather.",
+   "wordCount": 119
+  },
+  {
+   "id": "text-T4-06",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Parkside Visitor Center • Temporary access arrangements\n\nFrom August 9 through August 14, the west wing of the visitor center will be closed so that contractors can replace the flooring. All other rooms will be open as usual, including the reading room and the ground-floor café. Visitors who normally enter from Station Road should follow the green signs to the courtyard entrance.\n\nStaff can bring brochures to the front desk if you request them at least one business day in advance. Use the online form rather than leaving a voice message, as the telephone line in the west wing has already been disconnected. Include your membership number and the date of your visit. There is no additional charge for this service. Guided tours will resume once the west wing reopens.",
+   "wordCount": 130
+  },
+  {
+   "id": "text-T4-07",
+   "part": 7,
+   "type": "Thông báo",
+   "setType": "single",
+   "text": "Fleet Transit • Conference shuttle\n\nStarting this Thursday, the free conference shuttle will no longer stop directly outside Grand Hall. Construction crews will be working on the pavement for approximately three weeks. During that time, passengers should wait under the clock at the entrance to Harbor House, a five-minute walk from the regular stop.\n\nThe bus will continue to run every twenty minutes. The first bus will depart at 9:00 a.m. and the last one at 6 p.m. Passengers with large bags should allow extra time to board. For assistance walking to the temporary stop, call the dispatch office at least an hour before you plan to travel.",
+   "wordCount": 108
+  },
+  {
+   "id": "text-T4-08",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Walnut Service Desk\nTo: Amal\nSubject: Case 911\n\nThank you for sending us a photograph of the label on your copier. We have confirmed that the unit is still under warranty. A technician will visit your office on Thursday between 9 a.m. and noon to change the toner cartridge. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 118
+  },
+  {
+   "id": "text-T4-09",
+   "part": 7,
+   "type": "Quảng cáo",
+   "setType": "single",
+   "text": "Join the team at Orchard • Warehouse Clerk\n\nWe are looking for a warehouse clerk to help us through the busy summer season. The job involves organizing deliveries of packages and answering questions from visitors. Applicants must be available every Saturday and Sunday from June through August. Experience in stock control is welcome but not essential. We will provide two days of paid training before your first shift.\n\nPlease complete the form on our website by May 15. Include the name of a person who can comment on your work. We cannot accept applications in person because the site is currently being renovated. Shortlisted candidates will be invited to a video interview.",
+   "wordCount": 112
+  }
+ ]
+}

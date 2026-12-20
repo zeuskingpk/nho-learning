@@ -1,0 +1,84 @@
+{
+ "code": "P7-2",
+ "title": "Email · Bài 2",
+ "tip": "Đọc lướt để xác định người viết và mục đích. Tìm chi tiết trong văn bản, kiểm tra thời gian và đối chiếu các thay đổi trước khi chọn đáp án.",
+ "examples": [],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-P7-2-001",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What did the customer provide?",
+   "options": {
+    "A": "A payment receipt",
+    "B": "A security pass",
+    "C": "An image of a product label",
+    "D": "A floor plan"
+   },
+   "answer": "C",
+   "explanation_vi": "Câu mở đầu cảm ơn khách đã gửi ảnh nhãn sản phẩm.",
+   "trap_vi": "Thẻ ra vào là thứ có thể cần chuẩn bị sau.",
+   "evidence": [
+    "a photograph of the label"
+   ],
+   "passage_id": "text-P7-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-2-002",
+   "part": 7,
+   "topic": "Suy luận",
+   "stem": "Why will the service be free?",
+   "options": {
+    "A": "The technician is a friend.",
+    "B": "The warranty is still valid.",
+    "C": "The item is being returned.",
+    "D": "The visit was delayed."
+   },
+   "answer": "B",
+   "explanation_vi": "Thiết bị còn bảo hành nên khách không phải trả công và linh kiện.",
+   "trap_vi": "Không có dấu hiệu đổi trả.",
+   "evidence": [
+    "the unit is still under warranty.",
+    "You will not have to pay for parts or labor."
+   ],
+   "passage_id": "text-P7-2-01",
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-P7-2-003",
+   "part": 7,
+   "topic": "Chi tiết",
+   "stem": "What should the customer do before the visit?",
+   "options": {
+    "A": "Call a supplier",
+    "B": "Clear access to the equipment",
+    "C": "Purchase spare parts",
+    "D": "Take the unit to a store"
+   },
+   "answer": "B",
+   "explanation_vi": "Cần dời đồ đạc để kỹ thuật viên tiếp cận máy.",
+   "trap_vi": "Kỹ thuật viên tới văn phòng khách hàng.",
+   "evidence": [
+    "Please move any furniture that might prevent the technician from reaching the unit."
+   ],
+   "passage_id": "text-P7-2-01",
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": [
+  {
+   "id": "text-P7-2-01",
+   "part": 7,
+   "type": "Email",
+   "setType": "single",
+   "text": "From: Windsor Service Desk\nTo: Elena\nSubject: Case 913\n\nThank you for sending us a photograph of the label on your washing machine. We have confirmed that the unit is still under warranty. A technician will visit your office on Saturday between 9 a.m. and noon to inspect the drain hose. You will not have to pay for parts or labor.\n\nPlease move any furniture that might prevent the technician from reaching the unit. If the building requires a visitor pass, arrange one with your security desk before the appointment. We cannot guarantee another visit this week if our technician is unable to enter. To check the status of this request, use the case number in the subject line.",
+   "wordCount": 119
+  }
+ ]
+}

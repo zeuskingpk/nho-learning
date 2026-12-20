@@ -1,0 +1,404 @@
+{
+ "code": "G9",
+ "title": "Giới từ và liên từ",
+ "tip": "Sau because hoặc although là mệnh đề. Sau because of hoặc despite thường là cụm danh từ. By cho biết hạn chót, until cho biết hành động kéo dài tới lúc nào. Phân biệt during + danh từ với while + mệnh đề.",
+ "examples": [
+  [
+   "Despite the rain, we left.",
+   "Dù trời mưa, chúng tôi vẫn đi."
+  ],
+  [
+   "We left because it was late.",
+   "Chúng tôi đi vì đã muộn."
+  ],
+  [
+   "Please reply by Friday.",
+   "Vui lòng trả lời chậm nhất vào thứ Sáu."
+  ]
+ ],
+ "group": "",
+ "batch": 1,
+ "questions": [
+  {
+   "id": "new-G9-001",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a staffing shortage, the café reduced its hours.",
+   "options": {
+    "A": "Because of",
+    "B": "Even though",
+    "C": "Whereas",
+    "D": "Because"
+   },
+   "answer": "A",
+   "explanation_vi": "“a staffing shortage” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-002",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the server failed, the site went offline.",
+   "options": {
+    "A": "Because",
+    "B": "Despite",
+    "C": "Owing to",
+    "D": "During"
+   },
+   "answer": "A",
+   "explanation_vi": "“the server failed” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-003",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a water leak, our team still met its deadline.",
+   "options": {
+    "A": "Whereas",
+    "B": "Even though",
+    "C": "Despite",
+    "D": "Although"
+   },
+   "answer": "C",
+   "explanation_vi": "Despite + a water leak diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-004",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the convention.",
+   "options": {
+    "A": "while",
+    "B": "because",
+    "C": "although",
+    "D": "during"
+   },
+   "answer": "D",
+   "explanation_vi": "During đi với the convention để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-005",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ high demand, the theater added a show.",
+   "options": {
+    "A": "Because",
+    "B": "Even though",
+    "C": "Because of",
+    "D": "Whereas"
+   },
+   "answer": "C",
+   "explanation_vi": "“high demand” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-006",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the trains were canceled, the seminar started late.",
+   "options": {
+    "A": "During",
+    "B": "Despite",
+    "C": "Because",
+    "D": "Owing to"
+   },
+   "answer": "C",
+   "explanation_vi": "“the trains were canceled” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-007",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the heavy snow, our team still met its deadline.",
+   "options": {
+    "A": "Despite",
+    "B": "Even though",
+    "C": "Whereas",
+    "D": "Although"
+   },
+   "answer": "A",
+   "explanation_vi": "Despite + the heavy snow diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-008",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the storm.",
+   "options": {
+    "A": "although",
+    "B": "during",
+    "C": "because",
+    "D": "while"
+   },
+   "answer": "B",
+   "explanation_vi": "During đi với the storm để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-009",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a train strike, the seminar started late.",
+   "options": {
+    "A": "Even though",
+    "B": "Because",
+    "C": "Because of",
+    "D": "Whereas"
+   },
+   "answer": "C",
+   "explanation_vi": "“a train strike” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-010",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ all seats sold out, the theater added a show.",
+   "options": {
+    "A": "Owing to",
+    "B": "Because",
+    "C": "Despite",
+    "D": "During"
+   },
+   "answer": "B",
+   "explanation_vi": "“all seats sold out” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-011",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ rising costs, our team still met its deadline.",
+   "options": {
+    "A": "Even though",
+    "B": "Although",
+    "C": "Despite",
+    "D": "Whereas"
+   },
+   "answer": "C",
+   "explanation_vi": "Despite + rising costs diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-012",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the lunch break.",
+   "options": {
+    "A": "although",
+    "B": "because",
+    "C": "during",
+    "D": "while"
+   },
+   "answer": "C",
+   "explanation_vi": "During đi với the lunch break để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-013",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ rising costs, the carrier raised its rates.",
+   "options": {
+    "A": "Because",
+    "B": "Even though",
+    "C": "Because of",
+    "D": "Whereas"
+   },
+   "answer": "C",
+   "explanation_vi": "“rising costs” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-014",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ the power went out, the elevators stopped.",
+   "options": {
+    "A": "Owing to",
+    "B": "During",
+    "C": "Because",
+    "D": "Despite"
+   },
+   "answer": "C",
+   "explanation_vi": "“the power went out” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-015",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a software fault, our team still met its deadline.",
+   "options": {
+    "A": "Even though",
+    "B": "Despite",
+    "C": "Whereas",
+    "D": "Although"
+   },
+   "answer": "B",
+   "explanation_vi": "Despite + a software fault diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-016",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the summer season.",
+   "options": {
+    "A": "while",
+    "B": "because",
+    "C": "although",
+    "D": "during"
+   },
+   "answer": "D",
+   "explanation_vi": "During đi với the summer season để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-017",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a software fault, the site went offline.",
+   "options": {
+    "A": "Because",
+    "B": "Because of",
+    "C": "Even though",
+    "D": "Whereas"
+   },
+   "answer": "B",
+   "explanation_vi": "“a software fault” là cụm danh từ chỉ nguyên nhân nên dùng because of.",
+   "trap_vi": "Because cần mệnh đề có động từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-018",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ two meetings overlapped, the director sent a deputy.",
+   "options": {
+    "A": "Owing to",
+    "B": "Because",
+    "C": "During",
+    "D": "Despite"
+   },
+   "answer": "B",
+   "explanation_vi": "“two meetings overlapped” là mệnh đề nêu nguyên nhân nên chọn Because.",
+   "trap_vi": "Owing to cần một cụm danh từ.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-019",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "_____ a staffing shortage, our team still met its deadline.",
+   "options": {
+    "A": "Whereas",
+    "B": "Even though",
+    "C": "Despite",
+    "D": "Although"
+   },
+   "answer": "C",
+   "explanation_vi": "Despite + a staffing shortage diễn tả trở ngại mà nhóm vẫn vượt qua.",
+   "trap_vi": "Although cần mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  },
+  {
+   "id": "new-G9-020",
+   "part": 5,
+   "topic": "Giới từ và liên từ",
+   "stem": "Our office handled dozens of calls _____ the upgrade.",
+   "options": {
+    "A": "because",
+    "B": "during",
+    "C": "while",
+    "D": "although"
+   },
+   "answer": "B",
+   "explanation_vi": "During đi với the upgrade để chỉ khoảng thời gian.",
+   "trap_vi": "While thường đứng trước một mệnh đề.",
+   "evidence": [],
+   "passage_id": null,
+   "source": "ai",
+   "reviewed": false
+  }
+ ],
+ "passages": []
+}

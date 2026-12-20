@@ -66,7 +66,7 @@ export function Review({store,upload}:{store:Store,upload:()=>void}){
  const due=list.filter(u=>u.state?.schedule&&u.state.schedule.due<=today)
  const fresh=list.filter(u=>!u.state||u.e.kind==='items'&&u.state.level<4)
  const eligible=allowed(fresh)
- const modes=['Trộn','Nghĩa','Ngữ cảnh','Chính tả','Sở hữu','Sắp xếp từ','Nghe cả câu']
+ const modes=['Trộn','Nghĩa','Ngữ cảnh','Chính tả','Sở hữu','Sắp xếp từ','Gõ nguyên câu','Nghe cả câu']
  const subjects=Array.from(new Set(tab.list.map(u=>u.subject)))
  function begin(kind:'new'|'due'|'extra'){
   const pool=kind==='new'?allowed([...fresh.filter(u=>u.state),...fresh.filter(u=>!u.state)]):shuffled(kind==='due'?due:list.filter(u=>u.state))
