@@ -8,7 +8,7 @@ import {Toeic} from './Toeic'
 import {replay,command,expired,fullExam,splitAt} from './testsEngine'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, NavLink, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
-import { House, Layers, Headphones, LibraryBig, ChartNoAxesColumn, Settings, Sun, Moon, Monitor, CalendarDays, ArrowUpRight, Import, X, BookOpen, NotebookText, Files, ChevronRight } from 'lucide-react'
+import { House, Route as RouteIcon, Layers, Headphones, LibraryBig, ChartNoAxesColumn, Settings, Sun, Moon, Monitor, CalendarDays, ArrowUpRight, Import, X, BookOpen, NotebookText, Files, ChevronRight } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import './library.css'
@@ -24,6 +24,7 @@ import {Favorites} from './Favorite'
 
 const pages = [
   { path:'/', title:'Hôm nay', icon:House, heading:'Bắt đầu cùng Nhớ', copy:'Thêm từ vựng, bộ thẻ hoặc đề TOEIC đầu tiên để bắt đầu học theo cách của bạn.' },
+  { path:'/lo-trinh', title:'Lộ trình', icon:RouteIcon, heading:'TOEIC từ đầu', copy:'Học từ mới và luyện câu theo từng bài.' },
   { path:'/on-tap', title:'Ôn tập', icon:Layers, heading:'Chưa có thẻ để ôn', copy:'Khi bạn thêm từ vựng, ngữ pháp hoặc thẻ môn học, các thẻ cần ôn sẽ xuất hiện ở đây.' },
   { path:'/toeic', title:'Luyện TOEIC', icon:Headphones, heading:'Chưa có đề TOEIC', copy:'Thêm câu hỏi TOEIC để chuẩn bị cho buổi luyện tập đầu tiên.' },
   { path:'/bo-the', title:'Bộ thẻ', icon:LibraryBig, heading:'Chưa có bộ thẻ nào', copy:'Bắt đầu với một bộ thẻ cho môn bạn đang học, từ công thức toán đến đoạn mã.' },
@@ -113,13 +114,13 @@ function App(){
     <aside>
       <Link to="/" className="brand"><img src="./icon.svg" alt=""/>Nhớ</Link>
       <nav aria-label="Điều hướng chính">{pages.map(({path,title,icon:Icon})=>
-        <NavLink key={path} to={path} end><Icon size={22}/>{title}</NavLink>
+        <NavLink key={path} to={path} end><Icon size={22}/>{path==='/toeic'?<span><span className="navVerb">Luyện </span>TOEIC</span>:title}</NavLink>
       )}</nav>
       <button className="theme" onClick={()=>open('settings')}><Sun size={20}/>{themes.find(t=>t.id===theme)?.name}<ChevronRight size={16}/></button>
     </aside>
     <main>
       <header>
-        <div><h1>{path==='/lo-trinh'?'Lộ trình':path==='/khoa-f'?'Khóa F':path==='/hoc-ngay'?'Học ngay':path==='/hoc-lieu'?'Học liệu':page.title}</h1><TodayDate/></div>
+        <div><h1>{path==='/khoa-f'?'Khóa F':path==='/hoc-ngay'?'Học ngay':path==='/hoc-lieu'?'Học liệu':page.title}</h1><TodayDate/></div>
         <div className="actions">
           <div className="streak" title="Chuỗi ngày có hoạt động học" aria-label={daily.chain+' ngày học liên tiếp'}><Flame size={18}/>{daily.chain} <span>ngày</span></div>
           <Focus store={store} notify={tell}/>

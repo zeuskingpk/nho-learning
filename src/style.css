@@ -76,7 +76,8 @@ dialog::backdrop{background:#24150e77}
   nav a:focus-visible{outline-offset:-3px}
   aside{inset:auto 0 0;width:auto;padding:0;border:0;z-index:2}
   .brand,.theme{display:none}
-  nav{grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);background:var(--surface);margin:0;padding:var(--s) 0 calc(var(--s) + env(safe-area-inset-bottom))}
+  .navVerb{display:none}
+  nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--line);background:var(--surface);margin:0;padding:var(--s) 0 calc(var(--s) + env(safe-area-inset-bottom))}
   nav a{flex-direction:column;padding:0;justify-content:center;gap:var(--xs);font-size:clamp(10px,2.72vw,13px);letter-spacing:-.035em}
   .active{background:none}
   .active svg{background:var(--active);border-radius:18px;width:48px;height:30px;padding:4px}

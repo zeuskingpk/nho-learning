@@ -117,3 +117,11 @@
  header:has(.running) .date{position:static}
  header:has(.running) .actions{width:100%;justify-content:space-between}
 }
+.dashboard .studyLaunch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:16px 0 6px}
+.dashboard .studyLaunch .primary{justify-content:center;margin:0;min-height:56px;min-width:210px;font-size:20px;font-weight:800;gap:20px;box-shadow:0 5px 13px #763d1533}
+.dashboard .resumeTest{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+@media(max-width:660px){
+ .dashboard .studyLaunch{margin-top:12px;flex-direction:column;align-items:flex-start}
+ .dashboard .studyLaunch .primary{min-height:50px;min-width:min(176px,100%);font-size:18px;gap:12px}
+ .dashboard .resumeTest{font-size:14px;background:var(--sky);border-radius:8px}
+}

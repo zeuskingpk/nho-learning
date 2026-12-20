@@ -92,9 +92,13 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  <div className="intro">
  {hasScore?<><button className="scorelink" onClick={settings}><Target size={18}/>Mục tiêu TOEIC</button>
  <div className="scores"><div>{plan.score??'—'}<small>Ước lượng</small></div><ArrowRight/><div>{plan.target??'—'}<small>Mục tiêu</small></div></div></>
- :<h2>{ongoing?'Tiếp tục bài TOEIC':available.length?'TOEIC từ đầu':hasTest?'Luyện TOEIC':'Bắt đầu cùng Nhớ'}</h2>}
- <button className="examday" onClick={settings}><CalendarDays size={17}/>{remaining===null?'Đặt ngày thi và điểm số':remaining>0?'Còn '+remaining+' ngày đến kỳ thi':remaining===0?'Hôm nay là ngày thi':'Ngày thi đã qua · '+stamp(plan.exam)}</button>
- <Link className="primary" to={ongoing?resumeLink(ongoing.id):'/lo-trinh'}>{ongoing?'Làm tiếp':'Học theo lộ trình'} <ArrowRight size={18}/></Link>
+ :<h2>{ongoing||available.length?'TOEIC từ đầu':hasTest?'Luyện TOEIC':'Bắt đầu cùng Nhớ'}</h2>}
+ <div className="studyLaunch">
+ <Link className="primary" to="/lo-trinh">Học ngay <ArrowRight size={21}/></Link>
+ {ongoing&&<Link className="resumeTest" to={resumeLink(ongoing.id)}>Làm tiếp bài TOEIC</Link>}
+ </div>
+  <button className="examday" onClick={settings}><CalendarDays size={17}/>{remaining===null?'Đặt ngày thi và điểm số':remaining>0?'Còn '+remaining+' ngày đến kỳ thi':remaining===0?'Hôm nay là ngày thi':'Ngày thi đã qua · '+stamp(plan.exam)}</button>
+
  </div></section>
  <div className="weekNav">
  <button aria-label="Lùi một tuần" onClick={()=>select(shift(date,-7))}><ChevronLeft/></button>
