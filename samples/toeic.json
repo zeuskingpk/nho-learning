@@ -1,0 +1,121 @@
+{
+  "schema": "nho.toeic.v1",
+  "passages": [],
+  "questions": [
+    {
+      "id": "p5-0",
+      "stem": "The report is due ___ Monday.",
+      "options": {
+        "A": "on",
+        "B": "to",
+        "C": "at",
+        "D": "by way of"
+      },
+      "answer": "A",
+      "explanation_vi": "Dùng on trước thứ trong tuần.",
+      "part": 5,
+      "passage_id": null,
+      "skill_tags": [
+        "grammar"
+      ],
+      "difficulty": "B1",
+      "topic": "office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "p5-1",
+      "stem": "Please ___ the attached file.",
+      "options": {
+        "A": "opening",
+        "B": "open",
+        "C": "opens",
+        "D": "opened"
+      },
+      "answer": "B",
+      "explanation_vi": "Sau please dùng động từ nguyên mẫu trong câu yêu cầu.",
+      "part": 5,
+      "passage_id": null,
+      "skill_tags": [
+        "grammar"
+      ],
+      "difficulty": "B1",
+      "topic": "office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "p5-2",
+      "stem": "The team worked ___.",
+      "options": {
+        "A": "efficiency",
+        "B": "efficient",
+        "C": "efficiently",
+        "D": "efficiencies"
+      },
+      "answer": "C",
+      "explanation_vi": "Trạng từ efficiently bổ nghĩa cho worked.",
+      "part": 5,
+      "passage_id": null,
+      "skill_tags": [
+        "grammar"
+      ],
+      "difficulty": "B1",
+      "topic": "office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "p5-3",
+      "stem": "The package ___ yesterday.",
+      "options": {
+        "A": "arrives",
+        "B": "arrive",
+        "C": "arriving",
+        "D": "arrived"
+      },
+      "answer": "D",
+      "explanation_vi": "Yesterday là dấu hiệu quá khứ đơn.",
+      "part": 5,
+      "passage_id": null,
+      "skill_tags": [
+        "grammar"
+      ],
+      "difficulty": "B1",
+      "topic": "office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "p5-4",
+      "stem": "We need ___ chairs for the guests.",
+      "options": {
+        "A": "additional",
+        "B": "addition",
+        "C": "add",
+        "D": "additionally"
+      },
+      "answer": "A",
+      "explanation_vi": "Tính từ additional bổ nghĩa cho chairs.",
+      "part": 5,
+      "passage_id": null,
+      "skill_tags": [
+        "grammar"
+      ],
+      "difficulty": "B1",
+      "topic": "office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    }
+  ]
+}

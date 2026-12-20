@@ -1,0 +1,157 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {useWidget} from './native'
+import {Toeic} from './Toeic'
+import {replay,command,expired,fullExam,splitAt} from './testsEngine'
+import { createRoot } from 'react-dom/client'
+import { HashRouter, NavLink, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
+import { House, Layers, Headphones, LibraryBig, ChartNoAxesColumn, Settings, Sun, Moon, Monitor, CalendarDays, ArrowUpRight, Import, X, BookOpen, NotebookText, Files, ChevronRight } from 'lucide-react'
+import '@fontsource-variable/manrope'
+import './style.css'
+import './library.css'
+import {useLibrary,due,type Store} from './db'
+import {Importer,BackupPanel} from './Transfer'
+import {Decks} from './Decks'
+import {Review} from './Review'
+import {Home,useDaily} from './Home'
+import {Focus,Exam} from './Focus'
+import {Flame} from 'lucide-react'
+import {Progress} from './Progress'
+import {Favorites} from './Favorite'
+
+const pages = [
+  { path:'/', title:'Hôm nay', icon:House, heading:'Bắt đầu cùng Nhớ', copy:'Thêm từ vựng, bộ thẻ hoặc đề TOEIC đầu tiên để bắt đầu học theo cách của bạn.' },
+  { path:'/on-tap', title:'Ôn tập', icon:Layers, heading:'Chưa có thẻ để ôn', copy:'Khi bạn thêm từ vựng, ngữ pháp hoặc thẻ môn học, các thẻ cần ôn sẽ xuất hiện ở đây.' },
+  { path:'/toeic', title:'Luyện TOEIC', icon:Headphones, heading:'Chưa có đề TOEIC', copy:'Thêm câu hỏi TOEIC để chuẩn bị cho buổi luyện tập đầu tiên.' },
+  { path:'/bo-the', title:'Bộ thẻ', icon:LibraryBig, heading:'Chưa có bộ thẻ nào', copy:'Bắt đầu với một bộ thẻ cho môn bạn đang học, từ công thức toán đến đoạn mã.' },
+  { path:'/tien-do', title:'Tiến độ', icon:ChartNoAxesColumn, heading:'Chưa có lịch sử học', copy:'Sau buổi học đầu tiên, bạn sẽ thấy tiến độ của mình tại đây.' },
+]
+const collections = [
+  {name:'Từ vựng', unit:'từ', icon:BookOpen, to:'/on-tap'},
+  {name:'Ngữ pháp', unit:'chủ điểm', icon:NotebookText, to:'/on-tap?tab=grammar'},
+  {name:'TOEIC', unit:'câu', icon:Headphones, to:'/toeic'},
+  {name:'Bộ thẻ', unit:'bộ', icon:Files, to:'/bo-the'}
+]
+const themes = [
+  {id:'auto', name:'Theo hệ thống', icon:Monitor},
+  {id:'light', name:'Thu sáng', icon:Sun},
+  {id:'dark', name:'Thu đêm', icon:Moon}
+]
+const dateFormat = new Intl.DateTimeFormat('vi-VN', {
+  weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Ho_Chi_Minh'
+})
+function TodayDate(){
+  const [now,setNow] = useState(new Date())
+  useEffect(()=>{
+    const timer = setInterval(()=>setNow(new Date()),30000)
+    return ()=>clearInterval(timer)
+  },[])
+  return <div className="date"><CalendarDays size={17}/>{dateFormat.format(now)}</div>
+}
+function Library({store,upload}:{store:Store,upload:()=>void}){
+  const counts=['items','points','questions'].map(k=>store.entries.filter(e=>e.kind===k).length).concat(store.decks.length)
+  return <section className="library">
+    <div className="row"><h2>Kho học liệu</h2>{store.entries.some(e=>['items','cards','points'].includes(e.kind)||e.kind==='questions')&&<button className="addGoal" onClick={upload}><Import size={17}/>Nhập học liệu</button>}</div>
+    <div className="grid">{collections.map(({name,unit,icon:Icon,to},i)=>
+      <Link key={name} to={to}>
+        <span className="tile"><Icon/></span>
+        <div><strong>{name}</strong><small>{counts[i]} {unit}</small></div>
+        <ArrowUpRight className="arrow" size={19}/>
+      </Link>
+    )}</div>
+  </section>
+}
+function App(){
+  const {state:store,failed}=useLibrary()
+  const [target,setTarget]=useState<string>()
+  const [notice,tell]=useState('')
+  const [session,bump]=useState(0)
+  const daily=useDaily(store)
+  useWidget(store,daily)
+  const tests=useMemo(()=>replay(store.events),[store.events])
+  useEffect(()=>{
+    const running=tests.attempts.filter(a=>a.end&&!a.finished)
+    if(!running.length)return
+    const check=()=>{
+      for(const a of running)if(fullExam(a)&&!expired(a,Date.now())&&a.current<100&&Date.now()>=splitAt(a))command(a.id,{type:'move',index:100}).catch(()=>tell('Không chuyển được phần thi.'))
+      else if(expired(a,Date.now()))command(a.id,{type:'finish'}).catch(()=>tell('Không tự nộp được. Hãy kiểm tra bộ nhớ.'))
+    }
+    check()
+    const timer=setInterval(check,500)
+    document.addEventListener('visibilitychange',check)
+    return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',check)}
+  },[tests])
+  const path = useLocation().pathname
+  const page = pages.find(p=>p.path===path) ?? pages[0]
+  const [theme,setTheme] = useState(()=>{
+    try {return themes.find(t=>t.id===localStorage.getItem('theme'))?.id ?? 'auto'}
+    catch {return 'auto'}
+  })
+  const [panel,setPanel] = useState<'settings'|'import'>('settings')
+  const dialog = useRef<HTMLDialogElement>(null)
+  function open(next:typeof panel,id?:string){
+    setTarget(id)
+    bump(n=>n+1)
+    tell('')
+    setPanel(next)
+    dialog.current?.showModal()
+  }
+  useEffect(()=>{
+    document.title = page.title+' · Nhớ'
+    tell('')
+    window.scrollTo(0,0)
+  },[page])
+  useEffect(()=>{
+    document.documentElement.dataset.theme = theme
+    try {localStorage.setItem('theme',theme)} catch { /* session only */ }
+  },[theme])
+  return <>
+    <aside>
+      <Link to="/" className="brand"><img src="./icon.svg" alt=""/>Nhớ</Link>
+      <nav aria-label="Điều hướng chính">{pages.map(({path,title,icon:Icon})=>
+        <NavLink key={path} to={path} end><Icon size={22}/>{title}</NavLink>
+      )}</nav>
+      <button className="theme" onClick={()=>open('settings')}><Sun size={20}/>{themes.find(t=>t.id===theme)?.name}<ChevronRight size={16}/></button>
+    </aside>
+    <main>
+      <header>
+        <div><h1>{page.title}</h1><TodayDate/></div>
+        <div className="actions">
+          <div className="streak" title="Chuỗi ngày có hoạt động học" aria-label={daily.chain+' ngày học liên tiếp'}><Flame size={18}/>{daily.chain} <span>ngày</span></div>
+          <Focus store={store} notify={tell}/>
+          <button aria-label="Đổi sáng tối" onClick={()=>setTheme(
+            theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'light':'dark'
+          )}><Moon className="moon"/><Sun className="sun"/></button>
+          <button aria-label="Cài đặt" onClick={()=>open('settings')}><Settings/></button>
+        </div>
+      </header>
+      {failed&&<p role="alert">Không mở được IndexedDB. Hãy cho phép lưu dữ liệu trang web.</p>}
+      {due(store)&&<button className="outline" onClick={()=>open('settings')}>Đã 7 ngày hoặc hơn · Sao lưu ngay</button>}
+      {notice&&<button className="notice" onClick={()=>tell('')}>{notice}<X size={16}/></button>}
+      <Favorites.Provider value={store.favorites}>
+      <Routes>
+        <Route path="/" element={<><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
+        <Route path="/toeic" element={<Toeic store={store} tests={tests} upload={()=>open('import')}/>}/>
+        <Route path="/bo-the" element={<Decks store={store} upload={id=>open('import',id)}/>}/>
+        <Route path="/on-tap" element={<Review store={store} upload={()=>open('import')}/>}/>
+        <Route path="/tien-do" element={<Progress store={store} daily={daily} tests={tests} upload={()=>open('import')}/>}/>
+        <Route path="*" element={<Navigate replace to="/"/>}/>
+      </Routes>
+      </Favorites.Provider>
+    </main>
+    <dialog ref={dialog} aria-labelledby="panel-title" onClose={()=>bump(n=>n+1)}>
+      <div className="row"><h2 id="panel-title">{panel==='settings'?'Cài đặt':'Nhập học liệu'}</h2>
+        <button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button>
+      </div>
+      {panel==='settings'?<>
+        <Exam key={'exam'+session+JSON.stringify(store.plan)} store={store} done={()=>{tell('Đã lưu mục tiêu TOEIC.');dialog.current?.close()}}/>
+        <p>Giao diện</p>
+        {themes.map(({id,name,icon:Icon})=>
+          <button className="choice" key={id} aria-pressed={theme===id} onClick={()=>setTheme(id)}>
+            <Icon size={20}/>{name}
+          </button>)}
+        <BackupPanel key={session} store={store} theme={theme} finish={t=>{if(t!=='sync')setTheme(t);tell(t==='sync'?'Đã đồng bộ kho riêng.':'Đã khôi phục kho học liệu.');dialog.current?.close()}}/>
+      </>:<Importer key={session} store={store} target={target} done={msg=>{tell(msg);dialog.current?.close()}}/>}
+    </dialog>
+  </>
+}
+createRoot(document.getElementById('root')!).render(<HashRouter><App/></HashRouter>)

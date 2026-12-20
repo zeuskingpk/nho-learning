@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nho.vocab.v1"
+    },
+    "items": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "word": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pos": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ipa": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "example_en": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "example_vi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "collocations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "word_family": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "tags": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "cefr": {
+                "type": "string",
+                "enum": [
+                  "A1",
+                  "A2",
+                  "B1",
+                  "B2"
+                ]
+              },
+              "toeic_parts": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                }
+              }
+            },
+            "required": [
+              "topic",
+              "cefr",
+              "toeic_parts"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "needs_review": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "word",
+          "pos",
+          "ipa",
+          "meaning_vi",
+          "example_en",
+          "example_vi",
+          "collocations",
+          "word_family",
+          "tags",
+          "source",
+          "license",
+          "needs_review"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "nho.vocab.v1",
+  "items": [
+    {
+      "id": "v-invoice",
+      "word": "invoice",
+      "pos": "noun",
+      "ipa": "/ˈɪnvɔɪs/",
+      "meaning_vi": "hóa đơn",
+      "example_en": "Please email the invoice today.",
+      "example_vi": "Vui lòng gửi hóa đơn qua email hôm nay.",
+      "collocations": [
+        "issue an invoice"
+      ],
+      "word_family": [],
+      "tags": {
+        "topic": [
+          "billing"
+        ],
+        "cefr": "B1",
+        "toeic_parts": [
+          5,
+          6,
+          7
+        ]
+      },
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "v-confirm",
+      "word": "confirm",
+      "pos": "verb",
+      "ipa": "/kənˈfɜːrm/",
+      "meaning_vi": "xác nhận",
+      "example_en": "Please confirm your seat.",
+      "example_vi": "Vui lòng xác nhận chỗ ngồi.",
+      "collocations": [
+        "confirm a booking"
+      ],
+      "word_family": [],
+      "tags": {
+        "topic": [
+          "travel"
+        ],
+        "cefr": "B1",
+        "toeic_parts": [
+          5,
+          6,
+          7
+        ]
+      },
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "v-deadline",
+      "word": "deadline",
+      "pos": "noun",
+      "ipa": "/ˈdedlaɪn/",
+      "meaning_vi": "hạn chót",
+      "example_en": "The deadline is Friday.",
+      "example_vi": "Hạn chót là thứ Sáu.",
+      "collocations": [
+        "meet a deadline"
+      ],
+      "word_family": [],
+      "tags": {
+        "topic": [
+          "work"
+        ],
+        "cefr": "B1",
+        "toeic_parts": [
+          5,
+          6,
+          7
+        ]
+      },
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "v-repair",
+      "word": "repair",
+      "pos": "verb",
+      "ipa": "/rɪˈper/",
+      "meaning_vi": "sửa chữa",
+      "example_en": "We repair printers here.",
+      "example_vi": "Chúng tôi sửa máy in ở đây.",
+      "collocations": [
+        "repair a machine"
+      ],
+      "word_family": [],
+      "tags": {
+        "topic": [
+          "service"
+        ],
+        "cefr": "B1",
+        "toeic_parts": [
+          5,
+          6,
+          7
+        ]
+      },
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "v-available",
+      "word": "available",
+      "pos": "adjective",
+      "ipa": "/əˈveɪləbəl/",
+      "meaning_vi": "có sẵn",
+      "example_en": "Two rooms are available.",
+      "example_vi": "Hiện còn hai phòng trống.",
+      "collocations": [
+        "available seats"
+      ],
+      "word_family": [],
+      "tags": {
+        "topic": [
+          "travel"
+        ],
+        "cefr": "B1",
+        "toeic_parts": [
+          5,
+          6,
+          7
+        ]
+      },
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nho.grammar.v1"
+    },
+    "points": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title_vi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rule_vi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "formula": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "examples": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "vi": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "en",
+                "vi"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "common_mistakes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "toeic_parts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            }
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "stem": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "options": {
+                  "type": "object",
+                  "properties": {
+                    "A": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "B": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "C": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "D": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "additionalProperties": false
+                },
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "explanation_vi": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "mcq"
+                },
+                "error_tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "stem",
+                "options",
+                "answer",
+                "explanation_vi",
+                "type",
+                "error_tags"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "title_vi",
+          "rule_vi",
+          "formula",
+          "examples",
+          "common_mistakes",
+          "toeic_parts",
+          "exercises"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "points"
+  ],
+  "additionalProperties": false
+}

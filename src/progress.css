@@ -1,0 +1,128 @@
+.statsPage{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(min-width:841px){
+ main:has(>.statsPage){padding-top:28px}
+ main:has(>.statsPage)>header{margin-bottom:20px}
+}
+.statsPage h2{font-size:clamp(20px,2vw,25px);margin:32px 0 12px}
+.statsPage h2 b{font-size:14px;padding:4px 9px;background:var(--active);color:var(--accent);border-radius:14px;vertical-align:middle}
+.periodBar,.startStats,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.periodBar .chips button[aria-pressed=true]{color:var(--white);background:var(--cta)}
+.periodBar .row strong{font-size:15px}
+.periodBar .row{gap:6px}
+.statsPage .backtoday{margin:4px 0 0 auto}
+.statsPage .metrics{margin:14px 0 8px;gap:10px}
+.statsPage .metrics>div{padding:12px 18px}
+.statsPage .metrics small{margin:0}
+.statsPage>small,.historyGrid section>small{font-size:13px;line-height:1.55}
+.startStats{margin:16px 0;padding:20px;background:var(--sky);border-radius:var(--radius)}
+.startStats h3,.startStats .primary,.startStats .outline{margin:0}
+.goalHeading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:24px 0 12px}
+.goalHeading h2{margin:0}
+.legend{justify-content:start;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:4px;border:1px dashed var(--muted)}
+.legend span:not(:first-child) i{border:none;background:var(--line)}
+.legend span:nth-child(3) i{background:color-mix(in srgb,var(--clay) 50%,var(--surface))}
+.legend span:last-child i{background:var(--clay)}
+.heats,.historyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m);align-items:start}
+.heat,.statsBox{padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.heat h3{font-size:17px;margin:0;border-left:4px solid var(--t);padding-left:10px}
+.heat .row{gap:8px}
+.heat .row strong{font-size:20px;flex-shrink:0}
+.heat{padding:14px 18px 4px}
+.heat>small{margin-top:2px;font-size:13px}
+.heat .heatgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:10px 0 0;font-size:12px}
+.heatgrid span{color:var(--muted)}
+.heatgrid div{display:grid;place-items:center;background:var(--line);min-height:32px;border-radius:7px;font-weight:750}
+.heatgrid.week div{min-height:36px;font-size:14px}
+.heatgrid [data-level=none]{background:transparent;border:1px dashed color-mix(in srgb,var(--muted) 45%,var(--surface));color:var(--muted)}
+.heatgrid [data-level="1"]{background:color-mix(in srgb,var(--t) 28%,var(--surface))}
+.heatgrid [data-level="2"]{background:color-mix(in srgb,var(--t) 48%,white);color:#211710}
+.heatgrid [data-level="3"]{background:var(--t);color:white}
+.termMonths,.heat .heatgrid.term{display:grid;gap:2px}
+.termMonths{margin-top:12px;font-size:12px;color:var(--muted);white-space:nowrap}
+.heat .heatgrid.term{grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:none;grid-auto-columns:minmax(0,1fr);margin-top:5px}
+.heatgrid.term div{min-height:0;aspect-ratio:1;border-radius:3px}
+.heatgrid.term [data-level=none]{border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.heat summary{font-size:13px;color:var(--muted);border:none;min-height:44px}
+.dateList{max-height:220px;overflow:auto;font-size:14px}
+.dateList .row{border-top:1px solid var(--line);padding:8px 0}
+.dateList time{flex:none}
+.dateList span{text-align:right}
+.accuracy summary{border:0;border-top:1px solid var(--line);font-size:14px;color:var(--muted);min-height:44px}
+.statsPage .accuracy{padding-block:4px}
+.accuracy .row{gap:4px}
+.accuracy .row small{margin:0}
+.accuracy details .partLine{padding-block:3px}
+.partLine[data-empty=true] b,.partLine[data-empty=true]>small{display:none}
+.partLine[data-empty=true]>div{grid-column:2/4}
+.historyGrid h2{display:flex;align-items:center;gap:8px}
+.historyGrid section,.resultLink>div{min-width:0}
+.resultLink span{white-space:nowrap}
+.saved{align-items:flex-start}
+.saved .star{margin-top:4px}
+.statsBox{margin:14px 0 8px}
+.partLine{display:grid;grid-template-columns:72px 1fr 115px 112px;align-items:center;gap:18px;padding:10px 0}
+.partLine+.partLine,.resultLink+.resultLink,.saved+.saved{border-top:1px solid var(--line)}
+.partLine strong{font-size:16px}
+.partLine b,.partLine a,.partLine button{font-size:14px}
+.partLine progress{display:block;width:100%;height:12px;accent-color:var(--accent);margin-top:3px;border:none;background:var(--line);border-radius:8px;overflow:hidden}
+.partLine progress::-webkit-progress-bar{background:var(--line)}
+.partLine progress::-webkit-progress-value{background:var(--accent)}
+.partLine a,.partLine button{justify-content:center;color:var(--accent);font-weight:750}
+.partLine a{background:var(--active);border-radius:13px}
+.partLine>small{text-align:center}
+.resultLink,.saved{display:flex;align-items:center;gap:12px;padding:10px 0}
+.resultLink span,.saved .star{margin-left:auto;flex-shrink:0;color:var(--accent);font-size:14px;font-weight:750}
+.resultLink strong{font-size:15px}
+.resultLink:hover,.saved summary:hover{color:var(--accent)}
+.saved details{flex:1;min-width:0}
+.saved summary{border:none;font-weight:700}
+.saved details[open]{padding-bottom:12px}
+.saved details p{white-space:pre-wrap}
+.saved pre{white-space:pre-wrap}
+button.star[aria-pressed=true]{color:var(--accent);background:var(--gold)}
+button.star[aria-pressed=true] svg{color:#974711}
+@media(max-width:1000px){
+ .partLine{grid-template-columns:58px 1fr 85px 100px;gap:10px}
+ .heat{padding:12px 12px 2px}
+ .statsBox{padding:16px}
+ .heatgrid.term{gap:2px}
+ .historyGrid{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:660px){
+ .heats{grid-template-columns:1fr}
+ .periodBar .row,.periodBar .chips{width:100%;justify-content:space-between}
+ .periodBar .chips button{flex:1}
+ .statsPage .metrics{gap:6px;margin-top:8px}
+ .statsPage .metrics>div{padding:10px 2px}
+ .statsPage .metrics small{font-size:12px}
+ .statsPage .periodBar{gap:4px}
+ .statsPage h2{margin-top:22px}
+ .statsPage .goalHeading h2{margin:0}
+ .statsPage .goalHeading{margin-top:18px}
+ .heats{gap:10px}
+ .startStats{padding:14px}
+ .startStats :is(a,button){width:100%;justify-content:center}
+ .partLine{grid-template-columns:50px 1fr 85px;gap:0 10px}
+ .partLine>small{grid-column:2;text-align:left;font-size:12px}
+ .partLine a,.partLine button{grid-column:3;grid-row:1/3;font-size:12px;gap:3px}
+ .partLine strong{font-size:14px;grid-row:1/3}
+ .partLine .row small,.partLine b{font-size:12px}
+ .partLine .row{flex-wrap:wrap}
+ .partLine[data-empty=true]>div{grid-column:2;grid-row:1/3}
+ .statsBox{padding:12px}
+ .heatgrid.term{gap:2px}
+ .resultLink{gap:7px}
+ .legend{font-size:12px;gap:8px}
+ .legend span{gap:4px}
+ .legend i{width:11px;height:11px}
+ .resultLink small{font-size:12px}
+}
+@media(max-width:365px){
+ .legend{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .statsPage .metrics svg{display:none}
+ .partLine{gap:0 6px;grid-template-columns:44px minmax(0,1fr) 80px}
+ .heat .heatgrid:not(.term){gap:3px}
+ .termMonths{font-size:11px}
+}

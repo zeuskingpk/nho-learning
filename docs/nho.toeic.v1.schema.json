@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nho.toeic.v1"
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "script"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "part",
+          "kind",
+          "type",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "questions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "stem": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "A": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "B": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "C": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "D": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "additionalProperties": false
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "explanation_vi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "passage_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skill_tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "difficulty": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "topic": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "audio_file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "needs_review": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "stem",
+          "options",
+          "answer",
+          "explanation_vi",
+          "part",
+          "passage_id",
+          "skill_tags",
+          "difficulty",
+          "topic",
+          "audio_file",
+          "source",
+          "license",
+          "needs_review"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "passages",
+    "questions"
+  ],
+  "additionalProperties": false
+}

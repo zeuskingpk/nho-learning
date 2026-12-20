@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nho.cards.v1"
+    },
+    "deck": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cards": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "front": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "back": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "latex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "example": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "chapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "license": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "type": {
+                "type": "string",
+                "const": "basic"
+              }
+            },
+            "required": [
+              "id",
+              "front",
+              "back",
+              "tags",
+              "source",
+              "license",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "front": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "back": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "latex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "example": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "chapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "license": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "type": {
+                "type": "string",
+                "const": "code"
+              }
+            },
+            "required": [
+              "id",
+              "front",
+              "back",
+              "tags",
+              "source",
+              "license",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "front": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "back": {
+                "type": "string"
+              },
+              "latex": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "conditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "example": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "chapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "license": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "type": {
+                "type": "string",
+                "const": "formula"
+              }
+            },
+            "required": [
+              "id",
+              "front",
+              "back",
+              "latex",
+              "tags",
+              "source",
+              "license",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "front": {
+                "type": "string",
+                "allOf": [
+                  {
+                    "pattern": "\\S"
+                  },
+                  {
+                    "pattern": "\\{\\{c1::[^{}]+\\}\\}"
+                  }
+                ]
+              },
+              "back": {
+                "type": "string"
+              },
+              "latex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "example": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "chapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "license": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "type": {
+                "type": "string",
+                "const": "cloze"
+              }
+            },
+            "required": [
+              "id",
+              "front",
+              "back",
+              "tags",
+              "source",
+              "license",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "deck",
+    "cards"
+  ],
+  "additionalProperties": false
+}

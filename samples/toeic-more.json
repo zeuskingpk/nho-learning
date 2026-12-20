@@ -1,0 +1,199 @@
+{
+  "schema": "nho.toeic.v1",
+  "passages": [
+    {
+      "id": "demo-text-1",
+      "part": 1,
+      "kind": "script",
+      "type": "Picture",
+      "text": "A. A clock is above the desk. B. A clock is under the desk. C. A man is painting the wall. D. The clock is on the floor.",
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "demo-text-2",
+      "part": 2,
+      "kind": "script",
+      "type": "Question",
+      "text": "When will the shipment arrive? A. At the front desk. B. On Thursday morning. C. About twenty boxes.",
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "demo-text-3",
+      "part": 3,
+      "kind": "script",
+      "type": "Conversation",
+      "text": "Can you move our client meeting to the afternoon? Yes. I will reserve room six for three o’clock.",
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "demo-text-4",
+      "part": 4,
+      "kind": "script",
+      "type": "Announcement",
+      "text": "Attention, passengers. The train to Brighton will now depart from platform eight, instead of platform two.",
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "demo-text-6",
+      "part": 6,
+      "kind": "text",
+      "type": "Email",
+      "text": "Dear team,\n\nOur library will close early on Friday for repairs. Please ___ all borrowed equipment before noon.\n\nThank you,\nAn",
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "demo-text-7",
+      "part": 7,
+      "kind": "text",
+      "type": "Notice",
+      "text": "River Café · Weekday offer\n\nOrder lunch before 11 a.m. on Monday through Friday and receive a free fruit salad. The offer is valid for dine-in orders only.",
+      "source": "original",
+      "license": "original"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nho-demo-1",
+      "part": 1,
+      "passage_id": "demo-text-1",
+      "stem": "Chọn câu mô tả đúng hình.",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "answer": "A",
+      "explanation_vi": "Đồng hồ ở phía trên bàn.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": "nho-demo-1.wav",
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "nho-demo-2",
+      "part": 2,
+      "passage_id": "demo-text-2",
+      "stem": "Chọn lời đáp phù hợp.",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "—"
+      },
+      "answer": "B",
+      "explanation_vi": "When hỏi thời điểm. On Thursday morning là sáng thứ Năm.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": "nho-demo-2.wav",
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "nho-demo-3",
+      "part": 3,
+      "passage_id": "demo-text-3",
+      "stem": "What will the second speaker do?",
+      "options": {
+        "A": "Print a report",
+        "B": "Meet a supplier",
+        "C": "Reserve a room",
+        "D": "Call a taxi"
+      },
+      "answer": "C",
+      "explanation_vi": "Người thứ hai sẽ đặt phòng số sáu.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": "nho-demo-3.wav",
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "nho-demo-4",
+      "part": 4,
+      "passage_id": "demo-text-4",
+      "stem": "What has changed?",
+      "options": {
+        "A": "The fare",
+        "B": "The departure platform",
+        "C": "The destination",
+        "D": "The departure time"
+      },
+      "answer": "B",
+      "explanation_vi": "Tàu chuyển từ sân ga 2 sang sân ga 8.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": "nho-demo-4.wav",
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "nho-demo-6",
+      "part": 6,
+      "passage_id": "demo-text-6",
+      "stem": "Choose the best word for the blank.",
+      "options": {
+        "A": "return",
+        "B": "returns",
+        "C": "returned",
+        "D": "returning"
+      },
+      "answer": "A",
+      "explanation_vi": "Sau please dùng động từ nguyên mẫu.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    },
+    {
+      "id": "nho-demo-7",
+      "part": 7,
+      "passage_id": "demo-text-7",
+      "stem": "Who qualifies for a free salad?",
+      "options": {
+        "A": "A customer dining in at 10:30 on Tuesday",
+        "B": "A customer ordering takeout on Monday",
+        "C": "A customer dining in at noon on Friday",
+        "D": "A customer visiting on Saturday"
+      },
+      "answer": "A",
+      "explanation_vi": "Chỉ áp dụng cho khách ăn tại quán trước 11 giờ các ngày trong tuần.",
+      "skill_tags": [
+        "practice"
+      ],
+      "difficulty": "A2",
+      "topic": "Office",
+      "audio_file": null,
+      "source": "original",
+      "license": "original",
+      "needs_review": false
+    }
+  ]
+}

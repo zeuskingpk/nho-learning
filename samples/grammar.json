@@ -1,0 +1,200 @@
+{
+  "schema": "nho.grammar.v1",
+  "points": [
+    {
+      "id": "gr-0",
+      "title_vi": "Hiện tại đơn",
+      "rule_vi": "Chủ ngữ số ít ngôi ba cần động từ thêm s hoặc es.",
+      "formula": "S + V(s/es)",
+      "examples": [
+        {
+          "en": "The shop opens at nine.",
+          "vi": "Cửa hàng mở cửa lúc chín giờ."
+        }
+      ],
+      "common_mistakes": [
+        "Quên thêm s"
+      ],
+      "toeic_parts": [
+        5,
+        6
+      ],
+      "exercises": [
+        {
+          "id": "ex-0",
+          "stem": "The bus ___ here daily.",
+          "options": {
+            "A": "stop",
+            "B": "stops",
+            "C": "stopping",
+            "D": "to stop"
+          },
+          "answer": "B",
+          "explanation_vi": "Chủ ngữ số ít ngôi ba cần động từ thêm s hoặc es.",
+          "type": "mcq",
+          "error_tags": [
+            "grammar"
+          ]
+        }
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "gr-1",
+      "title_vi": "Sau động từ khuyết thiếu",
+      "rule_vi": "Sau can dùng động từ nguyên mẫu.",
+      "formula": "can + V",
+      "examples": [
+        {
+          "en": "We can help.",
+          "vi": "Chúng tôi có thể giúp."
+        }
+      ],
+      "common_mistakes": [
+        "Chia động từ sau can"
+      ],
+      "toeic_parts": [
+        5,
+        6
+      ],
+      "exercises": [
+        {
+          "id": "ex-1",
+          "stem": "She can ___ today.",
+          "options": {
+            "A": "start",
+            "B": "starts",
+            "C": "started",
+            "D": "starting"
+          },
+          "answer": "A",
+          "explanation_vi": "Sau can dùng động từ nguyên mẫu.",
+          "type": "mcq",
+          "error_tags": [
+            "grammar"
+          ]
+        }
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "gr-2",
+      "title_vi": "Trạng từ",
+      "rule_vi": "Dùng trạng từ bổ nghĩa cho hành động.",
+      "formula": "V + adverb",
+      "examples": [
+        {
+          "en": "He spoke slowly.",
+          "vi": "Anh ấy nói chậm."
+        }
+      ],
+      "common_mistakes": [
+        "Dùng tính từ thay trạng từ"
+      ],
+      "toeic_parts": [
+        5,
+        6
+      ],
+      "exercises": [
+        {
+          "id": "ex-2",
+          "stem": "Please drive ___.",
+          "options": {
+            "A": "care",
+            "B": "careful",
+            "C": "carefully",
+            "D": "caring"
+          },
+          "answer": "C",
+          "explanation_vi": "Dùng trạng từ bổ nghĩa cho hành động.",
+          "type": "mcq",
+          "error_tags": [
+            "grammar"
+          ]
+        }
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "gr-3",
+      "title_vi": "Mốc giờ",
+      "rule_vi": "Dùng at trước giờ cụ thể.",
+      "formula": "at + time",
+      "examples": [
+        {
+          "en": "We meet at noon.",
+          "vi": "Chúng ta gặp lúc trưa."
+        }
+      ],
+      "common_mistakes": [
+        "Dùng on trước giờ"
+      ],
+      "toeic_parts": [
+        5,
+        6
+      ],
+      "exercises": [
+        {
+          "id": "ex-3",
+          "stem": "The train leaves ___ 6 p.m.",
+          "options": {
+            "A": "for",
+            "B": "in",
+            "C": "on",
+            "D": "at"
+          },
+          "answer": "D",
+          "explanation_vi": "Dùng at trước giờ cụ thể.",
+          "type": "mcq",
+          "error_tags": [
+            "grammar"
+          ]
+        }
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "gr-4",
+      "title_vi": "Bị động",
+      "rule_vi": "Chủ thể nhận hành động dùng be và quá khứ phân từ.",
+      "formula": "be + V3",
+      "examples": [
+        {
+          "en": "The door was locked.",
+          "vi": "Cửa đã bị khóa."
+        }
+      ],
+      "common_mistakes": [
+        "Dùng nguyên mẫu sau be trong câu bị động"
+      ],
+      "toeic_parts": [
+        5,
+        6
+      ],
+      "exercises": [
+        {
+          "id": "ex-4",
+          "stem": "The forms were ___ by Lan.",
+          "options": {
+            "A": "sign",
+            "B": "signed",
+            "C": "signs",
+            "D": "signature"
+          },
+          "answer": "B",
+          "explanation_vi": "Chủ thể nhận hành động dùng be và quá khứ phân từ.",
+          "type": "mcq",
+          "error_tags": [
+            "grammar"
+          ]
+        }
+      ],
+      "source": "original",
+      "license": "original"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "nho.cards.v1",
+  "deck": "Toán cao cấp A1",
+  "cards": [
+    {
+      "id": "a1-0",
+      "type": "basic",
+      "front": "Đạo hàm diễn tả điều gì?",
+      "back": "Tốc độ thay đổi tức thời của hàm số.",
+      "latex": "",
+      "conditions": "",
+      "example": "",
+      "language": null,
+      "chapter": "Đạo hàm",
+      "tags": [
+        "a1",
+        "basic"
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "a1-1",
+      "type": "cloze",
+      "front": "Đạo hàm của hằng số là {{c1::0}}.",
+      "back": "Hàm hằng có đồ thị nằm ngang.",
+      "latex": "",
+      "conditions": "",
+      "example": "",
+      "language": null,
+      "chapter": "Đạo hàm",
+      "tags": [
+        "a1",
+        "cloze"
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "a1-2",
+      "type": "formula",
+      "front": "Đạo hàm lũy thừa",
+      "back": "Hạ số mũ rồi giảm số mũ đi một đơn vị.",
+      "latex": "(x^n)'=nx^{n-1}",
+      "conditions": "n là số nguyên dương",
+      "example": "Đạo hàm của x³ là 3x².",
+      "language": null,
+      "chapter": "Đạo hàm",
+      "tags": [
+        "a1",
+        "formula"
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "a1-3",
+      "type": "formula",
+      "front": "Đạo hàm logarit tự nhiên",
+      "back": "Nghịch đảo của x.",
+      "latex": "(\\ln x)'=\\frac{1}{x}",
+      "conditions": "x > 0",
+      "example": "Tại x = 2, đạo hàm bằng 0,5.",
+      "language": null,
+      "chapter": "Đạo hàm",
+      "tags": [
+        "a1",
+        "formula"
+      ],
+      "source": "original",
+      "license": "original"
+    },
+    {
+      "id": "a1-4",
+      "type": "code",
+      "front": "Tính đạo hàm của x² tại x bằng Python",
+      "back": "def derivative(x):\n    return 2 * x",
+      "latex": "",
+      "conditions": "",
+      "example": "",
+      "language": "python",
+      "chapter": "Đạo hàm",
+      "tags": [
+        "a1",
+        "code"
+      ],
+      "source": "original",
+      "license": "original"
+    }
+  ]
+}
