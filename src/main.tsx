@@ -1,3 +1,5 @@
+import {AutoPanel,SyncState} from './AutoPanel'
+import {useAutoSync,syncNow} from './autoSync'
 import {Course,useCourse} from './Course'
 import {Anna} from './Anna'
 import {Study} from './Study'
@@ -65,7 +67,18 @@ function Library({store,upload}:{store:Store,upload:()=>void}){
     )}</div>
   </section>
 }
+function WaitForProgress({count,children}:{count:number,children:React.ReactNode}){
+ const [expected,expect]=useState<number>()
+ useEffect(()=>{
+  let live=true
+  syncNow().then(n=>{if(live)expect(n)})
+  const timeout=setTimeout(()=>{live=false;expect(0)},6500)
+  return ()=>{live=false;clearTimeout(timeout)}
+ },[])
+ return expected===undefined||count<expected?<p>Đang lấy tiến độ mới nhất…</p>:children
+}
 function App(){
+ useAutoSync()
   const {state:raw,failed,ready}=useLibrary()
   const {store,units,failed:courseFailed}=useCourse(raw)
   const [target,setTarget]=useState<string>()
@@ -138,9 +151,9 @@ function App(){
       <Routes>
         <Route path="/lo-trinh" element={ready?<Course store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/khoa-f" element={<Anna/>}/>
-        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={ready?<Course key="direct" direct store={store} units={units} tests={tests}/>:failed?null:<p>Đang đọc tiến độ…</p>}/>
+        <Route path="/thu-vien" element={<Study/>}/><Route path="/hoc-ngay" element={ready?<WaitForProgress count={store.events.length}><Course key="direct" direct store={store} units={units} tests={tests}/></WaitForProgress>:failed?null:<p>Đang đọc tiến độ…</p>}/>
         <Route path="/hoc-lieu" element={<Research/>}/>
-        <Route path="/" element={<><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
+        <Route path="/" element={<><SyncState open={()=>open('settings')}/><Home store={store} tests={tests} daily={daily} upload={()=>open('import')} settings={()=>open('settings')}/><Library store={store} upload={()=>open('import')}/></>}/>
         <Route path="/toeic" element={<Toeic store={store} tests={tests} upload={()=>open('import')}/>}/>
         <Route path="/bo-the" element={<Decks store={store} upload={id=>open('import',id)}/>}/>
         <Route path="/on-tap" element={<Review store={store} upload={()=>open('import')}/>}/>
@@ -154,6 +167,7 @@ function App(){
         <button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button>
       </div>
       {panel==='settings'?<>
+        <AutoPanel key={"cloud"+session}/>
         <Exam key={'exam'+session+JSON.stringify(store.plan)} store={store} done={()=>{tell('Đã lưu mục tiêu TOEIC.');dialog.current?.close()}}/>
         <p>Thư viện riêng</p>
         <Link to="/thu-vien" onClick={()=>dialog.current?.close()}>Học liệu bổ sung</Link>
@@ -169,3 +183,4 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')!).render(<HashRouter><App/></HashRouter>)
+

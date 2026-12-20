@@ -1,0 +1,9 @@
+.autoPanel{border:1px solid var(--line);padding:16px;border-radius:18px;margin:12px 0;overflow-wrap:anywhere}
+.autoPanel h3,.autoPanel>div,.syncState{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.autoPanel small,.autoPanel label{display:block;margin:10px 0}
+.autoPanel summary,.autoPanel a,.syncState{color:var(--accent);font-weight:750;cursor:pointer}
+.autoPanel a{text-decoration:underline}
+.autoPanel p{font-size:14px;margin:12px 0}
+.autoPanel .primary,.autoPanel .outline{margin:6px 0}
+.autoPanel input{width:100%;margin-top:6px}
+.syncState{min-height:38px;font-size:13px;margin-bottom:8px}

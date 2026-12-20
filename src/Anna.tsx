@@ -52,17 +52,27 @@ function Vocab({unit:[id,title]}:{unit:Unit}){
  {id===6&&tab===2&&<p>Đề gốc thiếu câu 19 nên câu này không được tính điểm.</p>}
  </>
 }
-type Attempt={values:string[],done:boolean}
+type Attempt={values:string[],done:boolean,at?:number,times?:number[]}
 function Quiz({name,list,after}:{name:string,list:Q[],after?:React.ReactNode}){
  const key='nho:anna:v1:'+name
  const init=()=>({values:list.map(()=>''),done:false})
  const [state,set]=useState<Attempt>(()=>{try{return JSON.parse(localStorage.getItem(key)||'null')||init()}catch{return init()}})
  const [warn,warning]=useState(false)
+ useEffect(()=>{
+  function refresh(){
+   const data=localStorage.getItem(key)
+   if(data)set(JSON.parse(data))
+  }
+  window.addEventListener('nho-answer',refresh)
+  return ()=>window.removeEventListener('nho-answer',refresh)
+ },[key])
  const {values,done}=state
  function update(v:Attempt){
   const lesson=name.startsWith('v')?name.split('-')[0]:'l'+(10+Number(name.split('.')[0]))
   remember({lesson,quiz:v.done?undefined:name})
-  set(v);try{localStorage.setItem(key,JSON.stringify(v))}catch{warning(true)}}
+  const at=Date.now()
+  const next={...v,at,times:v.values.map((value,i)=>value!==values[i]||done&&!v.done?at:state.times?.[i]??0)}
+  set(next);try{localStorage.setItem(key,JSON.stringify(next));window.dispatchEvent(new Event('nho-change'))}catch{warning(true)}}
  const correct=list.filter((q,j)=>right(q,values[j])).length
  return <div className="annaQuiz">
  <p role="status">{done?'Đúng '+correct+' / '+list.length:'Đã trả lời '+values.filter(v=>v.trim()).length+' / '+list.length}</p>

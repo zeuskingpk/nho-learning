@@ -1,7 +1,7 @@
 type Bookmark={lesson:string,queue?:string[],quiz?:string}
 const key='nho:course:resume'
 export function remember(mark:Bookmark){
- try{localStorage.setItem(key,JSON.stringify(mark))}catch{/* Use saved events when storage is unavailable. */}
+ try{localStorage.setItem(key,JSON.stringify({...mark,at:Date.now()}));window.dispatchEvent(new Event('nho-change'))}catch{/* Use saved events when storage is unavailable. */}
 }
 export function bookmark():Bookmark|undefined{
  try{

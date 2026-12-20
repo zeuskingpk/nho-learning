@@ -38,6 +38,18 @@ export function Course({store,units,tests,direct}:{direct?:boolean,store:Store,u
  const navigate=useNavigate()
  const [run,start]=useState<Run & {lesson:string}>()
  const [mark]=useState(bookmark)
+ const [moved,setMoved]=useState(false)
+ useEffect(()=>{
+  if(!run)return
+  const moved=()=>setMoved(true)
+  const local=()=>setMoved(false)
+  window.addEventListener('nho-remote-position',moved)
+  window.addEventListener('nho-change',local)
+  return ()=>{
+   window.removeEventListener('nho-remote-position',moved)
+   window.removeEventListener('nho-change',local)
+  }
+ },[run])
  const [busy,lock]=useState(false)
  const [error,warn]=useState(false)
  const today=vietnamDate(new Date())
@@ -95,10 +107,13 @@ export function Course({store,units,tests,direct}:{direct?:boolean,store:Store,u
    navigate('/toeic?run='+runId,{replace:direct})
   }catch{warn(true)}finally{lock(false)}
  }
- if(run)return <Session lesson={'Bài '+(units.findIndex(l=>l.id===run.lesson)+1)+' · '+units.find(l=>l.id===run.lesson)?.title} run={run} onQueue={queue=>{if(run.learning)remember({lesson:run.lesson,queue})}} exit={()=>{
+ if(run)return <>{moved&&<button className="outline" onClick={()=>{
+   if(direct)location.reload()
+   else navigate('/hoc-ngay')
+ }}>Học tiếp từ thiết bị khác →</button>}<Session lesson={'Bài '+(units.findIndex(l=>l.id===run.lesson)+1)+' · '+units.find(l=>l.id===run.lesson)?.title} run={run} onQueue={queue=>{if(run.learning)remember({lesson:run.lesson,queue})}} exit={()=>{
   if(direct)navigate('/lo-trinh?bai='+run.lesson,{replace:true})
   else start(undefined)
- }} course/>
+ }} course/></>
  function open(){
   const quiz=saved&&typeof mark?.quiz==='string'?mark.quiz:''
   if(/^v\d+-[123]$/.test(quiz))return navigate('/khoa-f?bai='+u.id.slice(1)+'&tab='+quiz.slice(-1),{replace:true})
