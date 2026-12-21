@@ -1,0 +1,12 @@
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/dom_one" android:duration="128"/>
+    <item android:drawable="@drawable/dom_two" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_2" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_3" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_4" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_5" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_6" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_7" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_8" android:duration="128"/>
+    <item android:drawable="@drawable/dom_frame_9" android:duration="128"/>
+</animation-list>

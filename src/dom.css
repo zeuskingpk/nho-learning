@@ -1,4 +1,4 @@
-.home .winterHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:radial-gradient(ellipse at 78% 65%,#22666b,transparent 54%),linear-gradient(110deg,#102d38,#103345 68%,#102835);color:#fff8dd;align-items:stretch}
+.home .winterHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:linear-gradient(120deg,#100d21,#241428 55%,#100e20);color:#fff8dd;align-items:stretch}
 .home .winterHero .intro{grid-area:1/1;width:auto;align-self:center;z-index:1;padding-right:0}
 .home .winterHero .intro h2,.home .winterHero .scores{color:#fff9ec}
 .winterHero .intro :is(.examday,.scorelink,.resumeTest,.scores small){color:#ffe5b6;background:transparent}
@@ -9,7 +9,7 @@
 .domScene span{position:absolute;top:13px;right:8%;font-size:14px;max-width:90%;color:#ffedc6;line-height:1.4}
 .domScene:focus-visible{outline-offset:-5px}
 .domMeal{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;color:var(--ink);margin:8px auto;max-width:430px}
-.domMeal canvas{display:block;width:min(39%,148px);flex:none;aspect-ratio:1}
+.domMeal canvas{display:block;width:min(44%,180px);flex:none;aspect-ratio:1;border-radius:24%;background:radial-gradient(ellipse at 50% 72%,#662232,#1a1127 68%)}
 .domMeal div{min-width:0;overflow-wrap:anywhere}
 .domMeal small{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .domMeal button{font-size:13px;color:var(--accent);text-decoration:underline;min-height:38px}
@@ -30,5 +30,5 @@
 
 .home .winterHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 38% 23%,#ffdf97,transparent),radial-gradient(2px 2px at 48% 65%,#fff8d2,transparent),radial-gradient(2px 2px at 57% 42%,#fff,transparent),radial-gradient(1px 1px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 55% 85%,#fff,transparent)}
 .home .winterHero .domScene{overflow:visible}
-.home .winterHero .domScene canvas{width:auto;height:calc(100% - 38px);max-width:113%;mask-image:linear-gradient(to right,transparent,#000 17%)}
-@media(max-width:740px){.home .winterHero .domScene canvas{width:113%;height:auto;right:-4%}}
+.home .winterHero .domScene canvas{width:100%;height:calc(100% - 32px);max-width:113%;object-position:right bottom;mask-image:linear-gradient(to right,transparent,#000 17%),linear-gradient(to bottom,transparent,#000 9%);mask-composite:intersect}
+@media(max-width:740px){.home .winterHero .domScene canvas{width:113%;height:auto;right:-4%;object-position:right bottom}}

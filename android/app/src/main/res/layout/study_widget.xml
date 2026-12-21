@@ -1,9 +1,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
  android:id="@+id/widget_container" android:orientation="vertical" android:gravity="center_vertical"
- android:padding="16dp" android:background="@drawable/widget_bg"
+ android:padding="10dp" android:background="@drawable/widget_bg"
  android:layout_width="match_parent" android:layout_height="match_parent">
- <TextView android:text="Nhớ  ·  Hôm nay" android:textStyle="bold" android:textSize="18sp" android:textColor="#87401F"
+ <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+ <ImageView android:layout_width="26dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:src="@drawable/dom_one" android:contentDescription="Đốm"/>
+ <TextView android:text="Nhớ  ·  Hôm nay" android:textStyle="bold" android:textSize="16sp" android:textColor="#87401F"
  android:layout_width="match_parent" android:layout_height="wrap_content"/>
+ </LinearLayout>
  <TextView android:id="@+id/summary" android:layout_marginTop="4dp" android:textColor="#41291E"
  android:textSize="14sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 </LinearLayout>

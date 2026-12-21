@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict')
-const url='http://127.0.0.1:48140/#/'
+const url=process.env.NHO_TEST_URL||'http://127.0.0.1:48140/#/'
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome'})
  try{
@@ -13,7 +13,7 @@ const url='http://127.0.0.1:48140/#/'
  await p.goto(url)
  await p.locator('.domScene canvas').waitFor()
  await p.waitForTimeout(550)
- await p.locator('.winterHero').screenshot({path:'../noel'+width+'.png'})
+ await p.locator('.winterHero').screenshot({path:'../campHome'+width+'.png'})
  await fit()
  await btn('Vuốt ve Đốm')
  await p.getByText(/Ấm quá/).waitFor()

@@ -2,8 +2,8 @@ import {useEffect,useRef,useState} from 'react'
 import {renderDom} from './domArt'
 import './dom.css'
 
-type Props={state:number,scene?:boolean,meal?:{correct:number,total:number},pat?:number}
-function Art({state,scene=false,meal,pat=0}:Props){
+type Props={state:number,scene?:boolean,idleAllowed?:boolean,meal?:{correct:number,total:number},pat?:number}
+function Art({state,scene=false,idleAllowed=false,meal,pat=0}:Props){
  const ref=useRef<HTMLCanvasElement>(null)
  useEffect(()=>{
   const canvas=ref.current!
@@ -12,12 +12,13 @@ function Art({state,scene=false,meal,pat=0}:Props){
   function animate(now:number){
    if(!visible||document.hidden)return
    if(last<0)last=now-50
-   if(now-last>=40){
+   if(now-last>=28){
     elapsed+=Math.min(100,now-last)/1000
     last=now
     const t=motion.matches ? 0.7 : elapsed
-    const eating=meal&&meal.correct>0&&elapsed<5.55&&!motion.matches
-    renderDom(canvas,state,t,eating?elapsed:-1,meal?.correct??0,meal?.total||1,pat?t:-1,scene)
+    const eating=meal&&meal.correct>0&&elapsed<6.25&&!motion.matches
+    const idle=scene&&!meal&&!pat&&idleAllowed ? Math.floor(t/10)%6 : 0
+    renderDom(canvas,idle?12+idle:state,t,eating?elapsed:-1,meal?.correct??0,meal?.total||1,pat?t:-1,scene)
    }
    if(!motion.matches)frame=requestAnimationFrame(animate)
   }
@@ -27,10 +28,10 @@ function Art({state,scene=false,meal,pat=0}:Props){
   motion.addEventListener('change',start)
   document.addEventListener('visibilitychange',start)
   return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener('change',start);document.removeEventListener('visibilitychange',start)}
- },[state,scene,meal?.correct,meal?.total,pat])
- return <canvas ref={ref} width={scene?1280:384} height={scene?760:384} aria-hidden="true"/>
+ },[state,scene,idleAllowed,meal?.correct,meal?.total,pat])
+ return <canvas ref={ref} width={scene?816:384} height={scene?576:384} aria-hidden="true"/>
 }
-export function DomScene({state,text,logs}:{state:number,text:string,logs:number}){
+export function DomScene({state,text,logs,focusing}:{state:number,text:string,logs:number,focusing:boolean}){
  const [pat,touch]=useState(0)
  const [reaction,say]=useState('')
  const prev=useRef({state,logs})
@@ -41,12 +42,12 @@ export function DomScene({state,text,logs}:{state:number,text:string,logs:number
  },[state,logs])
  useEffect(()=>{
   if(!reaction)return
-  const timer=setTimeout(()=>say(''),reaction.startsWith('Cảm')?5600:2400)
+  const timer=setTimeout(()=>say(''),reaction.startsWith('Cảm')?6350:2400)
   return ()=>clearTimeout(timer)
  },[pat,reaction])
  const awake=reaction?6:state
  return <button className="domScene" aria-label="Vuốt ve Đốm" onClick={()=>{touch(p=>p+1);say('Ấm quá! Cảm ơn bạn ♥')}}>
- <Art key={fed} state={awake} meal={reaction.startsWith('Cảm')?{correct:1,total:1}:undefined} pat={reaction?pat:0} scene/>
+ <Art key={fed} state={awake} idleAllowed={!focusing&&[0,4,6].includes(state)} meal={reaction.startsWith('Cảm')?{correct:1,total:1}:undefined} pat={reaction.startsWith('Ấm')?pat:0} scene/>
  <span aria-live="polite">{reaction||text}</span>
  </button>
 }

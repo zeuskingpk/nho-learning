@@ -27,10 +27,10 @@ public class FlashActivity extends Activity {
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(14),dp(14),dp(14),dp(14));
         GradientDrawable bg=new GradientDrawable();
-        bg.setColor(Color.rgb(14,65,71)); bg.setCornerRadius(dp(22));
+        bg.setColor(Color.rgb(34,18,40)); bg.setCornerRadius(dp(22));
         box.setBackground(bg);
         pet=new ImageView(this);
-        pet.setImageResource(R.drawable.dom_one);
+        pet.setImageResource(R.drawable.dom_camp);
         box.addView(pet,dp(100),dp(100));
         hint=new TextView(this);
         hint.setGravity(Gravity.CENTER); hint.setTextColor(0xffffdf99);
@@ -60,6 +60,8 @@ public class FlashActivity extends Activity {
         FlashWidget.Deck d=new FlashWidget.Deck(this);
         if(d.cards.length()==0){finish();return;}
         pet.setVisibility(d.ended()?View.VISIBLE:View.GONE);
+        android.graphics.drawable.AnimationDrawable flame=(android.graphics.drawable.AnimationDrawable)pet.getDrawable();
+        if(d.ended()) flame.start(); else flame.stop();
         hint.setText(d.ended()?d.hint():(d.index+1)+"/"+d.cards.length()+" · "+d.hint()+"\nVuốt trái hoặc phải để đổi thẻ");
         face.setText(d.face());face.setTextSize(d.face().length()>40?21:30);
         ((ScrollView)face.getParent()).scrollTo(0,0);

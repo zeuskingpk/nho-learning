@@ -1,8 +1,16 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/flash_bg" android:padding="6dp">
  <LinearLayout android:id="@+id/flash_card" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
-  <ViewFlipper android:id="@+id/flash_pet" android:layout_width="76dp" android:layout_height="match_parent" android:flipInterval="560" android:autoStart="true">
+  <ViewFlipper android:id="@+id/flash_pet" android:layout_width="76dp" android:layout_height="match_parent" android:flipInterval="128" android:autoStart="true">
    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_one" android:contentDescription="Đốm"/>
    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_two" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_2" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_3" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_4" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_5" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_6" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_7" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_8" android:contentDescription="Đốm"/>
+   <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dom_frame_9" android:contentDescription="Đốm"/>
   </ViewFlipper>
   <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
    <ViewFlipper android:id="@+id/flash_flip" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:inAnimation="@anim/flash_in" android:outAnimation="@anim/flash_out">

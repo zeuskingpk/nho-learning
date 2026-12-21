@@ -93,7 +93,7 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  const mood=homeMood(store,daily)
  return <section className="home">
  <section className="hero dashboard winterHero">
- <DomScene {...mood}/>
+ <DomScene {...mood} focusing={store.timer?.started!=null}/>
  <div className="intro">
  {hasScore?<><button className="scorelink" onClick={settings}><Target size={18}/>Mục tiêu TOEIC</button>
  <div className="scores"><div>{plan.score??'—'}<small>Ước lượng</small></div><ArrowRight/><div>{plan.target??'—'}<small>Mục tiêu</small></div></div></>
