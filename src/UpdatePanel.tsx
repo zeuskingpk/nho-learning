@@ -55,5 +55,9 @@ export function UpdatePanel(){
  return <section className="updatePanel">
   <button type="button" disabled={busy} className="primary" onClick={run}>{pkg?'Cập nhật Android':worker?'Cập nhật và tải lại':'Kiểm tra cập nhật'}</button>
   <p role="status">{status}</p>
+  {native&&<details><summary>Chuyển từ Nhớ 1.1</summary>
+   <p>Giữ ứng dụng cũ. Trong Nhớ 1.1, mở Cài đặt và xuất toàn bộ JSON. Trên bản mới chưa có dữ liệu, chọn bản sao đó trong phần Sao lưu và khôi phục bên dưới. Sau đó nhập gói Reading cá nhân nếu cần.</p>
+   <p>Tệp sao lưu 1.1 không chứa vị trí học và đáp án lưu riêng của các bộ từ. Nếu đã bật đồng bộ ở bản cũ, hãy đồng bộ ngay ở đó trước khi kết nối bản mới với cùng kho riêng.</p>
+  </details>}
  </section>
 }
