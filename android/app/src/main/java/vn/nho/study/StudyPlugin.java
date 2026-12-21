@@ -1,6 +1,10 @@
 package vn.nho.study;
 
 import android.content.Intent;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.os.Build;
+import com.getcapacitor.JSObject;
 import android.speech.tts.TextToSpeech;
 import java.util.Locale;
 import android.app.Activity;
@@ -67,6 +71,31 @@ public class StudyPlugin extends Plugin {
         if (voice != null) voice.shutdown();
         voice = null;
         ready = false;
+    }
+
+    @PluginMethod public void pinWidget(PluginCall call) {
+        final Class<?> provider;
+        switch (call.getString("kind", "")) {
+            case "flash": provider = FlashWidget.class; break;
+            case "goals": provider = StudyWidget.class; break;
+            default: call.reject("Unknown widget"); return;
+        }
+        Activity activity = getActivity();
+        if (activity == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            call.resolve(new JSObject().put("requested", false));
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            try {
+                AppWidgetManager manager = AppWidgetManager.getInstance(activity);
+                boolean requested = manager != null && manager.isRequestPinAppWidgetSupported()
+                    && manager.requestPinAppWidget(new ComponentName(activity, provider), null, null);
+                // Android may still ask for confirmation or the user may cancel.
+                call.resolve(new JSObject().put("requested", requested));
+            } catch (RuntimeException ex) {
+                call.reject("Widget request unavailable");
+            }
+        });
     }
 
     @PluginMethod public void update(PluginCall call) {

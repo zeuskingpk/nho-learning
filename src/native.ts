@@ -5,7 +5,7 @@ import {applies} from './daily'
 import type {Store} from './db'
 import type {useDaily} from './Home'
 export const native=Capacitor.getPlatform()==='android'
-export const study=registerPlugin<{speak(o:{text:string}):Promise<void>,silence():Promise<void>,update(o:{summary:string,studied:boolean,day:string,cards:string}):Promise<void>,save(o:{name:string,mime:string,content:string}):Promise<void>}>('Study')
+export const study=registerPlugin<{pinWidget(o:{kind:"flash"|"goals"}):Promise<{requested:boolean}>,speak(o:{text:string}):Promise<void>,silence():Promise<void>,update(o:{summary:string,studied:boolean,day:string,cards:string}):Promise<void>,save(o:{name:string,mime:string,content:string}):Promise<void>}>('Study')
 export function useWidget(store:Store,{today,log,chain}:ReturnType<typeof useDaily>,ready:boolean){
  const goals=store.plan.goals.filter(g=>applies(g,today)&&g.period==='day').map(g=>log.value(g,today)).filter(r=>r.target>0)
  const studied=log.studied.has(today)
