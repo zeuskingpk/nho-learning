@@ -3,15 +3,15 @@ import type {Goal,Entry,Backup} from './schema'
 import type {Attempt} from './testsEngine'
 import {progress} from './practice'
 
-export type Period='week'|'month'|'term'
+export type Period='week'|'month'|'term'|'year'
 export function interval(period:Period,anchor:string){
  const month=Number(anchor.slice(5,7))
  const year=Number(anchor.slice(0,4))
  let start=monday(anchor),end=shift(start,6)
  if(period!=='week'){
-  const m=period==='term'?(month<=6?0:6):month-1
+  const m=period==='year'?0:period==='term'?(month<=6?0:6):month-1
   start=new Date(Date.UTC(year,m,1)).toISOString().slice(0,10)
-  end=new Date(Date.UTC(year,m+(period==='term'?6:1),0)).toISOString().slice(0,10)
+  end=new Date(Date.UTC(year,m+(period==='year'?12:period==='term'?6:1),0)).toISOString().slice(0,10)
  }
  const dates=Array.from({length:distance(start,end)+1},(_,i)=>shift(start,i))
  return {start,end,dates}

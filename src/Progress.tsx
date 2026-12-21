@@ -14,7 +14,7 @@ import {key,label} from './import'
 import type {Entry} from './schema'
 import './progress.css'
 
-const periods={week:'Tuần',month:'Tháng',term:'Học kỳ'}
+const periods={week:'Tuần',month:'Tháng',term:'Học kỳ',year:'Năm'}
 const fmt=(d:string)=>d.split('-').reverse().join('/')
 const short=(d:string)=>fmt(d).slice(0,5)
 const when=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'})
@@ -38,20 +38,21 @@ function Heat({chart,period}:{chart:ReturnType<typeof charts>[number],period:Per
  const {goal,cells,total,completed,percent}=chart
  const [hint,setHint]=useState('')
  const offset=distance(monday(cells[0].day),cells[0].day)
+ const compact=period==='term'||period==='year'
  const caption=total?completed+' / '+total+' '+(goal.period==='week'?'tuần':'ngày')+' đạt mục tiêu':goal.source==='due'?'Không có thẻ đến hạn':'Chưa có dữ liệu'
  return <section className={'heat tint '+goal.color}>
  <div className="row"><h3>{goal.name}</h3><strong>{percent===null?'—':percent+'%'}</strong></div>
  <small>{hint||caption}</small>
- {period==='term'&&<div className="termMonths" aria-hidden="true" style={{gridTemplateColumns:'repeat('+Math.ceil((cells.length+offset)/7)+',minmax(0,1fr))'}}>
- {cells.map((c,i)=>c.day.endsWith('-01')&&<span key={c.day} style={{gridColumn:Math.floor((i+offset)/7)+1}}>Th {Number(c.day.slice(5,7))}</span>)}
+ {compact&&<div className="termMonths" aria-hidden="true" style={{gridTemplateColumns:'repeat('+Math.ceil((cells.length+offset)/7)+',minmax(0,1fr))'}}>
+ {cells.map((c,i)=>c.day.endsWith('-01')&&<span key={c.day} style={{gridColumn:Math.floor((i+offset)/7)+1}}>{period==='year'?'':'Th '}{Number(c.day.slice(5,7))}</span>)}
  </div>}
- <div className={'heatgrid '+period} onMouseLeave={()=>setHint('')} aria-hidden="true">
- {period!=='term'&&days.map(d=><span key={d}>{d}</span>)}
+ <div className={'heatgrid '+(period==='year'?'term year':period)} onMouseLeave={()=>setHint('')} aria-hidden="true">
+ {!compact&&days.map(d=><span key={d}>{d}</span>)}
  {Array.from({length:offset},(_,n)=><span key={n}/>)}
  {cells.map(c=>{
   const text=fmt(c.day)+' · '+c.detail
-  return <div key={c.day} title={text} onMouseEnter={()=>setHint(text)} data-level={c.ratio<0?'none':c.ratio===0?'0':c.ratio<.5?'1':c.ratio<1?'2':'3'}>
-   {period!=='term'&&Number(c.day.slice(-2))}
+  return <div key={c.day} title={text} onMouseEnter={()=>setHint(text)} onClick={()=>setHint(text)} data-level={c.ratio<0?'none':c.ratio===0?'0':c.ratio<.5?'1':c.ratio<1?'2':'3'}>
+   {!compact&&Number(c.day.slice(-2))}
   </div>
  })}
  </div>
@@ -64,7 +65,7 @@ export function Progress({store,tests,daily,upload}:{store:Store,tests:Tests,dai
  const {today,log}=daily
  const [params,set]=useSearchParams()
  const p=params.get('period')
- const period:Period=p==='term'||p==='month'?p:'week'
+ const period:Period=p==='year'||p==='term'||p==='month'?p:'week'
  const requested=params.get('day')||''
  const anchor=/^\d{4}-\d{2}-\d{2}$/.test(requested)&&requested>='1900-01-01'&&requested<=today&&Number.isFinite(Date.parse(requested))?requested:''
  const go=(day:string)=>set({period,day:day>today?today:day},{replace:true})
@@ -88,7 +89,7 @@ export function Progress({store,tests,daily,upload}:{store:Store,tests:Tests,dai
  const saved=store.entries.filter(e=>store.favorites.includes(key(e)))
  const completed=results.filter(a=>a.finished&&a.mode!=='repair').length
  const current=range.end>=today
- const title=period==='week'?short(range.start)+' – '+fmt(range.end):period==='month'?'Tháng '+Number(range.start.slice(5,7))+'/'+range.start.slice(0,4):'Tháng '+Number(range.start.slice(5,7))+'–'+Number(range.end.slice(5,7))+'/'+range.start.slice(0,4)
+ const title=period==='year'?'Năm '+range.start.slice(0,4):period==='week'?short(range.start)+' – '+fmt(range.end):period==='month'?'Tháng '+Number(range.start.slice(5,7))+'/'+range.start.slice(0,4):'Tháng '+Number(range.start.slice(5,7))+'–'+Number(range.end.slice(5,7))+'/'+range.start.slice(0,4)
  return <section className="statsPage">
  <div className="periodBar">
  <div className="chips">{(Object.keys(periods) as Period[]).map(k=><button key={k} aria-pressed={k===period} onClick={()=>choose(k)}>{periods[k]}</button>)}</div>

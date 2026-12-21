@@ -8,10 +8,10 @@ import {progress} from './practice'
 import {key} from './import'
 import {subjects} from './Focus'
 import './home.css'
-import {Planner} from './Planner'
+import {DayBook} from './DayBook'
 import {resumeLink,type Tests} from './Toeic'
 
-const sources={words:'Từ mới hoàn tất L3',due:'Thẻ đến hạn theo lịch',reviews:'Thẻ đã ôn',toeic:'Câu TOEIC đã làm',focus:'Phút tập trung',manual:'Nhập tay ngoài ứng dụng'}
+const sources={words:'Từ mới hoàn tất L3',due:'Thẻ đến hạn theo lịch',reviews:'Thẻ đã ôn',toeic:'Câu TOEIC đã làm',focus:'Phút tập trung',manual:'Thói quen tự ghi nhận'}
 const icons={words:BookOpen,due:Layers,reviews:RotateCcw,toeic:Headphones,focus:Clock3,manual:NotebookPen}
 const colors={orange:'Cam',green:'Xanh lá',blue:'Xanh dương',purple:'Tím',rose:'Hồng',gold:'Vàng'}
 const units={words:'từ',due:'thẻ',reviews:'thẻ',toeic:'câu',focus:'phút',manual:'lần'}
@@ -64,6 +64,7 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  const start=monday(date)
  const plan=store.plan
  const goals=plan.goals.filter(g=>applies(g,date))
+ const [compact,compactView]=useState(false)
  const [goal,edit]=useState<Goal>()
  const [adding,add]=useState(false)
  const [version,bump]=useState(0)
@@ -117,9 +118,12 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  <button aria-label="Tuần sau" onClick={()=>select(shift(date,7))}><ChevronRight/></button>
  </div>
  {date!==today&&<button className="backtoday" onClick={()=>select('')}>Về hôm nay · {stamp(today)}</button>}
- <div className="daygrid"><div>
- <div className="row"><h2>{date===today?'Mục tiêu hằng ngày':'Mục tiêu · '+stamp(date)+'/'+date.slice(0,4)}</h2>
+ <DayBook store={store} today={today} date={date} select={d=>select(d===today?'':d)}>
+ <div className={compact?"daygrid quickMode":"daygrid"}><div>
+ <div className="row"><h2>{date===today?'Thói quen & mục tiêu':'Mục tiêu · '+stamp(date)+'/'+date.slice(0,4)}</h2>
  {date===today&&<button className="addGoal" aria-label="Tạo mục tiêu" onClick={()=>open()}>Tạo mới</button>}</div>
+ <button className="compactToggle" aria-pressed={compact} onClick={()=>compactView(!compact)}>{compact?'Xem đầy đủ':'Ghi nhanh'}</button>
+ {compact&&<small>Nhấn +1 cho thói quen nhập tay. Chạm tên để ghi số khác. Mục tự động lấy từ hoạt động học.</small>}
  {!goals.length&&<p>Chưa có mục tiêu cho ngày này.</p>}
  {goals.map(g=>{
   const {count,target,done}=log.value(g,date)
@@ -130,13 +134,13 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
   const Icon=icons[g.source]
   return <div className={'goal tint '+g.color} key={g.id}>
    <progress aria-label={g.name} value={Math.min(count,target)} max={target||1}/>
-   <button disabled={date!==today} aria-label={'Sửa '+g.name} className="goalbody" onClick={()=>open(g)}>
+   <button disabled={date!==today} aria-label={(compact&&g.source==='manual'?'Ghi nhận ':'Sửa ')+g.name} className="goalbody" onClick={()=>open(g,compact&&g.source==='manual')}>
    <span className="symbol"><Icon size={21}/></span>
    <span className="goalname">{g.name}<small>{g.source==='manual'?'Nhập tay':g.subject||'Tự động'} · {g.period==='week'?'tuần':'ngày'}</small></span>
    <span className="amount">{target?count+' / '+target:'Chưa đến hạn'}<small>{target?g.unit:''}</small></span>
    <span className="littlefire" title={chain+(g.period==='week'?' tuần':' ngày')}>{done?<Check size={16}/>:<Flame size={16}/>}{chain}</span>
    </button>
-   {g.source==='manual'&&date===today&&<button aria-label={'Cộng '+g.name} onClick={()=>open(g,true)}><Plus size={20}/></button>}
+   {g.source==='manual'&&date===today&&<button aria-label={'Cộng '+g.name} onClick={()=>compact?manual(g.id,1).catch(()=>warn('Chưa lưu được hoạt động.')):open(g,true)}>{compact?'+1':<Plus size={20}/>}</button>}
   </div>
  })}
  </div>
@@ -147,7 +151,8 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
  {wrong>0&&!dueErrors&&<Link className="outline" to="/toeic?part=errors">{hard?'Sổ lỗi TOEIC':'Ôn ngay'} <ArrowRight size={17}/></Link>}
  </section>
  </div>
- <Planner store={store} date={date} select={d=>select(d===today?'':d)}/>
+ {error&&compact&&<p role="alert">{error}</p>}
+ </DayBook>
  <dialog ref={dialog} aria-labelledby="goal-title">
  <div className="row"><h2 id="goal-title">{adding?'Ghi nhận hoạt động':goal?'Sửa mục tiêu':'Tạo mục tiêu'}</h2><button aria-label="Đóng" onClick={close}><X/></button></div>
  {adding&&goal?<form key={version} onSubmit={async e=>{

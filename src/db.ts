@@ -1,3 +1,5 @@
+import {itemModel,organizerModel,type Item} from './organizer'
+import {shift} from './daily'
 import {validateArchive,checkedReading,readingKey,type Reading} from './reading'
 import {progressFile,type ProgressFile} from './progressMerge'
 import {native,study} from './native'
@@ -36,15 +38,29 @@ async function preferences(){
  const p=await db.meta.get('plan'),t=await db.meta.get('timer')
  return {plan:p?planModel.parse(JSON.parse(p.value)):defaults,timer:t?timerModel.parse(JSON.parse(t.value)):undefined}
 }
+async function organizer(){
+ return organizerModel.parse((await db.meta.where('id').startsWith('organizer:').toArray()).map(r=>JSON.parse(r.value)))
+}
+export function writeItem(item:Item,remove=false){
+ return db.transaction('rw',db.meta,async()=>{
+  await mark()
+  const id='organizer:'+item.id
+  if(remove)await db.meta.delete(id)
+  else await db.meta.put({id,value:JSON.stringify(itemModel.parse(item))})
+ })
+}
 async function slots(){
  return (await db.meta.where('id').startsWith('slot:').toArray()).map(m=>slotModel.parse(JSON.parse(m.value)))
 }
-export function saveSlot(slot:Slot,remove=false){
+export function saveSlot(slot:Slot,remove=false,weeks=1){
  return db.transaction('rw',db.meta,async()=>{
   await mark()
   const id='slot:'+slot.id
   if(remove)await db.meta.delete(id)
-  else await db.meta.put({id,value:JSON.stringify(slotModel.parse(slot))})
+  else for(let i=0;i<weeks;i++){
+   const s=slotModel.parse({...slot,id:i?crypto.randomUUID():slot.id,day:shift(slot.day,7*i)})
+   await db.meta.put({id:'slot:'+s.id,value:JSON.stringify(s)})
+  }
  })
 }
 async function mark(){
@@ -90,14 +106,14 @@ async function readLimits(){
 }
 async function read(){
  return db.transaction('r',db.tables,async()=>({
-   ...await preferences(),slots:await slots(),favorites:await readFavorites(),entries:await db.entries.toArray(), decks:await db.decks.toArray(),events:await db.events.toArray(),limits:await readLimits(),
+   ...await preferences(),organizer:await organizer(),slots:await slots(),favorites:await readFavorites(),entries:await db.entries.toArray(), decks:await db.decks.toArray(),events:await db.events.toArray(),limits:await readLimits(),
    since:(await db.meta.get('since'))?.value,last:(await db.meta.get('last'))?.value
  }))
 }
 export type Store=Awaited<ReturnType<typeof read>>
 export function useLibrary(){
  const [ready,setReady]=useState(false)
- const [state,set]=useState<Store>({slots:[],plan:defaults,favorites:[],timer:undefined,decks:[],entries:[],events:[],limits:[],since:undefined,last:undefined})
+ const [state,set]=useState<Store>({organizer:[],slots:[],plan:defaults,favorites:[],timer:undefined,decks:[],entries:[],events:[],limits:[],since:undefined,last:undefined})
  const [failed,fail]=useState(false)
  useEffect(()=>{
   const sub=liveQuery(read).subscribe({next:value=>{set(value);setReady(true)},error:()=>fail(true)})
@@ -140,7 +156,7 @@ export async function snapshotAll(theme:string){
 }
 const prefix='nho:anna:v1:'
 const resume='nho:course:resume'
-type Extra={archive?:string,course?:Reading,progress:ProgressFile}
+type Extra={organizer?:Item[],archive?:string,course?:Reading,progress:ProgressFile}
 export async function readBackup(value:unknown):Promise<{data:Backup,extra?:Extra}>{
  if(!value||typeof value!=='object'||!('schema' in value)||value.schema!=='nho.backup.v2')return {data:checkBackup(value)}
  const v=value as Record<string,unknown>
@@ -149,7 +165,7 @@ export async function readBackup(value:unknown):Promise<{data:Backup,extra?:Extr
  if(progress.events.length)throw Error('Sai vị trí lịch sử.')
  const course=v.course==null?undefined:await checkedReading(v.course)
  const archive=v.archive==null?undefined:await validateArchive(String(v.archive))
- return {data,extra:{progress,course,archive}}
+ return {data,extra:{progress,course,archive,organizer:organizerModel.optional().parse(v.organizer)}}
 }
 export async function exportAll(theme:string){
  if(await db.meta.get('timer'))throw Error('Hãy kết thúc phiên tập trung trước khi sao lưu đầy đủ.')
@@ -159,7 +175,7 @@ export async function exportAll(theme:string){
  const quizzes=Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>[k.slice(prefix.length),JSON.parse(localStorage.getItem(k)!)]))
  const progress=progressFile.parse({version:1,events:[],mark:mark?JSON.parse(mark):undefined,quizzes})
  const archive=(await db.meta.get('study:archive'))?.value
- const payload={schema:'nho.backup.v2',data,progress,archive,course:course?await checkedReading(JSON.parse(course.value)):null}
+ const payload={schema:'nho.backup.v2',organizer:await organizer(),data,progress,archive,course:course?await checkedReading(JSON.parse(course.value)):null}
  await download('nho-'+at.replace(/[:.]/g,'-')+'.json',JSON.stringify(payload))
  await db.meta.put({id:'last',value:at})
 }
@@ -190,7 +206,9 @@ export async function restore(b:Backup,extra?:Extra){
     if(!old)await db.events.add(e)
     else if(JSON.stringify(old.test)!==JSON.stringify(e.test)||old.amount!==e.amount||old.subject!==e.subject||old.at!==e.at||old.action!==e.action||old.itemId!==e.itemId||JSON.stringify(old.study)!==JSON.stringify(e.study))throw Error('Lịch sử xung đột. Đã hủy khôi phục.')
   }
+  const personal=extra?.organizer??await organizer()
   await db.meta.clear()
+  for(const item of personal)await db.meta.add({id:'organizer:'+item.id,value:JSON.stringify(item)})
   if(archive)await db.meta.add(archive)
   else if(extra?.archive)await db.meta.add({id:'study:archive',value:extra.archive})
   if(existing)await db.meta.add(existing)
@@ -212,8 +230,8 @@ export async function restore(b:Backup,extra?:Extra){
   throw error
  }
 }
-export function due(state:Pick<Store,'decks'|'entries'|'since'|'last'>&Partial<Pick<Store,'events'|'plan'|'slots'>>){
+export function due(state:Pick<Store,'decks'|'entries'|'since'|'last'>&Partial<Pick<Store,'events'|'plan'|'slots'|'organizer'>>){
  const date=state.last||state.since
- return !!date&&!!(state.entries.length||state.decks.length||state.events?.length||state.slots?.length||state.plan&&state.plan!==defaults)&&
+ return !!date&&!!(state.entries.length||state.decks.length||state.events?.length||state.slots?.length||state.organizer?.length||state.plan&&state.plan!==defaults)&&
  Date.parse(vietnamDate(new Date()))-Date.parse(vietnamDate(new Date(date)))>=7*86400000
 }
