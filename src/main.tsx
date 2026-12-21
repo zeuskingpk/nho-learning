@@ -1,4 +1,5 @@
 import {ReadingPanel} from './ReadingPanel'
+import {UpdatePanel} from './UpdatePanel'
 import {AutoPanel,SyncState} from './AutoPanel'
 import {useAutoSync,syncNow} from './autoSync'
 import {Course,useCourse} from './Course'
@@ -172,6 +173,7 @@ function App(){
         <button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button>
       </div>
       {panel==='settings'?<>
+        <UpdatePanel/>
         <ReadingPanel key={'reading'+session} theme={theme} installed={!!course} close={()=>{dialog.current?.close();navigate('/lo-trinh')}}/>
         <AutoPanel key={"cloud"+session}/>
         <Exam key={'exam'+session+JSON.stringify(store.plan)} store={store} done={()=>{tell('Đã lưu mục tiêu TOEIC.');dialog.current?.close()}}/>

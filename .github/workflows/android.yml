@@ -1,5 +1,11 @@
 name: Android APK
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: Build a signed update artifact (does not publish)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -18,9 +24,36 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run android
-      - run: cd android && bash gradlew assembleDebug
+      - if: ${{ !inputs.signed }}
+        run: cd android && bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.signed }}
         with:
           name: Nho-Android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Build signed APK with the existing release key
+        if: inputs.signed
+        env:
+          KEYSTORE: ${{ secrets.NHO_KEYSTORE_BASE64 }}
+          NHO_STORE_PASSWORD: ${{ secrets.NHO_STORE_PASSWORD }}
+          NHO_KEY_ALIAS: ${{ secrets.NHO_KEY_ALIAS }}
+          NHO_KEY_PASSWORD: ${{ secrets.NHO_KEY_PASSWORD }}
+        run: |
+          set -eu
+          : "${KEYSTORE:?Missing signing key}" "${NHO_STORE_PASSWORD:?}" "${NHO_KEY_ALIAS:?}" "${NHO_KEY_PASSWORD:?}"
+          export NHO_STORE_FILE="$RUNNER_TEMP/nho.jks"
+          trap 'rm -f "$NHO_STORE_FILE"' EXIT
+          umask 077
+          printf '%s' "$KEYSTORE" | base64 --decode > "$NHO_STORE_FILE"
+          cd android
+          bash gradlew --no-daemon assembleRelease
+          code=$(awk '/^ *versionCode [0-9]+$/ {print $2}' app/build.gradle)
+          test -n "$code"
+          cp app/build/outputs/apk/release/app-release.apk "../Nho-Android-$code.apk"
+      - uses: actions/upload-artifact@v4
+        if: inputs.signed
+        with:
+          name: Nho-Android-signed
+          path: Nho-Android-*.apk
           if-no-files-found: error

@@ -16,7 +16,7 @@ export default defineConfig(({mode})=>({
     }
   }, react(), VitePWA({
     disable: mode==='android',
-    registerType: 'autoUpdate',
+    registerType: 'prompt',
     injectRegister: 'script',
     manifest: {
       name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', short_name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', lang: 'vi', start_url: './', scope: './',
