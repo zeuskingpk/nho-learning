@@ -17,6 +17,8 @@ public class StudyWidget extends AppWidgetProvider {
 
     @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         RemoteViews view = new RemoteViews(context.getPackageName(), R.layout.study_widget);
+        boolean studied = FlashWidget.today().equals(context.getSharedPreferences("nho", 0).getString("flameDay",""));
+        view.setImageViewResource(R.id.goal_flame, studied ? R.drawable.dom_awake : R.drawable.dom_rest);
         view.setTextViewText(R.id.summary, context.getSharedPreferences("nho", 0)
             .getString("summary", "Mở Nhớ để cập nhật mục tiêu"));
         PendingIntent launch = PendingIntent.getActivity(context, 0,

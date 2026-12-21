@@ -3,10 +3,10 @@
  android:padding="10dp" android:background="@drawable/widget_bg"
  android:layout_width="match_parent" android:layout_height="match_parent">
  <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
- <ImageView android:layout_width="26dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:src="@drawable/dom_one" android:contentDescription="Đốm"/>
- <TextView android:text="Nhớ  ·  Hôm nay" android:textStyle="bold" android:textSize="16sp" android:textColor="#87401F"
+ <ImageView android:id="@+id/goal_flame" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginEnd="6dp" android:src="@drawable/dom_rest" android:contentDescription="Đốm"/>
+ <TextView android:text="Nhớ  ·  Hôm nay" android:textStyle="bold" android:textSize="16sp" android:textColor="#FFD378"
  android:layout_width="match_parent" android:layout_height="wrap_content"/>
  </LinearLayout>
- <TextView android:id="@+id/summary" android:layout_marginTop="4dp" android:textColor="#41291E"
+ <TextView android:id="@+id/summary" android:layout_marginTop="4dp" android:textColor="#FFF7E9"
  android:textSize="14sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 </LinearLayout>

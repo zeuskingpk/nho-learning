@@ -15,14 +15,14 @@
   <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
    <ViewFlipper android:id="@+id/flash_flip" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:inAnimation="@anim/flash_in" android:outAnimation="@anim/flash_out">
    <TextView android:id="@+id/flash_face" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="#FFF7E0" android:textStyle="bold" android:textSize="20sp" android:maxLines="3" android:ellipsize="end" android:text="Từ hôm nay"/>
-   <TextView android:id="@+id/flash_back" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="#AFF6DA" android:textStyle="bold" android:textSize="20sp" android:maxLines="3" android:ellipsize="end" android:text="Nghĩa"/>
+   <TextView android:id="@+id/flash_back" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="#FFD079" android:textStyle="bold" android:textSize="20sp" android:maxLines="3" android:ellipsize="end" android:text="Nghĩa"/>
    </ViewFlipper>
-   <TextView android:id="@+id/flash_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:gravity="center" android:textColor="#F8D590" android:text="Mở Nhớ để học"/>
+   <TextView android:id="@+id/flash_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:gravity="center" android:textColor="#FFDDA3" android:text="Mở Nhớ để học"/>
   </LinearLayout>
  </LinearLayout>
  <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center" android:orientation="horizontal">
-  <TextView android:id="@+id/flash_prev" android:text="‹" android:contentDescription="Thẻ trước" android:layout_width="50dp" android:layout_height="match_parent" android:gravity="center" android:textSize="28sp" android:textColor="#FFE4A5"/>
+  <TextView android:id="@+id/flash_prev" android:text="‹" android:contentDescription="Thẻ trước" android:layout_width="50dp" android:layout_height="match_parent" android:gravity="center" android:textSize="28sp" android:textColor="#FFCE72"/>
   <TextView android:id="@+id/flash_more" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:textSize="13sp" android:textColor="#FFFFFF" android:text="Nhớ"/>
-  <TextView android:id="@+id/flash_next" android:text="›" android:contentDescription="Thẻ tiếp" android:layout_width="50dp" android:layout_height="match_parent" android:gravity="center" android:textSize="28sp" android:textColor="#FFE4A5"/>
+  <TextView android:id="@+id/flash_next" android:text="›" android:contentDescription="Thẻ tiếp" android:layout_width="50dp" android:layout_height="match_parent" android:gravity="center" android:textSize="28sp" android:textColor="#FFCE72"/>
  </LinearLayout>
 </LinearLayout>

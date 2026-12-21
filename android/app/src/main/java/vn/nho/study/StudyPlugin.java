@@ -71,6 +71,7 @@ public class StudyPlugin extends Plugin {
 
     @PluginMethod public void update(PluginCall call) {
         getContext().getSharedPreferences("nho", 0).edit()
+            .putString("flameDay", call.getBoolean("studied", false) ? call.getString("day","") : "")
             .putString("summary", call.getString("summary", "")).apply();
         StudyWidget.refresh(getContext());
         FlashWidget.sync(getContext(),call.getString("day",""),call.getString("cards","[]"));

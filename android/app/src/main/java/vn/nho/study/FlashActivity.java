@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.*;
 import android.widget.*;
 import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
+
 
 public class FlashActivity extends Activity {
     TextView face,hint;
@@ -17,6 +17,8 @@ public class FlashActivity extends Activity {
     Button control(String label,Runnable task){
         Button b=new Button(this);
         b.setText(label); b.setAllCaps(false);
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffffc467));
+        b.setTextColor(0xff411320);
         b.setOnClickListener(v->task.run());
         return b;
     }
@@ -26,9 +28,7 @@ public class FlashActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(14),dp(14),dp(14),dp(14));
-        GradientDrawable bg=new GradientDrawable();
-        bg.setColor(Color.rgb(34,18,40)); bg.setCornerRadius(dp(22));
-        box.setBackground(bg);
+        box.setBackgroundResource(R.drawable.flash_bg);
         pet=new ImageView(this);
         pet.setImageResource(R.drawable.dom_camp);
         box.addView(pet,dp(100),dp(100));
@@ -63,6 +63,7 @@ public class FlashActivity extends Activity {
         android.graphics.drawable.AnimationDrawable flame=(android.graphics.drawable.AnimationDrawable)pet.getDrawable();
         if(d.ended()) flame.start(); else flame.stop();
         hint.setText(d.ended()?d.hint():(d.index+1)+"/"+d.cards.length()+" · "+d.hint()+"\nVuốt trái hoặc phải để đổi thẻ");
+        face.setTextColor(d.back?0xffffd079:0xfffff7e9);
         face.setText(d.face());face.setTextSize(d.face().length()>40?21:30);
         ((ScrollView)face.getParent()).scrollTo(0,0);
         prev.setEnabled(d.index>0);next.setEnabled(!d.ended());
