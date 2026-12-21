@@ -16,6 +16,7 @@ import { House, Route as RouteIcon, Layers, Headphones, LibraryBig, ChartNoAxesC
 import '@fontsource-variable/manrope'
 import './style.css'
 import './library.css'
+import './fire.css'
 import {useLibrary,due,type Store} from './db'
 import {Importer,BackupPanel} from './Transfer'
 import {Decks} from './Decks'

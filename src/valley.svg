@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" preserveAspectRatio="none">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#34142e"/><stop offset=".34" stop-color="#a5333c"/><stop offset=".58" stop-color="#ff7131"/><stop offset=".74" stop-color="#ffd575"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#240f1d"/><stop offset=".31" stop-color="#36101de8"/><stop offset=".68" stop-color="#59101a00"/></linearGradient>
+<path id="fir" d="M0 0V-10L-23 -7L-10 -30L-18 -26L-7 -51L-13 -48L0 -100L13 -48L7 -51L18 -26L10 -30L23 -7L3 -10V0Z"/>
+</defs>
+<path fill="url(#dusk)" d="M0 0H1000V260H0Z"/>
+<path fill="#ffaf65" opacity=".45" d="M310 114Q360 107 419 109L516 112ZM480 90Q515 84 573 88L619 91ZM820 98Q901 85 922 91L1000 84V98Z"/>
+<path fill="#b13937" d="M0 142L320 105L395 132L455 108L510 132L594 103L678 151L718 145L776 167L865 121L884 130L952 85L1000 119V260H0Z"/>
+<path fill="#ff8550" d="M592 103l-43 37 30-12 8 5 5-10 21 6 16-1ZM952 85l-29 38 32-19 24 11Z"/>
+<path fill="#792337" d="M0 120L360 104L450 127L520 163L568 148L682 191L803 182L950 125L1000 115V260H0Z"/>
+<path fill="#471729" d="M0 134Q291 72 540 169T1000 135V260H0Z"/>
+<g fill="#2a1121">
+<use href="#fir" transform="translate(360 174) scale(0.37)"/>
+<use href="#fir" transform="translate(384 180) scale(0.43)"/>
+<use href="#fir" transform="translate(408 187) scale(0.51)"/>
+<use href="#fir" transform="translate(432 192) scale(0.54)"/>
+<use href="#fir" transform="translate(456 197) scale(0.50)"/>
+<use href="#fir" transform="translate(480 202) scale(0.40)"/>
+<use href="#fir" transform="translate(504 206) scale(0.31)"/>
+<use href="#fir" transform="translate(528 210) scale(0.28)"/>
+<use href="#fir" transform="translate(552 213) scale(0.33)"/>
+<use href="#fir" transform="translate(576 216) scale(0.41)"/>
+<use href="#fir" transform="translate(600 218) scale(0.46)"/>
+<use href="#fir" transform="translate(624 220) scale(0.44)"/>
+<use href="#fir" transform="translate(648 222) scale(0.35)"/>
+<use href="#fir" transform="translate(672 223) scale(0.25)"/>
+<use href="#fir" transform="translate(696 223) scale(0.20)"/>
+<use href="#fir" transform="translate(720 223) scale(0.23)"/>
+<use href="#fir" transform="translate(744 222) scale(0.31)"/>
+<use href="#fir" transform="translate(768 221) scale(0.39)"/>
+<use href="#fir" transform="translate(792 220) scale(0.41)"/>
+<use href="#fir" transform="translate(816 218) scale(0.36)"/>
+<use href="#fir" transform="translate(840 215) scale(0.28)"/>
+<use href="#fir" transform="translate(864 212) scale(0.23)"/>
+<use href="#fir" transform="translate(888 209) scale(0.27)"/>
+<use href="#fir" transform="translate(912 205) scale(0.47)"/>
+<use href="#fir" transform="translate(936 201) scale(0.78)"/>
+<use href="#fir" transform="translate(960 196) scale(1.03)"/>
+<use href="#fir" transform="translate(984 190) scale(1.21)"/>
+<use href="#fir" transform="translate(1008 185) scale(1.35)"/>
+<use href="#fir" transform="translate(1032 178) scale(1.50)"/></g>
+<path fill="#2a1121" d="M0 173Q315 124 501 183Q715 228 1000 169V260H0Z"/>
+<path fill="#1d0d17" d="M0 218Q492 180 664 211Q880 214 1000 199V260H0Z"/>
+<path fill="url(#veil)" d="M0 0H1000V260H0Z"/>
+</svg>

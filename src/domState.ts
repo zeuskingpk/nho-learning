@@ -22,6 +22,10 @@ export function homeMood(store:Store,{today,log,chain}:ReturnType<typeof useDail
  const done=tasks.filter(i=>i.done).length
  const logs=goals.filter(g=>g.done).length
  const message=(state:number,text:string)=>({state,text,logs})
+ if(!log.studied.has(today)){
+  const reminder=store.slots.some(s=>s.day===today&&Math.abs(time-mins(s.time))<6)
+  return message(0,reminder?'Đến giờ học rồi bạn ơi!':time>=900?'Lửa nhỏ rồi, ôn một thẻ nhé?':'Đánh thức tớ bằng một thẻ nhé!')
+ }
  if(store.timer?.started!=null)return message(4,'Tớ đang tập trung cùng bạn.')
  if(store.slots.some(s=>s.day===today&&Math.abs(time-mins(s.time))<6))return message(8,'Đến giờ học rồi bạn ơi!')
  if(goals.length&&logs===goals.length&&done===tasks.length){
@@ -34,6 +38,5 @@ export function homeMood(store:Store,{today,log,chain}:ReturnType<typeof useDail
  }
  if(chain>=7&&log.active.has(today))return message(9,'Giữ lửa '+chain+' ngày liên tiếp!')
  if(done||logs)return message(6,'Thêm một bước rồi, cố lên!')
- if(log.active.has(today))return message(4,'Cùng học tiếp nhé!')
- return message(0,time>=900?'Lửa nhỏ rồi, ôn một thẻ nhé?':'Đánh thức tớ bằng một thẻ nhé!')
+ return message(4,'Cùng học tiếp nhé!')
 }

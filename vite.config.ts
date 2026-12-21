@@ -20,7 +20,7 @@ export default defineConfig(({mode})=>({
     injectRegister: 'script',
     manifest: {
       name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', short_name: 'NhÃƒÂ¡Ã‚Â»Ã¢â‚¬Âº', lang: 'vi', start_url: './', scope: './',
-      display: 'standalone', theme_color: '#804325', background_color: '#fffaf3',
+      display: 'standalone', theme_color: '#922b18', background_color: '#fff7ee',
       icons: [192, 512].map(size => ({
         src: size + '.png', sizes: size + 'x' + size, type: 'image/png'
       }))

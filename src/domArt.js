@@ -51,7 +51,7 @@ function bulb(t){
  line('M-10 21 H11 M-7 29 H7',6);line('M-5 15 L-10 -3 L0 3 L11 -4 L5 15',3,'#e88e18')
 }
 const palette=[
- ['#7599b3','#86c1ce','#efe2c0'],['#fa1750','#fc6385','#ffc0bc'],['#146681','#3ba6bc','#a7e6e4'],['#ef0037','#ff5234','#ff9672'],['#ff273a','#ff922e','#ffe893'],['#f24d31','#ffae38','#ffebaa'],['#f81058','#ff6290','#ffbdc4'],['#ff3024','#ffaf1d','#fff2a0'],['#ff2543','#ff824a','#ffdc8b'],['#ed0139','#ff781f','#ffd761'],['#f90030','#ff8622','#ffed65'],['#ef8669','#ffb289','#ffedc9'],['#fb133b','#ff7610','#fff182']]
+ ['#ff260d','#ff8914','#fff1ae'],['#fa1750','#fc6385','#ffc0bc'],['#146681','#3ba6bc','#a7e6e4'],['#ef0037','#ff5234','#ff9672'],['#ff273a','#ff922e','#ffe893'],['#f24d31','#ffae38','#ffebaa'],['#f81058','#ff6290','#ffbdc4'],['#ff3024','#ffaf1d','#fff2a0'],['#ff2543','#ff824a','#ffdc8b'],['#ed0139','#ff781f','#ffd761'],['#f90030','#ff8622','#ffed65'],['#ef8669','#ffb289','#ffedc9'],['#fb133b','#ff7610','#fff182']]
 palette.push(palette[12],palette[4],palette[7],palette[12],palette[6])
 
 // Paired contour drawings from hearth to crest. Each half has five cubic segments.
@@ -268,25 +268,26 @@ function pose(id,t,pop,pet,bite,eating,chew,lift){
  if([7,10,12].includes(id))for(let j=0;j<4;j++)star((j%2?-1:1)*(100+25*sin(j*5)),j<2?-101:-67,9+4*sin(t*5+j),.3*s)
 }
 
-function scene(t,burst){
- c.fillStyle=grad(0,540,'#09091c','#23132d','#421e32');c.fillRect(0,0,680,540)
- for(let j=0;j<76;j++){
- let x=rnd(j)*680,y=rnd(j+99)*360,r=.45+1.05*rnd(j+15)
- c.globalAlpha=.45+.28*sin(t*1.9+j);E(x,y,r,r,'#ffebcd')
- if(j%13===0)line('M'+(x-4)+' '+y+' h8 M'+x+' '+(y-4)+' v8',1,'#fff4cd')
+function scene(t,burst,id){
+ const resting=id===0
+ c.save()
+ c.globalAlpha=(resting?.52:.7)+.06*sin(4*t)+.16*burst
+ glow(340,328,215+70*burst,'#ff4806')
+ G(340,439,0,()=>glow(0,0,246,'#ff6515'),1,.23)
+ c.restore()
+ if(id!==14&&id!==11){
+  E(340,451,150,16,'#230d17aa')
+  G(335,428,.13,()=>log(0,0,0,1.63),-1,1)
+  log(344,435,-.12,1.68)
+  G(340,412,0,()=>glow(0,0,105,'#ff9b19'),1,.35)
  }
- c.globalAlpha=1
- for(let i=0;i<2;i++){
- let col=i?'#100e20':'#211329'
- for(let j=0;j<20;j++){
- let x=j*37+8*i,h=35+abs(x-340)*(.25+.44*rnd(j+20*i))+(1-i)*55
- G(x,425,0,()=>shape('M0 -100 L-19 -54 L-10 -58 L-25 -30 L-13 -34 L-32 0 H32 L13 -34 L24 -30 L10 -58 L18 -54Z',col,null),h/137,h/100)
- }}
- shape('M0 389 Q340 364 680 389 V540 H0Z',grad(370,540,'#191022','#090917'),null)
- c.save();c.globalAlpha=.31+.44*burst
- glow(340,314,240+105*burst,'#ff370a')
- G(340,423,0,()=>glow(0,0,235+60*burst,'#ff7120'),1,.17);c.restore()
- for(let j=0;j<12;j++)E(110+460*rnd(j+30),407+48*rnd(j+20),4+18*rnd(j),1,'#ff916225')
+ for(let j=0;j<22;j++){
+  const u=fract(t*(.15+.18*rnd(j))+rnd(j+90))
+  const x=340+(j%2?-1:1)*(74+u*160*rnd(j+27))+18*sin(7*u+j)
+  c.save();c.globalAlpha=sin(PI*u)*.88
+  E(x,424-u*(250+142*rnd(j+1)),1.6+2*rnd(j),3+5*rnd(j+5),j%3?'#ff9e28':'#fff1ab',null,1,.54*sin(j+4*u))
+  c.restore()
+ }
 }
 function embers(t,delay,h,power){
  for(let j=0;j<42;j++){
@@ -338,7 +339,7 @@ function draw(id,t,dt=-1,n=20,pat=-1,clean=false,total=20){
   tilt*=1-burst
  }
  if(pet){y-=24*abs(sin(pat*7));tilt+=.12*sin(pat*10)}
- if(!clean)scene(t,burst)
+ if(!clean)scene(t,burst,id)
  G(0,0,0,()=>{
  if(!clean){
   E(340,422,130-(316-y)*.45,12,'#75382020');E(340,419,92,7,'#672a271c')

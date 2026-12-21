@@ -1,0 +1,62 @@
+/* Copper, ember and cream. Keep semantic answer colours independent. */
+:root{
+ --paper:#fff8f1;--surface:#fffefb;--side:#ffefdf;--ink:#391723;--muted:#74504c;
+ --line:#efd8c8;--accent:#a12e14;--active:#ffdfc6;--sky:#ffe6ce;--focus:#c73810;
+ --cta:#b43213;--spark:#f35418;--halo:#ff9b4321;--shadow:#8b260b12;
+}
+:root[data-theme=dark]{
+ --paper:#180f16;--surface:#291920;--side:#21131a;--ink:#fff2df;--muted:#e2bdb1;
+ --line:#543038;--accent:#ffae68;--active:#58252a;--sky:#4a2222;--focus:#ffca6b;
+ --spark:#ff7636;--halo:#ff551514;--shadow:#0a03064d;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --paper:#180f16;--surface:#291920;--side:#21131a;--ink:#fff2df;--muted:#e2bdb1;
+ --line:#543038;--accent:#ffae68;--active:#58252a;--sky:#4a2222;--focus:#ffca6b;
+ --spark:#ff7636;--halo:#ff551514;--shadow:#0a03064d;
+}}
+body{background:radial-gradient(ellipse 84vw 440px at 88% 0,var(--halo),transparent 80%),var(--paper);background-repeat:no-repeat;min-height:100vh;accent-color:var(--cta)}
+header .streak,.littlefire{color:var(--accent)}
+header .streak svg,.littlefire svg{fill:var(--spark);stroke:var(--accent)}
+.actions button{background:var(--surface)}
+.actions button:hover{background:var(--active)}
+.brand img{filter:drop-shadow(0 4px 7px var(--shadow))}
+body .primary:not(:disabled),.home .week button[aria-pressed=true]{
+ background:linear-gradient(115deg,#c43d10,#ab2021);color:white;
+ box-shadow:0 4px 12px var(--shadow),inset 0 1px #ffb35155
+}
+body .primary:not(:disabled):hover{background:#96240e}
+.home .week button[aria-pressed=true]{color:white}
+@media(min-width:841px){
+ aside{background:radial-gradient(ellipse 130% 25% at 0 100%,var(--halo),transparent),var(--side)}
+ nav a.active{background:linear-gradient(100deg,#c63910,#a72125);color:white;box-shadow:0 5px 14px var(--shadow)}
+ nav a.active svg{color:#ffecb5}
+}
+@media(max-width:840px){
+ nav{box-shadow:0 -5px 22px var(--shadow)}
+ nav a.active svg{background:linear-gradient(110deg,#c63910,#a72125);color:white}
+}
+.home .hero.winterHero{
+ background:#34142e url('./valley.svg') center/100% 100% no-repeat;
+ box-shadow:0 8px 24px var(--shadow);min-height:255px
+}
+.home .hero.winterHero:before{
+ background:radial-gradient(circle at 57% 32%,#fff1aa 0 25px,#ffbc4973 26px,transparent 76px),
+ radial-gradient(1.7px 1.7px at 38% 25%,#ffd38a,transparent),radial-gradient(2px 2px at 51% 23%,#ffd592,transparent),radial-gradient(2px 2px at 48% 69%,#ffc795,transparent),radial-gradient(2px 2px at 65% 19%,#fff5cb,transparent)
+}
+.home .winterHero .studyLaunch .primary:not(:disabled){
+ background:linear-gradient(120deg,#ffec92,#ffad3b);color:#451618;
+ box-shadow:0 4px 18px #fa4d1638,inset 0 1px #fff9cb
+}
+.home .winterHero .studyLaunch .primary:not(:disabled):hover{background:#ffdb79}
+.home .winterHero .domScene canvas{
+ width:100%;height:calc(100% - 24px);max-height:none;max-width:none;object-position:center bottom;mask-image:none;right:0
+}
+.home .domScene span{top:12px;left:50%;right:auto;width:max-content;max-width:94%;transform:translateX(-50%);text-shadow:0 1px 5px #170913;color:#fff5cf}
+@media(max-width:740px){
+ .home .hero.winterHero{min-height:203px}
+ .home .hero.winterHero:before{background:radial-gradient(circle at 57% 34%,#fff1aa 0 12px,#ffbc4973 13px,transparent 36px)}
+ .home .winterHero .domScene canvas{width:140%;height:calc(100% - 46px);right:-20%}
+ .home .winterHero .domScene span{top:10px;line-height:1.35}
+ .home .winterHero .intro{text-shadow:0 1px 5px #1b0714}
+ .home .winterHero .studyLaunch .primary{text-shadow:none}
+}

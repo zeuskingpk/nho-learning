@@ -37,7 +37,7 @@ export function DomScene({state,text,logs,focusing}:{state:number,text:string,lo
  const prev=useRef({state,logs})
  const [fed,feed]=useState(0)
  useEffect(()=>{
-  if(prev.current.logs<logs){feed(n=>n+1);say('Cảm ơn bạn đã tiếp lửa!')}
+  if(state!==0&&prev.current.logs<logs){feed(n=>n+1);say('Cảm ơn bạn đã tiếp lửa!')}
   prev.current={state,logs}
  },[state,logs])
  useEffect(()=>{
@@ -45,9 +45,9 @@ export function DomScene({state,text,logs,focusing}:{state:number,text:string,lo
   const timer=setTimeout(()=>say(''),reaction.startsWith('Cảm')?6350:2400)
   return ()=>clearTimeout(timer)
  },[pat,reaction])
- const awake=reaction?6:state
- return <button className="domScene" aria-label="Vuốt ve Đốm" onClick={()=>{touch(p=>p+1);say('Ấm quá! Cảm ơn bạn ♥')}}>
- <Art key={fed} state={awake} idleAllowed={!focusing&&[0,4,6].includes(state)} meal={reaction.startsWith('Cảm')?{correct:1,total:1}:undefined} pat={reaction.startsWith('Ấm')?pat:0} scene/>
+ const awake=state===0?0:reaction?6:state
+ return <button className="domScene" data-resting={state===0} aria-label="Vuốt ve Đốm" onClick={()=>{touch(p=>p+1);say('Ấm quá! Cảm ơn bạn ♥')}}>
+ <Art key={fed} state={awake} idleAllowed={!focusing&&[4,6].includes(state)} meal={state!==0&&reaction.startsWith('Cảm')?{correct:1,total:1}:undefined} pat={state!==0&&reaction.startsWith('Ấm')?pat:0} scene/>
  <span aria-live="polite">{reaction||text}</span>
  </button>
 }

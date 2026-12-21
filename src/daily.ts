@@ -38,7 +38,7 @@ export function streak(period:string,day:string,completed:(date:string)=>boolean
 type Row={day:string,source:string,subject:string,id:string,amount:number}
 export function dailyLog(events:Backup['events'],available:Set<string>){
  const rows:Row[]=[]
- const active=new Set<string>(),seen=new Set<string>()
+ const studied=new Set<string>(),active=new Set<string>(),seen=new Set<string>()
  const scheduled=new Map<string,Schedule>()
  const spans:{from:string,to?:string}[]=[]
  const open=new Map<string,{from:string,to?:string}>()
@@ -49,6 +49,7 @@ export function dailyLog(events:Backup['events'],available:Set<string>){
   const day=vietnamDate(new Date(e.at)),id=e.itemId,s=e.study
   const add=(source:string,amount=1)=>rows.push({day,source,subject:s?.subject??e.subject??'',id,amount})
   if(s){
+   studied.add(day)
    active.add(day)
    if(s.stage===3&&s.quality>=3&&!seen.has(id)){seen.add(id);add('words')}
    if(s.stage===0)continue
@@ -68,6 +69,7 @@ export function dailyLog(events:Backup['events'],available:Set<string>){
    }
   }else if(['focus','manual','toeic'].includes(e.action)){
    add(e.action,e.amount??1)
+   if(e.action==='toeic')studied.add(day)
    if(e.action!=='focus'||(e.amount??0)>=60000)active.add(day)
   }
  }
@@ -80,7 +82,7 @@ export function dailyLog(events:Backup['events'],available:Set<string>){
   byDate.set(r.day,group)
  }
  for(const r of rows)if(r.source==='focus')focus.set(r.day,(focus.get(r.day)??0)+r.amount)
- for(const [day,ms] of focus)if(ms>=60000)active.add(day)
+ for(const [day,ms] of focus)if(ms>=60000){active.add(day);studied.add(day)}
  function value(g:Goal,date:string){
   const weekStart=monday(date)
   const since=g.trackingFrom??g.from
@@ -95,7 +97,7 @@ export function dailyLog(events:Backup['events'],available:Set<string>){
   const count=g.source==='reviews'?new Set(relevant.map(r=>r.id)).size:g.source==='focus'?Math.floor(sum/60000):sum
   return {count,target,done:target>0&&count>=target}
  }
- return {value,active,toeicFrom}
+ return {value,active,studied,toeicFrom}
 }
 export const applies=(g:Goal,d:string)=>(!g.from||g.from<=d)&&(!g.until||g.until>d)
 export function updatePlan(plan:Plan,goal:Goal,today:string,remove=false):Plan{

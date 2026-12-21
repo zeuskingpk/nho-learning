@@ -28,3 +28,13 @@ it('reacts to focus, reminders, and streaks without adding learning events',()=>
  expect(homeMood({...store,timer:{started:1} as Store['timer']},daily).state).toBe(4)
  expect(events).toHaveLength(1)
 })
+it('keeps Đốm resting until study today even with habits, reminders and yesterday’s cards',()=>{
+ const events:Store['events']=[seen(0,'2026-12-20T03:00:00Z'),{id:'water',itemId:'water',at:'2026-12-21T01:00:00Z',action:'manual',amount:1}]
+ const store={entries,events,plan:defaults,organizer:[{kind:'task',day:today,done:true}],slots:[{time:'08:00',day:today}]} as unknown as Store
+ const mood=()=>homeMood(store,{today,chain:1,log:dailyLog(events,new Set())},new Date('2026-12-21T01:00:00Z'))
+ expect(mood().state).toBe(0)
+ store.slots=[]
+ expect(mood().state).toBe(0)
+ events.push(seen(1,'2026-12-21T01:02:00Z'))
+ expect(mood().state).toBe(6)
+})
