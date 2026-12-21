@@ -64,7 +64,8 @@ public class FlashActivity extends Activity {
         if(d.ended()) flame.start(); else flame.stop();
         hint.setText(d.ended()?d.hint():(d.index+1)+"/"+d.cards.length()+" · "+d.hint()+"\nVuốt trái hoặc phải để đổi thẻ");
         face.setTextColor(d.back?0xffffd079:0xfffff7e9);
-        face.setText(d.face());face.setTextSize(d.face().length()>40?21:30);
+        String text=d.ended()?d.face()+"\n"+FlashWidget.goals(this):d.face();
+        face.setText(text);face.setTextSize(d.ended()?19:text.length()>40?21:30);
         ((ScrollView)face.getParent()).scrollTo(0,0);
         prev.setEnabled(d.index>0);next.setEnabled(!d.ended());
     }

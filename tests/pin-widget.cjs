@@ -32,13 +32,13 @@ const base='http://127.0.0.1:49873/'
    assert.equal(await panel.locator('button').count(),2)
    assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth))
    assert.deepEqual(await page.evaluate(()=>window.pins),[])
-   if(width===400)await panel.screenshot({path:'../../outputs/Nho-1.6-widget.png'})
-   for(const [name,msg] of [['Thẻ từ hôm nay','Đã gửi yêu cầu'],['Mục tiêu','chưa hỗ trợ'],['Thẻ từ hôm nay','Không mở được']]){
+   if(width===400)await panel.screenshot({path:'../../outputs/Nho-1.7-widget.png'})
+   for(const [name,msg] of [['Thẻ từ hôm nay','Đã gửi yêu cầu'],['Lịch học gần nhất','chưa hỗ trợ'],['Thẻ từ hôm nay','Không mở được']]){
     await panel.getByRole('button',{name:'Thêm widget '+name+' vào màn hình chính'}).click()
     await panel.getByRole('status').filter({hasText:msg}).waitFor({timeout:3000})
     assert((await panel.getByRole('status').innerText()).includes(name))
    }
-   assert.deepEqual(await page.evaluate(()=>window.pins),['flash','goals','flash'])
+   assert.deepEqual(await page.evaluate(()=>window.pins),['flash','schedule','flash'])
    assert.deepEqual(errors,[])
    console.log(width,'Android bridge simulation passed')
    await page.close()

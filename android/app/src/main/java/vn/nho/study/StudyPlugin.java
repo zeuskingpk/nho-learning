@@ -77,7 +77,7 @@ public class StudyPlugin extends Plugin {
         final Class<?> provider;
         switch (call.getString("kind", "")) {
             case "flash": provider = FlashWidget.class; break;
-            case "goals": provider = StudyWidget.class; break;
+            case "goals": case "schedule": provider = StudyWidget.class; break;
             default: call.reject("Unknown widget"); return;
         }
         Activity activity = getActivity();
@@ -99,10 +99,14 @@ public class StudyPlugin extends Plugin {
     }
 
     @PluginMethod public void update(PluginCall call) {
+        String summary = call.getString("summary","");
+        boolean changed = !summary.equals(getContext().getSharedPreferences("nho",0).getString("summary",""));
         getContext().getSharedPreferences("nho", 0).edit()
+            .putString("widgetSchedule",call.getString("schedule","[]"))
             .putString("flameDay", call.getBoolean("studied", false) ? call.getString("day","") : "")
-            .putString("summary", call.getString("summary", "")).apply();
+            .putString("summary", summary).apply();
         StudyWidget.refresh(getContext());
+        if (changed) FlashWidget.refresh(getContext());
         FlashWidget.sync(getContext(),call.getString("day",""),call.getString("cards","[]"));
         call.resolve();
     }

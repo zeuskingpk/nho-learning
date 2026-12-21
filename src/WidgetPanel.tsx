@@ -1,11 +1,11 @@
 import {useState} from 'react'
-import {Layers,Target,Plus} from 'lucide-react'
+import {Layers,CalendarDays,Plus} from 'lucide-react'
 import {native,study} from './native'
 import './widgetPanel.css'
 
 const widgets=[
- {kind:'flash',name:'Thẻ từ hôm nay',description:'Chạm để lật thẻ và xem nghĩa.',Icon:Layers},
- {kind:'goals',name:'Mục tiêu',description:'Xem chuỗi ngày học và số mục tiêu đã đạt.',Icon:Target}
+ {kind:'flash',name:'Thẻ từ hôm nay',description:'Chạm để xem nghĩa. Hết thẻ, xem mục tiêu và chuỗi ngày học.',Icon:Layers},
+ {kind:'schedule',name:'Lịch học gần nhất',description:'Xem môn và giờ học từ Lịch tuần.',Icon:CalendarDays}
 ] as const
 
 export function WidgetPanel(){
