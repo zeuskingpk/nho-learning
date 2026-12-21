@@ -73,6 +73,7 @@ public class StudyPlugin extends Plugin {
         getContext().getSharedPreferences("nho", 0).edit()
             .putString("summary", call.getString("summary", "")).apply();
         StudyWidget.refresh(getContext());
+        FlashWidget.sync(getContext(),call.getString("day",""),call.getString("cards","[]"));
         call.resolve();
     }
 

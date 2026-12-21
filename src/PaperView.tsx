@@ -1,3 +1,4 @@
+import {DomMeal,DomReply} from './Dom'
 import {Evidence,ReadingResults} from './ReadingResults'
 import {appendEvent} from './db'
 import {clues,notes} from './curriculum'
@@ -124,6 +125,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
  <small>{exam&&a.finished>=a.end?'Hết giờ · Đã tự nộp':'Kết quả · '+a.title}</small>
  <h2>{correct}/{total} câu đúng · {percent}%</h2>
  <small>{answered-correct} sai · {total-answered} bỏ trống · {time(clock)} phút:giây</small>
+ <DomMeal key={a.id} correct={correct} total={total}/>
  <ReadingResults a={a}/>
  </div>}
  {error&&<p role="alert">{error}</p>}
@@ -140,6 +142,7 @@ export function PaperView({a,store,mistakes,exit}:{a:Attempt,store:Store,mistake
    className={show&&l===q.answer?'right':show&&l===chosen?'wrong':chosen===l?'picked':''}
    onClick={()=>send({type:'pick',index:i,choice:l})}><b>{l}</b>{q.options[l]!==l&&<span>{q.options[l]}</span>}{show?l===q.answer?<Check size={18} aria-label="Đáp án đúng"/>:chosen===l?<X size={18} aria-label="Bạn chọn sai"/>:null:chosen===l&&<Check size={17}/>}</button>)}</div>
  {show&&<section ref={explanation} className="explain" role="status">
+ {!done&&<DomReply right={chosen===q.answer} hard={!!m}/>}
  <strong>{!chosen?'Chưa trả lời':chosen===q.answer?'Chính xác!':'Chưa đúng'} · Đáp án {q.answer}</strong>
   {revised&&revised.kind==='questions'?<>
  {revised.data.stem!==q.stem&&<small>Đề cũ được giữ nguyên điểm. Câu đã được làm rõ ở phiên bản mới.</small>}

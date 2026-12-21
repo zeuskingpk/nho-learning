@@ -1,3 +1,4 @@
+import {DomMeal,DomReply,DomStudy} from './Dom'
 import {native,study,useStudyBack} from './native'
 import {Flip} from './Flip'
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
@@ -98,6 +99,7 @@ export function Session({run,exit,course,onQueue,lesson,guide}:{guide?:React.Rea
  {current&&current.stage>=0&&<Steps stage={current.stage}/>}
  {current?<Question key={done} task={current} run={run} advance={advance}/>:<div className="studybox sessionEnd">
  <CircleCheck size={40}/><h2 role="status">Đã hoàn thành lượt học</h2>
+ <DomMeal correct={stats.ok} total={stats.ok+stats.wrong+stats.skip}/>
  <div className="summaryCounts"><div><strong>{stats.ok}</strong><small>Lượt đúng</small></div><div><strong>{stats.wrong}</strong><small>Lượt sai</small></div><div><strong>{stats.skip}</strong><small>Bỏ qua</small></div></div>
  <button className="primary" onClick={exit}>{course?'Về lộ trình':'Về Ôn tập'}</button></div>}
  {current&&relaxed&&<small>Ít mục khác nhau nên khoảng cách giữa hai lần gặp lại có thể ngắn hơn 3 câu.</small>}
@@ -203,7 +205,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
   const dx=e.changedTouches[0].clientX-s.x,dy=e.changedTouches[0].clientY-s.y
   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)submit(dx>0)
  }}>
- <div className="row"><small>{t.stage>=0?'L'+t.stage+' · ':''}{q.hint}</small>
+ <div className="row">{learn&&<DomStudy shown={shown}/>}<small>{t.stage>=0?'L'+t.stage+' · ':''}{q.hint}</small>
  <div className="questionTools"><Favorite id={t.id}/>{!result&&<button onClick={()=>{if(!lock.current)advance('skip')}}>Bỏ qua</button>}</div></div>
  {learn||q.manual&&!result?<Flip open={shown} turn={show} front={<b>{q.title}</b>} back={<><b>{solution}</b>{card?.type==='formula'&&<Formula value={card.latex}/>}{[explanation,card?.conditions,card?.example].filter(Boolean).join('\n')}</>}/>:<h2>{q.title}</h2>}
  {q.speak&&<button className="sound" onClick={()=>{speak();if(!result)input.current?.focus()}}><Volume2 size={20}/>{typed?'Nghe lại':'Phát âm'}</button>}
@@ -214,6 +216,7 @@ function Question({task:t,run,advance}:{task:Task,run:Run,advance:(outcome:'ok'|
  <input ref={input} autoFocus autoComplete="off" autoCapitalize="none" spellCheck={false} aria-label="Câu trả lời" placeholder="Gõ câu trả lời…" value={answer} readOnly={!!result} onChange={e=>{type(e.target.value);if(q.tiles)pick([])}}/>
  {!result&&<button className="primary" disabled={!answer.trim()} onClick={()=>submit()}>Kiểm tra</button>}</>}
  {result&&<div ref={feedback} className="feedback" data-result={result} role="status">
+ <DomReply right={result==='correct'} hard={t.retry}/>
  {result&&<strong>{result==='correct'?'Chính xác!':result==='typo'?'Gần đúng · kiểm tra lại chính tả':'Chưa đúng'}</strong>}
  {card?.type==='formula'&&<Formula value={card.latex}/>}
  {card?.type==='code'?<pre>{solution}</pre>:<p>{solution}</p>}

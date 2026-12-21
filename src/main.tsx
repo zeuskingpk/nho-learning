@@ -88,7 +88,7 @@ function App(){
   const [notice,tell]=useState('')
   const [session,bump]=useState(0)
   const daily=useDaily(store)
-  useWidget(store,daily)
+  useWidget(store,daily,ready&&units.length>0&&!courseFailed&&!failed)
   const tests=useMemo(()=>{
    const {attempts,mistakes,scheduled}=replay(store.events)
    return {scheduled,attempts:attempts.filter(a=>a.questions.every(q=>q.part>=5)),mistakes:mistakes.filter(m=>m.question.part>=5)}

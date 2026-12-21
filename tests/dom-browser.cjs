@@ -1,0 +1,40 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const url='http://127.0.0.1:48140/#/'
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ for(const width of [400,1366,320]){
+ const p=await b.newPage({viewport:{width,height:830},serviceWorkers:'block',colorScheme:'dark'})
+ p.setDefaultTimeout(4500)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ const btn=name=>p.getByRole('button',{name,exact:true}).first().click()
+ const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await p.goto(url)
+ await p.locator('.domScene canvas').waitFor()
+ await p.waitForTimeout(550)
+ await p.locator('.winterHero').screenshot({path:'../noel'+width+'.png'})
+ await fit()
+ await btn('Vuốt ve Đốm')
+ await p.getByText(/Ấm quá/).waitFor()
+ await p.goto(url+'lo-trinh?bai=r101')
+ await btn('Học')
+ await p.locator('.answers button').first().click()
+ await p.locator('.domReply canvas').waitFor()
+ await btn('Nộp bài');await btn('Xác nhận nộp')
+ await p.locator('.domMeal').first().waitFor()
+ await fit()
+ await btn('Hoàn tất')
+ await p.goto(url+'lo-trinh?bai=r135')
+ await btn('Thi · 75 phút')
+ await p.locator('.answers button').first().click()
+ assert.equal(await p.locator('.domReply,.domMeal').count(),0)
+ await btn('Nộp bài');await btn('Xác nhận nộp')
+ await p.locator('.domMeal').first().waitFor()
+ await fit()
+ assert.deepEqual(errors,[])
+ console.log(width,'passed')
+ await p.close()
+ }
+ }finally{await b.close()}
+})()

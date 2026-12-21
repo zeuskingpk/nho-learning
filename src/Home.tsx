@@ -1,3 +1,5 @@
+import {DomScene} from './Dom'
+import {homeMood} from './domState'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {ArrowRight,BookOpen,CalendarDays,Check,ChevronLeft,ChevronRight,Clock3,Flame,Headphones,Import,Layers,NotebookPen,Plus,RotateCcw,Target,X} from 'lucide-react'
@@ -88,9 +90,10 @@ export function Home({store,tests,daily,upload,settings}:{store:Store,tests:Test
   const results=plan.goals.filter(g=>applies(g,d)&&g.period==='day'&&(g.source!=='toeic'||log.toeicFrom&&log.toeicFrom<=d)).map(g=>log.value(g,d)).filter(r=>r.target>0)
   return results.length>0&&results.every(r=>r.done)
  }
+ const mood=homeMood(store,daily)
  return <section className="home">
- <section className="hero dashboard">
- <img alt="" className="scene" src="./autumn.svg"/>
+ <section className="hero dashboard winterHero">
+ <DomScene {...mood}/>
  <div className="intro">
  {hasScore?<><button className="scorelink" onClick={settings}><Target size={18}/>Mục tiêu TOEIC</button>
  <div className="scores"><div>{plan.score??'—'}<small>Ước lượng</small></div><ArrowRight/><div>{plan.target??'—'}<small>Mục tiêu</small></div></div></>

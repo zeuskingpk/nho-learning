@@ -1,3 +1,4 @@
+import {DomMeal} from './Dom'
 import {Flip} from './Flip'
 import {useState,useEffect} from 'react'
 import {remember} from './bookmark'
@@ -61,6 +62,7 @@ function Quiz({name,list,after}:{name:string,list:Q[],after?:React.ReactNode}){
  const correct=list.filter((q,j)=>right(q,values[j])).length
  return <div className="annaQuiz">
  <p role="status">{done?'Đúng '+correct+' / '+list.length:'Đã trả lời '+values.filter(v=>v.trim()).length+' / '+list.length}</p>
+ {done&&<DomMeal correct={correct} total={list.length}/>}
  {done&&!state.grading&&list.some((q,j)=>!right(q,values[j])&&matchesAnswer(name,q[0],q[2],values[j]))&&<small>Giữ điểm lần nộp cũ. Khi làm lại, bài này chấp nhận thêm cách viết tương đương.</small>}
  {warn&&<small>Không lưu được trên trình duyệt này.</small>}
  {list.map((q,j)=>{
